@@ -2,6 +2,8 @@ package oop.lit.view;
 
 import java.util.ArrayList;
 import java.util.List;
+
+import oop.lit.util.InputRequest;
 import oop.lit.util.InputRunnable;
 
 /**

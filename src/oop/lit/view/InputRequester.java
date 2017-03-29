@@ -1,5 +1,6 @@
 package oop.lit.view;
 
+import oop.lit.util.InputRequest;
 import oop.lit.util.InputRunnable;
 
 /**
