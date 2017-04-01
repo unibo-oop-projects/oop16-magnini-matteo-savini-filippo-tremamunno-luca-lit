@@ -1,34 +1,16 @@
 /* 
  * This is the class Controller. 
- * For the moment this class has the following methods:
- * getOnDragDetected;
- * getOnDragDropped;
- * getOnDragDone;
- * getOnDragOver.
- * They must be used as in place of their relative setOnDrag*.
- * (example: getOnDragDetected(...) instead of setOnDragDetected(...))
- * 
- * This class requires:
- * In package Model a class called GameElement that contains the methods getter and setter
- * for x and y (coordinates of an image (this isn't the Image class in JavaFX!)) and getter
- * for width and height (size of an image).
- * In package View a class called BoardElementView that extends ImageView and that implements
- * an observer. It must have a field for BoardElement.
- * In package View a class called BoardView that extends ImageView and that implements
- * an observer. It must have a field for Board. This is necessary to allow the board to receive
- * the boardElements; it's the same solution adopted for BoardElement.
+ * Using this class the View can call all the other methods that it needs. They're implemented
+ * in the rest of the classes inside this package.
  */
 package oop.lit.controller;
 
 import javafx.event.EventHandler;
-import javafx.scene.input.ClipboardContent;
 import javafx.scene.input.DragEvent;
-import javafx.scene.input.Dragboard;
 import javafx.scene.input.MouseEvent;
-import javafx.scene.input.TransferMode;
 import oop.lit.model.GameModel;
-import oop.lit.view.BoardElementView; /*EXPECTED ERROR UNTIL THE REQUIREMENTS AREN'T SATISFIED!!!*/
-import oop.lit.view.BoardView; /*EXPECTED ERROR UNTIL THE REQUIREMENTS AREN'T SATISFIED!!!*/
+/*EXPECTED ERROR UNTIL THE REQUIREMENTS OF DRAGANDDROPEVENTHANDLER AREN'T SATISFIED!!!*/
+import oop.lit.view.BoardElementView;
 
 /**
  * The Controller receives from the View the user commands and it changes the Model.
@@ -36,6 +18,7 @@ import oop.lit.view.BoardView; /*EXPECTED ERROR UNTIL THE REQUIREMENTS AREN'T SA
 public class Controller {
 
     private final GameModel gm;
+    private static DragAndDropEventHandler dadeh = new DragAndDropEventHandler();
 
     /**
      * Constructor for Controller.
@@ -48,105 +31,39 @@ public class Controller {
     }
 
     /*+++---+++---+++---+++---+++---+++---+++---+++---+++---+++---+++---+++---+++---+++*/
-
-    /* EXPECTED ERRORS UNTIL THE REQUIREMENTS AREN'T SATISFIED!!!*/
-    /**
-     * To use in place of setOnDragDetected. It's like calling setOnDragDetected with an Event
-     * Handler already written for this particular case.
-     * @param bev the BoardElementView (source) to call the setOnDragDetected.
-     */
-    public void getOnDragDetected(final BoardElementView bev) {
-
-        bev.setOnDragDetected(new EventHandler <MouseEvent>() {
-
-            @Override
-            public void handle(final MouseEvent e) {
-
-                /* allow any transfer mode */
-                final Dragboard db = bev.startDragAndDrop(TransferMode.ANY);
-                final ClipboardContent content = new ClipboardContent();
-                content.putImage(bev.getImage());
-                db.setContent(content);
-
-                e.consume();
-            }
-        });
-    }
-
+    /*             BLOCK FOR CALLING THE METHODS OF DragAndDropEventHandler            */
     /*+++---+++---+++---+++---+++---+++---+++---+++---+++---+++---+++---+++---+++---+++*/
 
     /**
-     * To use in place of setOnDragDropped. It's like calling setOnDragDetected with an Event
-     * Handler already written for this particular case.
-     * @param bv the BoardView (target) to call the setOnDragDropped.
+     * Drag and drop active on source.
+     * @param bev the BoardElementView that needs this specific EventHandler.
+     * @return the return of getOnDragDetectedEH.
      */
-    public void getOnDragDropped(final BoardView bv) {
-
-        bv.setOnDragDropped(new EventHandler <DragEvent>() {
-
-            @Override
-            public void handle(final DragEvent e) {
-
-                /* If there is an image data on dragboard, read it and use it */
-                final Dragboard db = e.getDragboard();
-                boolean success = false;
-                if (db.hasImage()) {
-                    success = true;
-                }
-
-                /* Set the new image position, the image will be centered.
-                 * This block operates on Model!
-                 * EXPECTED ERRORS UNTIL THE REQUIREMENTS AREN'T SATISFIED!!!*/
-                gm.getBoard().getSelected().setX(e.getX() - gm.getBoard().getSelected().getWidth() / 2);
-                gm.getBoard().getSelected().setY(e.getY() - gm.getBoard().getSelected().getHeight() / 2);
-
-                /* let the source know whether the image was successfully transferred and used */
-                e.setDropCompleted(success);
-
-                e.consume();
-            }
-        });
+    public EventHandler <MouseEvent> getOnDragDetected(final BoardElementView bev) {
+        return dadeh.getOnDragDetectedEH(bev);
     }
 
-    /*+++---+++---+++---+++---+++---+++---+++---+++---+++---+++---+++---+++---+++---+++*/
-
     /**
-     * To use in place of setOnDragDone. It's like calling setOnDragDone with an Event Handler
-     * already written for this particular case.
-     * @param bev the BoardElementView (source) to call the setOnDragDone.
+     * Drag and drop ended on source.
+     * @return the specific EventHandler for the method setOnDragDone.
      */
-    public void getOnDragDone(final BoardElementView bev) {
-
-        bev.setOnDragDone(new EventHandler <DragEvent>() {
-
-            @Override
-            public void handle(final DragEvent e) {
-                e.consume();
-            }
-        });
+    public EventHandler <DragEvent> getOnDragDone() {
+        return dadeh.getOnDragDoneEH();
     }
 
-    /*+++---+++---+++---+++---+++---+++---+++---+++---+++---+++---+++---+++---+++---+++*/
+    /**
+     * Drag and drop active on target.
+     * @return the specific EventHandler for the method setOnDragOver (target).
+     */
+    public EventHandler <DragEvent> getOnDragOver() {
+        return dadeh.getOnDragOverEH();
+    }
 
     /**
-     * To use in place of setOnDragOver. It's like calling setOnDragOver with an Event
-     * Handler already written for this particular case.
-     * @param bv the BoardView (target) to call the setOnDragOver.
+     * Drag and drop ended on target.
+     * @return the specific EventHandler for the method setOnDragDropped.
      */
-    public void getOnDragOver(final BoardView bv) {
-
-        bv.setOnDragOver(new EventHandler <DragEvent>() {
-
-            @Override
-            public void handle(final DragEvent e) {
-
-                if (e.getDragboard().hasImage()) {
-                    /* allow for both copying and moving, whatever user chooses */
-                    e.acceptTransferModes(TransferMode.COPY_OR_MOVE);
-                }
-
-                e.consume();
-            }
-        });
+    public EventHandler <DragEvent> getOnDragDropped() {
+        return dadeh.getOnDragDroppedEH(gm);
     }
 }
