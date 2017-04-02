@@ -1,19 +1,16 @@
 package oop.lit.view;
 
-import java.util.Observable;
-import java.util.Observer;
 
 import javafx.scene.image.ImageView;
+import oop.lit.util.Observer;
 
 /**
- * A wrapper for class ElementView. It allows to use methods that are implemented only for class
- * ImageView, this is necessary for many operations.
- *
+ * An object used to show a BoardElement to the user.
  */
 public class BoardElementView extends ImageView implements Observer {
 
     @Override
-    public void update(final Observable o, final Object arg) {
-        // TODO Auto-generated method stub
+    public void notifyChange() {
+        // TODO aggiornare propri dati, chiedendoli al boardElement (campo)
     }
 }

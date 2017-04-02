@@ -1,7 +1,7 @@
 package oop.lit.util;
 
 /**
- * An exception to be thrown if inputs inserted by the user are invalid.
+ * An exception to be thrown if the input inserted by the user is invalid.
  */
 public class IllegalInputException extends Exception {
     /**

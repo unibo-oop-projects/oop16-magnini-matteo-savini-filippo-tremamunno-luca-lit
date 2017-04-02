@@ -6,7 +6,7 @@ package oop.lit.util;
  * @param <T>
  *      the type of input needed.
  */
-public abstract class InputRequestAbstract<T> implements InputRequest<T> {
+public abstract class AbstractInputRequest<T> implements InputRequest<T> {
     private final String label;
     private T value;
 
@@ -14,7 +14,7 @@ public abstract class InputRequestAbstract<T> implements InputRequest<T> {
      * @param label
      *      a description of what the input will be used for
      */
-    public InputRequestAbstract(final String label) {
+    public AbstractInputRequest(final String label) {
         this.label = label;
     }
 
@@ -56,7 +56,7 @@ public abstract class InputRequestAbstract<T> implements InputRequest<T> {
         if (getClass() != obj.getClass()) {
             return false;
         }
-        final InputRequestAbstract<?> other = (InputRequestAbstract<?>) obj;
+        final AbstractInputRequest<?> other = (AbstractInputRequest<?>) obj;
         if (label == null) {
             if (other.label != null) {
                 return false;

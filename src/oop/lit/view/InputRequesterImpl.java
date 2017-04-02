@@ -2,6 +2,7 @@ package oop.lit.view;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 import oop.lit.util.InputRequest;
 import oop.lit.util.InputRunnable;
@@ -24,6 +25,7 @@ public class InputRequesterImpl implements InputRequester {
 
     @Override
     public void addRequest(final InputRequest<?> request) {
+        Objects.requireNonNull(request);
         this.checkShown();
         //TODO usare request.getPane() per costruire man mano la dialog
         storeFuncs.add(() -> request.storeValue());
@@ -31,13 +33,15 @@ public class InputRequesterImpl implements InputRequester {
 
     @Override
     public void setOnConfirmAction(final InputRunnable task) {
+        Objects.requireNonNull(task);
         this.checkShown();
         this.onConfirmAction = task;
     }
 
     @Override
     public void show() {
-        if (storeFuncs.size() == 0 || onConfirmAction == null) {
+        this.checkShown();
+        if (storeFuncs.isEmpty() || onConfirmAction == null) {
             throw new IllegalStateException("No requests or onConfirmActions not set");
         }
         this.shown = true;

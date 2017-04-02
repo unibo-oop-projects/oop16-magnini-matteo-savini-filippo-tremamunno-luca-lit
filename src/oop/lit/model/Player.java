@@ -5,9 +5,12 @@ package oop.lit.model;
  */
 public interface Player {
     /**
-     * @return the name of the player
+     * @return the name of the player.
      */
     String getName();
 
-    //TODO player hand
+    /**
+     * @return this player hand.
+     */
+    //PlayerHand getHand();
 }

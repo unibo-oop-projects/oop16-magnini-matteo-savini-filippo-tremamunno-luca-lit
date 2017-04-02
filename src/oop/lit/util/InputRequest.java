@@ -8,6 +8,7 @@ import javafx.scene.layout.Pane;
  * @param <T> the type of input needed
  */
 public interface InputRequest<T> {
+    //TODO divisibile in inputRequest e InputRequestView
     /**
      * @return  a description of what the input will be used for
      */

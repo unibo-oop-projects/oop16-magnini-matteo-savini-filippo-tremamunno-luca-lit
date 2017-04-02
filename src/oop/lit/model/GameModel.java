@@ -1,5 +1,7 @@
 package oop.lit.model;
 
+import java.util.List;
+
 /**
  * Main model interface.
  */
@@ -10,9 +12,7 @@ public interface GameModel {
     Board getBoard();
 
     /**
-     * @return this game turn manager.
+     * @return this game players.
      */
-    TurnManager getTurnManager();
-
-    //TODO players, playerhand, altro?
+    List<Player> getPlayers();
 }

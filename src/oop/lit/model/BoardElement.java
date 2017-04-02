@@ -1,11 +1,12 @@
 package oop.lit.model;
 
+import oop.lit.util.Observable;
 import oop.lit.util.Vector2D;
 
 /**
  *  A game element on the board.
  */
-public interface BoardElement extends GameElement {
+public interface BoardElement extends GameElement, Observable {
     /**
      * @return
      *      name of the element
@@ -14,6 +15,8 @@ public interface BoardElement extends GameElement {
 
     /**
      * Moves the element.
+     * Should notify Observers.
+     *
      * @param delta
      *      how much the element will be moved
      */
@@ -21,6 +24,8 @@ public interface BoardElement extends GameElement {
 
     /**
      * Scales the element around its center.
+     * Should notify Observers.
+     *
      * @param scalar
      *      must be greater than 0; a value representing how the element size will change. For example if it is 2 the element size will double, if it is 0.5 it will halves.
      * @throws IllegalArgumentException
@@ -30,6 +35,8 @@ public interface BoardElement extends GameElement {
 
     /**
      * Rotates the element around its center.
+     * Should notify Observers.
+     *
      * @param angle
      *      the angle of rotation in radians. Positive value for counterclockwise rotation.
      */
