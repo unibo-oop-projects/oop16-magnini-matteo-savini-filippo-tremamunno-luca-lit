@@ -5,12 +5,7 @@
  */
 package oop.lit.controller;
 
-import javafx.event.EventHandler;
-import javafx.scene.input.DragEvent;
-import javafx.scene.input.MouseEvent;
 import oop.lit.model.GameModel;
-/*EXPECTED ERROR UNTIL THE REQUIREMENTS OF DRAGANDDROPEVENTHANDLER AREN'T SATISFIED!!!*/
-import oop.lit.view.BoardElementView;
 
 /**
  * The Controller receives from the View the user commands and it changes the Model.
@@ -18,7 +13,6 @@ import oop.lit.view.BoardElementView;
 public class Controller {
 
     private final GameModel gm;
-    private static DragAndDropEventHandler dadeh = new DragAndDropEventHandler();
 
     /**
      * Constructor for Controller.
@@ -30,40 +24,14 @@ public class Controller {
         this.gm = gm;
     }
 
-    /*+++---+++---+++---+++---+++---+++---+++---+++---+++---+++---+++---+++---+++---+++*/
-    /*             BLOCK FOR CALLING THE METHODS OF DragAndDropEventHandler            */
-    /*+++---+++---+++---+++---+++---+++---+++---+++---+++---+++---+++---+++---+++---+++*/
-
+    /*=================================================================================*/
+    /*===================DRAG AND DROP EVENT HANDLER IMPL CONSTRUCTOR==================*/
+    /*=================================================================================*/
     /**
-     * Drag and drop active on source.
-     * @param bev the BoardElementView that needs this specific EventHandler.
-     * @return the return of getOnDragDetectedEH.
+     * Constructor for DragAndDropEventHandler.
+     * @return a DragAndDropEventHandler.
      */
-    public EventHandler <MouseEvent> getOnDragDetected(final BoardElementView bev) {
-        return dadeh.getOnDragDetectedEH(bev);
-    }
-
-    /**
-     * Drag and drop ended on source.
-     * @return the specific EventHandler for the method setOnDragDone.
-     */
-    public EventHandler <DragEvent> getOnDragDone() {
-        return dadeh.getOnDragDoneEH();
-    }
-
-    /**
-     * Drag and drop active on target.
-     * @return the specific EventHandler for the method setOnDragOver (target).
-     */
-    public EventHandler <DragEvent> getOnDragOver() {
-        return dadeh.getOnDragOverEH();
-    }
-
-    /**
-     * Drag and drop ended on target.
-     * @return the specific EventHandler for the method setOnDragDropped.
-     */
-    public EventHandler <DragEvent> getOnDragDropped() {
-        return dadeh.getOnDragDroppedEH(gm);
+    public DragAndDropEventHandler eventHandlerConstructor() {
+        return new DragAndDropEventHandlerImpl(gm);
     }
 }
