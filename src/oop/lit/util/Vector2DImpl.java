@@ -19,8 +19,10 @@ public class Vector2DImpl implements Vector2D {
 
     /**
      * Constructor.
-     * @param x coordinates.
-     * @param y coordinates.
+     * @param x
+     *      coordinates.
+     * @param y
+     *      coordinates.
      */
     public Vector2DImpl(final double x, final double y) {
         super();
@@ -39,8 +41,18 @@ public class Vector2DImpl implements Vector2D {
     }
 
     @Override
+    public Vector2D invert() {
+        return new Vector2DImpl(-this.getX(), -this.getY());
+    }
+
+    @Override
     public Vector2D add(final Vector2D v) {
         return new Vector2DImpl(x + v.getX(), y + v.getY());
+    }
+
+    @Override
+    public Vector2D sub(final Vector2D v) {
+        return this.add(v.invert());
     }
 
     @Override
