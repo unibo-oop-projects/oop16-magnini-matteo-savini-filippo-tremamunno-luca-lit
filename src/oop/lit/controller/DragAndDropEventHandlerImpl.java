@@ -23,12 +23,15 @@ public class DragAndDropEventHandlerImpl implements DragAndDropEventHandler {
 
     /**
      * Constructor of this class.
-     * @param gm needed to allow to operate on Model.
+     * @param gm
+     *      needed to allow to operate on Model.
      */
     public DragAndDropEventHandlerImpl(final GameModel gm) {
         super();
         this.gm = gm;
     }
+
+    /*=================================================================================*/
 
     @Override
     public EventHandler<MouseEvent> getOnDragDetected(final BoardElementView bev) {
@@ -57,6 +60,7 @@ public class DragAndDropEventHandlerImpl implements DragAndDropEventHandler {
     @Override
     public EventHandler<DragEvent> getOnDragDone() {
 
+        /* Nothing in particular */
         return new EventHandler<DragEvent>() {
 
             @Override
@@ -108,7 +112,7 @@ public class DragAndDropEventHandlerImpl implements DragAndDropEventHandler {
                 final Vector2D distance = new Vector2DImpl(e.getX(), e.getY()).sub(origin);
 
                 /* All selected elements are moved */
-                gm.getBoard().getSelected().forEach(i -> i.move(distance));
+                gm.getBoard().moveSelected(distance);
 
                 /* let the source know whether the image was successfully transferred and used */
                 e.setDropCompleted(success);
