@@ -2,6 +2,7 @@ package oop.lit.view;
 
 
 import javafx.scene.image.ImageView;
+import oop.lit.model.BoardElement;
 import oop.lit.util.Observer;
 
 /**
@@ -12,5 +13,13 @@ public class BoardElementView extends ImageView implements Observer {
     @Override
     public void notifyChange() {
         // TODO aggiornare propri dati, chiedendoli al boardElement (campo)
+    }
+
+    /**
+     * @return
+     *      the wrapped element.
+     */
+    public BoardElement getBoardElement() {
+        return null;
     }
 }
