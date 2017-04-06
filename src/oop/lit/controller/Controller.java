@@ -16,7 +16,8 @@ public class Controller {
 
     /**
      * Constructor for Controller.
-     * @param gm needed to initialize the relative field.
+     * @param gm
+     *      needed to initialize the relative field.
      * It's necessary for the following methods.
      */
     public Controller(final GameModel gm) {
@@ -25,13 +26,26 @@ public class Controller {
     }
 
     /*=================================================================================*/
-    /*===================DRAG AND DROP EVENT HANDLER IMPL CONSTRUCTOR==================*/
+    /*================== DRAG AND DROP EVENT HANDLER IMPL CONSTRUCTOR =================*/
     /*=================================================================================*/
     /**
      * Constructor for DragAndDropEventHandler.
-     * @return a DragAndDropEventHandler.
+     * @return
+     *      a DragAndDropEventHandler.
      */
-    public DragAndDropEventHandler eventHandlerConstructor() {
+    public DragAndDropEventHandler dragAndDropConstructor() {
         return new DragAndDropEventHandlerImpl(gm);
+    }
+
+    /*=================================================================================*/
+    /*==================== SELECTION EVENT HANDLER IMPL CONSTRUCTOR ===================*/
+    /*=================================================================================*/
+    /**
+     * Constructor for SelectionEventHandler.
+     * @return
+     *      a SelectionEventHandler.
+     */
+    public SelectionEventHandler selectionConstructor() {
+        return new SelectionEventHandlerImpl(gm);
     }
 }
