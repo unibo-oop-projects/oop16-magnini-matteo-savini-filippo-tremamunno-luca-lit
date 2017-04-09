@@ -1,7 +1,10 @@
-package oop.lit.model;
+package oop.lit.model.elements;
 
 import java.util.List;
 
+import oop.lit.model.BoardElementModel;
+import oop.lit.model.actions.Action;
+import oop.lit.model.game.Player;
 import oop.lit.util.Vector2D;
 
 /**

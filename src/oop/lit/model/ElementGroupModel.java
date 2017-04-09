@@ -3,6 +3,7 @@ package oop.lit.model;
 import java.util.Collections;
 import java.util.List;
 
+import oop.lit.model.game.ElementGroup;
 import oop.lit.util.Observer;
 
 /**
@@ -40,7 +41,7 @@ public class ElementGroupModel {
     }
     /**
      * @return a unmodifiablelist containing all the elements in this group
-     * @see oop.lit.model.ElementGroup#getElements()
+     * @see oop.lit.model.game.ElementGroup#getElements()
      */
     public List<GameElementModel> getElements() {
         return Collections.unmodifiableList(group.getElements());

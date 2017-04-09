@@ -1,6 +1,10 @@
-package oop.lit.model;
+package oop.lit.model.game;
 
 import java.util.List;
+
+import oop.lit.model.GameElementModel;
+import oop.lit.model.actions.Action;
+import oop.lit.model.elements.GameElement;
 
 /**
  * A group of GameElements in which elements may be selected, and actions can be performed on selected elements.

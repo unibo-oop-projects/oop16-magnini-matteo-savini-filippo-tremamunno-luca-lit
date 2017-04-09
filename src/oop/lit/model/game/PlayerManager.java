@@ -1,4 +1,4 @@
-package oop.lit.model;
+package oop.lit.model.game;
 
 import java.util.List;
 

@@ -1,7 +1,9 @@
-package oop.lit.model;
+package oop.lit.model.game;
 
 import java.util.List;
 
+import oop.lit.model.GameElementModel;
+import oop.lit.model.elements.GameElement;
 import oop.lit.util.Observable;
 
 /**

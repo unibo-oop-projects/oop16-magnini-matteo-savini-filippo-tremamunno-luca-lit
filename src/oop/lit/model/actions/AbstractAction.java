@@ -1,4 +1,4 @@
-package oop.lit.model;
+package oop.lit.model.actions;
 
 import java.util.Objects;
 
