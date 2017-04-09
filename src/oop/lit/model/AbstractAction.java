@@ -1,9 +1,6 @@
 package oop.lit.model;
 
 import java.util.Objects;
-import java.util.Set;
-
-import oop.lit.util.InputRequest;
 
 /**
  * A partial implementation of an Action.
@@ -26,27 +23,6 @@ public abstract class AbstractAction implements Action {
     }
 
     @Override
-    public final boolean isCompatible(final Action action) {
-        Objects.requireNonNull(action);
-        if (!this.canBeGroupPerformed() || !action.canBeGroupPerformed() || !this.equals(action)) {
-            return false;
-        }
-        //check if both require the same input
-        final Set<InputRequest<?>> thisInput = this.getRequests();
-        final Set<InputRequest<?>> otherInput = action.getRequests();
-        if (thisInput.size() != otherInput.size()) {
-            return false;
-        }
-        for (final InputRequest<?> ir : thisInput) {
-            if (!otherInput.contains(ir)) {
-                return false;
-            }
-        }
-        return true;
-    }
-  //TODO GroupAction
-
-    @Override
     public int hashCode() {
         final int prime = 31;
         int result = 1;
@@ -62,15 +38,15 @@ public abstract class AbstractAction implements Action {
         if (obj == null) {
             return false;
         }
-        if (!(obj instanceof AbstractAction)) {
+        if (!(obj instanceof Action)) {
             return false;
         }
-        final AbstractAction other = (AbstractAction) obj;
+        final Action other = (Action) obj;
         if (label == null) {
-            if (other.label != null) {
+            if (other.getLabel() != null) {
                 return false;
             }
-        } else if (!label.equals(other.label)) {
+        } else if (!label.equals(other.getLabel())) {
             return false;
         }
         return true;

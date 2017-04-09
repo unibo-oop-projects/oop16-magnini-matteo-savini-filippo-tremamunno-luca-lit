@@ -1,6 +1,6 @@
 package oop.lit.model;
 
-import java.util.Set;
+import java.util.List;
 
 import oop.lit.util.IllegalInputException;
 import oop.lit.util.InputRequest;
@@ -16,37 +16,23 @@ public interface Action {
     //TODO gestire con strategy?
 
     /**
-     * @return a brief description of the action
+     * @return a brief description of the action.
      */
     String getLabel();
 
     /**
      * Get the input needed by this action to be performed.
-     * Once an action is instantiated the returned list should never change the contained elements.
-     * @return the list of input needed
+     * @return the list of input needed.
      */
-    Set<InputRequest<?>> getRequests();
+    List<InputRequest<?>> getRequests();
 
     /**
      * Perform this action.
      * 
      * @throws IllegalInputException
-     *      if the input is invalid
+     *      if the input is invalid.
      * @throws IllegalStateException
      *      if the action can't be performed now.
      */
     void perform() throws IllegalInputException;
-
-    /**
-     * @return if this can be performed together with other equivalent Actions
-     */
-    boolean canBeGroupPerformed();
-
-    /**
-     * @param action
-     *      an action
-     * @return
-     *      if this can be performed together with the provided action
-     */
-    boolean isCompatible(Action action);
 }

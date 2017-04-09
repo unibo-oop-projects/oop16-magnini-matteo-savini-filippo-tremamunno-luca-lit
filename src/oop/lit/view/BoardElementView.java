@@ -2,7 +2,7 @@ package oop.lit.view;
 
 
 import javafx.scene.image.ImageView;
-import oop.lit.model.BoardElement;
+import oop.lit.model.BoardElementModel;
 import oop.lit.util.Observer;
 
 /**
@@ -19,7 +19,8 @@ public class BoardElementView extends ImageView implements Observer {
      * @return
      *      the wrapped element.
      */
-    public BoardElement getBoardElement() {
+    public BoardElementModel getBoardElement() {
+        //TODO restituire l'elemento
         return null;
     }
 }

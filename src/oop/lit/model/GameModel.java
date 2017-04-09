@@ -9,10 +9,26 @@ public interface GameModel {
     /**
      * @return this game board.
      */
-    Board getBoard();
+    BoardModel getBoard();
 
     /**
      * @return this game players.
      */
     List<Player> getPlayers();
+
+    /**
+     * @return the players playing this turn
+     */
+    List<Player> getActivePlayers();
+    //In alcuni casi l'ordine della lista potrebbe avere un significato
+
+    /**
+     * @return the playing player
+     */
+    Player getPlayingPlayer();
+
+    /**
+     * @return the list of actions that can be performed on this game
+     */
+    List<Action> getActions();
 }

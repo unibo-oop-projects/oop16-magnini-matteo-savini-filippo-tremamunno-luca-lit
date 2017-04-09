@@ -53,15 +53,15 @@ public abstract class AbstractInputRequest<T> implements InputRequest<T> {
         if (obj == null) {
             return false;
         }
-        if (getClass() != obj.getClass()) {
+        if (!(obj instanceof AbstractInputRequest)) {
             return false;
         }
-        final AbstractInputRequest<?> other = (AbstractInputRequest<?>) obj;
+        final InputRequest<?> other = (InputRequest<?>) obj;
         if (label == null) {
-            if (other.label != null) {
+            if (other.getLabel() != null) {
                 return false;
             }
-        } else if (!label.equals(other.label)) {
+        } else if (!label.equals(other.getLabel())) {
             return false;
         }
         return true;

@@ -1,0 +1,115 @@
+package oop.lit.model;
+
+import java.util.Collections;
+import java.util.List;
+
+import oop.lit.util.Vector2D;
+/**
+ * A wrapper class for a board, hiding unneccessary methods to the controller and view.
+ */
+public class BoardModel extends SelectableElementGroupModel {
+    private final Board<? extends BoardElement> board;
+    /**
+     * @param board
+     *      the board to be wrapped.
+     */
+    public BoardModel(final Board<? extends BoardElement> board) {
+        super(board);
+        this.board = board;
+    }
+
+    /**
+     * @param playingPlayer
+     *      the player asking to move selected elements
+     * @param turnPlayers
+     *      the players playing the current turn
+     * @return
+     *      if the player can move selected elements
+     * @see oop.lit.model.Board#canMoveSelected(oop.lit.model.Player, java.util.List)
+     */
+    public boolean canMoveSelected(final Player playingPlayer, final List<Player> turnPlayers) {
+        return board.canMoveSelected(playingPlayer, turnPlayers);
+    }
+    /**
+     * Moves selected elements.
+     *
+     * @param delta
+     *      how much the elements will be moved
+     *
+     * @throws IllegalStateException
+     *      if no elements are selected
+     * @see oop.lit.model.Board#moveSelected(oop.lit.util.Vector2D)
+     */
+    public void moveSelected(final Vector2D delta) {
+        board.moveSelected(delta);
+    }
+
+    /**
+     * @param playingPlayer
+     *      the player asking to scale selected elements
+     * @param turnPlayers
+     *      the players playing the current turn
+     * @return
+     *      if the player can scale selected elements
+     * @see oop.lit.model.Board#canScaleSelected(oop.lit.model.Player, java.util.List)
+     */
+    public boolean canScaleSelected(final Player playingPlayer, final List<Player> turnPlayers) {
+        return board.canScaleSelected(playingPlayer, turnPlayers);
+    }
+    /**
+     * Scales selected elements around their center.
+     *
+     * @param scalar
+     *      must be greater than 0; a value representing how the elements size will change.
+     *
+     * @throws IllegalArgumentException
+     *      if the scalar isn't greater than 0.
+     * @throws IllegalStateException
+     *      if no elements are selected
+     * @see oop.lit.model.Board#scaleSelected(double)
+     */
+    public void scaleSelected(final double scalar) {
+        board.scaleSelected(scalar);
+    }
+
+    /**
+     * @param playingPlayer
+     *      the player asking to move selected elements
+     * @param turnPlayers
+     *      the players playing the current turn
+     * @return
+     *      if the player can move selected elements
+     * @see oop.lit.model.Board#canRotateSelected(oop.lit.model.Player, java.util.List)
+     */
+    public boolean canRotateSelected(final Player playingPlayer, final List<Player> turnPlayers) {
+        return board.canRotateSelected(playingPlayer, turnPlayers);
+    }
+    /**
+     * Rotates selected elements around their center.
+     *
+     * @param angle
+     *      the angle of rotation in radians. Positive value for counterclockwise rotation.
+     *
+     * @throws IllegalStateException
+     *      if no elements are selected
+     * @see oop.lit.model.Board#rotateSelected(double)
+     */
+    public void rotateSelected(final double angle) {
+        board.rotateSelected(angle);
+    }
+
+    /**
+     * @return a unmodifiable list containing all selected elements as board elements.
+     * @see oop.lit.model.SelectableElementGroup#getSelected()
+     */
+    public List<BoardElementModel> getSelectedBoardElements() {
+        return Collections.unmodifiableList(board.getSelected());
+    }
+    /**
+     * @return an unmodifiable list containing all elements as board elements.
+     * @see oop.lit.model.ElementGroup#getElements()
+     */
+    public List<BoardElementModel> getBoardElements() {
+        return Collections.unmodifiableList(board.getElements());
+    }
+}

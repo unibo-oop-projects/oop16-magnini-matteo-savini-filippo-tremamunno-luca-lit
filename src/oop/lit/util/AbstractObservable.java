@@ -13,19 +13,19 @@ public abstract class AbstractObservable implements Observable {
     private final Map<Observer, Object> observersMap = new WeakHashMap<>();
 
     @Override
-    public void attach(final Observer o) {
+    public final void attach(final Observer o) {
         observersMap.put(o, null);
     }
 
     @Override
-    public void detach(final Observer o) {
+    public final void detach(final Observer o) {
         observersMap.remove(o);
     }
 
     /**
      * notifies all attached observers.
      */
-    protected void notifyObservers() {
+    protected final void notifyObservers() {
         final Set<Observer> observers = observersMap.keySet();
         observers.forEach(Observer::notify);
     }

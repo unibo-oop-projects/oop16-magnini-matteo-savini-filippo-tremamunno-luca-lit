@@ -38,11 +38,12 @@ public class SelectionEventHandlerImpl implements SelectionEventHandler {
 
             @Override
             public void handle(final MouseEvent e) {
-
                 /* If the element isn't selectable */
+                //TODO: non solo i BoardElement sono selezionabili, ma tutti i GameElement che si trovano in un selectableElementGroup.
                 if (!e.getSource().getClass().equals(BoardElementView.class)) {
                     gm.getBoard().clearSelection();
                 } else {
+                    final BoardElementView source = (BoardElementView) e.getSource();
 
                     /* If the element is selectable but Crlt is not pressed */
                     if (!multiSelection) {
@@ -53,10 +54,10 @@ public class SelectionEventHandlerImpl implements SelectionEventHandler {
                      * - deselect the element if it's already selected;
                      * - select the element if it's not selected.
                      */
-                    if (gm.getBoard().getSelected().contains((BoardElementView) e.getSource())) {
-                        gm.getBoard().removeElement((((BoardElementView) e.getSource())).getBoardElement());
+                    if (gm.getBoard().getSelected().contains(source.getBoardElement())) {
+                        gm.getBoard().deselect(source.getBoardElement());
                     } else {
-                        gm.getBoard().addElement(((((BoardElementView) e.getSource())).getBoardElement()));
+                        gm.getBoard().select(source.getBoardElement());
                     }
                 }
                 e.consume();

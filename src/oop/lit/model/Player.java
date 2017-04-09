@@ -8,9 +8,4 @@ public interface Player {
      * @return the name of the player.
      */
     String getName();
-
-    /**
-     * @return this player hand.
-     */
-    //PlayerHand getHand();
 }

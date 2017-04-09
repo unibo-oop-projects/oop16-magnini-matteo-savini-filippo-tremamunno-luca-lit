@@ -2,38 +2,14 @@ package oop.lit.model;
 
 import java.util.List;
 
-import oop.lit.util.Observable;
-
 /**
- * A group of GameElements. Elements may be selected, and actions can be performed on selected elements.
- * @param <T>
- *      the type of the elements
+ * A group of GameElements in which elements may be selected, and actions can be performed on selected elements.
+ * @param <I>
+ *      the type of gameElements that can be added
+ * @param <H>
+ *      the type of gameElements held
  */
-public interface SelectableElementGroup<T extends GameElement> extends Observable {
-    /**
-     * @return a list containing all elements held.
-     */
-    List<T> getElements();
-
-    /**
-     * Adds an element.
-     * Should notify observers.
-     *
-     * @param element
-     *      the element to be added.
-     */
-    void addElement(T element);
-
-    /**
-     * Removes an element.
-     * Should notify observers.
-     *
-     * @param element
-     *      the element to be removed.
-     */
-    void removeElement(GameElement element);
-    //TODO equals dovrebbe usare instanceof, quindi posso rimuovere più semplicemente gli elementi (anche con gameElement fittizio)
-
+public interface SelectableElementGroup<I extends GameElement, H extends GameElement> extends ElementGroup<I, H> {
     /**
      * Adds an element to the selection.
      * Should notify observers.
@@ -41,12 +17,21 @@ public interface SelectableElementGroup<T extends GameElement> extends Observabl
      * @param element
      *      the element to be selected.
      *
-     * @throws IllegalArgumentException
-     *      if there is no such element
+     * @return
+     *      if the element was selected (it was in this group and was not selected)
      */
-    void select(T element);
-    //TODO qua cosa usare? GameElement o T?
-
+    boolean select(GameElementModel element);
+    /**
+     * Removes an element from the selection.
+     * Should notify observers.
+     *
+     * @param element
+     *      the element to be deselected.
+     *
+     * @return
+     *      if the element was deselected (it was in this group and was selected)
+     */
+    boolean deselect(GameElementModel element);
     /**
      * Removes all elements from selection.
      */
@@ -55,7 +40,7 @@ public interface SelectableElementGroup<T extends GameElement> extends Observabl
     /**
      * @return all selected board elements
      */
-    List<T> getSelected();
+    List<H> getSelected();
 
     /**
      * @return a list of action that can be performed by the selected elements

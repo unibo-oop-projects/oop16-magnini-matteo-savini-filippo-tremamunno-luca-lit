@@ -1,0 +1,56 @@
+package oop.lit.model;
+
+import java.util.Objects;
+
+import oop.lit.util.AbstractObservable;
+
+/**
+ * A partial implementation of a GameElement. 
+ */
+public abstract class AbstractGameElement extends AbstractObservable implements GameElementModel {
+    private final String name;
+
+    /**
+     * @param name
+     *      the name of this element.
+     */
+    public AbstractGameElement(final String name) {
+        Objects.requireNonNull(name);
+        this.name = name;
+    }
+
+    @Override
+    public final String getName() {
+        return this.name;
+    }
+
+    @Override
+    public int hashCode() {
+        final int prime = 31;
+        int result = 1;
+        result = prime * result + ((name == null) ? 0 : name.hashCode());
+        return result;
+    }
+
+    @Override
+    public boolean equals(final Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null) {
+            return false;
+        }
+        if (!(obj instanceof GameElementModel)) {
+            return false;
+        }
+        final GameElementModel other = (GameElementModel) obj;
+        if (name == null) {
+            if (other.getName() != null) {
+                return false;
+            }
+        } else if (!name.equals(other.getName())) {
+            return false;
+        }
+        return true;
+    }
+}

@@ -6,18 +6,22 @@ import oop.lit.util.Vector2D;
 
 /**
  * The container of all board elements.
+ * 
+ * @param <T> the type of BoardElements held.
  */
-public interface Board extends SelectableElementGroup<BoardElement> {
+public interface Board<T extends BoardElement> extends SelectableElementGroup<T, T> {
     /**
-     * @param coord
-     *      some coordinates
+     * @param playingPlayer
+     *      the player asking to move selected elements
+     * @param turnPlayers
+     *      the players playing the current turn
      * @return
-     *      all elements at the given board coordinates.
+     *      if the player can move selected elements
      */
-    List<BoardElement> getElementAt(Vector2D coord);
-
+    boolean canMoveSelected(Player playingPlayer, List<Player> turnPlayers);
     /**
      * Moves selected elements.
+     *
      * @param delta
      *      how much the elements will be moved
      *
@@ -27,18 +31,45 @@ public interface Board extends SelectableElementGroup<BoardElement> {
     void moveSelected(Vector2D delta);
 
     /**
+     * @param playingPlayer
+     *      the player asking to scale selected elements
+     * @param turnPlayers
+     *      the players playing the current turn
+     * @return
+     *      if the player can scale selected elements
+     */
+    boolean canScaleSelected(Player playingPlayer, List<Player> turnPlayers);
+    /**
      * Scales selected elements around their center.
+     *
      * @param scalar
      *      must be greater than 0; a value representing how the elements size will change.
+     *
      * @throws IllegalArgumentException
      *      if the scalar isn't greater than 0.
+     * @throws IllegalStateException
+     *      if no elements are selected
      */
     void scaleSelected(double scalar);
     //TODO fornire più opzioni per scale e rotate per scegliere il centro?
+
+    /**
+     * @param playingPlayer
+     *      the player asking to move selected elements
+     * @param turnPlayers
+     *      the players playing the current turn
+     * @return
+     *      if the player can move selected elements
+     */
+    boolean canRotateSelected(Player playingPlayer, List<Player> turnPlayers);
     /**
      * Rotates selected elements around their center.
+     *
      * @param angle
      *      the angle of rotation in radians. Positive value for counterclockwise rotation.
+     *
+     * @throws IllegalStateException
+     *      if no elements are selected
      */
     void rotateSelected(double angle);
 }
