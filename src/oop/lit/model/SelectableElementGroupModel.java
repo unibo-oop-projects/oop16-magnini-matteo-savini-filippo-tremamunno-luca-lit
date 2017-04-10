@@ -4,6 +4,7 @@ import java.util.Collections;
 import java.util.List;
 
 import oop.lit.model.actions.Action;
+import oop.lit.model.game.Player;
 import oop.lit.model.game.SelectableElementGroup;
 
 /**
@@ -69,10 +70,15 @@ public class SelectableElementGroupModel extends ElementGroupModel {
     }
 
     /**
+     * @param playingPlayer
+     *      the player asking the actions
+     * @param turnPlayers
+     *      the players playing the current turn
+     *
      * @return a list of action that can be performed by the selected elements
      * @see oop.lit.model.game.SelectableElementGroup#getSelectedActions()
      */
-    public List<Action> getSelectedActions() {
-        return group.getSelectedActions();
+    public List<Action> getSelectedActions(final Player playingPlayer, final List<Player> turnPlayers) {
+        return group.getSelectedActions(playingPlayer, turnPlayers);
     }
 }
