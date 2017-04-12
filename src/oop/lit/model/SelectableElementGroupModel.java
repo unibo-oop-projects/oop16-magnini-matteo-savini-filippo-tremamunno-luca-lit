@@ -9,6 +9,7 @@ import oop.lit.model.game.SelectableElementGroup;
 
 /**
  * A wrapper class for a SelectableElementGroup, hiding unnecessary methods to view and controller.
+ * Notifies observers when contained or selected elements change.
  */
 public class SelectableElementGroupModel extends ElementGroupModel {
     private final SelectableElementGroup<?, ? extends GameElementModel> group;
@@ -54,6 +55,7 @@ public class SelectableElementGroupModel extends ElementGroupModel {
 
     /**
      * Removes all elements from selection.
+     * Should notify observers.
      * @see oop.lit.model.game.SelectableElementGroup#clearSelection()
      */
     public void clearSelection() {

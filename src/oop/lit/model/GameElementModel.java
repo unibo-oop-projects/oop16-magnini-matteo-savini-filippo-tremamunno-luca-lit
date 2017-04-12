@@ -3,6 +3,7 @@ package oop.lit.model;
 import java.util.List;
 import java.util.Optional;
 
+import javafx.scene.image.Image;
 import oop.lit.model.actions.Action;
 import oop.lit.model.game.Player;
 import oop.lit.util.Observable;
@@ -31,5 +32,10 @@ public interface GameElementModel extends Observable {
      */
     Optional<Action> getMainAction(Player playingPlayer, List<Player> turnPlayers);
 
-    //TODO metodo per chiedere l'immagine
+    /**
+     * @return
+     *      this element image
+     */
+    Image getImage();
+    //TODO alternative migliori per isolare dalla view?
 }

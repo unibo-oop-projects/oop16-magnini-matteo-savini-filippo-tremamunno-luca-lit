@@ -8,6 +8,7 @@ import oop.lit.util.Observer;
 
 /**
  * A wrapper class for ElementGroup, hiding unnecessary methods to view and controller.
+ * Notifies observers when contained elements change.
  */
 public class ElementGroupModel {
     private final ElementGroup<?, ? extends GameElementModel> group;

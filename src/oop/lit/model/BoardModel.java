@@ -9,6 +9,7 @@ import oop.lit.model.game.Player;
 import oop.lit.util.Vector2D;
 /**
  * A wrapper class for a board, hiding unneccessary methods to the controller and view.
+ * Notifies observers when contained or selected elements change.
  */
 public class BoardModel extends SelectableElementGroupModel {
     private final Board<? extends BoardElement> board;
@@ -91,7 +92,7 @@ public class BoardModel extends SelectableElementGroupModel {
      * Rotates selected elements around their center.
      *
      * @param angle
-     *      the angle of rotation in radians. Positive value for counterclockwise rotation.
+     *      the angle of rotation in degrees. Positive value for counterclockwise rotation.
      *
      * @throws IllegalStateException
      *      if no elements are selected

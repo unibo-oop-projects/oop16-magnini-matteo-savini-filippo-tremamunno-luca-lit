@@ -19,8 +19,8 @@ public interface BoardElementModel extends GameElementModel {
     Vector2D getSize();
 
     /**
-     * @return  the (counterclockwise) rotation of the element in radians
+     * @return  the (counterclockwise) rotation of the element in degrees
      */
-    Double getRotation();
+    double getRotation();
 
 }

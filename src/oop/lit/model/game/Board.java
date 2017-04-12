@@ -67,7 +67,7 @@ public interface Board<T extends BoardElement> extends SelectableElementGroup<T,
      * Rotates selected elements around their center.
      *
      * @param angle
-     *      the angle of rotation in radians. Positive value for counterclockwise rotation.
+     *      the angle of rotation in degrees. Positive value for counterclockwise rotation.
      *
      * @throws IllegalStateException
      *      if no elements are selected
