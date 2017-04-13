@@ -62,4 +62,49 @@ public class Vector2DImpl implements Vector2D {
         }
         return new Vector2DImpl(this.x * scalar, this.y * scalar);
     }
+
+    @Override
+    public double getAngle(final Vector2D origin, final Vector2D destination) {
+        /*
+         * The formula below is : angle = arcos( (a^2 + b^2 - c^2) / 2ab ).
+         * Where angle is the angle in front of c and a, b, c are the sides of the triangle.
+         */
+        final double angle = Math.acos((Math.pow(getDistance(this, origin), 2)
+                + Math.pow(getDistance(this, destination), 2)
+                - Math.pow(getDistance(origin, destination), 2))
+                / (2 * getDistance(this, origin) * getDistance(this, destination)));
+
+        if (isPositiveAngle(this, origin, destination)) {
+            return Math.toDegrees(angle);
+        } else {
+            return Math.toDegrees(angle - Math.PI);
+        }
+    }
+
+    /*
+     * Return the distance between two points.
+     */
+    private double getDistance(final Vector2D a, final Vector2D b) {
+        return Math.sqrt(Math.pow(a.getX() - b.getX(), 2) + Math.pow(a.getY() - b.getY(), 2));
+    }
+
+    /*
+     * Check if the angle is positive or negative.
+     * You really don't want to know how it works in detail.
+     */
+    private static Boolean isPositiveAngle(final Vector2D center, final Vector2D origin, final Vector2D destination) {
+        final Vector2D realOrigin = new Vector2DImpl(origin.getX(), origin.getY()).sub(center);
+        final Vector2D realDestination = new Vector2DImpl(destination.getX(), destination.getY()).sub(center);
+        final double a = (-realOrigin.getY()) / realOrigin.getX();
+
+        if (realOrigin.getX() > 0 && -realDestination.getY() < a * realDestination.getX()) {
+            return true;
+        }
+
+        if (realOrigin.getX() < 0 && -realDestination.getY() > a * realDestination.getX()) {
+            return true;
+        }
+
+        return false;
+    }
 }

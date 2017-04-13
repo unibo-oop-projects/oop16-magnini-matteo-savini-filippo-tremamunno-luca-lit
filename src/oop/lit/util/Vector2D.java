@@ -32,7 +32,6 @@ public interface Vector2D {
     Vector2D add(Vector2D v);
 
     /**
-     * 
      * @param v
      *      the second vector.
      * @return
@@ -42,11 +41,21 @@ public interface Vector2D {
 
     /**
      * @param scalar
-     *      the scalar, must be greater than 0;
+     *      the scalar, must be greater than 0.
      * @return
      *      a new vector, result of scaling this by the given scalar.
      * @throws IllegalArgumentException
      *      if the scalar isn't greater than 0.
      */
     Vector2D scale(double scalar);
+
+    /**
+     * @param origin
+     *      the starting point.
+     * @param destination
+     *      the final point.
+     * @return
+     *      the angle between the the two segment (this point - origin, this point - destination).
+     */
+    double getAngle(Vector2D origin, Vector2D destination);
 }
