@@ -21,7 +21,7 @@ public class SelectionEventHandlerImpl implements SelectionEventHandler {
      * @param gm
      *      needed to allow to operate on Model.
      */
-    public SelectionEventHandlerImpl(final GameModel gm) {
+    protected SelectionEventHandlerImpl(final GameModel gm) {
         super();
         this.gm = gm;
     }
