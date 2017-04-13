@@ -38,6 +38,7 @@ public interface SelectableElementGroup<I extends GameElement, H extends GameEle
     boolean deselect(GameElementModel element);
     /**
      * Removes all elements from selection.
+     * Should notify observers.
      */
     void clearSelection();
 
@@ -47,7 +48,12 @@ public interface SelectableElementGroup<I extends GameElement, H extends GameEle
     List<H> getSelected();
 
     /**
+     * @param playingPlayer
+     *      the player asking the actions
+     * @param turnPlayers
+     *      the players playing the current turn
+     *
      * @return a list of action that can be performed by the selected elements
      */
-    List<Action> getSelectedActions();
+    List<Action> getSelectedActions(Player playingPlayer, List<Player> turnPlayers);
 }

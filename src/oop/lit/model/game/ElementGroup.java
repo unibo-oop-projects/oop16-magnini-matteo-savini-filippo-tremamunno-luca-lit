@@ -20,13 +20,16 @@ public interface ElementGroup<I extends GameElement, H extends GameElement> exte
     List<H> getElements();
 
     /**
-     * Adds an element.
+     * Adds an element only if not already contained.
      * Should notify observers.
      *
      * @param element
      *      the element to be added.
+     *
+     * @return
+     *      true if the element was added (it was not contained in this)
      */
-    void addElement(I element);
+    boolean addElement(I element);
 
     /**
      * Removes an element.

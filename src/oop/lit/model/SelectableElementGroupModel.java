@@ -4,10 +4,12 @@ import java.util.Collections;
 import java.util.List;
 
 import oop.lit.model.actions.Action;
+import oop.lit.model.game.Player;
 import oop.lit.model.game.SelectableElementGroup;
 
 /**
  * A wrapper class for a SelectableElementGroup, hiding unnecessary methods to view and controller.
+ * Notifies observers when contained or selected elements change.
  */
 public class SelectableElementGroupModel extends ElementGroupModel {
     private final SelectableElementGroup<?, ? extends GameElementModel> group;
@@ -53,6 +55,7 @@ public class SelectableElementGroupModel extends ElementGroupModel {
 
     /**
      * Removes all elements from selection.
+     * Should notify observers.
      * @see oop.lit.model.game.SelectableElementGroup#clearSelection()
      */
     public void clearSelection() {
@@ -69,10 +72,15 @@ public class SelectableElementGroupModel extends ElementGroupModel {
     }
 
     /**
+     * @param playingPlayer
+     *      the player asking the actions
+     * @param turnPlayers
+     *      the players playing the current turn
+     *
      * @return a list of action that can be performed by the selected elements
      * @see oop.lit.model.game.SelectableElementGroup#getSelectedActions()
      */
-    public List<Action> getSelectedActions() {
-        return group.getSelectedActions();
+    public List<Action> getSelectedActions(final Player playingPlayer, final List<Player> turnPlayers) {
+        return group.getSelectedActions(playingPlayer, turnPlayers);
     }
 }
