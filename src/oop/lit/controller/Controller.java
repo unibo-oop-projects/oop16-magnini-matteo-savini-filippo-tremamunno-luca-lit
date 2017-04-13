@@ -48,4 +48,16 @@ public class Controller {
     public SelectionEventHandler selectionConstructor() {
         return new SelectionEventHandlerImpl(gm);
     }
+
+    /*=================================================================================*/
+    /*==================== ROTATION EVENT HANDLER IMPL CONSTRUCTOR ====================*/
+    /*=================================================================================*/
+    /**
+     * Constructor for RotationEventHandler.
+     * @return
+     *      a RotationEventHandler.
+     */
+    public RotationEventHandler rotationConstructor() {
+        return new RotationEventHandlerImpl(gm);
+    }
 }
