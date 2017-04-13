@@ -13,8 +13,8 @@ import oop.lit.view.BoardElementView;
 
 /**
  * In this class ther're the methods that allow to have some EventHandler for drag and drop
- * operations. In fact these methods return a specific EventHandler to use as argument when
- * a setOnDrag* is called.
+ * operations. These methods return a specific EventHandler to use as argument when a setOnDrag*
+ * is called.
  */
 public class DragAndDropEventHandlerImpl implements DragAndDropEventHandler {
 
@@ -26,7 +26,7 @@ public class DragAndDropEventHandlerImpl implements DragAndDropEventHandler {
      * @param gm
      *      needed to allow to operate on Model.
      */
-    public DragAndDropEventHandlerImpl(final GameModel gm) {
+    protected DragAndDropEventHandlerImpl(final GameModel gm) {
         super();
         this.gm = gm;
     }
