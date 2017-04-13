@@ -3,8 +3,8 @@ package oop.lit.model.elements;
 import java.util.List;
 
 import oop.lit.model.BoardElementModel;
+import oop.lit.model.Player;
 import oop.lit.model.actions.Action;
-import oop.lit.model.game.Player;
 import oop.lit.util.Vector2D;
 
 /**
@@ -54,7 +54,7 @@ public interface BoardElement extends GameElement, BoardElementModel {
      * Should notify Observers.
      *
      * @param angle
-     *      the angle of rotation in radians. Positive value for counterclockwise rotation.
+     *      the angle of rotation in degrees. Positive value for clockwise rotation.
      */
     void rotate(double angle);
     /**
@@ -84,12 +84,14 @@ public interface BoardElement extends GameElement, BoardElementModel {
      *
      * @param playingPlayer
      *      the player asking the actions
+     * @param holdingPlayer
+     *      the player holding this item in his hand
      * @param turnPlayers
      *      the players playing the current turn
      *
      * @return a list of action that can be performed by this element while it is being held by a player.
      */
-    List<Action> getActionsInHand(Player playingPlayer, List<Player> turnPlayers);
+    List<Action> getActionsInHand(Player playingPlayer, Player holdingPlayer, List<Player> turnPlayers);
 
     //TODO mandare ai gruppi
 }

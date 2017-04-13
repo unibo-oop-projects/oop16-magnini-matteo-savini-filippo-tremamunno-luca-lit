@@ -4,6 +4,7 @@ import oop.lit.util.Vector2D;
 
 /**
  * A game element on a board.
+ * Observers will be notified when this element changes his position, size or rotation (and when this changes his image).
  * This interface is used to hide unnecessary methods to view and controller.
  */
 public interface BoardElementModel extends GameElementModel {
@@ -19,7 +20,7 @@ public interface BoardElementModel extends GameElementModel {
     Vector2D getSize();
 
     /**
-     * @return  the (counterclockwise) rotation of the element in degrees
+     * @return  the (clockwise) rotation of the element in degrees
      */
     double getRotation();
 

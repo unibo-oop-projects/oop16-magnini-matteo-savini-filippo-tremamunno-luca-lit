@@ -3,7 +3,6 @@ package oop.lit.model;
 import java.util.List;
 
 import oop.lit.model.actions.Action;
-import oop.lit.model.game.Player;
 
 /**
  * Main model interface.

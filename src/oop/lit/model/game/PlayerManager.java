@@ -2,6 +2,8 @@ package oop.lit.model.game;
 
 import java.util.List;
 
+import oop.lit.model.Player;
+
 /**
  * Used to manage players and their turn.
  *

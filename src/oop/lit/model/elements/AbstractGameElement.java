@@ -1,14 +1,19 @@
 package oop.lit.model.elements;
 
+import java.util.List;
 import java.util.Objects;
+import java.util.Optional;
 
 import oop.lit.model.GameElementModel;
+import oop.lit.model.Player;
+import oop.lit.model.actions.Action;
 import oop.lit.util.AbstractObservable;
 
 /**
- * A partial implementation of a GameElement. 
+ * A partial implementation of a GameElement, overriding equals method.
+ * Complete implementations need to implement getActions, getMainAction and getImage methods.
  */
-public abstract class AbstractGameElement extends AbstractObservable implements GameElementModel {
+public abstract class AbstractGameElement extends AbstractObservable implements GameElement {
     private final String name;
 
     /**
@@ -23,6 +28,11 @@ public abstract class AbstractGameElement extends AbstractObservable implements 
     @Override
     public final String getName() {
         return this.name;
+    }
+
+    @Override
+    public Optional<Action> getMainAction(final Player playingPlayer, final List<Player> turnPlayers) {
+        return Optional.empty();
     }
 
     @Override

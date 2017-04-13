@@ -2,6 +2,7 @@ package oop.lit.model.game;
 
 import java.util.List;
 
+import oop.lit.model.Player;
 import oop.lit.model.elements.BoardElement;
 import oop.lit.util.Vector2D;
 
@@ -67,7 +68,7 @@ public interface Board<T extends BoardElement> extends SelectableElementGroup<T,
      * Rotates selected elements around their center.
      *
      * @param angle
-     *      the angle of rotation in degrees. Positive value for counterclockwise rotation.
+     *      the angle of rotation in degrees. Positive value for clockwise rotation.
      *
      * @throws IllegalStateException
      *      if no elements are selected

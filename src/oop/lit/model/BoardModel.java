@@ -5,7 +5,6 @@ import java.util.List;
 
 import oop.lit.model.elements.BoardElement;
 import oop.lit.model.game.Board;
-import oop.lit.model.game.Player;
 import oop.lit.util.Vector2D;
 /**
  * A wrapper class for a board, hiding unneccessary methods to the controller and view.
@@ -29,7 +28,7 @@ public class BoardModel extends SelectableElementGroupModel {
      *      the players playing the current turn
      * @return
      *      if the player can move selected elements
-     * @see oop.lit.model.game.Board#canMoveSelected(oop.lit.model.game.Player, java.util.List)
+     * @see oop.lit.model.game.Board#canMoveSelected(oop.lit.model.Player, java.util.List)
      */
     public boolean canMoveSelected(final Player playingPlayer, final List<Player> turnPlayers) {
         return board.canMoveSelected(playingPlayer, turnPlayers);
@@ -55,7 +54,7 @@ public class BoardModel extends SelectableElementGroupModel {
      *      the players playing the current turn
      * @return
      *      if the player can scale selected elements
-     * @see oop.lit.model.game.Board#canScaleSelected(oop.lit.model.game.Player, java.util.List)
+     * @see oop.lit.model.game.Board#canScaleSelected(oop.lit.model.Player, java.util.List)
      */
     public boolean canScaleSelected(final Player playingPlayer, final List<Player> turnPlayers) {
         return board.canScaleSelected(playingPlayer, turnPlayers);
@@ -83,7 +82,7 @@ public class BoardModel extends SelectableElementGroupModel {
      *      the players playing the current turn
      * @return
      *      if the player can move selected elements
-     * @see oop.lit.model.game.Board#canRotateSelected(oop.lit.model.game.Player, java.util.List)
+     * @see oop.lit.model.game.Board#canRotateSelected(oop.lit.model.Player, java.util.List)
      */
     public boolean canRotateSelected(final Player playingPlayer, final List<Player> turnPlayers) {
         return board.canRotateSelected(playingPlayer, turnPlayers);
@@ -92,7 +91,7 @@ public class BoardModel extends SelectableElementGroupModel {
      * Rotates selected elements around their center.
      *
      * @param angle
-     *      the angle of rotation in degrees. Positive value for counterclockwise rotation.
+     *      the angle of rotation in degrees. Positive value for clockwise rotation.
      *
      * @throws IllegalStateException
      *      if no elements are selected

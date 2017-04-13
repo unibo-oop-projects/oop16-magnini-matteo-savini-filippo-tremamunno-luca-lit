@@ -3,8 +3,8 @@ package oop.lit.model.elements;
 import java.util.List;
 
 import oop.lit.model.GameElementModel;
+import oop.lit.model.Player;
 import oop.lit.model.actions.Action;
-import oop.lit.model.game.Player;
 
 /**
  * A generic element of the game, which can perform some actions.

@@ -1,4 +1,4 @@
-package oop.lit.model.game;
+package oop.lit.model;
 
 /**
  * A player, relative to a game in progress.
