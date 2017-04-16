@@ -1,13 +1,10 @@
 package oop.lit.model.elements;
 
-import java.util.List;
-
-import oop.lit.model.Player;
-import oop.lit.model.actions.Action;
 import oop.lit.util.Vector2D;
 
 /**
- *
+ * A partial implementation of a BoardElement.
+ * Complete implementations need to implement getActions, getMainAction, getImage, canMove, canScale and canRotate methods.
  */
 public abstract class AbstractBoardElement extends AbstractGameElement implements BoardElement {
     private Vector2D position;
@@ -19,12 +16,6 @@ public abstract class AbstractBoardElement extends AbstractGameElement implement
      */
     public AbstractBoardElement(final String name) {
         super(name);
-    }
-
-    @Override
-    public List<Action> getActions(final Player playingPlayer, final List<Player> turnPlayers) {
-        // TODO Auto-generated method stub
-        return null;
     }
 
     @Override
@@ -48,20 +39,8 @@ public abstract class AbstractBoardElement extends AbstractGameElement implement
     }
 
     @Override
-    public boolean canMove(final Player playingPlayer, final List<Player> turnPlayers) {
-        // TODO Auto-generated method stub
-        return false;
-    }
-
-    @Override
     public void scale(final double scalar) {
         this.size = this.size.scale(scalar);
-    }
-
-    @Override
-    public boolean canScale(final Player playingPlayer, final List<Player> turnPlayers) {
-        // TODO Auto-generated method stub
-        return false;
     }
 
     @Override
@@ -72,24 +51,4 @@ public abstract class AbstractBoardElement extends AbstractGameElement implement
             this.rotation += 360;
         }
     }
-
-    @Override
-    public boolean canRotate(final Player playingPlayer, final List<Player> turnPlayers) {
-        // TODO Auto-generated method stub
-        return false;
-    }
-
-    @Override
-    public List<Action> getActionsInGroup(final Player playingPlayer, final List<Player> turnPlayers) {
-        // TODO Auto-generated method stub
-        return null;
-    }
-
-    @Override
-    public List<Action> getActionsInHand(final Player playingPlayer, final Player holdingPlayer, final List<Player> turnPlayers) {
-        // TODO Auto-generated method stub
-        return null;
-    }
-
-
 }

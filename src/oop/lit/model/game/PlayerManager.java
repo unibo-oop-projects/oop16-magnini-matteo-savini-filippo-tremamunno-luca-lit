@@ -1,31 +1,74 @@
 package oop.lit.model.game;
 
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
+import java.util.Optional;
 
 import oop.lit.model.Player;
 
+//TODO classe model che contiene i gruppi da visualizzare. 
 /**
  * Used to manage players and their turn.
  *
- * @param <P> the type of player held
+ * @param <P> the type of Player stored
+ * @param <H> the type of PlayerHand stored
  */
-public interface PlayerManager<P extends Player> {
+public class PlayerManager<P extends Player, H extends PlayerHand<?, ?>> {
+    private final List<P> players = new ArrayList<>();
+    private List<P> activePlayers = new ArrayList<>();
+    private Optional<P> playingPlayer = Optional.empty();
+    private final Map<Player, H> playerHands = new HashMap<>();
+
     /**
-     * Adds a player, only if it was not already present.
+     * Adds a player, only if there is no player with the same name already present.
      * @param player
      *      the player to be added.
      * @return
      *      if the player was added.
      */
-    boolean addPlayer(P player);
+    public boolean addPlayer(final P player) {
+        if (this.players.contains(player)) {
+            return false;
+        }
+        this.players.add(player);
+        return true;
+    }
     /**
      * Removes a player.
+     * If the player was the playingPlayer or was an activePlayer these will change.
+     * If the player was associated with a PlayerHand this will also be removed.
      * @param player
      *      the player to be removed.
      * @return
-     *      if the player was removed.
+     *      if the player was removed (it was contained in this).
      */
-    boolean removePlayer(Player player);
+    public boolean removePlayer(final Player player) {
+        final boolean res = this.players.remove(player);
+        if (!res) {
+            return false;
+        }
+        if (playingPlayer.isPresent() && playingPlayer.get().equals(player)) {
+            this.playingPlayer = Optional.empty();
+        }
+        final H hand = this.playerHands.remove(player);
+        if (hand != null) {
+            hand.playerRemoved();
+        }
+        return true;
+    }
+    /**
+     * @param name
+     *      the name of the player you want to get. can't be null;
+     * @return
+     *      an optional containing a player matching the provided name, or an empty optional if there was no match.
+     */
+    public Optional<P> getPlayerByName(final String name) {
+        return getPlayer(new Player(name));
+    }
 
 //turns
     /**
@@ -34,38 +77,100 @@ public interface PlayerManager<P extends Player> {
      * @return
      *      if it is the given player turn.
      */
-    boolean isPlayerTurn(Player player);
+    public boolean isPlayerTurn(final Player player) {
+        return this.activePlayers.contains(player);
+    }
     /**
      * @return
      *      the players playing the current turn.
      */
-    List<P> getActivePlayers();
-    /**
-     * Changes the turn, updating the active player.
-     */
-    void nextTurn();
+    public List<P> getActivePlayers() {
+        return new ArrayList<>(this.activePlayers);
+    }
     /**
      * Sets the active player.
-     * @param player
-     *      the player that will be active.
-     * @return
-     *      if the active player was changed (the given player was previously added and wasn't active)
+     * @param players
+     *      the players that will be active.
+     *
+     * @throws IllegalArgumentException
+     *      if one or more of the provided players weren't added before.
      */
-    boolean setActivePlayer(Player player);
+    public void setActivePlayer(final Player... players) {
+        final List<P> newActive = new ArrayList<>();
+        //con il Set rimuovo in fretta i duplicati
+        for (final Player player : new HashSet<>(Arrays.asList(players))) {
+            final Optional<P> actualPlayer = this.getPlayer(player);
+            if (!actualPlayer.isPresent()) {
+                throw new IllegalArgumentException();
+            }
+            newActive.add(actualPlayer.get());
+        }
+        this.activePlayers = newActive;
+    }
 
-//playing
+//playing (più giocatori su stesso computer)
     /**
      * Sets the playing player (used for multiplayer).
      * @param player
      *      the player that will be playing.
      * @return
-     *      if the active player was changed (the given player was previously added and wasn't the playing player)
+     *      if the active player was changed (the given player wasn't the playing player).
+     *
+     * @throws IllegalArgumentException
+     *      if the provided player was not added before.
      */
-    boolean setPlayingPlayer(Player player);
-    /**
-     * @return the playing player.
-     */
-    P getPlayingPlayer();
+    public boolean setPlayingPlayer(final Player player) {
+        if (this.playingPlayer.isPresent() && this.playingPlayer.get().equals(player)) {
+            return false;
+        }
 
-    //TODO PlayerHand<H> getPlayerHand(Player p);
+        final Optional<P> actualPlayer = getPlayer(player);
+        if (!actualPlayer.isPresent()) {
+            throw new IllegalArgumentException();
+        }
+        this.playingPlayer = actualPlayer;
+        return true;
+    }
+    /**
+     * @return the playing player or an empty optional if it was not set yet.
+     */
+    public Optional<P> getPlayingPlayer() {
+        return this.playingPlayer;
+    }
+
+//PlayerHand
+    /**
+     * Adds a PlayerHand relative to a player.
+     *
+     * @param player
+     *      the player whose hand is to be added
+     * @param playerHand
+     *      the provided player hand
+     *
+     * @throws IllegalArgumentException 
+     *      if the provided player was not added or the and relative to that player was already added.
+     */
+    public void addPlayerHand(final Player player, final H playerHand) {
+        if (!players.contains(player) || playerHands.containsKey(player)) {
+            throw new IllegalArgumentException();
+        }
+        playerHands.put(player, playerHand);
+    }
+    /**
+     * @param player
+     *      a player
+     * @return
+     *      the hand of the provided player or an empty optional if there is no hand associated with the provided player.
+     */
+    public Optional<H> getPlayerHand(final Player player) {
+        return Optional.ofNullable(playerHands.get(player));
+    }
+
+    private Optional<P> getPlayer(final Player player) {
+        final int index = this.players.indexOf(player);
+        if (index == -1) {
+            return Optional.empty();
+        }
+        return Optional.of(this.players.get(index));
+    }
 }

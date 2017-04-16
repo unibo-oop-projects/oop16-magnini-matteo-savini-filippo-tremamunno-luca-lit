@@ -36,6 +36,16 @@ public abstract class AbstractSelectableElementGroup<I extends GameElement, H ex
     }
 
     @Override
+    public boolean removeElement(final GameElementModel element) {
+        //se ho chiesto di rimuovere un elemento selezionato lo cavo anche dalla selezione.
+        if (super.removeElement(element)) {
+            this.selectedElements.remove(element);
+            return true;
+        }
+        return false;
+    }
+
+    @Override
     public boolean select(final GameElementModel element) {
         final List<H> elements = this.getElements();
         if (!elements.contains(element) || this.selectedElements.contains(element)) {

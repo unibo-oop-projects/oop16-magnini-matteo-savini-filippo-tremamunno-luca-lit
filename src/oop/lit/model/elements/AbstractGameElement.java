@@ -1,12 +1,8 @@
 package oop.lit.model.elements;
 
-import java.util.List;
 import java.util.Objects;
-import java.util.Optional;
 
 import oop.lit.model.GameElementModel;
-import oop.lit.model.Player;
-import oop.lit.model.actions.Action;
 import oop.lit.util.AbstractObservable;
 
 /**
@@ -28,11 +24,6 @@ public abstract class AbstractGameElement extends AbstractObservable implements 
     @Override
     public final String getName() {
         return this.name;
-    }
-
-    @Override
-    public Optional<Action> getMainAction(final Player playingPlayer, final List<Player> turnPlayers) {
-        return Optional.empty();
     }
 
     @Override

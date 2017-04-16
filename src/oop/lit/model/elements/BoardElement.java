@@ -4,7 +4,6 @@ import java.util.List;
 
 import oop.lit.model.BoardElementModel;
 import oop.lit.model.Player;
-import oop.lit.model.actions.Action;
 import oop.lit.util.Vector2D;
 
 /**
@@ -66,32 +65,4 @@ public interface BoardElement extends GameElement, BoardElementModel {
      *      if the player can rotate this element
      */
     boolean canRotate(Player playingPlayer, List<Player> turnPlayers);
-
-    /**
-     * Returns the list of action that can be performed by this element, by the given player, in this moment, if this element is currently in a group.
-     * 
-     * @param playingPlayer
-     *      the player asking the actions
-     * @param turnPlayers
-     *      the players playing the current turn
-     *
-     * @return a list of action that can be performed by this element while it is in a group.
-     */
-    List<Action> getActionsInGroup(Player playingPlayer, List<Player> turnPlayers);
-
-    /**
-     * Returns the list of action that can be performed by this element, by the given player, in this moment, if this element is currently held by a player.
-     *
-     * @param playingPlayer
-     *      the player asking the actions
-     * @param holdingPlayer
-     *      the player holding this item in his hand
-     * @param turnPlayers
-     *      the players playing the current turn
-     *
-     * @return a list of action that can be performed by this element while it is being held by a player.
-     */
-    List<Action> getActionsInHand(Player playingPlayer, Player holdingPlayer, List<Player> turnPlayers);
-
-    //TODO mandare ai gruppi
 }

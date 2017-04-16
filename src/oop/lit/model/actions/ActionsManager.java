@@ -1,21 +1,34 @@
 package oop.lit.model.actions;
 
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
 
 import oop.lit.model.Player;
 
 /**
  * Used to hold informations about what actions a player can perform and when.
  */
-public interface ActionsManager {
+public class ActionsManager {
+    private final List<Action> actions = new ArrayList<>();
+    private final Map<Player, Map<Action, Boolean>> permissions = new HashMap<>();
     /**
-     * Adds an action to the manager, if it wasn't already added. No player can penform this action yet.
+     * Adds an action to the manager, if it wasn't already added. No player can perform this action yet.
      * @param action
      *      an action to be added.
      * @return
      *      if the action was added.
      */
-    boolean addAction(Action action);
+    public boolean addAction(final Action action) {
+        if (actions.contains(action)) {
+            return false;
+        }
+        actions.add(action);
+        return true;
+    }
     /**
      * Gives a player permission to perform the provided action, or change turn permissions. 
      * @param action
@@ -28,7 +41,18 @@ public interface ActionsManager {
      * @throws IllegalArgumentException
      *      if the action was not previously added to this
      */
-    void setPermission(Action action, Player player, boolean turnOnly);
+    public void setPermission(final Action action, final Player player, final boolean turnOnly) {
+        if (!actions.contains(action)) {
+            throw new IllegalArgumentException("Provided action was not added to this");
+        }
+        Map<Action, Boolean> playerPermissions = this.getPlayerPermissions(player);
+        if (playerPermissions == null) {
+            playerPermissions = new HashMap<>();
+            permissions.put(player, playerPermissions);
+        }
+        //using get with indexof allows me to usa fake actions for setting permissions.
+        playerPermissions.put(actions.get(actions.indexOf(action)), turnOnly);
+    }
     /**
      * Stops a player from being able to perform the provided action.
      * @param action
@@ -36,12 +60,19 @@ public interface ActionsManager {
      * @param player
      *      a player that won't be able to perform the given action.
      */
-    void removePermission(Action action, Player player);
+    public void removePermission(final Action action, final Player player) {
+        final Map<Action, Boolean> playerPermissions = this.getPlayerPermissions(player);
+        if (playerPermissions != null) {
+            playerPermissions.remove(action);
+        }
+    }
     /**
      * @return
      *      All actions that were added to this.
      */
-    List<Action> getAllActions();
+    public List<Action> getAllActions() {
+        return new ArrayList<>(actions);
+    }
     /**
      * @param player
      *      a player.
@@ -50,5 +81,19 @@ public interface ActionsManager {
      * @return
      *      the actions the provided player can perform.
      */
-    List<Action> getActions(Player player, boolean isPlayerTurn);
+    public List<Action> getActions(final Player player, final boolean isPlayerTurn) {
+        final Map<Action, Boolean> playerPermissions = this.getPlayerPermissions(player);
+        if (playerPermissions == null) {
+            return Collections.emptyList();
+        }
+        if (isPlayerTurn) {
+            return new ArrayList<>(playerPermissions.keySet());
+        } else {
+            return playerPermissions.keySet().stream().filter(action -> !playerPermissions.get(action)).collect(Collectors.toList());
+        }
+    }
+
+    private Map<Action, Boolean> getPlayerPermissions(final Player player) {
+        return this.permissions.get(player);
+    }
 }

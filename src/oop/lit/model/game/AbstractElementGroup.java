@@ -2,6 +2,7 @@ package oop.lit.model.game;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 
 import oop.lit.model.GameElementModel;
 import oop.lit.model.elements.GameElement;
@@ -32,8 +33,7 @@ public abstract class AbstractElementGroup<I extends GameElement, H extends Game
      *      the elements this group will contain initially.
      */
     public AbstractElementGroup(final List<? extends I> initialElements) {
-        this();
-        initialElements.forEach(e -> this.addElement(e));
+        this.elements = initialElements.stream().map(i -> wrap(i)).collect(Collectors.toList());
     }
 
     /**
@@ -51,7 +51,7 @@ public abstract class AbstractElementGroup<I extends GameElement, H extends Game
     }
 
     @Override
-    public final boolean addElement(final I element) {
+    public boolean addElement(final I element) {
         if (this.elements.contains(element)) {
             return false;
         } else {
@@ -63,7 +63,7 @@ public abstract class AbstractElementGroup<I extends GameElement, H extends Game
     }
 
     @Override
-    public final boolean removeElement(final GameElementModel element) {
+    public boolean removeElement(final GameElementModel element) {
         final boolean result = this.elements.remove(element);
         if (result) {
             this.notifyObservers();
