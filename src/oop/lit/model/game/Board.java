@@ -9,9 +9,9 @@ import oop.lit.util.Vector2D;
 /**
  * The container of all board elements.
  * 
- * @param <T> the type of BoardElements held.
+ * @param <H> the type of BoardElements held.
  */
-public interface Board<T extends BoardElement> extends SelectableElementGroup<T, T> {
+public interface Board<H extends BoardElement> extends SelectableElementGroup<H> {
     /**
      * @param playingPlayer
      *      the player asking to move selected elements

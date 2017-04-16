@@ -9,12 +9,10 @@ import oop.lit.model.elements.GameElement;
 
 /**
  * A group of GameElements in which elements may be selected, and actions can be performed on selected elements.
- * @param <I>
- *      the type of gameElements that can be added
  * @param <H>
  *      the type of gameElements held
  */
-public interface SelectableElementGroup<I extends GameElement, H extends GameElement> extends ElementGroup<I, H> {
+public interface SelectableElementGroup<H extends GameElement> extends ElementGroup<H> {
     /**
      * Adds an element to the selection.
      * Should notify observers.

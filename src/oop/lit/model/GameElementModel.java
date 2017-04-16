@@ -14,9 +14,14 @@ import oop.lit.util.Observable;
  */
 public interface GameElementModel extends Observable {
     /**
+     * @return this GameElement unique identifier
+     */
+    int getId();
+
+    /**
      * @return the name of this element.
      */
-    String getName();
+    Optional<String> getName();
 
     /**
      * Returns (if present) the main action that can be performed by this element by the given player in this moment (this way it can be executed by other means).

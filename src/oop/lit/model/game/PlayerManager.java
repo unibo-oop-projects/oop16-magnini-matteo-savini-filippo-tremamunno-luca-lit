@@ -9,15 +9,17 @@ import java.util.Map;
 import java.util.Optional;
 
 import oop.lit.model.Player;
+import oop.lit.util.AbstractObservable;
 
 //TODO classe model che contiene i gruppi da visualizzare. 
 /**
  * Used to manage players and their turn.
+ * Observers will be notified when contained Players, PlayerHands, activePlayers or playingPlayers change.
  *
  * @param <P> the type of Player stored
  * @param <H> the type of PlayerHand stored
  */
-public class PlayerManager<P extends Player, H extends PlayerHand<?, ?>> {
+public class PlayerManager<P extends Player, H extends PlayerHand<?>> extends AbstractObservable {
     private final List<P> players = new ArrayList<>();
     private List<P> activePlayers = new ArrayList<>();
     private Optional<P> playingPlayer = Optional.empty();
@@ -25,6 +27,8 @@ public class PlayerManager<P extends Player, H extends PlayerHand<?, ?>> {
 
     /**
      * Adds a player, only if there is no player with the same name already present.
+     * Notifyes observers.
+     *
      * @param player
      *      the player to be added.
      * @return
@@ -35,10 +39,12 @@ public class PlayerManager<P extends Player, H extends PlayerHand<?, ?>> {
             return false;
         }
         this.players.add(player);
+        this.notifyObservers();
         return true;
     }
     /**
      * Removes a player.
+     * Notifyes observers.
      * If the player was the playingPlayer or was an activePlayer these will change.
      * If the player was associated with a PlayerHand this will also be removed.
      * @param player
@@ -58,6 +64,7 @@ public class PlayerManager<P extends Player, H extends PlayerHand<?, ?>> {
         if (hand != null) {
             hand.playerRemoved();
         }
+        this.notifyObservers();
         return true;
     }
     /**
@@ -89,6 +96,8 @@ public class PlayerManager<P extends Player, H extends PlayerHand<?, ?>> {
     }
     /**
      * Sets the active player.
+     * Notifyes observers.
+     *
      * @param players
      *      the players that will be active.
      *
@@ -106,11 +115,14 @@ public class PlayerManager<P extends Player, H extends PlayerHand<?, ?>> {
             newActive.add(actualPlayer.get());
         }
         this.activePlayers = newActive;
+        this.notifyObservers();
     }
 
 //playing (più giocatori su stesso computer)
     /**
      * Sets the playing player (used for multiplayer).
+     * Notifyes observers.
+     *
      * @param player
      *      the player that will be playing.
      * @return
@@ -129,6 +141,7 @@ public class PlayerManager<P extends Player, H extends PlayerHand<?, ?>> {
             throw new IllegalArgumentException();
         }
         this.playingPlayer = actualPlayer;
+        this.notifyObservers();
         return true;
     }
     /**
@@ -141,6 +154,7 @@ public class PlayerManager<P extends Player, H extends PlayerHand<?, ?>> {
 //PlayerHand
     /**
      * Adds a PlayerHand relative to a player.
+     * Notifyes observers.
      *
      * @param player
      *      the player whose hand is to be added
@@ -155,6 +169,7 @@ public class PlayerManager<P extends Player, H extends PlayerHand<?, ?>> {
             throw new IllegalArgumentException();
         }
         playerHands.put(player, playerHand);
+        this.notifyObservers();
     }
     /**
      * @param player

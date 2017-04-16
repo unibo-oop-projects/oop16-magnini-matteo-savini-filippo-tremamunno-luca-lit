@@ -1,6 +1,7 @@
 package oop.lit.model.elements;
 
-import java.util.Objects;
+import java.util.Optional;
+import java.util.concurrent.atomic.AtomicInteger;
 
 import oop.lit.model.GameElementModel;
 import oop.lit.util.AbstractObservable;
@@ -10,19 +11,26 @@ import oop.lit.util.AbstractObservable;
  * Complete implementations need to implement getActions, getMainAction and getImage methods.
  */
 public abstract class AbstractGameElement extends AbstractObservable implements GameElement {
-    private final String name;
+    private static final AtomicInteger CURR_ID = new AtomicInteger(0);
+    private final int id;
+    private final Optional<String> name;
 
     /**
      * @param name
-     *      the name of this element.
+     *      the name of this element, can be null.
      */
     public AbstractGameElement(final String name) {
-        Objects.requireNonNull(name);
-        this.name = name;
+        this.id = CURR_ID.getAndIncrement();
+        this.name = Optional.ofNullable(name);
     }
 
     @Override
-    public final String getName() {
+    public int getId() {
+        return this.id;
+    }
+
+    @Override
+    public final Optional<String> getName() {
         return this.name;
     }
 
@@ -30,7 +38,7 @@ public abstract class AbstractGameElement extends AbstractObservable implements 
     public int hashCode() {
         final int prime = 31;
         int result = 1;
-        result = prime * result + ((name == null) ? 0 : name.hashCode());
+        result = prime * result + this.id;
         return result;
     }
 
@@ -45,14 +53,6 @@ public abstract class AbstractGameElement extends AbstractObservable implements 
         if (!(obj instanceof GameElementModel)) {
             return false;
         }
-        final GameElementModel other = (GameElementModel) obj;
-        if (name == null) {
-            if (other.getName() != null) {
-                return false;
-            }
-        } else if (!name.equals(other.getName())) {
-            return false;
-        }
-        return true;
+        return this.id != ((GameElementModel) obj).getId();
     }
 }

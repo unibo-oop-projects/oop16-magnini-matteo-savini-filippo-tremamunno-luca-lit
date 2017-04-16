@@ -12,12 +12,12 @@ import oop.lit.util.Observer;
  * Notifies observers when contained elements change.
  */
 public class ElementGroupModel implements Observable {
-    private final ElementGroup<?, ? extends GameElementModel> group;
+    private final ElementGroup<? extends GameElementModel> group;
     /**
      * @param group
      *      the group to be wrapped
      */
-    public ElementGroupModel(final ElementGroup<?, ? extends GameElementModel> group) {
+    public ElementGroupModel(final ElementGroup<? extends GameElementModel> group) {
         this.group = group;
     }
 

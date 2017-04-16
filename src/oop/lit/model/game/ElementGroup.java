@@ -7,12 +7,10 @@ import oop.lit.model.elements.GameElement;
 import oop.lit.util.Observable;
 
 /**
- * @param <I>
- *         the type of gameElements that can be added
  * @param <H>
  *         the type of gameElements held
  */
-public interface ElementGroup<I extends GameElement, H extends GameElement> extends Observable {
+public interface ElementGroup<H extends GameElement> extends Observable {
 
     /**
      * @return all elements contained.
@@ -29,7 +27,7 @@ public interface ElementGroup<I extends GameElement, H extends GameElement> exte
      * @return
      *      true if the element was added (it was not contained in this)
      */
-    boolean addElement(I element);
+    boolean addElement(H element);
 
     /**
      * Removes an element.

@@ -10,13 +10,11 @@ import oop.lit.model.elements.GameElement;
  * A partial implementation of a SelectableElementGroup.
  * Full implementation need only to implement the wrap method from AbstractElementGroup and the getSelectedActions method.
  *
- * @param <I>
- *         the type of gameElements that can be added
  * @param <H>
  *         the type of gameElements held
  */
-public abstract class AbstractSelectableElementGroup<I extends GameElement, H extends GameElement>
-        extends AbstractElementGroup<I, H> implements SelectableElementGroup<I, H> {
+public abstract class AbstractSelectableElementGroup<H extends GameElement>
+        extends AbstractElementGroup<H> implements SelectableElementGroup<H> {
     private final List<H> selectedElements = new ArrayList<>();
     /**
      * Creates an empty ElementGroup.
@@ -31,7 +29,7 @@ public abstract class AbstractSelectableElementGroup<I extends GameElement, H ex
      * @param initialElements
      *      the elements this group will contain initially.
      */
-    public AbstractSelectableElementGroup(final List<? extends I> initialElements) {
+    public AbstractSelectableElementGroup(final List<? extends H> initialElements) {
         super(initialElements);
     }
 

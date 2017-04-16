@@ -4,12 +4,10 @@ import oop.lit.model.elements.GameElement;
 
 /**
  * A group of elements held by a player.
- * @param <I>
- *      the type of gameElements that can be added
  * @param <H>
  *      the type of gameElements held
  */
-public interface PlayerHand<I extends GameElement, H extends GameElement> extends SelectableElementGroup<I, H> {
+public interface PlayerHand<H extends GameElement> extends SelectableElementGroup<H> {
     /**
      * @return
      *      the name of the player.

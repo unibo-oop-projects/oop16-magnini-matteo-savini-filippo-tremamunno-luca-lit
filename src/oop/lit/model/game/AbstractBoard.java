@@ -10,11 +10,11 @@ import oop.lit.util.Vector2D;
 /**
  * A partial implementation of a Board. 
  * Full implementation need only to implement the getSelectedActions method.
- * @param <T>
+ * @param <H>
  *      the type of BoardElements held.
  */
-public abstract class AbstractBoard<T extends BoardElement> 
-        extends AbstractSelectableElementGroup<T, T> implements Board<T> {
+public abstract class AbstractBoard<H extends BoardElement> 
+        extends AbstractSelectableElementGroup<H> implements Board<H> {
 
     @Override
     public boolean canMoveSelected(final Player playingPlayer, final List<Player> turnPlayers) {
@@ -46,11 +46,6 @@ public abstract class AbstractBoard<T extends BoardElement>
         this.getSelected().forEach(el -> el.rotate(angle));
     }
 
-    @Override
-    protected T wrap(final T element) {
-        return element;
-    }
-
     /**
      * @param predicate
      *      the predicate to be checked
@@ -58,8 +53,8 @@ public abstract class AbstractBoard<T extends BoardElement>
      *      true if all selected elements match the predicate.
      *      If there are no selected elements or not all selected elements match the predicate returns false
      */
-    private boolean checkPredicate(final Predicate<T> predicate) {
-        final List<T> selected = this.getSelected();
+    private boolean checkPredicate(final Predicate<H> predicate) {
+        final List<H> selected = this.getSelected();
         if (selected.isEmpty()) {
             return false;
         }

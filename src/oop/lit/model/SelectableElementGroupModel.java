@@ -11,13 +11,13 @@ import oop.lit.model.game.SelectableElementGroup;
  * Notifies observers when contained or selected elements change.
  */
 public class SelectableElementGroupModel extends ElementGroupModel {
-    private final SelectableElementGroup<?, ? extends GameElementModel> group;
+    private final SelectableElementGroup<? extends GameElementModel> group;
 
     /**
      * @param group
      *      the group to be wrapped.
      */
-    public SelectableElementGroupModel(final SelectableElementGroup<?, ? extends GameElementModel> group) {
+    public SelectableElementGroupModel(final SelectableElementGroup<? extends GameElementModel> group) {
         super(group);
         this.group = group;
     }
