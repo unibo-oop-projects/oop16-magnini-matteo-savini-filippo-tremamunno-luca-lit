@@ -1,36 +1,67 @@
 package oop.lit.model;
 
+import java.util.Collections;
 import java.util.List;
+import java.util.Optional;
 
 import oop.lit.model.actions.Action;
+import oop.lit.model.game.Game;
 
 /**
- * Main model interface.
+ * A wrapper class for a Game, for better encapsulation.
  */
-public interface GameModel {
+public class GameModel {
+    private final Game<?, ?> game;
+    private final BoardModel board;
+
+    /**
+     * @param game
+     *      the game to be wrapped
+     */
+    public GameModel(final Game<?, ?> game) {
+        this.game = game;
+        this.board = new BoardModel(game.getBoard());
+    }
     /**
      * @return this game board.
      */
-    BoardModel getBoard();
+    public BoardModel getBoard() {
+        return this.board;
+    }
+
+    /**
+     * @return this game GroupViewer
+     */
+    public GroupViewerModel getGroupViewer() {
+        return this.game.getGroupViewer();
+    }
 
     /**
      * @return this game players.
      */
-    List<Player> getPlayers();
+    public List<Player> getPlayers() {
+        return Collections.unmodifiableList(this.game.getPlayerManager().getPlayers());
+    }
 
     /**
      * @return the players playing this turn
      */
-    List<Player> getActivePlayers();
+    public List<Player> getActivePlayers() {
+        return Collections.unmodifiableList(this.game.getPlayerManager().getActivePlayers());
+    }
     //In alcuni casi l'ordine della lista potrebbe avere un significato
 
     /**
-     * @return the playing player
+     * @return an optional containing the playing player, or an empty optional if it was not set
      */
-    Player getPlayingPlayer();
+    public Optional<Player> getPlayingPlayer() {
+        return Optional.ofNullable(this.game.getPlayerManager().getPlayingPlayer().orElse(null));
+    }
 
     /**
      * @return the list of actions that can be performed on this game
      */
-    List<Action> getActions();
+    public List<Action> getActions() {
+        return this.game.getActions();
+    }
 }

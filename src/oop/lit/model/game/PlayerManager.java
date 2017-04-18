@@ -68,6 +68,13 @@ public class PlayerManager<P extends Player, H extends PlayerHand<?>> extends Ab
         return true;
     }
     /**
+     * @return
+     *      all players contained.
+     */
+    public List<P> getPlayers() {
+        return new ArrayList<>(this.players);
+    }
+    /**
      * @param name
      *      the name of the player you want to get. can't be null;
      * @return

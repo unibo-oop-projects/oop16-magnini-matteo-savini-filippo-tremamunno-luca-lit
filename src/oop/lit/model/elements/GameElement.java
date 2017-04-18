@@ -11,6 +11,11 @@ import oop.lit.model.actions.Action;
  */
 public interface GameElement extends GameElementModel {
     /**
+     * @return this GameElement unique identifier
+     */
+    int getId();
+
+    /**
      * @param playingPlayer
      *      the player asking the actions
      * @param turnPlayers
@@ -19,4 +24,10 @@ public interface GameElement extends GameElementModel {
      * @return the list of actions that can be performed by this element, by the given player, in this moment.
      */
     List<Action> getActions(Player playingPlayer, List<Player> turnPlayers);
+
+    /**
+     * A method to be called when the element is to be removed.
+     * When this method is called the element should not be used anymore.
+     */
+    void remove();
 }

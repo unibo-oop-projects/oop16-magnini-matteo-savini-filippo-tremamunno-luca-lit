@@ -41,11 +41,11 @@ public class Player {
             return false;
         }
         final Player other = (Player) obj;
-        if (name == null) {
+        if (this.name == null) {
             if (other.name != null) {
                 return false;
             }
-        } else if (!name.equals(other.name)) {
+        } else if (!this.name.equals(other.name)) {
             return false;
         }
         return true;

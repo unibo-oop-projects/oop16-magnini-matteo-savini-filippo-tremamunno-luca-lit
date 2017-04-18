@@ -14,11 +14,6 @@ import oop.lit.util.Observable;
  */
 public interface GameElementModel extends Observable {
     /**
-     * @return this GameElement unique identifier
-     */
-    int getId();
-
-    /**
      * @return the name of this element.
      */
     Optional<String> getName();

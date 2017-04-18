@@ -3,7 +3,6 @@ package oop.lit.model.elements;
 import java.util.Optional;
 import java.util.concurrent.atomic.AtomicInteger;
 
-import oop.lit.model.GameElementModel;
 import oop.lit.util.AbstractObservable;
 
 /**
@@ -34,6 +33,10 @@ public abstract class AbstractGameElement extends AbstractObservable implements 
         return this.name;
     }
 
+    @Override 
+    public void remove() {
+    }
+
     @Override
     public int hashCode() {
         final int prime = 31;
@@ -50,9 +53,9 @@ public abstract class AbstractGameElement extends AbstractObservable implements 
         if (obj == null) {
             return false;
         }
-        if (!(obj instanceof GameElementModel)) {
+        if (!(obj instanceof AbstractGameElement)) {
             return false;
         }
-        return this.id != ((GameElementModel) obj).getId();
+        return this.id == ((AbstractGameElement) obj).id;
     }
 }

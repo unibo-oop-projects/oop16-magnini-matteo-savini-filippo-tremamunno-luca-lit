@@ -1,0 +1,27 @@
+package oop.lit.model;
+
+import java.util.Set;
+
+import oop.lit.util.Observable;
+
+/**
+ * Holds groups that need to be shown.
+ */
+public interface GroupViewerModel extends Observable {
+    /**
+     * @return
+     *      all groups to be shown as normal ElementGroups.
+     */
+    Set<ElementGroupModel> getNonSelectableGroups();
+    /**
+     * @return
+     *      all groups to be shown as SelectableElementGroups.
+     */
+    Set<SelectableElementGroupModel> getSelectableGroups();
+    /**
+     * Stops a group from being shown.
+     * @param group
+     *      the group to not be shown anymore.
+     */
+    void stopShowing(ElementGroupModel group);
+}

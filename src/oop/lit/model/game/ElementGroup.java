@@ -1,6 +1,7 @@
 package oop.lit.model.game;
 
 import java.util.List;
+import java.util.Optional;
 
 import oop.lit.model.GameElementModel;
 import oop.lit.model.elements.GameElement;
@@ -11,6 +12,10 @@ import oop.lit.util.Observable;
  *         the type of gameElements held
  */
 public interface ElementGroup<H extends GameElement> extends Observable {
+    /** 
+     * @return the unique identifier of this group.
+     */
+    int getId();
 
     /**
      * @return all elements contained.
@@ -19,7 +24,7 @@ public interface ElementGroup<H extends GameElement> extends Observable {
 
     /**
      * Adds an element only if not already contained.
-     * Should notify observers.
+     * Notifies observers.
      *
      * @param element
      *      the element to be added.
@@ -30,8 +35,19 @@ public interface ElementGroup<H extends GameElement> extends Observable {
     boolean addElement(H element);
 
     /**
-     * Removes an element.
-     * Should notify observers.
+     * Removes an element from this group, without calling its remove method.
+     * Notifies observers.
+     * @param element
+     *      an element to be removed from this group.
+     * @return
+     *      an optional containing the removed element or an empty optional if there was no such element.
+     */
+    Optional<H> getAndRemove(GameElementModel element);
+    /**
+     * Removes an element from the group and the game.
+     * Notifies observers.
+     * On elements removed by this method will be called the remove method, so they shouldn't be used anymore.
+     * If you want to use the element and just remove it from this group use methdo getAndRemove().
      *
      * @param element
      *      the element to be removed.
@@ -42,4 +58,10 @@ public interface ElementGroup<H extends GameElement> extends Observable {
     boolean removeElement(GameElementModel element);
     //Usando GameElementModel permetto anche di utilizzare eventuali GameElement fittizi, oltre ad avere un migliore incapsulamento
 
+    /**
+     * @return
+     *      if this group can be shown to the user. If this changes observers will be notified.
+     */
+    boolean isVisualizable();
+    //TODO ElementGroup come classe interna al BoardElementGroup; ha anche modo di cambiare se visualizzabile.
 }

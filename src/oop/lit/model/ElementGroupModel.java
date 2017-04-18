@@ -30,7 +30,7 @@ public class ElementGroupModel implements Observable {
      */
     @Override
     public void attach(final Observer o) {
-        group.attach(o);
+        this.group.attach(o);
     }
     /**
      * Removes an observer.
@@ -40,7 +40,7 @@ public class ElementGroupModel implements Observable {
      */
     @Override
     public void detach(final Observer o) {
-        group.detach(o);
+        this.group.detach(o);
     }
 
     /**
@@ -48,7 +48,46 @@ public class ElementGroupModel implements Observable {
      * @see oop.lit.model.game.ElementGroup#getElements()
      */
     public List<GameElementModel> getElements() {
-        return Collections.unmodifiableList(group.getElements());
+        return Collections.unmodifiableList(this.group.getElements());
     }
+
+    /**
+     * @return if this group can be shown to the user. If this changes observers will be notified.
+     * @see oop.lit.model.game.ElementGroup#isVisualizable()
+     */
+    public boolean isVisualizable() {
+        return group.isVisualizable();
+    }
+
+    @Override
+    public int hashCode() {
+        final int prime = 31;
+        int result = 1;
+        result = prime * result + ((this.group == null) ? 0 : this.group.hashCode());
+        return result;
+    }
+
+    @Override
+    public boolean equals(final Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null) {
+            return false;
+        }
+        if (!(obj instanceof ElementGroupModel)) {
+            return false;
+        }
+        final ElementGroupModel other = (ElementGroupModel) obj;
+        if (this.group == null) {
+            if (other.group != null) {
+                return false;
+            }
+        } else if (!this.group.equals(other.group)) {
+            return false;
+        }
+        return true;
+    }
+
 
 }

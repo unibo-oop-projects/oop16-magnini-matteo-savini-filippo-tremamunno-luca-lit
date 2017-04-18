@@ -8,13 +8,13 @@ import oop.lit.model.elements.GameElement;
 
 /**
  * A partial implementation of a SelectableElementGroup.
- * Full implementation need only to implement the wrap method from AbstractElementGroup and the getSelectedActions method.
+ * Full implementation need only to implement the getSelectedActions method.
  *
  * @param <H>
  *         the type of gameElements held
  */
 public abstract class AbstractSelectableElementGroup<H extends GameElement>
-        extends AbstractElementGroup<H> implements SelectableElementGroup<H> {
+        extends ElementGroupImpl<H> implements SelectableElementGroup<H> {
     private final List<H> selectedElements = new ArrayList<>();
     /**
      * Creates an empty ElementGroup.
@@ -45,11 +45,15 @@ public abstract class AbstractSelectableElementGroup<H extends GameElement>
 
     @Override
     public boolean select(final GameElementModel element) {
-        final List<H> elements = this.getElements();
-        if (!elements.contains(element) || this.selectedElements.contains(element)) {
+        if (this.selectedElements.contains(element)) {
             return false;
         }
-        selectedElements.add(elements.get(elements.indexOf(element)));
+        final List<H> elements = this.getElements();
+        final int index = elements.indexOf(element);
+        if (index == -1) {
+            return false;
+        }
+        selectedElements.add(elements.get(index));
         this.notifyObservers();
         return true;
     }
