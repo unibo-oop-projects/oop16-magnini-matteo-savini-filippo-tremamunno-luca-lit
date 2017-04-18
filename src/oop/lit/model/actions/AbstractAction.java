@@ -26,7 +26,7 @@ public abstract class AbstractAction implements Action {
     public int hashCode() {
         final int prime = 31;
         int result = 1;
-        result = prime * result + ((label == null) ? 0 : label.hashCode());
+        result = prime * result + ((this.label == null) ? 0 : this.label.hashCode());
         return result;
     }
 
@@ -38,17 +38,22 @@ public abstract class AbstractAction implements Action {
         if (obj == null) {
             return false;
         }
-        if (!(obj instanceof Action)) {
+        if (!(obj instanceof AbstractAction)) {
             return false;
         }
-        final Action other = (Action) obj;
-        if (label == null) {
-            if (other.getLabel() != null) {
+        final AbstractAction other = (AbstractAction) obj;
+        if (this.label == null) {
+            if (other.label != null) {
                 return false;
             }
-        } else if (!label.equals(other.getLabel())) {
+        } else if (!this.label.equals(other.label)) {
             return false;
         }
         return true;
+    }
+
+    @Override
+    public String toString() {
+        return "AbstractAction [label=" + this.label + "]";
     }
 }

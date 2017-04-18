@@ -1,14 +1,15 @@
 package oop.lit.model.elements;
 
 import oop.lit.util.Vector2D;
+import oop.lit.util.Vector2DImpl;
 
 /**
  * A partial implementation of a BoardElement.
  * Complete implementations need to implement getActions, getMainAction, getImage, canMove, canScale and canRotate methods.
  */
 public abstract class AbstractBoardElement extends AbstractGameElement implements BoardElement {
-    private Vector2D position;
-    private Vector2D size;
+    private Vector2D position = new Vector2DImpl(0, 0);
+    private Vector2D size = new Vector2DImpl(1, 1); //TODO deve essere sulla base dell'immagine.
     private double rotation;
     /**
      * @param name

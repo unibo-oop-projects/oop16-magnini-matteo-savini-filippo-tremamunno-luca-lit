@@ -86,11 +86,20 @@ public class ActionsManager {
         if (playerPermissions == null) {
             return Collections.emptyList();
         }
-        if (isPlayerTurn) {
-            return new ArrayList<>(playerPermissions.keySet());
-        } else {
-            return playerPermissions.keySet().stream().filter(action -> !playerPermissions.get(action)).collect(Collectors.toList());
-        }
+        //voglio mantenere l'ordine delle azione; migliorabile.
+        final List<Action> res = new ArrayList<>();
+        final List<Action> toKeep = isPlayerTurn 
+                ?
+                new ArrayList<>(playerPermissions.keySet()) 
+                :
+                playerPermissions.keySet().stream().filter(action -> !playerPermissions.get(action))
+                        .collect(Collectors.toList());
+        this.actions.forEach(action -> {
+            if (toKeep.contains(action)) {
+                res.add(action);
+            }
+        });
+        return res;
     }
 
     private Map<Action, Boolean> getPlayerPermissions(final Player player) {
