@@ -1,4 +1,4 @@
-package oop.lit.model.game;
+package oop.lit.model.groups;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -6,6 +6,7 @@ import java.util.Optional;
 import java.util.concurrent.atomic.AtomicInteger;
 
 import oop.lit.model.GameElementModel;
+import oop.lit.model.elements.DummyElement;
 import oop.lit.model.elements.GameElement;
 import oop.lit.util.AbstractObservable;
 
@@ -48,6 +49,9 @@ public class ElementGroupImpl<H extends GameElement> extends AbstractObservable 
 
     @Override
     public boolean addElement(final H element) {
+        if (element instanceof DummyElement) {
+            throw new IllegalArgumentException("can't add DummyElements to group");
+        }
         if (this.elements.contains(element)) {
             return false;
         } else {

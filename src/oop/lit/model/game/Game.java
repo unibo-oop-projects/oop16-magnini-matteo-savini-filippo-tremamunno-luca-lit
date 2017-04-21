@@ -3,6 +3,8 @@ package oop.lit.model.game;
 import java.util.List;
 
 import oop.lit.model.actions.Action;
+import oop.lit.model.groups.Board;
+import oop.lit.model.groups.GroupViewer;
 
 /**
  * Main model interface.

@@ -33,21 +33,27 @@ public class TestElements {
 
     @Test
     public void testAbstractBoardElement() {
+        final NotifyCounter counter = new NotifyCounter();
         final BoardElement be = new BE(null);
         assertFalse(be.getName().isPresent());
         final BoardElement be2 = new BE("be");
         assertTrue(be2.getName().isPresent());
         assertEquals("be", be2.getName().get());
+        be.attach(counter);
         assertEquals(new Vector2DImpl(0,0), be.getPosition());
         be.move(new Vector2DImpl(1,3));
+        assertEquals(1, counter.getCount());
         assertEquals(new Vector2DImpl(1,3), be.getPosition());
         be.move(new Vector2DImpl(2,-5));
+        assertEquals(2, counter.getCount());
         assertEquals(new Vector2DImpl(3,-2), be.getPosition());
         //TODO test su scale.
         assertEquals(0, be.getRotation(), 0.001);
         be.rotate(-360*5 + 23.2);
+        assertEquals(3, counter.getCount());
         assertEquals(23.2, be.getRotation(), 0.001);
         be.rotate(-25);
+        assertEquals(4, counter.getCount());
         assertEquals(358.2, be.getRotation(), 0.001);
     }
 

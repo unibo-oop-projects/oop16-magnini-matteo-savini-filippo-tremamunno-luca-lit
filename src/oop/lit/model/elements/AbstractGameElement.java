@@ -15,6 +15,7 @@ public abstract class AbstractGameElement extends AbstractObservable implements 
     private final Optional<String> name;
 
     /**
+     * Creates a new AbstractGameElement, assigning it automatically an id not used before.
      * @param name
      *      the name of this element, can be null.
      */
@@ -23,8 +24,9 @@ public abstract class AbstractGameElement extends AbstractObservable implements 
         this.name = Optional.ofNullable(name);
     }
 
+
     @Override
-    public int getId() {
+    public final int getId() {
         return this.id;
     }
 
@@ -53,9 +55,9 @@ public abstract class AbstractGameElement extends AbstractObservable implements 
         if (obj == null) {
             return false;
         }
-        if (!(obj instanceof AbstractGameElement)) {
+        if (!(obj instanceof AbstractGameElement) && !(obj instanceof DummyElement)) {
             return false;
         }
-        return this.id == ((AbstractGameElement) obj).id;
+        return this.id == ((GameElement) obj).getId();
     }
 }

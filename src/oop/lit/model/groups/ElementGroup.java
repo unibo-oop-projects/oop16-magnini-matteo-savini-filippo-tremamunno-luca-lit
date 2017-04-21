@@ -1,4 +1,4 @@
-package oop.lit.model.game;
+package oop.lit.model.groups;
 
 import java.util.List;
 import java.util.Optional;
@@ -31,6 +31,9 @@ public interface ElementGroup<H extends GameElement> extends Observable {
      *
      * @return
      *      true if the element was added (it was not contained in this)
+     *
+     * @throws IllegalArgumentException
+     *      if the provided element is a DummyElement
      */
     boolean addElement(H element);
 

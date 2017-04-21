@@ -4,7 +4,7 @@ import java.util.Collections;
 import java.util.List;
 
 import oop.lit.model.actions.Action;
-import oop.lit.model.game.SelectableElementGroup;
+import oop.lit.model.groups.SelectableElementGroup;
 
 /**
  * A wrapper class for a SelectableElementGroup, hiding unnecessary methods to view and controller.
@@ -31,7 +31,7 @@ public class SelectableElementGroupModel extends ElementGroupModel {
      *
      * @return
      *      if the element was selected (it was in this group and was not selected)
-     * @see oop.lit.model.game.SelectableElementGroup#select(oop.lit.model.GameElementModel)
+     * @see oop.lit.model.groups.SelectableElementGroup#select(oop.lit.model.GameElementModel)
      */
     public boolean select(final GameElementModel element) {
         return group.select(element);
@@ -46,7 +46,7 @@ public class SelectableElementGroupModel extends ElementGroupModel {
      *
      * @return
      *      if the element was deselected (it was in this group and was selected)
-     * @see oop.lit.model.game.SelectableElementGroup#deselect(oop.lit.model.GameElementModel)
+     * @see oop.lit.model.groups.SelectableElementGroup#deselect(oop.lit.model.GameElementModel)
      */
     public boolean deselect(final GameElementModel element) {
         return group.deselect(element);
@@ -55,7 +55,7 @@ public class SelectableElementGroupModel extends ElementGroupModel {
     /**
      * Removes all elements from selection.
      * Should notify observers.
-     * @see oop.lit.model.game.SelectableElementGroup#clearSelection()
+     * @see oop.lit.model.groups.SelectableElementGroup#clearSelection()
      */
     public void clearSelection() {
         group.clearSelection();
@@ -64,7 +64,7 @@ public class SelectableElementGroupModel extends ElementGroupModel {
     //Note sul perché list anziché set: in alcuni casi mi potrebbe interessare l'ordine in cui sono stati selezionati 
     /**
      * @return a unmodifiable list containing all selected board elements
-     * @see oop.lit.model.game.SelectableElementGroup#getSelected()
+     * @see oop.lit.model.groups.SelectableElementGroup#getSelected()
      */
     public List<GameElementModel> getSelected() {
         return Collections.unmodifiableList(group.getSelected());
@@ -77,7 +77,7 @@ public class SelectableElementGroupModel extends ElementGroupModel {
      *      the players playing the current turn
      *
      * @return a list of action that can be performed by the selected elements
-     * @see oop.lit.model.game.SelectableElementGroup#getSelectedActions()
+     * @see oop.lit.model.groups.SelectableElementGroup#getSelectedActions()
      */
     public List<Action> getSelectedActions(final Player playingPlayer, final List<Player> turnPlayers) {
         return group.getSelectedActions(playingPlayer, turnPlayers);

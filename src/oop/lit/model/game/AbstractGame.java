@@ -1,5 +1,8 @@
 package oop.lit.model.game;
 
+import oop.lit.model.groups.Board;
+import oop.lit.model.groups.GroupViewer;
+
 /**
  * Partial implementation of Game. Complete implementations need to define the getActions method.
  *

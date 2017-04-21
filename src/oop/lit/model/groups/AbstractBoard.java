@@ -1,4 +1,4 @@
-package oop.lit.model.game;
+package oop.lit.model.groups;
 
 import java.util.List;
 import java.util.function.Predicate;

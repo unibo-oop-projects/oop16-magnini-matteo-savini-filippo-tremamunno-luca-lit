@@ -27,6 +27,6 @@ public abstract class AbstractObservable implements Observable {
      */
     protected final void notifyObservers() {
         final Set<Observer> observers = observersMap.keySet();
-        observers.forEach(Observer::notify);
+        observers.forEach(Observer::notifyChange);
     }
 }

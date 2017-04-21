@@ -1,6 +1,7 @@
 package oop.lit.model.game;
 
 import oop.lit.model.elements.GameElement;
+import oop.lit.model.groups.SelectableElementGroup;
 
 /**
  * A group of elements held by a player.

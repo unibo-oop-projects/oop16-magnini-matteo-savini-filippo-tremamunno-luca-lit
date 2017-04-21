@@ -3,7 +3,7 @@ package oop.lit.model;
 import java.util.Collections;
 import java.util.List;
 
-import oop.lit.model.game.ElementGroup;
+import oop.lit.model.groups.ElementGroup;
 import oop.lit.util.Observable;
 import oop.lit.util.Observer;
 
@@ -45,7 +45,7 @@ public class ElementGroupModel implements Observable {
 
     /**
      * @return a unmodifiablelist containing all the elements in this group
-     * @see oop.lit.model.game.ElementGroup#getElements()
+     * @see oop.lit.model.groups.ElementGroup#getElements()
      */
     public List<GameElementModel> getElements() {
         return Collections.unmodifiableList(this.group.getElements());
@@ -53,7 +53,7 @@ public class ElementGroupModel implements Observable {
 
     /**
      * @return if this group can be shown to the user. If this changes observers will be notified.
-     * @see oop.lit.model.game.ElementGroup#isVisualizable()
+     * @see oop.lit.model.groups.ElementGroup#isVisualizable()
      */
     public boolean isVisualizable() {
         return group.isVisualizable();

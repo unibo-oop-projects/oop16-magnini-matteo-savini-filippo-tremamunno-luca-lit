@@ -37,11 +37,13 @@ public abstract class AbstractBoardElement extends AbstractGameElement implement
     @Override
     public void move(final Vector2D delta) {
         this.position = this.position.add(delta);
+        this.notifyObservers();
     }
 
     @Override
     public void scale(final double scalar) {
         this.size = this.size.scale(scalar);
+        this.notifyObservers();
     }
 
     @Override
@@ -51,5 +53,6 @@ public abstract class AbstractBoardElement extends AbstractGameElement implement
         if (this.rotation < 0) {
             this.rotation += 360;
         }
+        this.notifyObservers();
     }
 }
