@@ -33,6 +33,18 @@ public class ElementGroupView implements Observer {
                                              .collect(Collectors.toList());
     }
 
+    /**
+     * This method prepares the provided GameElementModel for being displayed.
+     * 
+     * @param element
+     *              to initialize a new GameElementView by supplying it to the class constructor
+     * @return
+     *       a new GameElementView created from the supplied parameter
+     */
+    protected GameElementView getGameElement(final GameElementModel element) {
+        return new GameElementView(element);
+    }
+
     @Override
     public void notifyChange() {
         // This method is called exclusively when the ElementGroupList undergo a change (addition or removal)
