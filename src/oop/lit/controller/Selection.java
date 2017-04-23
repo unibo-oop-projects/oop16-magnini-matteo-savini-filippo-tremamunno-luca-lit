@@ -1,7 +1,7 @@
 package oop.lit.controller;
 
 import javafx.scene.Scene;
-import oop.lit.view.BoardElementView;
+import oop.lit.view.GameElementView;
 
 /**
  * Definition of generic methods to generate EventHandler to allow most common types of selection.
@@ -9,10 +9,10 @@ import oop.lit.view.BoardElementView;
 public interface Selection {
 
     /**
-     * @param bev
-     *      the BoardElementView that you want to be selectable.
+     * @param gev
+     *      the GameElementView that you want to be selectable.
      */
-    void makeSourceSelectable(BoardElementView bev);
+    void makeSourceSelectable(GameElementView gev);
 
     /**
      * @param s

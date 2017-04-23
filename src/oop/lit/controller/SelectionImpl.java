@@ -2,7 +2,7 @@ package oop.lit.controller;
 
 import oop.lit.model.GameModel;
 import oop.lit.model.elements.GameElement;
-import oop.lit.view.BoardElementView;
+import oop.lit.view.GameElementView;
 import javafx.event.EventHandler;
 import javafx.scene.Scene;
 import javafx.scene.input.KeyCode;
@@ -29,8 +29,8 @@ public class SelectionImpl implements Selection {
     }
 
     @Override
-    public void makeSourceSelectable(final BoardElementView bev) {
-        bev.setOnMouseClicked(getOnMouseClicked());
+    public void makeSourceSelectable(final GameElementView gev) {
+        gev.setOnMouseClicked(getOnMouseClicked());
     }
 
     @Override
@@ -57,7 +57,7 @@ public class SelectionImpl implements Selection {
                 if (!(e.getSource() instanceof GameElement)) {
                     gm.getBoard().clearSelection();
                 } else {
-                    final BoardElementView source = (BoardElementView) e.getSource();
+                    final GameElementView source = (GameElementView) e.getSource();
 
                     /* If the element is selectable but Crlt is not pressed */
                     if (!multiSelection) {
@@ -68,10 +68,10 @@ public class SelectionImpl implements Selection {
                      * - deselect the element if it's already selected;
                      * - select the element if it's not selected.
                      */
-                    if (gm.getBoard().getSelected().contains(source.getBoardElement())) {
-                        gm.getBoard().deselect(source.getBoardElement());
+                    if (gm.getBoard().getSelected().contains(source.getGameElementModel())) {
+                        gm.getBoard().deselect(source.getGameElementModel());
                     } else {
-                        gm.getBoard().select(source.getBoardElement());
+                        gm.getBoard().select(source.getGameElementModel());
                     }
                 }
                 e.consume();
