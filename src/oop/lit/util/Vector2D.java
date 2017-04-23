@@ -24,6 +24,14 @@ public interface Vector2D {
     Vector2D invert();
 
     /**
+     * @param origin
+     *      the new origin of the system.
+     * @return
+     *      the vector inverted.
+     */
+    Vector2D invertWithDifferentOrigin(Vector2D origin);
+
+    /**
      * @param v
      *      the second vector.
      * @return
@@ -48,6 +56,16 @@ public interface Vector2D {
      *      if the scalar isn't greater than 0.
      */
     Vector2D scale(double scalar);
+
+    /**
+     * @param origin
+     *      starting point.
+     * @param destination
+     *      final point.
+     * @return
+     *      true if clockwise, false the opposite.
+     */
+    Boolean isPositiveAngle(Vector2D origin, Vector2D destination);
 
     /**
      * @param origin
