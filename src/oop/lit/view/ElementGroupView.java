@@ -1,0 +1,80 @@
+package oop.lit.view;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.stream.Collectors;
+
+import oop.lit.model.ElementGroupModel;
+import oop.lit.model.GameElementModel;
+import oop.lit.util.Observer;
+
+/**
+ * A class used to update, in accordance to the Observer pattern, changes brought to groups of
+ * objects of type GameElementView. 
+ */
+public class ElementGroupView implements Observer {
+
+    private ElementGroupModel egm;
+    private List<GameElementView> gevList = new ArrayList<>();
+
+    /**
+     * Public constructor to initialize the ElementGroupModel field, plus attaching the observer (the class
+     * itself) to it and to build elementList as a group of elements in bijective correspondence to those
+     * contained in the ElementGroupModel. 
+     * 
+     * @param group
+     *            the ElementGroupModel supplied to the ElementGroupView class
+     */
+    public ElementGroupView(final ElementGroupModel group) {
+        this.egm = group;
+        this.egm.attach(this);
+        this.gevList = this.egm.getElements().stream()
+                                             .map(GameElementView::new)
+                                             .collect(Collectors.toList());
+    }
+
+    /**
+     * This method prepares the provided GameElementModel for being displayed.
+     * 
+     * @param element
+     *              to initialize a new GameElementView by supplying it to the class constructor
+     * @return
+     *       a new GameElementView created from the supplied parameter
+     */
+    protected GameElementView getGameElement(final GameElementModel element) {
+        return new GameElementView(element);
+    }
+
+    @Override
+    public void notifyChange() {
+        // This method is called exclusively when the ElementGroupList undergo a change (addition or removal)
+        // The first step of this method will use copies of the two lists (the one of GameElementModel objects
+        // and the one of GameElementView objects to prevent possible data losses.
+        List<GameElementModel> fromGroupList = this.egm.getElements();
+        List<GameElementView> gevCopy = new ArrayList<>(this.gevList);
+        List<GameElementModel> fromViewList = gevCopy.stream()
+                                                     .map(GameElementView::getGameElementModel)
+                                                     .collect(Collectors.toList());
+        // I now have to find out if there's any discrepancy between the two lists, since their elements are
+        // supposed to be in bijective correspondence. If there are, the method updates the lists.
+        if (fromViewList.size() > fromGroupList.size()) {
+            // I first have to get the sub-list of elements in (the copy of) gevList who do not have a counterpart
+            // in egm. Once I've found it, I turn its entries in objects of type GameElementView and remove them
+            // from gevList.
+            fromViewList.removeAll(fromGroupList);
+            List<GameElementView> temp = fromViewList.stream()
+                                                     .map(GameElementView::new)
+                                                     .collect(Collectors.toList());
+            this.gevList.removeAll(temp);
+        } else {
+            // Same as above, with the difference that I must now find the elements in the egm group that do not
+            // have a counterpart in gevList (i.e. not yet displayed). Once I get that sub-list, the method will
+            // have to add its elements to gevList.
+            fromGroupList.removeAll(fromViewList);
+            this.gevList.addAll(fromGroupList.stream()
+                                             .map(GameElementView::new)
+                                             .collect(Collectors.toList()));
+        }
+    }
+
+}

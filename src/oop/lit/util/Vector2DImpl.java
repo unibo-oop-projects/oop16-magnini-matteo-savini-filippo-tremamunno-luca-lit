@@ -46,6 +46,11 @@ public class Vector2DImpl implements Vector2D {
     }
 
     @Override
+    public Vector2D invertWithDifferentOrigin(final Vector2D origin) {
+        return this.sub(origin).invert().add(origin);
+    }
+
+    @Override
     public Vector2D add(final Vector2D v) {
         return new Vector2DImpl(x + v.getX(), y + v.getY());
     }
@@ -74,7 +79,7 @@ public class Vector2DImpl implements Vector2D {
                 - Math.pow(getDistance(origin, destination), 2))
                 / (2 * getDistance(this, origin) * getDistance(this, destination)));
 
-        if (isPositiveAngle(this, origin, destination)) {
+        if (isPositiveAngle(origin, destination)) {
             return Math.toDegrees(angle);
         } else {
             return Math.toDegrees(angle - Math.PI);
@@ -88,13 +93,10 @@ public class Vector2DImpl implements Vector2D {
         return Math.sqrt(Math.pow(a.getX() - b.getX(), 2) + Math.pow(a.getY() - b.getY(), 2));
     }
 
-    /*
-     * Check if the angle is positive or negative.
-     * You really don't want to know how it works in detail.
-     */
-    private static Boolean isPositiveAngle(final Vector2D center, final Vector2D origin, final Vector2D destination) {
-        final Vector2D realOrigin = new Vector2DImpl(origin.getX(), origin.getY()).sub(center);
-        final Vector2D realDestination = new Vector2DImpl(destination.getX(), destination.getY()).sub(center);
+    @Override
+    public Boolean isPositiveAngle(final Vector2D origin, final Vector2D destination) {
+        final Vector2D realOrigin = origin.sub(this);
+        final Vector2D realDestination = destination.sub(this);
         final double a = (-realOrigin.getY()) / realOrigin.getX();
 
         if (realOrigin.getX() > 0 && -realDestination.getY() < a * realDestination.getX()) {
@@ -139,4 +141,5 @@ public class Vector2DImpl implements Vector2D {
     public String toString() {
         return "Vector2D [x=" + x + ", y=" + y + "]";
     }
+
 }
