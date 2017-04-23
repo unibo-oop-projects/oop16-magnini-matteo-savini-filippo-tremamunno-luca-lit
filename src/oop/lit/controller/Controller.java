@@ -26,38 +26,46 @@ public class Controller {
     }
 
     /*=================================================================================*/
-    /*================== DRAG AND DROP EVENT HANDLER IMPL CONSTRUCTOR =================*/
+    /*=========================== DRAG AND DROP CONSTRUCTOR ===========================*/
     /*=================================================================================*/
     /**
-     * Constructor for DragAndDropEventHandler.
      * @return
      *      a DragAndDropEventHandler.
      */
-    public DragAndDropEventHandler dragAndDropConstructor() {
-        return new DragAndDropEventHandlerImpl(gm);
+    public DragAndDrop dragAndDropConstructor() {
+        return new DragAndDropImpl(gm);
     }
 
     /*=================================================================================*/
-    /*==================== SELECTION EVENT HANDLER IMPL CONSTRUCTOR ===================*/
+    /*============================= SELECTION CONSTRUCTOR =============================*/
     /*=================================================================================*/
     /**
-     * Constructor for SelectionEventHandler.
      * @return
      *      a SelectionEventHandler.
      */
-    public SelectionEventHandler selectionConstructor() {
-        return new SelectionEventHandlerImpl(gm);
+    public Selection selectionConstructor() {
+        return new SelectionImpl(gm);
     }
 
     /*=================================================================================*/
-    /*==================== ROTATION EVENT HANDLER IMPL CONSTRUCTOR ====================*/
+    /*============================== ROTATION CONSTRUCTOR =============================*/
     /*=================================================================================*/
     /**
-     * Constructor for RotationEventHandler.
      * @return
-     *      a RotationEventHandler.
+     *      a Rotation.
      */
-    public RotationEventHandler rotationConstructor() {
-        return new RotationEventHandlerImpl(gm);
+    public Rotation rotationConstructor() {
+        return new RotationImpl(gm);
+    }
+
+    /*=================================================================================*/
+    /*============================== RESIZE CONSTRUCTOR ===============================*/
+    /*=================================================================================*/
+    /**
+     * @return
+     *      a Resize.
+     */
+    public Resize resizeConstructor() {
+        return new ResizeImpl(gm);
     }
 }
