@@ -1,13 +1,16 @@
 package oop.lit.view;
 
+import oop.lit.controller.Selection;
 import oop.lit.model.GameElementModel;
 import oop.lit.model.SelectableElementGroupModel;
 
 /**
  * This class differs from ElementGroupView mostly because the objects of type GameElementView
- * which are going to be added must possess the eventHandler that makes selection possible.
+ * which are going to be added must possess the EventHandler that makes selection possible.
  */
 public class SelectableElementGroupView extends ElementGroupView {
+
+    private Selection select;
 
     /**
      * Having no fields, the class constructor must only supply to its counterpart in the superclass
@@ -15,14 +18,22 @@ public class SelectableElementGroupView extends ElementGroupView {
      * 
      * @param group
      *            the ElementGroupModel to be supplied to the constructor of the superclass
+     * @param selection
+     *            the instance of Selection that gives the class access to the method that allows
+     *            us to attach the relative EventHandler
      */
-    public SelectableElementGroupView(final SelectableElementGroupModel group) {
+    public SelectableElementGroupView(final SelectableElementGroupModel group, final Selection selection) {
         super(group);
+        this.select = selection;
     }
 
+    // The method in ElementGroupView must be overridden so that it doesn't just return a new, bare-bones
+    // GameElementView, but rather one with the required eventHandlers attached.
     @Override
     public GameElementView getGameElement(final GameElementModel element) {
-        return new GameElementView(element);
+        GameElementView selectableGEV = new GameElementView(element);
+        select.makeSourceSelectable(selectableGEV);
+        return selectableGEV;
     }
 
 }
