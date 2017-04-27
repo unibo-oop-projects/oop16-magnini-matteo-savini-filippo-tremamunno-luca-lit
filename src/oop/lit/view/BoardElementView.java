@@ -52,18 +52,11 @@ public class BoardElementView extends GameElementView {
     }
 
     // The circle used to allow rotation must be big enough to hold the whole
-    // BoardElementModel inside itself. The visible BEM is therefore assumed to
-    // be always a square image, where the side is as long as the largest item
-    // between its width and its height. The radius is then simply calculated as
-    // the length of the side multiplied for the square root of 2 and divided by 2.
+    // BoardElementModel inside itself. Assuming that the image is a rectangle,
+    // since it has both a height and a width, we can get the radius of the circle
+    // by finding the length of the rectangle's diagonal with Pythagorean theorem.
     private double getRadius() {
-
-        if (this.bem.getSize().getX() >= this.bem.getSize().getY()) {
-            return (this.bem.getSize().getX() * Math.sqrt(2.0) / 2.0);
-        } else {
-            return (this.bem.getSize().getY() * Math.sqrt(2.0) / 2.0);
-        }
-
+        return Math.sqrt(Math.pow(this.bem.getSize().getX(), 2.0) + Math.pow(this.bem.getSize().getY(), 2.0));
     }
 
     /**

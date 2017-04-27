@@ -13,8 +13,9 @@ public class SelectableElementGroupView extends ElementGroupView {
     private Selection select;
 
     /**
-     * Having no fields, the class constructor must only supply to its counterpart in the superclass
-     * the parameter.
+     * The class constructor has to supply the parameter of type SelectableElementGroupModel (which extends
+     * ElementGroupModel, so there are no compatibility problems) to its counterpart in the superclass and
+     * initialize the field of type Selection.
      * 
      * @param group
      *            the ElementGroupModel to be supplied to the constructor of the superclass
