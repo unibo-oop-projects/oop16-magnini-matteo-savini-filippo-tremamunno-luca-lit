@@ -12,5 +12,5 @@ public interface InputRequestFX<T> extends InputRequest<T> {
     /**
      * @return a javafx pane containing all nodes necessary to the user for providing the input
      */
-    Pane getPane();
+    Pane getFXPane();
 }

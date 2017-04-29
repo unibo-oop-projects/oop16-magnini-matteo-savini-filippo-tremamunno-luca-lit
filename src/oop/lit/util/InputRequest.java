@@ -13,8 +13,10 @@ public interface InputRequest<T> {
 
     /**
      * stores the value inserted by the user.
+     *
+     * @throws IllegalInputException if the player input is invalid.
      */
-    void storeValue();
+    void storeValue() throws IllegalInputException;
 
     /**
      * Get the stored value; this method should only be used by the object needing the input.
