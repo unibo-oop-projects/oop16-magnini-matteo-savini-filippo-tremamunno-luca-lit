@@ -22,13 +22,13 @@ public class GameElementView extends ImageView implements Observer {
      */
     public GameElementView(final GameElementModel gem) {
         this.gem = gem;
-        this.setImage(gem.getImage());
+        this.setImage(FXImageLoader.get().getFXImage(gem.getImage()));
         this.gem.attach(this);
     }
 
     @Override
     public void notifyChange() {
-        this.setImage(gem.getImage());
+        this.setImage(FXImageLoader.get().getFXImage(gem.getImage()));
     }
 
     /**

@@ -1,9 +1,9 @@
 package oop.lit.model;
 
+import java.awt.image.BufferedImage;
 import java.util.List;
 import java.util.Optional;
 
-import javafx.scene.image.Image;
 import oop.lit.model.actions.Action;
 import oop.lit.util.Observable;
 
@@ -34,13 +34,7 @@ public interface GameElementModel extends Observable {
 
     /**
      * @return
-     *      this element image
+     *      an optional containing a buffered image representing the object or an empty optional if this was not specified.
      */
-    Image getImage();
-    //TODO alternative migliori per isolare dalla view?
-    /*
-     * Interfaccia Representation senza metodi; getRepresentation;
-     * nelle view ci saranno interfacce che estendono Representation e che hanno metodi tipo RepresentationFX -> getImage.
-     * le view poi vedranno se è la Representation restituita è istanza della loro Representation e se sì fanno cast e prendono quello che gli serve.
-     */
+    Optional<BufferedImage> getImage();
 }

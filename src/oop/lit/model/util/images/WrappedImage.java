@@ -1,4 +1,4 @@
-package oop.lit.model.util;
+package oop.lit.model.util.images;
 
 import java.awt.image.BufferedImage;
 import java.io.IOException;

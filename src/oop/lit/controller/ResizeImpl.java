@@ -7,6 +7,7 @@ import oop.lit.model.GameModel;
 import oop.lit.util.Vector2D;
 import oop.lit.util.Vector2DImpl;
 import oop.lit.view.BoardElementView;
+import oop.lit.view.FXImageLoader;
 
 /*=================================================================================*/
 /*========== ATTENZIONE: LA RESIZE NON E' ANCORA DEL TUTTO ROTATE SAFE ============*/
@@ -85,7 +86,7 @@ public class ResizeImpl implements Resize {
                  * If the image of the element doesn't preserve its ratio dimension,
                  * then it can be resized in any way and direction.
                  */
-                if (!bev.getBoardElement().getImage().isPreserveRatio()) {
+                if (!FXImageLoader.get().getFXImage(bev.getBoardElement().getImage()).isPreserveRatio()) {
                     // Right Resize
                     if (state == S.E || state == S.NE || state == S.SE) {
                         newW = e.getX() - newX;
@@ -183,7 +184,7 @@ public class ResizeImpl implements Resize {
                         newX = newX - MIN_W + newW;
                     }
                     newW = bev.getBoardElement().getSize().getX();
-                    if (bev.getBoardElement().getImage().isPreserveRatio()) {
+                    if (FXImageLoader.get().getFXImage(bev.getBoardElement().getImage()).isPreserveRatio()) {
                         newX = getPointA().getX();
                         newY = getPointA().getY();
                         newH = newW / getRatio();
@@ -195,7 +196,7 @@ public class ResizeImpl implements Resize {
                         newY = newY + newH - MIN_H;
                     }
                     newH = bev.getBoardElement().getSize().getY();
-                    if (bev.getBoardElement().getImage().isPreserveRatio()) {
+                    if (FXImageLoader.get().getFXImage(bev.getBoardElement().getImage()).isPreserveRatio()) {
                         newY = getPointA().getY();
                         newW = newH * getRatio();
                     }
@@ -247,7 +248,7 @@ public class ResizeImpl implements Resize {
                 && gm.getBoard().canScaleSelected(gm.getPlayingPlayer().get(), gm.getActivePlayers())) {
 
             gm.getBoard().moveSelected(new Vector2DImpl(newX, newY).sub(bev.getBoardElement().getPosition()));
-            if (bev.getBoardElement().getImage().isPreserveRatio()) {
+            if (FXImageLoader.get().getFXImage(bev.getBoardElement().getImage()).isPreserveRatio()) {
                 gm.getBoard().scaleSelected(newW / bev.getBoardElement().getSize().getX());
             }
         }

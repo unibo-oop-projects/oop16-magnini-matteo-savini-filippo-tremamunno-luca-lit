@@ -1,4 +1,4 @@
-package oop.lit.model.util;
+package oop.lit.model.util.images;
 
 import java.awt.image.BufferedImage;
 import java.io.File;
@@ -16,6 +16,7 @@ import javax.imageio.ImageIO;
  */
 public class ImageLoader {
     private final Set<WrappedImage> images = new HashSet<>();
+
     /**
      * @return
      *      a set of all images that were loaded.

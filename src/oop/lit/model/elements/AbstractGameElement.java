@@ -1,10 +1,8 @@
 package oop.lit.model.elements;
 
-import java.util.List;
+import java.awt.image.BufferedImage;
 import java.util.Optional;
 
-import javafx.scene.image.Image;
-import oop.lit.model.util.WrappedImage;
 import oop.lit.util.AbstractObservable;
 
 /**
@@ -33,13 +31,7 @@ public abstract class AbstractGameElement extends AbstractObservable implements 
     }
 
     @Override
-    public Image getImage() {
-        // TODO Auto-generated method stub
-        return null;
-    }
-
-    @Override
-    public List<WrappedImage> getNeededImages() {
+    public Optional<BufferedImage> getImage() {
         // TODO Auto-generated method stub
         return null;
     }
