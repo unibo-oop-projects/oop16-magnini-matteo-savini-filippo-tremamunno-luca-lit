@@ -14,7 +14,7 @@ import oop.lit.util.Observer;
  */
 public class ElementGroupView implements Observer {
 
-    private ElementGroupModel egm;
+    private final ElementGroupModel egm;
     private List<GameElementView> gevList = new ArrayList<>();
 
     /**

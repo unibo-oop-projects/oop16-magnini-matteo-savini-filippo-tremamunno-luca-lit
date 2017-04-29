@@ -5,8 +5,7 @@ import oop.lit.model.GameElementModel;
 import oop.lit.util.Observer;
 
 /**
- * The class wraps a GameElementModel and also works as its observer. Moreover, it's the recipient
- * for all the event handlers supplied by the project's controller.
+ * The class wraps a GameElementModel and also works as its observer.
  */
 
 public class GameElementView extends ImageView implements Observer {
