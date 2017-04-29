@@ -5,16 +5,12 @@ import java.util.List;
 import oop.lit.model.GameElementModel;
 import oop.lit.model.Player;
 import oop.lit.model.actions.Action;
+import oop.lit.model.util.WrappedImage;
 
 /**
  * A generic element of the game, which can perform some actions.
  */
 public interface GameElement extends GameElementModel {
-    /**
-     * @return this GameElement unique identifier
-     */
-    int getId();
-
     /**
      * @param playingPlayer
      *      the player asking the actions
@@ -29,5 +25,11 @@ public interface GameElement extends GameElementModel {
      * A method to be called when the element is to be removed.
      * When this method is called the element should not be used anymore.
      */
-    void remove();
+    void removed();
+
+    /**
+     * @return
+     *      a list containing all images needed by this element to be correctly displayed.
+     */
+    List<WrappedImage> getNeededImages();
 }

@@ -22,6 +22,9 @@ public interface GroupViewerModel extends Observable {
      * Stops a group from being shown.
      * @param group
      *      the group to not be shown anymore.
+     *
+     * @return
+     *      if the provided group was being shown (and it is not shown anymore).
      */
-    void stopShowing(ElementGroupModel group);
+    boolean stopShowing(ElementGroupModel group);
 }

@@ -17,45 +17,54 @@ public class GroupViewer extends AbstractObservable implements GroupViewerModel 
     private final Set<SelectableElementGroupModel> selectableGroups = new HashSet<>();
     private final Set<GroupObserver> observers = new HashSet<>(); 
 
+    //TODO migliorare con metodo privato per showGroup e showSelectable brevi;
     /**
      * Shows a group as a non selectable group (if it is not already showing).
      * If the group was being shown as a SelectableElementGroup it will be now shown as a non selectable element group.
      * @param group
      *      the group to be shown
-     *
+     * @return
+     *      if the group is added to the shown (nonSelectable)Groups.
      * @throws IllegalArgumentException
      *      if the provided group is not visualizable.
      */
-    public void showGroup(final ElementGroup<?> group) {
+    public boolean showGroup(final ElementGroup<?> group) {
         if (!group.isVisualizable()) {
             throw new IllegalArgumentException();
         }
-        this.selectableGroups.remove(group);
         final ElementGroupModel gm = new ElementGroupModel(group);
-        this.addGroupObserver(gm);
-        if (this.groups.add(gm)) {
-            this.notifyObservers();
+        if (this.groups.contains(gm)) {
+            return false;
         }
+        this.selectableGroups.remove(gm);
+        this.addGroupObserver(gm);
+        this.groups.add(gm);
+        this.notifyObservers();
+        return true;
     }
     /**
      * Shows a group as a SelectableElementGroup (if it is not already showing).
      * If the group was being shown as a non selectable element group it will be now shown as a SelectableElementGroup.
      * @param group
      *      the group to be shown
-     *
+     * @return
+     *      if the group is added to the shown selectableGroups.
      * @throws IllegalArgumentException
      *      if the provided group is not visualizable.
      */
-    public void showSelectable(final SelectableElementGroup<?> group) {
+    public boolean showSelectable(final SelectableElementGroup<?> group) {
         if (!group.isVisualizable()) {
             throw new IllegalArgumentException();
         }
-        this.groups.remove(group);
         final SelectableElementGroupModel gm = new SelectableElementGroupModel(group);
-        if (this.selectableGroups.add(gm)) {
-            this.notifyObservers();
+        if (this.selectableGroups.contains(gm)) {
+            return false;
         }
+        this.groups.remove(gm);
         this.addGroupObserver(gm);
+        this.selectableGroups.add(gm);
+        this.notifyObservers();
+        return true;
     }
 
     @Override
@@ -69,19 +78,24 @@ public class GroupViewer extends AbstractObservable implements GroupViewerModel 
     }
 
     @Override
-    public void stopShowing(final ElementGroupModel group) {
+    public boolean stopShowing(final ElementGroupModel group) {
         if (this.groups.remove(group) || this.selectableGroups.remove(group)) {
             this.notifyObservers();
+            return true;
         }
+        return false;
     }
 
     /**
      * Stops a group from being shown.
      * @param group
      *      the group to not be shown anymore
+     *
+     * @return
+     *      if the provided group was being shown (and it is not shown anymore)
      */
-    public void stopShowing(final ElementGroup<?> group) {
-        this.stopShowing(new ElementGroupModel(group));
+    public boolean stopShowing(final ElementGroup<?> group) {
+        return this.stopShowing(new ElementGroupModel(group));
     }
 
     //adds a group observer.
@@ -93,6 +107,7 @@ public class GroupViewer extends AbstractObservable implements GroupViewerModel 
         this.groups.remove(group);
         this.selectableGroups.remove(group);
         this.observers.remove(observer);
+        this.notifyObservers();
     }
 
     //used to monitor groups, in order to stop showing them if they can't be shown anymore.

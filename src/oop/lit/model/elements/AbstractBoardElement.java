@@ -1,5 +1,7 @@
 package oop.lit.model.elements;
 
+import java.util.Optional;
+
 import oop.lit.util.Vector2D;
 import oop.lit.util.Vector2DImpl;
 
@@ -15,7 +17,7 @@ public abstract class AbstractBoardElement extends AbstractGameElement implement
      * @param name
      *      the name of this element.
      */
-    public AbstractBoardElement(final String name) {
+    public AbstractBoardElement(final Optional<String> name) {
         super(name);
     }
 

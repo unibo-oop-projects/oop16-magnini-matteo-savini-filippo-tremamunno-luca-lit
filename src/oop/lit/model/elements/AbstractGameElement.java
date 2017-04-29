@@ -1,33 +1,26 @@
 package oop.lit.model.elements;
 
+import java.util.List;
 import java.util.Optional;
-import java.util.concurrent.atomic.AtomicInteger;
 
+import javafx.scene.image.Image;
+import oop.lit.model.util.WrappedImage;
 import oop.lit.util.AbstractObservable;
 
 /**
  * A partial implementation of a GameElement, overriding equals method.
- * Complete implementations need to implement getActions, getMainAction and getImage methods.
+ * Complete implementations need to implement getActions and getMainAction methods.
  */
 public abstract class AbstractGameElement extends AbstractObservable implements GameElement {
-    private static final AtomicInteger CURR_ID = new AtomicInteger(0);
-    private final int id;
     private final Optional<String> name;
 
     /**
      * Creates a new AbstractGameElement, assigning it automatically an id not used before.
      * @param name
-     *      the name of this element, can be null.
+     *      the name of this element.
      */
-    public AbstractGameElement(final String name) {
-        this.id = CURR_ID.getAndIncrement();
-        this.name = Optional.ofNullable(name);
-    }
-
-
-    @Override
-    public final int getId() {
-        return this.id;
+    public AbstractGameElement(final Optional<String> name) {
+        this.name = name;
     }
 
     @Override
@@ -36,28 +29,18 @@ public abstract class AbstractGameElement extends AbstractObservable implements 
     }
 
     @Override 
-    public void remove() {
+    public void removed() {
     }
 
     @Override
-    public int hashCode() {
-        final int prime = 31;
-        int result = 1;
-        result = prime * result + this.id;
-        return result;
+    public Image getImage() {
+        // TODO Auto-generated method stub
+        return null;
     }
 
     @Override
-    public boolean equals(final Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null) {
-            return false;
-        }
-        if (!(obj instanceof AbstractGameElement) && !(obj instanceof DummyElement)) {
-            return false;
-        }
-        return this.id == ((GameElement) obj).getId();
+    public List<WrappedImage> getNeededImages() {
+        // TODO Auto-generated method stub
+        return null;
     }
 }

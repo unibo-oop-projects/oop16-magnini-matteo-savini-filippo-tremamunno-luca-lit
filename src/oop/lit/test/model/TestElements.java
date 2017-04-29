@@ -9,7 +9,6 @@ import java.util.Optional;
 
 import org.junit.Test;
 
-import javafx.scene.image.Image;
 import oop.lit.model.Player;
 import oop.lit.model.actions.Action;
 import oop.lit.model.elements.AbstractBoardElement;
@@ -24,9 +23,9 @@ import oop.lit.util.Vector2DImpl;
 public class TestElements {
     @Test
     public void testAbstractGameElement() {
-        final GameElement ge = new GE(null);
+        final GameElement ge = new GE(Optional.empty());
         assertFalse(ge.getName().isPresent());
-        final GameElement ge2 = new GE("ge");
+        final GameElement ge2 = new GE(Optional.of("ge"));
         assertTrue(ge2.getName().isPresent());
         assertEquals("ge", ge2.getName().get());
     }
@@ -34,9 +33,9 @@ public class TestElements {
     @Test
     public void testAbstractBoardElement() {
         final NotifyCounter counter = new NotifyCounter();
-        final BoardElement be = new BE(null);
+        final BoardElement be = new BE(Optional.empty());
         assertFalse(be.getName().isPresent());
-        final BoardElement be2 = new BE("be");
+        final BoardElement be2 = new BE(Optional.of("be"));
         assertTrue(be2.getName().isPresent());
         assertEquals("be", be2.getName().get());
         be.attach(counter);
@@ -58,7 +57,7 @@ public class TestElements {
     }
 
     public static class GE extends AbstractGameElement {
-        public GE(final String name) {
+        public GE(final Optional<String> name) {
             super(name);
         }
         @Override
@@ -67,16 +66,12 @@ public class TestElements {
         }
         @Override
         public Optional<Action> getMainAction(final Player playingPlayer, final List<Player> turnPlayers) {
-            return null;
-        }
-        @Override
-        public Image getImage() {
-            return null;
+            return Optional.empty();
         }
     }
 
     public static class BE extends AbstractBoardElement {
-        public BE(final String name) {
+        public BE(final Optional<String> name) {
             super(name);
         }
 
@@ -102,13 +97,7 @@ public class TestElements {
 
         @Override
         public Optional<Action> getMainAction(final Player playingPlayer, final List<Player> turnPlayers) {
-            return null;
+            return Optional.empty();
         }
-
-        @Override
-        public Image getImage() {
-            return null;
-        }
-        
     }
 }
