@@ -10,7 +10,7 @@ import oop.lit.model.SelectableElementGroupModel;
  */
 public class SelectableElementGroupView extends ElementGroupView {
 
-    private Selection select;
+    private final Selection select;
 
     /**
      * The class constructor has to supply the parameter of type SelectableElementGroupModel (which extends
@@ -32,7 +32,7 @@ public class SelectableElementGroupView extends ElementGroupView {
     // GameElementView, but rather one with the required eventHandlers attached.
     @Override
     public GameElementView getGameElement(final GameElementModel element) {
-        GameElementView selectableGEV = new GameElementView(element);
+        final GameElementView selectableGEV = new GameElementView(element);
         select.makeSourceSelectable(selectableGEV);
         return selectableGEV;
     }

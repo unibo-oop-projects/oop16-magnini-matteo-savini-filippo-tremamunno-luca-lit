@@ -15,7 +15,7 @@ import oop.lit.util.Observer;
 public class ElementGroupView implements Observer {
 
     private final ElementGroupModel egm;
-    private List<GameElementView> gevList = new ArrayList<>();
+    private final List<GameElementView> gevList;
 
     /**
      * Public constructor to initialize the ElementGroupModel field, plus attaching the observer (the class
@@ -50,9 +50,9 @@ public class ElementGroupView implements Observer {
         // This method is called exclusively when the ElementGroupList undergo a change (addition or removal)
         // The first step of this method will use copies of the two lists (the one of GameElementModel objects
         // and the one of GameElementView objects to prevent possible data losses.
-        List<GameElementModel> fromGroupList = this.egm.getElements();
-        List<GameElementView> gevCopy = new ArrayList<>(this.gevList);
-        List<GameElementModel> fromViewList = gevCopy.stream()
+        final List<GameElementModel> fromGroupList = this.egm.getElements();
+        final List<GameElementView> gevCopy = new ArrayList<>(this.gevList);
+        final List<GameElementModel> fromViewList = gevCopy.stream()
                                                      .map(GameElementView::getGameElementModel)
                                                      .collect(Collectors.toList());
         // I now have to find out if there's any discrepancy between the two lists, since their elements are
@@ -62,7 +62,7 @@ public class ElementGroupView implements Observer {
             // in egm. Once I've found it, I turn its entries in objects of type GameElementView and remove them
             // from gevList.
             fromViewList.removeAll(fromGroupList);
-            List<GameElementView> temp = fromViewList.stream()
+            final List<GameElementView> temp = fromViewList.stream()
                                                      .map(GameElementView::new)
                                                      .collect(Collectors.toList());
             this.gevList.removeAll(temp);
