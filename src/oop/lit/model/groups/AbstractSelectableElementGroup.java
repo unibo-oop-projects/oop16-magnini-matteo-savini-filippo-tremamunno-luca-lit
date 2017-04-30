@@ -19,7 +19,7 @@ public abstract class AbstractSelectableElementGroup<H extends GameElement>
     /**
      * Creates an empty ElementGroup.
      */
-    public AbstractSelectableElementGroup() {
+    protected AbstractSelectableElementGroup() {
         super();
     }
 

@@ -12,7 +12,7 @@ public abstract class AbstractAction implements Action {
      * @param label
      *      a brief description of the action.
      */
-    public AbstractAction(final String label) {
+    protected AbstractAction(final String label) {
         Objects.requireNonNull(label);
         this.label = label;
     }

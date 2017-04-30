@@ -14,7 +14,7 @@ public abstract class AbstractInputRequest<T> implements InputRequest<T> {
      * @param label
      *      a description of what the input will be used for
      */
-    public AbstractInputRequest(final String label) {
+    protected AbstractInputRequest(final String label) {
         this.label = label;
     }
 

@@ -5,7 +5,7 @@ import java.util.Set;
 import java.util.WeakHashMap;
 
 /**
- * An observable object.
+ * An implementation of an observable object.
  */
 public abstract class AbstractObservable implements Observable {
     //TODO test delle weak reference se effettivamente funziona

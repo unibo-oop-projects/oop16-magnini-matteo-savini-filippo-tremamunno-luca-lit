@@ -1,13 +1,13 @@
 package oop.lit.model.elements;
 
-import java.awt.image.BufferedImage;
+import java.util.Objects;
 import java.util.Optional;
 
 import oop.lit.util.AbstractObservable;
 
 /**
- * A partial implementation of a GameElement, overriding equals method.
- * Complete implementations need to implement getActions and getMainAction methods.
+ * A partial implementation of a GameElement, defining getName method.
+ * Complete implementations need to implement getActions, getMainAction and getImage methods.
  */
 public abstract class AbstractGameElement extends AbstractObservable implements GameElement {
     private final Optional<String> name;
@@ -17,7 +17,8 @@ public abstract class AbstractGameElement extends AbstractObservable implements 
      * @param name
      *      the name of this element.
      */
-    public AbstractGameElement(final Optional<String> name) {
+    protected AbstractGameElement(final Optional<String> name) {
+        Objects.requireNonNull(name);
         this.name = name;
     }
 
@@ -28,11 +29,5 @@ public abstract class AbstractGameElement extends AbstractObservable implements 
 
     @Override 
     public void removed() {
-    }
-
-    @Override
-    public Optional<BufferedImage> getImage() {
-        // TODO Auto-generated method stub
-        return null;
     }
 }

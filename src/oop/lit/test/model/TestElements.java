@@ -4,6 +4,8 @@ import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 
+import java.awt.image.BufferedImage;
+import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
 
@@ -15,6 +17,7 @@ import oop.lit.model.elements.AbstractBoardElement;
 import oop.lit.model.elements.AbstractGameElement;
 import oop.lit.model.elements.BoardElement;
 import oop.lit.model.elements.GameElement;
+import oop.lit.util.Vector2D;
 import oop.lit.util.Vector2DImpl;
 
 /**
@@ -33,9 +36,9 @@ public class TestElements {
     @Test
     public void testAbstractBoardElement() {
         final NotifyCounter counter = new NotifyCounter();
-        final BoardElement be = new BE(Optional.empty());
+        final BoardElement be = new BE(Optional.empty(), Optional.empty(), Optional.empty(), Optional.empty());
         assertFalse(be.getName().isPresent());
-        final BoardElement be2 = new BE(Optional.of("be"));
+        final BoardElement be2 = new BE(Optional.of("be"), Optional.empty(), Optional.empty(), Optional.empty());
         assertTrue(be2.getName().isPresent());
         assertEquals("be", be2.getName().get());
         be.attach(counter);
@@ -62,17 +65,22 @@ public class TestElements {
         }
         @Override
         public List<Action> getActions(final Player playingPlayer, final List<Player> turnPlayers) {
-            return null;
+            return Collections.emptyList();
         }
         @Override
         public Optional<Action> getMainAction(final Player playingPlayer, final List<Player> turnPlayers) {
             return Optional.empty();
         }
+        @Override
+        public Optional<BufferedImage> getImage() {
+            return Optional.empty();
+        }
     }
 
     public static class BE extends AbstractBoardElement {
-        public BE(final Optional<String> name) {
-            super(name);
+        public BE(final Optional<String> name, final Optional<Vector2D> initialPosition, final Optional<Vector2D> initialSize,
+                final Optional<Double> initialRotation) {
+            super(name, initialPosition, initialSize, initialRotation);
         }
 
         @Override
@@ -92,11 +100,16 @@ public class TestElements {
 
         @Override
         public List<Action> getActions(final Player playingPlayer, final List<Player> turnPlayers) {
-            return null;
+            return Collections.emptyList();
         }
 
         @Override
         public Optional<Action> getMainAction(final Player playingPlayer, final List<Player> turnPlayers) {
+            return Optional.empty();
+        }
+
+        @Override
+        public Optional<BufferedImage> getImage() {
             return Optional.empty();
         }
     }

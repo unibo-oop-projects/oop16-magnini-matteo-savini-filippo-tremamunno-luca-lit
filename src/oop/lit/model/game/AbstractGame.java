@@ -20,7 +20,7 @@ public abstract class AbstractGame<B extends Board<?>, P extends PlayerManager<?
      * @param playerManager
      *      this game player manager
      */
-    public AbstractGame(final B board, final P playerManager) {
+    protected AbstractGame(final B board, final P playerManager) {
         this.board = board;
         this.playerManager = playerManager;
     }

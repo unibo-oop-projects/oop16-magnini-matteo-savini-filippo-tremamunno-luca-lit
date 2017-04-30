@@ -17,7 +17,7 @@ public abstract class PermissionsGameElement extends AbstractGameElement {
      * @param name
      *      the name of the element;
      */
-    public PermissionsGameElement(final Optional<String> name) {
+    protected PermissionsGameElement(final Optional<String> name) {
         super(name);
     }
 
