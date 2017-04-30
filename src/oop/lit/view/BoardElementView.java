@@ -1,7 +1,9 @@
 package oop.lit.view;
 
+import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
 import oop.lit.model.BoardElementModel;
+import oop.lit.util.Vector2DImpl;
 
 /**
  * An object used to show a BoardElement to the user.
@@ -9,7 +11,10 @@ import oop.lit.model.BoardElementModel;
 public class BoardElementView extends GameElementView {
 
     private final BoardElementModel bem;
+    private static final double RADIUS = 8.0;
     private final Circle circle = new Circle();
+    private boolean dragAndDrop = true;
+    private boolean resize = true;
 
     /**
      * Public constructor for initializing the BoardElementModel field, attaching an observer (the class
@@ -24,9 +29,6 @@ public class BoardElementView extends GameElementView {
         this.bem = bem;
         this.bem.attach(this);
         this.setCharacteristics();
-        this.circle.setCenterX(this.bem.getPosition().getX());
-        this.circle.setCenterY(this.bem.getPosition().getY());
-        this.circle.setRadius(this.getRadius());
     }
 
     /**
@@ -49,14 +51,7 @@ public class BoardElementView extends GameElementView {
         this.relocate(bem.getPosition().getX(), bem.getPosition().getY());
         this.resize(bem.getSize().getX(), bem.getSize().getY());
         this.setRotate(bem.getRotation());
-    }
-
-    // The circle used to allow rotation must be big enough to hold the whole
-    // BoardElementModel inside itself. Assuming that the image is a rectangle,
-    // since it has both a height and a width, we can get the radius of the circle
-    // by finding the length of the rectangle's diagonal with Pythagorean theorem.
-    private double getRadius() {
-        return Math.sqrt(Math.pow(this.bem.getSize().getX(), 2.0) + Math.pow(this.bem.getSize().getY(), 2.0));
+        this.setCircle();
     }
 
     /**
@@ -73,11 +68,49 @@ public class BoardElementView extends GameElementView {
         return this.circle;
     }
 
+    private void setCircle() {
+        this.circle.setRadius(RADIUS);
+        this.circle.setFill(Color.GREEN);
+        this.circle.setCenterX(bem.getPosition().getX()
+                + Math.sin(Math.toRadians(bem.getRotation()) * bem.getSize().getX()));
+        this.circle.setCenterY(bem.getPosition().getY()
+                + Math.cos(Math.toRadians(bem.getRotation()) * bem.getSize().getY()));
+    }
+
     /**
-     * @return the distance (is a constant) between the circle and the center of
-     *         the image.
+     * @return
+     *      the distance between BoardElement center and the circle.
      */
     public double getDistance() {
-        return (this.getRadius());
+        return new Vector2DImpl(circle.getCenterX(), circle.getCenterY())
+            .getDistance(new Vector2DImpl(getBoardElement().getPosition().getX(), getBoardElement().getPosition().getY()));
+    }
+
+    /**
+     * @return the isDragAndDrop
+     */
+    public final boolean isDragAndDrop() {
+        return dragAndDrop;
+    }
+
+    /**
+     * @param dragAndDrop the dragAndDrop to set
+     */
+    public final void setDragAndDrop(final boolean dragAndDrop) {
+        this.dragAndDrop = dragAndDrop;
+    }
+
+    /**
+     * @return the isResize
+     */
+    public final boolean isResize() {
+        return resize;
+    }
+
+    /**
+     * @param resize the resize to set
+     */
+    public final void setResize(final boolean resize) {
+        this.resize = resize;
     }
 }

@@ -1,6 +1,7 @@
-package oop.lit.controller;
+package oop.lit.controller.base;
 
 import javafx.scene.Scene;
+import oop.lit.view.BoardView;
 import oop.lit.view.GameElementView;
 
 /**
@@ -13,6 +14,12 @@ public interface Selection {
      *      the GameElementView that you want to be selectable.
      */
     void makeSourceSelectable(GameElementView gev);
+
+    /**
+     * @param bv
+     *      the BoardView that you want to be suitable for selection.
+     */
+    void makeTargetFitForSelection(BoardView bv);
 
     /**
      * @param s

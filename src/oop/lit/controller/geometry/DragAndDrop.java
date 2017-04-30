@@ -1,4 +1,4 @@
-package oop.lit.controller;
+package oop.lit.controller.geometry;
 
 import oop.lit.view.BoardElementView;
 import oop.lit.view.BoardView;

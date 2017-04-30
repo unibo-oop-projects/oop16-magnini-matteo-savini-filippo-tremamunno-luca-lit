@@ -58,6 +58,14 @@ public interface Vector2D {
     Vector2D scale(double scalar);
 
     /**
+     * @param a
+     *      first point.
+     * @return
+     *      the distance between the two points.
+     */
+    double getDistance(Vector2D a);
+
+    /**
      * @param origin
      *      starting point.
      * @param destination
@@ -76,4 +84,23 @@ public interface Vector2D {
      *      the angle between the the two segment (this point - origin, this point - destination).
      */
     double getAngle(Vector2D origin, Vector2D destination);
+
+    /**
+     * @param r
+     *      origin point of the local reference system, it belongs to the rect.
+     * @param theta
+     *      the angle of the rect.
+     * @return
+     *      the distance between the Vector2D and the rect.
+     */
+    double getPointRectDistance(Vector2D r, double theta);
+
+    /**
+     * 
+     * @param point
+     *      the point witch I want to know if it's near to this.
+     * @return
+     *      if the point is near.
+     */
+    Boolean isNearby(Vector2D point);
 }

@@ -1,9 +1,11 @@
-package oop.lit.controller;
+package oop.lit.controller.geometry;
 
 import oop.lit.model.GameModel;
+import oop.lit.util.Vector2D;
 import oop.lit.util.Vector2DImpl;
 import oop.lit.view.BoardElementView;
 import javafx.event.EventHandler;
+import javafx.scene.Cursor;
 import javafx.scene.input.MouseEvent;
 
 /**
@@ -13,8 +15,8 @@ import javafx.scene.input.MouseEvent;
 public class RotationImpl implements Rotation {
 
     private final GameModel gm;
-    private Vector2DImpl origin = new Vector2DImpl();
-    private Vector2DImpl destination = new Vector2DImpl();
+    private Vector2D origin = new Vector2DImpl();
+    private Vector2D destination = new Vector2DImpl();
 
     /**
      * Constructor of this class.
@@ -28,7 +30,7 @@ public class RotationImpl implements Rotation {
 
     @Override
     public void makeSourceRotatable(final BoardElementView bev) {
-        bev.getCircle().setOnMousePressed(getOnMousePressed());
+        bev.getCircle().setOnMousePressed(getOnMousePressed(bev));
         bev.getCircle().setOnMouseReleased(getOnMouseReleased(bev));
         bev.getCircle().setOnMouseDragged(getOnMouseDragged(bev));
     }
@@ -38,13 +40,14 @@ public class RotationImpl implements Rotation {
      * @return
      *      the specific EventHandler for the method setOnMousePressed.
      */
-    private EventHandler<MouseEvent> getOnMousePressed() {
+    private EventHandler<MouseEvent> getOnMousePressed(final BoardElementView bev) {
         return new EventHandler<MouseEvent>() {
 
             @Override
             public void handle(final MouseEvent e) {
                 origin = new Vector2DImpl(e.getX(), e.getY());
                 destination = origin; /* For security business */
+                bev.getCircle().setCursor(Cursor.CLOSED_HAND);
 
                 e.consume();
             }
@@ -64,7 +67,11 @@ public class RotationImpl implements Rotation {
             @Override
             public void handle(final MouseEvent e) {
 
-                gm.getBoard().rotateSelected(bev.getBoardElement().getPosition().getAngle(origin, destination));
+                bev.getCircle().setCursor(Cursor.DEFAULT);
+                if (gm.getPlayingPlayer().isPresent()
+                        && gm.getBoard().canRotateSelected(gm.getPlayingPlayer().get(), gm.getActivePlayers())) {
+                    gm.getBoard().rotateSelected(bev.getBoardElement().getPosition().getAngle(origin, destination));
+                }
 
                 e.consume();
             }
@@ -98,5 +105,4 @@ public class RotationImpl implements Rotation {
             }
         };
     }
-
 }

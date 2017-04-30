@@ -5,6 +5,7 @@ package oop.lit.util;
  */
 public class Vector2DImpl implements Vector2D {
 
+    private static final double MARGIN = 20.0;
     private final double x;
     private final double y;
 
@@ -74,10 +75,10 @@ public class Vector2DImpl implements Vector2D {
          * The formula below is : angle = arcos( (a^2 + b^2 - c^2) / 2ab ).
          * Where angle is the angle in front of c and a, b, c are the sides of the triangle.
          */
-        final double angle = Math.acos((Math.pow(getDistance(this, origin), 2)
-                + Math.pow(getDistance(this, destination), 2)
-                - Math.pow(getDistance(origin, destination), 2))
-                / (2 * getDistance(this, origin) * getDistance(this, destination)));
+        final double angle = Math.acos((Math.pow(getDistance(origin), 2)
+                + Math.pow(getDistance(destination), 2)
+                - Math.pow(origin.getDistance(destination), 2))
+                / (2 * getDistance(origin) * getDistance(destination)));
 
         if (isPositiveAngle(origin, destination)) {
             return Math.toDegrees(angle);
@@ -86,11 +87,9 @@ public class Vector2DImpl implements Vector2D {
         }
     }
 
-    /*
-     * Return the distance between two points.
-     */
-    private double getDistance(final Vector2D a, final Vector2D b) {
-        return Math.sqrt(Math.pow(a.getX() - b.getX(), 2) + Math.pow(a.getY() - b.getY(), 2));
+    @Override
+    public double getDistance(final Vector2D a) {
+        return Math.sqrt(Math.pow(a.getX() - this.getX(), 2) + Math.pow(a.getY() - this.getY(), 2));
     }
 
     @Override
@@ -108,6 +107,20 @@ public class Vector2DImpl implements Vector2D {
         }
 
         return false;
+    }
+
+    @Override
+    public double getPointRectDistance(final Vector2D r, final double theta) {
+        Vector2D p = this.sub(r);
+        p = new Vector2DImpl(p.getX(), -p.getY());
+        final double distance = (Math.abs(Math.tan(theta) * p.getX() - p.getY()))
+                / Math.sqrt(Math.pow(Math.tan(theta), 2) + 1);
+        return distance;
+    }
+
+    @Override
+    public Boolean isNearby(final Vector2D point) {
+        return getDistance(point) < MARGIN;
     }
 
     @Override

@@ -1,7 +1,8 @@
-package oop.lit.controller;
+package oop.lit.controller.base;
 
 import oop.lit.model.GameModel;
 import oop.lit.model.elements.GameElement;
+import oop.lit.view.BoardView;
 import oop.lit.view.GameElementView;
 import javafx.event.EventHandler;
 import javafx.scene.Scene;
@@ -31,6 +32,11 @@ public class SelectionImpl implements Selection {
     @Override
     public void makeSourceSelectable(final GameElementView gev) {
         gev.setOnMouseClicked(getOnMouseClicked());
+    }
+
+    @Override
+    public void makeTargetFitForSelection(final BoardView bv) {
+        bv.setOnMouseClicked(getOnMouseClicked());
     }
 
     @Override

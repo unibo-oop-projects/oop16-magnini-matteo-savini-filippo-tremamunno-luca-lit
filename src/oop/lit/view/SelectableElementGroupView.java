@@ -1,6 +1,6 @@
 package oop.lit.view;
 
-import oop.lit.controller.Selection;
+import oop.lit.controller.base.Selection;
 import oop.lit.model.GameElementModel;
 import oop.lit.model.SelectableElementGroupModel;
 

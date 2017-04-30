@@ -1,4 +1,4 @@
-package oop.lit.controller;
+package oop.lit.controller.geometry;
 
 import javafx.event.EventHandler;
 import javafx.scene.input.ClipboardContent;
@@ -20,7 +20,7 @@ import oop.lit.view.BoardView;
 public class DragAndDropImpl implements DragAndDrop {
 
     private final GameModel gm;
-    private Vector2DImpl origin = new Vector2DImpl();
+    private Vector2D origin = new Vector2DImpl();
 
     /**
      * Constructor of this class.
@@ -35,7 +35,7 @@ public class DragAndDropImpl implements DragAndDrop {
     @Override
     public void makeSourceDraggableAndDroppable(final BoardElementView bev) {
         bev.setOnDragDetected(getOnDragDetected(bev));
-        bev.setOnDragDone(getOnDragDone());
+        bev.setOnDragDone(getOnDragDone(bev));
     }
 
     @Override
@@ -65,6 +65,7 @@ public class DragAndDropImpl implements DragAndDrop {
                    final ClipboardContent content = new ClipboardContent();
                    content.putImage(bev.getImage());
                    db.setContent(content);
+                   bev.setResize(false);
 
                    /* Keep trace of the origin */
                    origin = new Vector2DImpl(e.getX(), e.getY());
@@ -81,7 +82,7 @@ public class DragAndDropImpl implements DragAndDrop {
      * @return
      *      the specific EventHandler for the method setOnDragDone.
      */
-    private EventHandler<DragEvent> getOnDragDone() {
+    private EventHandler<DragEvent> getOnDragDone(final BoardElementView bev) {
 
         /* Nothing in particular */
         return new EventHandler<DragEvent>() {
@@ -89,6 +90,7 @@ public class DragAndDropImpl implements DragAndDrop {
             @Override
             public void handle(final DragEvent e) {
 
+                bev.setResize(true);
                 e.consume();
             }
         };
@@ -143,7 +145,10 @@ public class DragAndDropImpl implements DragAndDrop {
                 final Vector2D distance = new Vector2DImpl(e.getX(), e.getY()).sub(origin);
 
                 /* All selected elements are moved */
-                gm.getBoard().moveSelected(distance);
+                if (gm.getPlayingPlayer().isPresent()
+                        && gm.getBoard().canScaleSelected(gm.getPlayingPlayer().get(), gm.getActivePlayers())) {
+                    gm.getBoard().moveSelected(distance);
+                }
 
                 /* let the source know whether the image was successfully transferred and used */
                 e.setDropCompleted(success);

@@ -5,6 +5,8 @@
  */
 package oop.lit.controller;
 
+import oop.lit.controller.base.BaseCreator;
+import oop.lit.controller.geometry.GeometryCreator;
 import oop.lit.model.GameModel;
 
 /**
@@ -26,46 +28,24 @@ public class Controller {
     }
 
     /*=================================================================================*/
-    /*=========================== DRAG AND DROP CONSTRUCTOR ===========================*/
+    /*================================ GEOMETRY CREATOR ===============================*/
     /*=================================================================================*/
     /**
      * @return
-     *      a DragAndDropEventHandler.
+     *      a GeometryCreator.
      */
-    public DragAndDrop dragAndDropConstructor() {
-        return new DragAndDropImpl(gm);
+    public GeometryCreator geometryCreator() {
+        return new GeometryCreator(gm);
     }
 
     /*=================================================================================*/
-    /*============================= SELECTION CONSTRUCTOR =============================*/
+    /*================================== BASE CREATOR =================================*/
     /*=================================================================================*/
     /**
      * @return
-     *      a SelectionEventHandler.
+     *      a BaseCreator.
      */
-    public Selection selectionConstructor() {
-        return new SelectionImpl(gm);
-    }
-
-    /*=================================================================================*/
-    /*============================== ROTATION CONSTRUCTOR =============================*/
-    /*=================================================================================*/
-    /**
-     * @return
-     *      a Rotation.
-     */
-    public Rotation rotationConstructor() {
-        return new RotationImpl(gm);
-    }
-
-    /*=================================================================================*/
-    /*============================== RESIZE CONSTRUCTOR ===============================*/
-    /*=================================================================================*/
-    /**
-     * @return
-     *      a Resize.
-     */
-    public Resize resizeConstructor() {
-        return new ResizeImpl(gm);
+    public BaseCreator baseConstructor() {
+        return new BaseCreator(gm);
     }
 }
