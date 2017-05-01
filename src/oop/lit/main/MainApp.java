@@ -8,6 +8,7 @@ import javafx.scene.Scene;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.BorderPane;
 import javafx.stage.Stage;
+import oop.lit.view.visible.RootLayoutController;
 
 /**
  * This class manages the correct initialization of all the graphic components (and relative controllers)
@@ -54,6 +55,10 @@ public class MainApp extends Application {
             // Mostra la scena contenente il root layout.
             final Scene scene = new Scene(rootLayout);
             primaryStage.setScene(scene);
+            this.primaryStage.show();
+            // Dà al controller accesso alla MainApp
+            final RootLayoutController controller = loader.getController();
+            controller.setMainApp(this);
             this.primaryStage.show();
         } catch (IOException e) {
             e.printStackTrace();
