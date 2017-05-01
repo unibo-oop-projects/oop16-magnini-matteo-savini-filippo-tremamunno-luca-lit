@@ -2,8 +2,8 @@ package oop.lit.controller.base;
 
 import oop.lit.model.GameModel;
 import oop.lit.model.elements.GameElement;
-import oop.lit.view.BoardView;
-import oop.lit.view.GameElementView;
+import oop.lit.view.fundamentals.BoardView;
+import oop.lit.view.fundamentals.GameElementView;
 import javafx.event.EventHandler;
 import javafx.scene.Scene;
 import javafx.scene.input.KeyCode;

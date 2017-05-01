@@ -1,4 +1,4 @@
-package oop.lit.view;
+package oop.lit.view.fundamentals;
 
 import javafx.scene.layout.Pane;
 import oop.lit.util.InputRequest;

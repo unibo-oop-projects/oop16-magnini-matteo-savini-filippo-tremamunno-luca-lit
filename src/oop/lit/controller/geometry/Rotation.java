@@ -1,6 +1,6 @@
 package oop.lit.controller.geometry;
 
-import oop.lit.view.BoardElementView;
+import oop.lit.view.fundamentals.BoardElementView;
 
 /**
  * Definition of generic methods to generate EventHandler to allow rotation.

@@ -1,4 +1,4 @@
-package oop.lit.view;
+package oop.lit.view.fundamentals;
 
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;

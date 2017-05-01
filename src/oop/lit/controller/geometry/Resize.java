@@ -1,6 +1,6 @@
 package oop.lit.controller.geometry;
 
-import oop.lit.view.BoardElementView;
+import oop.lit.view.fundamentals.BoardElementView;
 
 /**
  * This class allows to resize a GameElement.
