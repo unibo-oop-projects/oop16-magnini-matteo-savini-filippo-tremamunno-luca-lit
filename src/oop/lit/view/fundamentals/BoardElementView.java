@@ -12,6 +12,7 @@ public class BoardElementView extends GameElementView {
 
     private final BoardElementModel bem;
     private static final double RADIUS = 8.0;
+    private static final double OFFSET = 16.0;
     private final Circle circle = new Circle();
     private boolean dragAndDrop = true;
     private boolean resize = true;
@@ -72,9 +73,9 @@ public class BoardElementView extends GameElementView {
         this.circle.setRadius(RADIUS);
         this.circle.setFill(Color.GREEN);
         this.circle.setCenterX(bem.getPosition().getX()
-                + Math.sin(Math.toRadians(bem.getRotation()) * bem.getSize().getX()));
+                + Math.sin(Math.toRadians(bem.getRotation()) * (bem.getSize().getX() / 2) + OFFSET));
         this.circle.setCenterY(bem.getPosition().getY()
-                + Math.cos(Math.toRadians(bem.getRotation()) * bem.getSize().getY()));
+                + Math.cos(Math.toRadians(bem.getRotation()) * (bem.getSize().getY() / 2) + OFFSET));
     }
 
     /**
