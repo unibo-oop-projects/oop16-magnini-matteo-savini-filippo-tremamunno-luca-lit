@@ -15,6 +15,6 @@ import javafx.scene.shape.Rectangle;
 public class BoardView extends Rectangle {
 
     @FXML
-    private Pane canvas = new Pane();
+    private final Pane canvas = new Pane();
 
 }

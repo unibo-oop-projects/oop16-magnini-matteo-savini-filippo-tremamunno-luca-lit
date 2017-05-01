@@ -1,4 +1,4 @@
-package oop.lit;
+package oop.lit.main;
 
 import java.io.IOException;
 
