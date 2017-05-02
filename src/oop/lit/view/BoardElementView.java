@@ -3,6 +3,7 @@ package oop.lit.view;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
 import oop.lit.model.BoardElementModel;
+import oop.lit.util.Vector2D;
 import oop.lit.util.Vector2DImpl;
 
 /**
@@ -10,9 +11,13 @@ import oop.lit.util.Vector2DImpl;
  */
 public class BoardElementView extends GameElementView {
 
-    private final BoardElementModel bem;
     private static final double RADIUS = 8.0;
     private static final double OFFSET = 16.0;
+    private final BoardElementModel bem;
+    private Vector2D oldPosition;
+    private double oldRotation;
+    private final double startingSemiDiagonal;
+    private final double ratio;
     private final Circle circle = new Circle();
     private boolean dragAndDrop = true;
     private boolean resize = true;
@@ -29,7 +34,12 @@ public class BoardElementView extends GameElementView {
         super(bem);
         this.bem = bem;
         this.bem.attach(this);
-        this.setCharacteristics();
+        this.oldPosition = bem.getPosition();
+        this.oldRotation = bem.getRotation();
+        this.startingSemiDiagonal =
+                Math.sqrt(Math.pow(bem.getSize().getX(), 2) + Math.pow(bem.getSize().getY(), 2)) / 2;
+        this.ratio = Math.asin(bem.getSize().getY() / (2 * startingSemiDiagonal));
+        setCircle();
     }
 
     /**
@@ -41,18 +51,19 @@ public class BoardElementView extends GameElementView {
     @Override
     public void notifyChange() {
         super.notifyChange();
-        this.setCharacteristics();
+        this.refresh();
     }
 
-    // A private method that updates location, size and rotation of the
-    // BoardElementModel each time it's called. It's private because it's also
-    // used by the constructor at the moment of creating the new instance of
-    // BoardElementModel and constructors want exclusively private methods.
-    private void setCharacteristics() {
-        this.relocate(bem.getPosition().getX(), bem.getPosition().getY());
-        this.resize(bem.getSize().getX(), bem.getSize().getY());
-        this.setRotate(bem.getRotation());
+    private void refresh() {
+        this.setTranslateX(getCardinalPoint().getX() + bem.getPosition().sub(oldPosition).getX());
+        this.setTranslateY(getCardinalPoint().getY() + bem.getPosition().sub(oldPosition).getY());
+        this.setScaleX(bem.getSize().getX());
+        this.setScaleY(bem.getSize().getY());
+        this.setRotate(oldRotation + bem.getRotation());
         this.setCircle();
+
+        oldPosition = bem.getPosition();
+        oldRotation = bem.getRotation();
     }
 
     /**
@@ -113,5 +124,31 @@ public class BoardElementView extends GameElementView {
      */
     public final void setResize(final boolean resize) {
         this.resize = resize;
+    }
+
+    /*=================================================================================*/
+    /*=== PRIVATE METHODES TO CALCULATE CARDINAL POINT, FOR MORE DETAILS READ BELOW ===*/
+    /*=================================================================================*/
+
+    /*
+     * Return the current center of the element.
+     */
+    private Vector2D getPosition() {
+        return new Vector2DImpl(getBoundsInParent().getMinX() + getBoundsInParent().getWidth() / 2,
+                getBoundsInParent().getMinY() + getBoundsInParent().getHeight() / 2);
+    }
+
+    /*
+     * The cardinal point is a peculiar point in scene space, it's individual for any ImageView
+     * and it satisfies four rules:
+     * 1- initially it's the same point of the North-East vertex of ImageView;
+     * 2- it's immune to rotation transforms;
+     * 3- it's immune to resize transforms;
+     * 4- it changes to translate transforms.
+     * The cardinal point is needed to perform correctly translate transforms.
+     */
+    private Vector2D getCardinalPoint() {
+        return new Vector2DImpl(getPosition().getX() - Math.cos(ratio) * startingSemiDiagonal,
+                getPosition().getY() - Math.sin(ratio) * startingSemiDiagonal);
     }
 }
