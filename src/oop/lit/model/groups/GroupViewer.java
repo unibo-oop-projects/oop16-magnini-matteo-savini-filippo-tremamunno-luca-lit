@@ -6,13 +6,13 @@ import java.util.Set;
 import oop.lit.model.ElementGroupModel;
 import oop.lit.model.GroupViewerModel;
 import oop.lit.model.SelectableElementGroupModel;
-import oop.lit.util.AbstractObservable;
+import oop.lit.util.ObservableImpl;
 import oop.lit.util.Observer;
 
 /**
  * Implementation of a groupViewer.
  */
-public class GroupViewer extends AbstractObservable implements GroupViewerModel {
+public class GroupViewer extends ObservableImpl implements GroupViewerModel {
     private final Set<ElementGroupModel> groups = new HashSet<>();
     private final Set<SelectableElementGroupModel> selectableGroups = new HashSet<>();
     private final Set<GroupObserver> observers = new HashSet<>(); 
@@ -113,7 +113,7 @@ public class GroupViewer extends AbstractObservable implements GroupViewerModel 
     //used to monitor groups, in order to stop showing them if they can't be shown anymore.
     private class GroupObserver implements Observer {
         private final ElementGroupModel group; 
-        GroupObserver(final ElementGroupModel group) {
+        protected GroupObserver(final ElementGroupModel group) {
             this.group = group;
             group.attach(this);
         }

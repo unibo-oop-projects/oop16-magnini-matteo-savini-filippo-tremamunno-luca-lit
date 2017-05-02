@@ -6,7 +6,7 @@ import java.util.List;
 
 import oop.lit.model.GameElementModel;
 import oop.lit.model.elements.GameElement;
-import oop.lit.util.AbstractObservable;
+import oop.lit.util.ObservableImpl;
 
 /**
  * A partial implementation of an ElementGroup.
@@ -14,8 +14,10 @@ import oop.lit.util.AbstractObservable;
  * @param <H>
  *         the type of gameElements held
  */
-public class ElementGroupImpl<H extends GameElement> extends AbstractObservable implements ElementGroup<H> {
+public class ElementGroupImpl<H extends GameElement> extends ObservableImpl implements ElementGroup<H> {
     private final List<H> elements;
+    private boolean visualizable = true;
+
     /**
      * Creates an empty ElementGroup.
      */
@@ -31,6 +33,14 @@ public class ElementGroupImpl<H extends GameElement> extends AbstractObservable 
      */
     public ElementGroupImpl(final List<? extends H> initialElements) {
         this.elements = new ArrayList<>(initialElements);
+    }
+
+    /**
+     * @return the list used to store this group elements.
+     * Any changes on the returned list will be reflected on the group and vice-versa
+     */
+    protected List<H> getElementList() {
+        return this.elements;
     }
 
     @Override
@@ -61,6 +71,14 @@ public class ElementGroupImpl<H extends GameElement> extends AbstractObservable 
 
     @Override
     public boolean isVisualizable() {
-        return true;
+        return this.visualizable;
+    }
+
+    @Override
+    public void removed() {
+        this.visualizable = false;
+        this.elements.forEach(GameElement::removed);
+        this.elements.clear();
+        this.notifyObservers();
     }
 }

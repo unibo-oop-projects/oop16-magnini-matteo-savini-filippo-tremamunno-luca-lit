@@ -20,8 +20,10 @@ public interface Action {
      */
     String getLabel();
 
+    //TODO potrebbe essere un problema.
     /**
      * Get the input needed by this action to be performed.
+     * Different calls of this method may provide different InputRequests. Only the latest InputRequests should be used.
      * @return the list of input needed.
      */
     List<InputRequest<?>> getRequests();

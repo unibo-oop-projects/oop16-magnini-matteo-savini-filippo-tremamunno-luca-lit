@@ -9,7 +9,8 @@ import java.util.Map;
 import java.util.Optional;
 
 import oop.lit.model.Player;
-import oop.lit.util.AbstractObservable;
+import oop.lit.model.groups.SelectableElementGroup;
+import oop.lit.util.ObservableImpl;
 
 //TODO classe model che contiene i gruppi da visualizzare. 
 /**
@@ -17,9 +18,9 @@ import oop.lit.util.AbstractObservable;
  * Observers will be notified when contained Players, PlayerHands, activePlayers or playingPlayers change.
  *
  * @param <P> the type of Player stored
- * @param <H> the type of PlayerHand stored
+ * @param <H> the type of Group representing a player hand
  */
-public class PlayerManager<P extends Player, H extends PlayerHand<?>> extends AbstractObservable {
+public class PlayerManager<P extends Player, H extends SelectableElementGroup<?>> extends ObservableImpl {
     private final List<P> players = new ArrayList<>();
     private List<P> activePlayers = new ArrayList<>();
     private Optional<P> playingPlayer = Optional.empty();
@@ -62,7 +63,7 @@ public class PlayerManager<P extends Player, H extends PlayerHand<?>> extends Ab
         }
         final H hand = this.playerHands.remove(player);
         if (hand != null) {
-            hand.playerRemoved();
+            hand.removed();
         }
         this.notifyObservers();
         return true;

@@ -21,7 +21,7 @@ public interface GameElement extends GameElementModel {
     List<Action> getActions(Player playingPlayer, List<Player> turnPlayers);
 
     /**
-     * A method to be called when the element is to be removed.
+     * A method to be called when the element needs to be removed.
      * When this method is called the element should not be used anymore.
      */
     void removed();

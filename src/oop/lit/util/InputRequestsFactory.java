@@ -10,59 +10,91 @@ import java.util.Optional;
  */
 public interface InputRequestsFactory {
     /**
+     * @param label
+     *      the label of the inputRequest
+     * @param initialValue
+     *      the initial value contained, shown to the user.
      * @return
      *      an input request for a string.
      */
-    InputRequest<String> getStringInputRequest();
+    InputRequest<String> getStringInputRequest(String label, Optional<String> initialValue);
 
     /**
+     * @param label
+     *      the label of the inputRequest
+     * @param initialValue
+     *      the initial value contained, shown to the user.
      * @return
      *      an input request for a boolean.
      */
-    InputRequest<Boolean> getBooleanInputRequest();
+    InputRequest<Boolean> getBooleanInputRequest(String label, Optional<Boolean> initialValue);
 
     /**
+     * @param label
+     *      the label of the inputRequest
+     * @param initialValue
+     *      the initial value contained, shown to the user.
      * @return
      *      an input request for an int.
      */
-    InputRequest<Integer> getIntInputRequest();
+    InputRequest<Integer> getIntInputRequest(String label, Optional<Integer> initialValue);
 
     /**
+     * @param label
+     *      the label of the inputRequest
+     * @param initialValue
+     *      the initial value contained, shown to the user.
      * @return
      *      an input request for a double.
      */
-    InputRequest<Double> getDoubleInputRequest();
+    InputRequest<Double> getDoubleInputRequest(String label, Optional<Double> initialValue);
 
     /**
      * Get an inputRequest used to ask user to choose between a set of possible choices, represented by a string.
-     * If the user does not make a choice the stored value in the InputRequest will be an empty optional. 
+     * If the user does not make a choice the stored value in the InputRequest will be an empty optional.
+     * @param label
+     *      the label of the inputRequest 
      * @param choices
      *      a map using as keys a string representation of a possible choice, and as values the corresponding choice.
+     * @param initialKey
+     *      the initial key, shown to the user.
      * @return
      *      the input request.
      * @param <T>
      *      the type of input needed.
+     *
+     * @throws IllegalArgumentException
+     *      if the provided initialKey is present, but not contained in the map.
      */
-    <T> InputRequest<Optional<T>> getChoiceInputRequest(Map<String, T> choices);
+    <T> InputRequest<T> getChoiceInputRequest(String label, Map<String, T> choices, Optional<String> initialKey);
 
     /**
      * Get an inputRequest used to ask user to choose between a set of possible choices, represented by an image.
      * If the user does not make a choice the stored value in the InputRequest will be an empty optional.
+     * @param label
+     *      the label of the inputRequest
      * @param choices
      *      a map using as keys an image representation of a possible choice, and as values the corresponding choice.
+     * @param initialKey
+     *      the initial key, shown to the user.
      * @return
      *      the input request.
      * @param <T>
      *      the type of input needed.
+     *
+     * @throws IllegalArgumentException
+     *      if the provided initialKey is present, but not contained in the map.
      */
-    <T> InputRequest<Optional<T>> getImageChoiceInputRequest(Map<BufferedImage, T> choices);
+    <T> InputRequest<T> getImageChoiceInputRequest(String label, Map<BufferedImage, T> choices, Optional<BufferedImage> initialKey);
 
     /**
      * Get an InputRequest used to ask user for a file.
+     * @param label
+     *      the label of the inputRequest
      * @param fileType
      *      the type of file needed.
      * @return
      *      the input request.
      */
-    InputRequest<File> getFileInputRequest(FileType fileType);
+    InputRequest<File> getFileInputRequest(String label, FileType fileType);
 }

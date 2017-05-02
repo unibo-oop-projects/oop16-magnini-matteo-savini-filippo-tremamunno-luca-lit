@@ -60,4 +60,9 @@ public abstract class AbstractBoard<H extends BoardElement>
         }
         return selected.stream().allMatch(predicate);
     }
+
+    @Override
+    public void removed() {
+        throw new UnsupportedOperationException("The board can't be removed");
+    }
 }

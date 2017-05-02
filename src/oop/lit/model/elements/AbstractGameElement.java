@@ -3,13 +3,13 @@ package oop.lit.model.elements;
 import java.util.Objects;
 import java.util.Optional;
 
-import oop.lit.util.AbstractObservable;
+import oop.lit.util.ObservableImpl;
 
 /**
  * A partial implementation of a GameElement, defining getName method.
  * Complete implementations need to implement getActions, getMainAction and getImage methods.
  */
-public abstract class AbstractGameElement extends AbstractObservable implements GameElement {
+public abstract class AbstractGameElement extends ObservableImpl implements GameElement {
     private final Optional<String> name;
 
     /**

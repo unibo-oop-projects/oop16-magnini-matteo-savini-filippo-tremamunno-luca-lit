@@ -2,6 +2,7 @@ package oop.lit.model.elements;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 import oop.lit.model.Player;
 import oop.lit.model.actions.Action;
@@ -30,6 +31,7 @@ public abstract class PermissionsGameElement extends AbstractGameElement {
     }
     @Override
     public List<Action> getActions(final Player playingPlayer, final List<Player> turnPlayers) {
-        return this.am.getActions(playingPlayer, turnPlayers.contains(playingPlayer));
+        return this.am.getActions(playingPlayer, turnPlayers.contains(playingPlayer)).stream()
+                .filter(Action::canBePerformed).collect(Collectors.toList());
     }
 }

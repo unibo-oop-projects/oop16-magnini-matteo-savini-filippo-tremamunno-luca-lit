@@ -1,5 +1,7 @@
 package oop.lit.util;
 
+import java.util.Optional;
+
 /**
  * Partial implementation defining the constructor and the getLabel, getStoredValue, hashcode and equals methods.
  *
@@ -8,7 +10,7 @@ package oop.lit.util;
  */
 public abstract class AbstractInputRequest<T> implements InputRequest<T> {
     private final String label;
-    private T value;
+    private Optional<T> value = Optional.empty();
 
     /**
      * @param label
@@ -24,7 +26,7 @@ public abstract class AbstractInputRequest<T> implements InputRequest<T> {
     }
 
     @Override
-    public T getStoredValue() {
+    public Optional<T> getStoredValue() {
         return this.value;
     }
 
@@ -33,7 +35,7 @@ public abstract class AbstractInputRequest<T> implements InputRequest<T> {
      * @param value
      *      the value inserted by the user.
      */
-    protected void setStoredValue(final T value) {
+    protected void setStoredValue(final Optional<T> value) {
         this.value = value;
     }
 

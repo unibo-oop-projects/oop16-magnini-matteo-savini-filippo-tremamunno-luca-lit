@@ -1,5 +1,7 @@
 package oop.lit.util;
 
+import java.util.Optional;
+
 /**
  * A request for an input by the user.
  *
@@ -22,5 +24,5 @@ public interface InputRequest<T> {
      * Get the stored value; this method should only be used by the object needing the input.
      * @return the stored value.
      */
-    T getStoredValue();
+    Optional<T> getStoredValue();
 }

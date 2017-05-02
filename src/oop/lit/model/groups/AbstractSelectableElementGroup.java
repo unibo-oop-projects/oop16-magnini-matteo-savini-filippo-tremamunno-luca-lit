@@ -79,4 +79,11 @@ public abstract class AbstractSelectableElementGroup<H extends GameElement>
     public List<H> getSelected() {
         return new ArrayList<>(this.selectedElements);
     }
+
+    @Override
+    public void removed() {
+        super.removed();
+        this.selectedElements.clear();
+        this.notifyObservers();
+    }
 }

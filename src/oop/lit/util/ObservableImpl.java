@@ -1,5 +1,6 @@
 package oop.lit.util;
 
+import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
 import java.util.WeakHashMap;
@@ -7,10 +8,17 @@ import java.util.WeakHashMap;
 /**
  * An implementation of an observable object.
  */
-public abstract class AbstractObservable implements Observable {
+public class ObservableImpl implements Observable {
     //TODO test delle weak reference se effettivamente funziona
     //non posso usare List<WeakReference<Observer>> perché WeakReference non fa override di equals;
     private final Map<Observer, Object> observersMap = new WeakHashMap<>();
+
+    /**
+     * 
+     */
+    protected ObservableImpl() {
+        //Non voglio instanziarlo di per se, e non ha senso farlo abstract.
+    }
 
     @Override
     public final void attach(final Observer o) {
@@ -26,7 +34,7 @@ public abstract class AbstractObservable implements Observable {
      * notifies all attached observers.
      */
     protected final void notifyObservers() {
-        final Set<Observer> observers = observersMap.keySet();
+        final Set<Observer> observers = new HashSet<>(observersMap.keySet());
         observers.forEach(Observer::notifyChange);
     }
 }

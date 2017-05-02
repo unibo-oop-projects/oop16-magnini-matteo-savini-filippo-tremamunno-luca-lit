@@ -46,5 +46,13 @@ public interface ElementGroup<H extends GameElement> extends Observable {
      *      if this group can be shown to the user. If this changes observers will be notified.
      */
     boolean isVisualizable();
-    //TODO ElementGroup come classe interna al BoardElementGroup; ha anche modo di cambiare se visualizzabile.
+
+    /**
+     * A method to be called when the group needs to be removed.
+     * When this method is called the group should not be used anymore.
+     *
+     * @throws UnsupportedOperationException
+     *      if the group can't be removed.
+     */
+    void removed();
 }

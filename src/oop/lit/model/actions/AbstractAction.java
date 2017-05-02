@@ -1,6 +1,10 @@
 package oop.lit.model.actions;
 
+import java.util.Collections;
+import java.util.List;
 import java.util.Objects;
+
+import oop.lit.util.InputRequest;
 
 /**
  * A partial implementation of an Action.
@@ -23,37 +27,12 @@ public abstract class AbstractAction implements Action {
     }
 
     @Override
-    public int hashCode() {
-        final int prime = 31;
-        int result = 1;
-        result = prime * result + ((this.label == null) ? 0 : this.label.hashCode());
-        return result;
-    }
-
-    @Override
-    public boolean equals(final Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null) {
-            return false;
-        }
-        if (!(obj instanceof AbstractAction)) {
-            return false;
-        }
-        final AbstractAction other = (AbstractAction) obj;
-        if (this.label == null) {
-            if (other.label != null) {
-                return false;
-            }
-        } else if (!this.label.equals(other.label)) {
-            return false;
-        }
+    public boolean canBePerformed() {
         return true;
     }
 
     @Override
-    public String toString() {
-        return "AbstractAction [label=" + this.label + "]";
+    public List<InputRequest<?>> getRequests() {
+        return Collections.emptyList();
     }
 }
