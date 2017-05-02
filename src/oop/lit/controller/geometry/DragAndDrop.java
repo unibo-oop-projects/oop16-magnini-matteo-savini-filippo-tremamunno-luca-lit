@@ -1,7 +1,7 @@
 package oop.lit.controller.geometry;
 
-import oop.lit.view.BoardElementView;
-import oop.lit.view.BoardView;
+import oop.lit.view.fundamentals.BoardElementView;
+import oop.lit.view.fundamentals.BoardView;
 
 /**
  * Definition of generic methods to generate EventHandler to allow drag and drop.

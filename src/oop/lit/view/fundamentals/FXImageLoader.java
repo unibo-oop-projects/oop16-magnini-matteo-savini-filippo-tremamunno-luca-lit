@@ -1,4 +1,4 @@
-package oop.lit.view;
+package oop.lit.view.fundamentals;
 
 import java.awt.image.BufferedImage;
 import java.util.HashMap;

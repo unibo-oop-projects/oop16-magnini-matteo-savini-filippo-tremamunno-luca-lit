@@ -1,4 +1,4 @@
-package oop.lit.view;
+package oop.lit.view.fundamentals;
 
 import javafx.scene.image.ImageView;
 import oop.lit.model.GameElementModel;

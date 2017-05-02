@@ -1,4 +1,4 @@
-package oop.lit.view;
+package oop.lit.view.fundamentals;
 
 import oop.lit.controller.base.Selection;
 import oop.lit.model.GameElementModel;
