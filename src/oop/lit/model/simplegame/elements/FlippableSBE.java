@@ -1,8 +1,12 @@
 package oop.lit.model.simplegame.elements;
 
 import java.awt.image.BufferedImage;
+import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 
+import oop.lit.model.Player;
+import oop.lit.model.actions.Action;
 import oop.lit.model.groups.Board;
 import oop.lit.model.simplegame.elements.actions.FlippableSBEActionFactory;
 import oop.lit.model.util.images.ImageLoader.ModelImage;
@@ -14,6 +18,7 @@ import oop.lit.util.Vector2D;
 public class FlippableSBE extends BasicSBE {
     private boolean faceUp; // = false
     private final Optional<ModelImage> backImage;
+    private final Action flipAction;
     /**
      * @param name
      *      the name of this element.
@@ -41,6 +46,9 @@ public class FlippableSBE extends BasicSBE {
         if (this.backImage.isPresent()) {
             this.backImage.get().attach(this); //il notifyChange è già in SimpleImageElement
         }
+
+        this.flipAction = actionFactory.getFlipAction(this);
+        this.getActionsManager().addAction(flipAction);
     }
     /**
      * Flips this element.
@@ -59,5 +67,14 @@ public class FlippableSBE extends BasicSBE {
             return this.backImage.get().getContainedImage();
         }
         return Optional.empty();
+    }
+
+    @Override
+    public Set<GroupActionTypes> getPossibleGroupActionsTypes(final Player playingPlayer, final List<Player> turnPlayers) {
+        final Set<GroupActionTypes> res = super.getPossibleGroupActionsTypes(playingPlayer, turnPlayers);
+        if (this.getActions(playingPlayer, turnPlayers).contains(flipAction)) {
+            res.add(GroupActionTypes.FLIP);
+        }
+        return res;
     }
 }

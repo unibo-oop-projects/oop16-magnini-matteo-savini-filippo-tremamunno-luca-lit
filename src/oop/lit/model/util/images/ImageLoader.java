@@ -91,9 +91,7 @@ public final class ImageLoader {
     }
 
     private void addWrapped(final WrappedImage image) {
-        if (!this.loadedImages.containsKey(image)) {
-            this.loadedImages.put(image, new HashSet<>());
-        }
+        this.loadedImages.putIfAbsent(image, new HashSet<>());
     }
 
     /**

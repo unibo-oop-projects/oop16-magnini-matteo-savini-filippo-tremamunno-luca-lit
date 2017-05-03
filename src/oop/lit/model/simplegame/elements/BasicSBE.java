@@ -1,6 +1,9 @@
 package oop.lit.model.simplegame.elements;
 
+import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
@@ -23,6 +26,7 @@ import oop.lit.util.Vector2D;
 public class BasicSBE extends ImageSBE {
     private final Board<? super BasicSBE> board;
     private final SBEActionFactory actionFactory;
+    private final Map<Action, GroupActionTypes> actionsMap = new HashMap<>();
     private Optional<GroupSBE> group = Optional.empty();
     private Optional<SimplePlayerHand> playerHand = Optional.empty();
 
@@ -50,14 +54,28 @@ public class BasicSBE extends ImageSBE {
         Objects.requireNonNull(board);
         this.board = board;
         this.actionFactory = actionFactory;
+
+        final Action sendToHand = actionFactory.getSendToHandAction(this);
+        final Action sendToBoard = actionFactory.getSendToBoardAction(this);
+        final Action sendToGroupTop = actionFactory.getSendToGroupTopAction(this);
+        final Action sendToGroupBottom = actionFactory.getSendToGroupBottomAction(this);
+        final Action sendToGroupRandom = actionFactory.getSendToGroupRandomAction(this);
+        final Action sendToGroupSpecific = actionFactory.getSendToGroupSpecificAction(this);
+        actionsMap.put(sendToHand, GroupActionTypes.SEND_TO_HAND);
+        actionsMap.put(sendToBoard, GroupActionTypes.SEND_TO_BOARD);
+        actionsMap.put(sendToGroupTop, GroupActionTypes.SEND_TO_GROUP_TOP);
+        actionsMap.put(sendToGroupBottom, GroupActionTypes.SEND_TO_GROUP_BOTTOM);
+        actionsMap.put(sendToGroupRandom, GroupActionTypes.SEND_TO_GROUP_RANDOM);
+        actionsMap.put(sendToGroupSpecific, GroupActionTypes.SEND_TO_GROUP_SPECIFIC);
+        this.getActionsManager().addAction(sendToHand);
+        this.getActionsManager().addAction(sendToBoard);
+        this.getActionsManager().addAction(sendToGroupTop);
+        this.getActionsManager().addAction(sendToGroupBottom);
+        this.getActionsManager().addAction(sendToGroupRandom);
+        this.getActionsManager().addAction(sendToGroupSpecific);
         //costruttore protected perché voglio instanziare solo tramite builder (non inner class) + non voglio rendere la classe final.
     }
-    /*
-     * Motivazioni così e non ElementGroup generico:
-     * -SimpleGroupBE non ha metodi che non voglio far usare (getGroup da group model)
-     * -Gruppo interno di SimpleGroupBE può essere selezionabile o no -> niente doppio abstractGroupElement
-     * -Migliore per azioni di gruppo
-     */
+
     /**
      * Moves this element from the board/group/hand it is in, to the provided group.
      * @param group
@@ -136,9 +154,15 @@ public class BasicSBE extends ImageSBE {
     }
 
     @Override
-    public Set<GroupActionTypes> getPossibleActionsTypes(Player playingPlayer, List<Player> turnPlayers) {
-        // TODO Auto-generated method stub
-        return null;
+    public Set<GroupActionTypes> getPossibleGroupActionsTypes(final Player playingPlayer, final List<Player> turnPlayers) {
+        final Set<GroupActionTypes> res = new HashSet<>();
+        this.getActions(playingPlayer, turnPlayers).forEach(action -> {
+            final GroupActionTypes type = actionsMap.get(action);
+            if (type != null) {
+                res.add(type);
+            }
+        });
+        return res;
     }
 
     private void removeAndSetEmpty() {

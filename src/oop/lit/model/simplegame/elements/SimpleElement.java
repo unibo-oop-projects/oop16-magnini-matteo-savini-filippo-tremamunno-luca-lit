@@ -13,17 +13,13 @@ public interface SimpleElement extends GameElement {
     /**
      * An enum defining the action types that can be performed by many SimpleElements at once.
      */
-    enum GroupActionTypes { //non contiene azioni che non voglio/posso eseguire in gruppo tipo quelle di modifica permessi.
+    enum GroupActionTypes { //non contiene azioni che non voglio/posso eseguire in gruppo tipo quelle di modifica permessi, o drawFromVari.
         SEND_TO_HAND,
         SEND_TO_BOARD,
         SEND_TO_GROUP_TOP,
         SEND_TO_GROUP_BOTTOM,
         SEND_TO_GROUP_RANDOM,
         SEND_TO_GROUP_SPECIFIC,
-        DRAW_FROM_TOP,
-        DRAW_FROM_BOTTOM,
-        DRAW_FROM_RANDOM,
-        DRAW_FROM_SPECIFIC,
         SHUFFLE,
         FLIP
     }
@@ -35,5 +31,5 @@ public interface SimpleElement extends GameElement {
      *
      * @return the list of group actions types that can be performed by this element, by the given player, in this moment.
      */
-    Set<GroupActionTypes> getPossibleActionsTypes(Player playingPlayer, List<Player> turnPlayers);
+    Set<GroupActionTypes> getPossibleGroupActionsTypes(Player playingPlayer, List<Player> turnPlayers);
 }

@@ -46,9 +46,7 @@ public class PermissionEditActionBuilder {
      *      this.
      */
     public PermissionEditActionBuilder addPermissionHolder(final PermissionHolder holder) {
-        if (!this.holdersMap.containsKey(holder)) {
-            this.holdersMap.put(holder, this.curr++);
-        }
+        this.holdersMap.putIfAbsent(holder, this.curr++);
         return this;
     }
 
