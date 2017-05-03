@@ -1,6 +1,7 @@
 package oop.lit.model.simplegame.elements;
 
 import java.util.Collections;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Optional;
 import java.util.Set;
@@ -11,7 +12,6 @@ import oop.lit.model.Player;
 import oop.lit.model.actions.Action;
 import oop.lit.model.groups.AbstractSelectableElementGroup;
 import oop.lit.model.simplegame.SimplePlayer;
-import oop.lit.model.simplegame.elements.SimpleElement.GroupActionTypes;
 import oop.lit.model.simplegame.elements.actions.GroupSBEActionFactory;
 import oop.lit.model.simplegame.elements.actions.SBEActionFactory;
 import oop.lit.model.util.images.ImageLoader.ModelImage;
@@ -25,6 +25,7 @@ public class GroupSBE extends ImageSBE {
     private final SBEActionFactory actionFactory;
     private final SimpleGroup group;
     private final PermissionHolder addPermission = new PermissionHolder("Can add");
+    private final Action shuffleAction;
 
     /**
      * @param name
@@ -46,6 +47,13 @@ public class GroupSBE extends ImageSBE {
         super(name, initialPosition, initialSize, initialRotation, image);
         this.group = new SimpleGroup(name);
         this.actionFactory = actionFactory;
+
+        shuffleAction = actionFactory.getShuffleAction(this);
+        this.getActionsManager().addAction(shuffleAction);
+        this.getActionsManager().addAction(actionFactory.getDrawFromTopAction(this));
+        this.getActionsManager().addAction(actionFactory.getDrawFromBottomAction(this));
+        this.getActionsManager().addAction(actionFactory.getDrawRandomAction(this));
+        this.getActionsManager().addAction(actionFactory.getDrawSpecificAction(this));
     }
 
     /**
@@ -132,9 +140,12 @@ public class GroupSBE extends ImageSBE {
     }
 
     @Override
-    public Set<GroupActionTypes> getPossibleActionsTypes(Player playingPlayer, List<Player> turnPlayers) {
-        // TODO Auto-generated method stub
-        return null;
+    public Set<GroupActionTypes> getPossibleGroupActionsTypes(final Player playingPlayer, final List<Player> turnPlayers) {
+        final Set<GroupActionTypes> res = new HashSet<>();
+        if (this.getActions(playingPlayer, turnPlayers).contains(shuffleAction)) {
+            res.add(GroupActionTypes.SHUFFLE);
+        }
+        return res;
     }
 
     //Group class.
