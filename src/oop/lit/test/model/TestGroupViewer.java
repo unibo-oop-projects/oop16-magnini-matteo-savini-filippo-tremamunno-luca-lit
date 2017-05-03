@@ -37,8 +37,8 @@ public class TestGroupViewer {
         final TestRemovableGroup rg = new TestRemovableGroup();
         final SelectableElementGroup<GameElement> sg1 = new TestRemovableGroup();
         final SelectableElementGroup<GameElement> sg2 = new TestRemovableGroup();
-        final ElementGroup<BoardElement> g1 = new ElementGroupImpl<>();
-        final ElementGroup<GameElement> g2 = new ElementGroupImpl<>();
+        final ElementGroup<BoardElement> g1 = new ElementGroupImpl<>(Optional.empty());
+        final ElementGroup<GameElement> g2 = new ElementGroupImpl<>(Optional.empty());
 
         assertTrue(gv.getNonSelectableGroups().isEmpty());
         assertTrue(gv.getSelectableGroups().isEmpty());
@@ -147,6 +147,9 @@ public class TestGroupViewer {
 
     public static class TestRemovableGroup extends AbstractSelectableElementGroup<GameElement> {
         private boolean visualizable = true;
+        public TestRemovableGroup() {
+            super(Optional.empty());
+        }
         @Override
         public List<Action> getSelectedActions(final Player playingPlayer, final List<Player> turnPlayers) {
             return Collections.emptyList();

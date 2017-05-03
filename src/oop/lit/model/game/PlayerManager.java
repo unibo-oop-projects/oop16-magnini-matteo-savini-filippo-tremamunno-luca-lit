@@ -21,7 +21,10 @@ import oop.lit.util.ObservableImpl;
  * @param <H> the type of Group representing a player hand
  */
 public class PlayerManager<P extends Player, H extends SelectableElementGroup<?>> extends ObservableImpl {
-    private static final String NO_PLAYER_ERR = "Provided player was not added to this player manager.";
+    /**
+     * A message informing the provided player was not added to the manager.
+     */
+    protected static final String NO_PLAYER_ERR = "Provided player was not added to this player manager.";
 
     private final List<P> players = new ArrayList<>();
     private List<P> activePlayers = new ArrayList<>();
@@ -84,7 +87,7 @@ public class PlayerManager<P extends Player, H extends SelectableElementGroup<?>
      *      an optional containing a player matching the provided name, or an empty optional if there was no match.
      */
     public Optional<P> getPlayerByName(final String name) {
-        return getPlayer(new Player(name));
+        return getActualPlayer(new Player(name));
     }
 
 //turns
@@ -118,7 +121,7 @@ public class PlayerManager<P extends Player, H extends SelectableElementGroup<?>
         final List<P> newActive = new ArrayList<>();
         //con il Set rimuovo in fretta i duplicati
         for (final Player player : new HashSet<>(Arrays.asList(players))) {
-            final Optional<P> actualPlayer = this.getPlayer(player);
+            final Optional<P> actualPlayer = this.getActualPlayer(player);
             if (!actualPlayer.isPresent()) {
                 throw new IllegalArgumentException(NO_PLAYER_ERR);
             }
@@ -146,7 +149,7 @@ public class PlayerManager<P extends Player, H extends SelectableElementGroup<?>
             return false;
         }
 
-        final Optional<P> actualPlayer = getPlayer(player);
+        final Optional<P> actualPlayer = getActualPlayer(player);
         if (!actualPlayer.isPresent()) {
             throw new IllegalArgumentException(NO_PLAYER_ERR);
         }
@@ -178,7 +181,7 @@ public class PlayerManager<P extends Player, H extends SelectableElementGroup<?>
         if (playerHands.containsKey(player)) {
             throw new IllegalArgumentException("provided player already has an hand associated.");
         }
-        final Optional<P> actualPlayer = this.getPlayer(player); 
+        final Optional<P> actualPlayer = this.getActualPlayer(player); 
         if (!actualPlayer.isPresent()) {
             throw new IllegalArgumentException(NO_PLAYER_ERR);
         }
@@ -204,7 +207,15 @@ public class PlayerManager<P extends Player, H extends SelectableElementGroup<?>
         return new HashMap<>(this.playerHands);
     }
 
-    private Optional<P> getPlayer(final Player player) {
+    /**
+     * Get the specific type of player from the generic one.
+     *
+     * @param player
+     *      a player.
+     * @return
+     *      an optional containing the actual player, if present.
+     */
+    protected Optional<P> getActualPlayer(final Player player) {
         final int index = this.players.indexOf(player);
         if (index == -1) {
             return Optional.empty();

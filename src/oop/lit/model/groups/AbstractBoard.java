@@ -1,6 +1,7 @@
 package oop.lit.model.groups;
 
 import java.util.List;
+import java.util.Optional;
 import java.util.function.Predicate;
 
 import oop.lit.model.Player;
@@ -15,6 +16,13 @@ import oop.lit.util.Vector2D;
  */
 public abstract class AbstractBoard<H extends BoardElement> 
         extends AbstractSelectableElementGroup<H> implements Board<H> {
+
+    /**
+     *
+     */
+    protected AbstractBoard() {
+        super(Optional.of("Board"));
+    }
 
     @Override
     public boolean canMoveSelected(final Player playingPlayer, final List<Player> turnPlayers) {

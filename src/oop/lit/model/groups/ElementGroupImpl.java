@@ -3,6 +3,7 @@ package oop.lit.model.groups;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.Optional;
 
 import oop.lit.model.GameElementModel;
 import oop.lit.model.elements.GameElement;
@@ -17,12 +18,16 @@ import oop.lit.util.ObservableImpl;
 public class ElementGroupImpl<H extends GameElement> extends ObservableImpl implements ElementGroup<H> {
     private final List<H> elements;
     private boolean visualizable = true;
+    private final Optional<String> name;
 
     /**
      * Creates an empty ElementGroup.
+     *
+     * @param name
+     *      this group name.
      */
-    public ElementGroupImpl() {
-        this(Collections.emptyList());
+    public ElementGroupImpl(final Optional<String> name) {
+        this(Collections.emptyList(), name);
     }
 
     /**
@@ -30,9 +35,12 @@ public class ElementGroupImpl<H extends GameElement> extends ObservableImpl impl
      *
      * @param initialElements
      *      the elements this group will contain initially.
+     * @param name
+     *      this group name.
      */
-    public ElementGroupImpl(final List<? extends H> initialElements) {
+    public ElementGroupImpl(final List<? extends H> initialElements, final Optional<String> name) {
         this.elements = new ArrayList<>(initialElements);
+        this.name = name;
     }
 
     /**
@@ -80,5 +88,10 @@ public class ElementGroupImpl<H extends GameElement> extends ObservableImpl impl
         this.elements.forEach(GameElement::removed);
         this.elements.clear();
         this.notifyObservers();
+    }
+
+    @Override
+    public Optional<String> getGroupName() {
+        return this.name;
     }
 }

@@ -2,6 +2,7 @@ package oop.lit.model.groups;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 import oop.lit.model.GameElementModel;
 import oop.lit.model.elements.GameElement;
@@ -18,9 +19,12 @@ public abstract class AbstractSelectableElementGroup<H extends GameElement>
     private final List<H> selectedElements = new ArrayList<>();
     /**
      * Creates an empty ElementGroup.
+     *
+     * @param name
+     *      this group name.
      */
-    protected AbstractSelectableElementGroup() {
-        super();
+    protected AbstractSelectableElementGroup(final Optional<String> name) {
+        super(name);
     }
 
     /**
@@ -28,9 +32,11 @@ public abstract class AbstractSelectableElementGroup<H extends GameElement>
      *
      * @param initialElements
      *      the elements this group will contain initially.
+     * @param name
+     *      this group name.
      */
-    public AbstractSelectableElementGroup(final List<? extends H> initialElements) {
-        super(initialElements);
+    protected AbstractSelectableElementGroup(final List<? extends H> initialElements, final Optional<String> name) {
+        super(initialElements, name);
     }
 
     @Override

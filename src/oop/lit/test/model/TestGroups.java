@@ -27,7 +27,7 @@ import oop.lit.model.groups.SelectableElementGroup;
 public class TestGroups {
     @Test
     public void testElementGroup() {
-        final ElementGroup<GameElement> group = new ElementGroupImpl<>();
+        final ElementGroup<GameElement> group = new ElementGroupImpl<>(Optional.empty());
         final NotifyCounter counter = new NotifyCounter();
         group.attach(counter);
         final GameElement e1 = new TestElements.GE(Optional.of("e1"));
@@ -97,6 +97,9 @@ public class TestGroups {
         assertEquals(Arrays.asList(e1), group.getSelected());
     }
     public static class SG<H extends GameElement> extends AbstractSelectableElementGroup<H> {
+        public SG() {
+            super(Optional.empty());
+        }
         @Override
         public List<Action> getSelectedActions(final Player playingPlayer, final List<Player> turnPlayers) {
             return null;

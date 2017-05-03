@@ -2,6 +2,7 @@ package oop.lit.model;
 
 import java.util.Collections;
 import java.util.List;
+import java.util.Optional;
 
 import oop.lit.model.groups.ElementGroup;
 import oop.lit.util.Observable;
@@ -41,6 +42,14 @@ public class ElementGroupModel implements Observable {
     @Override
     public void detach(final Observer o) {
         this.group.detach(o);
+    }
+
+    /**
+     * @return this group name.
+     * @see oop.lit.model.groups.ElementGroup#getGroupName()
+     */
+    public Optional<String> getName() {
+        return this.group.getGroupName();
     }
 
     /**

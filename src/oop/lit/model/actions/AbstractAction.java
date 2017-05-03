@@ -42,6 +42,7 @@ public abstract class AbstractAction implements Action {
 
     @Override
     public List<InputRequest<?>> getRequests() {
+        this.checkPerformable();
         return Collections.emptyList();
     }
 }

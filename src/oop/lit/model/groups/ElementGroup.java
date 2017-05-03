@@ -1,6 +1,7 @@
 package oop.lit.model.groups;
 
 import java.util.List;
+import java.util.Optional;
 
 import oop.lit.model.GameElementModel;
 import oop.lit.model.elements.GameElement;
@@ -11,6 +12,11 @@ import oop.lit.util.Observable;
  *         the type of gameElements held
  */
 public interface ElementGroup<H extends GameElement> extends Observable {
+    /**
+     * @return this group name.
+     */
+    Optional<String> getGroupName();
+
     /**
      * @return all elements contained.
      */
