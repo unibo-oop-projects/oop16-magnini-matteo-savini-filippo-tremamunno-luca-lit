@@ -6,7 +6,7 @@ import java.util.stream.Collectors;
 
 import oop.lit.model.Player;
 import oop.lit.model.actions.Action;
-import oop.lit.model.actions.ActionsManager;
+import oop.lit.model.util.permission.ActionsManager;
 
 /**
  * A GameElement managing who can perform actions thorugh an ActionsManager.

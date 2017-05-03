@@ -6,7 +6,7 @@ import java.util.stream.Collectors;
 
 import oop.lit.model.Player;
 import oop.lit.model.actions.Action;
-import oop.lit.model.actions.BEActionsManager;
+import oop.lit.model.util.permission.BEActionsManager;
 import oop.lit.util.Vector2D;
 
 /**

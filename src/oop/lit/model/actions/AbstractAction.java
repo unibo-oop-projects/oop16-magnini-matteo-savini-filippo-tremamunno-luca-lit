@@ -31,6 +31,15 @@ public abstract class AbstractAction implements Action {
         return true;
     }
 
+    /**
+     * Throws an IllegalStateException if this action can't be performed.
+     */
+    protected void checkPerformable() {
+        if (!this.canBePerformed()) {
+            throw new IllegalStateException("Can't perform the action right now");
+        }
+    }
+
     @Override
     public List<InputRequest<?>> getRequests() {
         return Collections.emptyList();

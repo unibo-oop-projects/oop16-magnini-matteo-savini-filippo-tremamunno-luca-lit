@@ -1,0 +1,96 @@
+package oop.lit.model.util.permission;
+
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
+
+import oop.lit.model.Player;
+import oop.lit.model.actions.Action;
+import oop.lit.model.util.permission.PermissionHolder.Permission;
+import oop.lit.util.InputRequestsFactory;
+import oop.lit.util.Pair;
+
+/**
+ * Used to hold informations about what actions a player can perform and when.
+ */
+public class ActionsManager {
+    private final Map<Action, Pair<ActionPermissionHolder, Integer>> permissionMap = new HashMap<>(); //uso l'intero per tenere l'ordine di aggiunta.
+    private int curr; // = 0
+
+    /**
+     * Adds an action to the manager, if it wasn't already added.
+     * @param action
+     *      an action to be added.
+     * @return
+     *      if the action was added.
+     */
+    public boolean addAction(final Action action) {
+        if (this.permissionMap.containsKey(action)) {
+            return false;
+        }
+        this.permissionMap.put(action, new Pair<>(new ActionPermissionHolder(action), this.curr++));
+        return true;
+    }
+    /**
+     * Sets player permission to perform the provided action. 
+     * @param action
+     *      an action that was added in this manager.
+     * @param player
+     *      a player.
+     * @param permission
+     *      the new player permission about the provided action.
+     *
+     * @throws IllegalArgumentException
+     *      if the action was not previously added to this
+     */
+    public void setPermission(final Action action, final Player player, final Permission permission) {
+        final Pair<ActionPermissionHolder, Integer> value = this.permissionMap.get(action);
+        if (value == null) {
+            throw new IllegalArgumentException("Provided action was not added to this");
+        }
+        value.getFirst().setPlayerPermission(player, permission);
+    }
+
+    /**
+     * @return
+     *      All actions that were added to this.
+     */
+    public List<Action> getAllActions() {
+        final List<Action> res = new ArrayList<>(this.permissionMap.keySet());
+        res.sort(Comparator.comparing(action -> this.permissionMap.get(action).getSecond()));
+        return res;
+    }
+
+    /**
+     * @param player
+     *      a player.
+     * @param isPlayerTurn
+     *      if it is the provided player turn.
+     * @return
+     *      the actions the provided player can perform (according to set permission).
+     */
+    public List<Action> getActions(final Player player, final boolean isPlayerTurn) {
+        final List<Action> res = this.permissionMap.values().stream().map(pair -> pair.getFirst())
+                .filter(ph -> ph.canPlayerDo(player, isPlayerTurn)).map(ActionPermissionHolder::getAction)
+                .collect(Collectors.toList());
+        res.sort(Comparator.comparing(action -> this.permissionMap.get(action).getSecond()));
+        return res;
+    }
+
+    /**
+     * @param irFactory
+     *      the input request factory of the utilized view.
+     * @param player
+     *      the player this permission edit builder is about.
+     * @return
+     *      the builder for the permission edit action for the specified player.
+     */
+    public PermissionEditActionBuilder getPermissionEditActionBuilder(final InputRequestsFactory irFactory, final Player player) {
+        final PermissionEditActionBuilder res = new PermissionEditActionBuilder(irFactory, player);
+        permissionMap.values().forEach(pair -> res.addPermissionHolder(pair.getFirst()));
+        return res;
+    }
+}

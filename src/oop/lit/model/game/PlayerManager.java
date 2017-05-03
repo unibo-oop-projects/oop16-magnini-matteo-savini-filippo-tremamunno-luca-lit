@@ -21,10 +21,12 @@ import oop.lit.util.ObservableImpl;
  * @param <H> the type of Group representing a player hand
  */
 public class PlayerManager<P extends Player, H extends SelectableElementGroup<?>> extends ObservableImpl {
+    private static final String NO_PLAYER_ERR = "Provided player was not added to this player manager.";
+
     private final List<P> players = new ArrayList<>();
     private List<P> activePlayers = new ArrayList<>();
     private Optional<P> playingPlayer = Optional.empty();
-    private final Map<Player, H> playerHands = new HashMap<>();
+    private final Map<P, H> playerHands = new HashMap<>();
 
     /**
      * Adds a player, only if there is no player with the same name already present.
@@ -118,7 +120,7 @@ public class PlayerManager<P extends Player, H extends SelectableElementGroup<?>
         for (final Player player : new HashSet<>(Arrays.asList(players))) {
             final Optional<P> actualPlayer = this.getPlayer(player);
             if (!actualPlayer.isPresent()) {
-                throw new IllegalArgumentException();
+                throw new IllegalArgumentException(NO_PLAYER_ERR);
             }
             newActive.add(actualPlayer.get());
         }
@@ -146,7 +148,7 @@ public class PlayerManager<P extends Player, H extends SelectableElementGroup<?>
 
         final Optional<P> actualPlayer = getPlayer(player);
         if (!actualPlayer.isPresent()) {
-            throw new IllegalArgumentException();
+            throw new IllegalArgumentException(NO_PLAYER_ERR);
         }
         this.playingPlayer = actualPlayer;
         this.notifyObservers();
@@ -173,10 +175,14 @@ public class PlayerManager<P extends Player, H extends SelectableElementGroup<?>
      *      if the provided player was not added or the and relative to that player was already added.
      */
     public void addPlayerHand(final Player player, final H playerHand) {
-        if (!players.contains(player) || playerHands.containsKey(player)) {
-            throw new IllegalArgumentException();
+        if (playerHands.containsKey(player)) {
+            throw new IllegalArgumentException("provided player already has an hand associated.");
         }
-        playerHands.put(player, playerHand);
+        final Optional<P> actualPlayer = this.getPlayer(player); 
+        if (!actualPlayer.isPresent()) {
+            throw new IllegalArgumentException(NO_PLAYER_ERR);
+        }
+        playerHands.put(actualPlayer.get(), playerHand);
         this.notifyObservers();
     }
     /**
@@ -187,6 +193,15 @@ public class PlayerManager<P extends Player, H extends SelectableElementGroup<?>
      */
     public Optional<H> getPlayerHand(final Player player) {
         return Optional.ofNullable(playerHands.get(player));
+    }
+
+    /**
+     * @return
+     *      a map in which entry keys are players and values are their corresponding hand.
+     *      If a player has no hand associated he will not be present as key.
+     */
+    public Map<P, H> getAllPlayersHand() {
+        return new HashMap<>(this.playerHands);
     }
 
     private Optional<P> getPlayer(final Player player) {
