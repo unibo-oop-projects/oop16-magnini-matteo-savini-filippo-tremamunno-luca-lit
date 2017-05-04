@@ -55,7 +55,7 @@ public class RotationImpl implements Rotation {
     }
 
     /*
-     * Communicate to model that a rotation has been performed.
+     * It only changes the cursor when the rotation is finished.
      * @param bev
      *      the BoardElementView to be rotated.
      * @return
@@ -68,10 +68,6 @@ public class RotationImpl implements Rotation {
             public void handle(final MouseEvent e) {
 
                 bev.getCircle().setCursor(Cursor.DEFAULT);
-                if (gm.getPlayingPlayer().isPresent()
-                        && gm.getBoard().canRotateSelected(gm.getPlayingPlayer().get(), gm.getActivePlayers())) {
-                    gm.getBoard().rotateSelected(bev.getBoardElement().getPosition().getAngle(origin, destination));
-                }
 
                 e.consume();
             }
@@ -91,15 +87,12 @@ public class RotationImpl implements Rotation {
             @Override
             public void handle(final MouseEvent e) {
 
-                destination = new Vector2DImpl(e.getX(), e.getY());
-
-                bev.getCircle().setCenterX(bev.getBoardElement().getPosition().getX()
-                        + bev.getDistance() * Math.sin(bev.getBoardElement().getRotation())
-                        + Math.toRadians(bev.getBoardElement().getPosition().getAngle(origin, destination)));
-
-                bev.getCircle().setCenterY(bev.getBoardElement().getPosition().getY()
-                        + bev.getDistance() * Math.cos(bev.getBoardElement().getRotation())
-                        + Math.toRadians(bev.getBoardElement().getPosition().getAngle(origin, destination)));
+                destination = new Vector2DImpl(e.getSceneX(), e.getSceneY());
+                if (gm.getPlayingPlayer().isPresent()
+                        && gm.getBoard().canRotateSelected(gm.getPlayingPlayer().get(), gm.getActivePlayers())) {
+                    gm.getBoard().rotateSelected(bev.getBoardElement().getPosition().getAngle(origin, destination));
+                }
+                origin = new Vector2DImpl(bev.getCircle().getCenterX(), bev.getCircle().getCenterY());
 
                 e.consume();
             }
