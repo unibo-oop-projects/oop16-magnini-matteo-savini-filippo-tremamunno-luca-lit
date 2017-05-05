@@ -54,6 +54,9 @@ public class BoardElementView extends GameElementView {
         this.refresh();
     }
 
+    // Esegue il "refresh", l'aggiornamento delle caratteristiche del BoardElementModel alla situazione
+    // corrente, poi fa lo stesso per i campi oldPosition e oldRotation che serviranno alla prossima
+    // trasformazione (di rotazione o traslazione).
     private void refresh() {
         this.setTranslateX(getCardinalPoint().getX() + bem.getPosition().sub(oldPosition).getX());
         this.setTranslateY(getCardinalPoint().getY() + bem.getPosition().sub(oldPosition).getY());
@@ -67,14 +70,16 @@ public class BoardElementView extends GameElementView {
     }
 
     /**
-     * @return the wrapped element.
+     * @return 
+     *       the wrapped element.
      */
     public BoardElementModel getBoardElement() {
         return this.bem;
     }
 
     /**
-     * @return the object (in this case a Circle) used to allow rotation.
+     * @return 
+     *       the object (in this case a Circle) used to allow rotation.
      */
     public Circle getCircle() {
         return this.circle;
@@ -99,7 +104,8 @@ public class BoardElementView extends GameElementView {
     }
 
     /**
-     * @return the isDragAndDrop
+     * @return 
+     *       the value of the DragAndDrop boolean
      */
     public final boolean isDragAndDrop() {
         return dragAndDrop;
@@ -113,7 +119,8 @@ public class BoardElementView extends GameElementView {
     }
 
     /**
-     * @return the isResize
+     * @return 
+     *       the vale of the isResize boolean
      */
     public final boolean isResize() {
         return resize;
@@ -126,27 +133,22 @@ public class BoardElementView extends GameElementView {
         this.resize = resize;
     }
 
-    /*=================================================================================*/
-    /*=== PRIVATE METHODES TO CALCULATE CARDINAL POINT, FOR MORE DETAILS READ BELOW ===*/
-    /*=================================================================================*/
+    // Di qui in poi si trovano due metodi privati che servono a calcolare il punto
+    // cardinale. Maggiori informazioni nei commenti sopra ciascun metodo.
 
-    /*
-     * Return the current center of the element.
-     */
+    // Restituisce la posizione corrente del centro del cerchio.
     private Vector2D getPosition() {
         return new Vector2DImpl(getBoundsInParent().getMinX() + getBoundsInParent().getWidth() / 2,
                 getBoundsInParent().getMinY() + getBoundsInParent().getHeight() / 2);
     }
 
-    /*
-     * The cardinal point is a peculiar point in scene space, it's individual for any ImageView
-     * and it satisfies four rules:
-     * 1- initially it's the same point of the North-East vertex of ImageView;
-     * 2- it's immune to rotation transforms;
-     * 3- it's immune to resize transforms;
-     * 4- it changes to translate transforms.
-     * The cardinal point is needed to perform correctly translate transforms.
-     */
+    // Il punto cardinale è un punto peculiare nello spazio della scena ed è individuale per ogni
+    // ImageView. Soddisfa le seguenti 4 regole:
+    // 1) all'inizio è nello stesso punto del vertice nord-est dell'ImageView;
+    // 2) è immune a trasformazioni di rotazione;
+    // 3) è immune a trasformazioni di ridimensionamento;
+    // 4) cambia in caso di trasformazioni di traslazione.
+    // Il punto cardinale è necessario al fine di eseguire correttamente operazioni di traslazione.
     private Vector2D getCardinalPoint() {
         return new Vector2DImpl(getPosition().getX() - Math.cos(ratio) * startingSemiDiagonal,
                 getPosition().getY() - Math.sin(ratio) * startingSemiDiagonal);
