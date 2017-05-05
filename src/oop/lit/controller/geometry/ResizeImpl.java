@@ -8,14 +8,10 @@ import oop.lit.util.Vector2D;
 import oop.lit.util.Vector2DImpl;
 import oop.lit.view.fundamentals.BoardElementView;
 
-/*=================================================================================*/
-/*========== ATTENZIONE: LA RESIZE NON E' ANCORA DEL TUTTO ROTATE SAFE ============*/
-/*=================================================================================*/
-
 /**
  * Specific implementation of the interface Resize.
  */
-public class ResizeImpl implements Resize {
+public class ResizeImpl extends Resize {
 
     /**
      * All possible states for cursor.
@@ -44,14 +40,7 @@ public class ResizeImpl implements Resize {
     }
 
     @Override
-    public void makeSourceResizable(final BoardElementView bev) {
-        bev.setOnMousePressed(getOnMousePressed(bev));
-        bev.setOnMouseDragged(getOnMouseDragged());
-        bev.setOnMouseMoved(getOnMouseMoved(bev));
-        bev.setOnMouseReleased(getOnMouseReleased());
-    }
-
-    private EventHandler<MouseEvent> getOnMousePressed(final BoardElementView bevCopy) {
+    protected EventHandler<MouseEvent> getOnMousePressed(final BoardElementView bevCopy) {
 
         return new EventHandler<MouseEvent>() {
 
@@ -69,7 +58,8 @@ public class ResizeImpl implements Resize {
         };
     }
 
-    private EventHandler<MouseEvent> getOnMouseDragged() {
+    @Override
+    protected EventHandler<MouseEvent> getOnMouseDragged() {
 
         return new EventHandler<MouseEvent>() {
 
@@ -135,7 +125,8 @@ public class ResizeImpl implements Resize {
         };
     }
 
-    private EventHandler<MouseEvent> getOnMouseMoved(final BoardElementView bev) {
+    @Override
+    protected EventHandler<MouseEvent> getOnMouseMoved(final BoardElementView bev) {
 
         return new EventHandler<MouseEvent>() {
 
@@ -147,7 +138,8 @@ public class ResizeImpl implements Resize {
         };
     }
 
-    private EventHandler<MouseEvent> getOnMouseReleased() {
+    @Override
+    protected EventHandler<MouseEvent> getOnMouseReleased() {
 
         return new EventHandler<MouseEvent>() {
 
@@ -169,7 +161,7 @@ public class ResizeImpl implements Resize {
     }
 
     /*=================================================================================*/
-    /*========================== GEOMETRIC PRIVATE METHODES ===========================*/
+    /*=========================== GEOMETRIC PRIVATE METHODS ===========================*/
     /*=================================================================================*/
 
     private double getHeight() {
@@ -230,7 +222,7 @@ public class ResizeImpl implements Resize {
     }
 
     /*=================================================================================*/
-    /*============================ CURSOR PRIVATE METHODES ============================*/
+    /*============================ CURSOR PRIVATE METHODS =============================*/
     /*=================================================================================*/
 
     private S currentMouseState(final MouseEvent e) {

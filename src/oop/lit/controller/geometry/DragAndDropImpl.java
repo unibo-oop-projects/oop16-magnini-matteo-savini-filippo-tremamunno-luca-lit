@@ -10,14 +10,11 @@ import oop.lit.model.GameModel;
 import oop.lit.util.Vector2D;
 import oop.lit.util.Vector2DImpl;
 import oop.lit.view.fundamentals.BoardElementView;
-import oop.lit.view.fundamentals.BoardView;
 
 /**
- * In this class ther're the methods that allow to have some EventHandler for drag and drop
- * operations. These methods return a specific EventHandler to use as argument when a setOnDrag*
- * is called.
+ * Drag and drop EventHandlers implementation.
  */
-public class DragAndDropImpl implements DragAndDrop {
+public class DragAndDropImpl extends DragAndDrop {
 
     private final GameModel gm;
     private Vector2D origin = new Vector2DImpl();
@@ -32,28 +29,10 @@ public class DragAndDropImpl implements DragAndDrop {
         this.gm = gm;
     }
 
-    @Override
-    public void makeSourceDraggableAndDroppable(final BoardElementView bev) {
-        bev.setOnDragDetected(getOnDragDetected(bev));
-        bev.setOnDragDone(getOnDragDone(bev));
-    }
-
-    @Override
-    public void makeTargetFitDragAndDrop(final BoardView bv) {
-        bv.setOnDragOver(getOnDragOver());
-        bv.setOnDragDropped(getOnDragDropped());
-    }
-
     /*=================================================================================*/
 
-    /*
-     * Drag and drop active on source.
-     * @param bev
-     *      the BoardElementView that needs this specific EventHandler.
-     * @return
-     *      the specific EventHandler for the method setOnDragDetected.
-     */
-    private EventHandler<MouseEvent> getOnDragDetected(final BoardElementView bev) {
+    @Override
+    protected EventHandler<MouseEvent> getOnDragDetected(final BoardElementView bev) {
 
         return new EventHandler<MouseEvent>() {
 
@@ -77,12 +56,8 @@ public class DragAndDropImpl implements DragAndDrop {
 
     /*=================================================================================*/
 
-    /*
-     * Drag and drop ended on source.
-     * @return
-     *      the specific EventHandler for the method setOnDragDone.
-     */
-    private EventHandler<DragEvent> getOnDragDone(final BoardElementView bev) {
+    @Override
+    protected EventHandler<DragEvent> getOnDragDone(final BoardElementView bev) {
 
         /* Nothing in particular */
         return new EventHandler<DragEvent>() {
@@ -98,12 +73,8 @@ public class DragAndDropImpl implements DragAndDrop {
 
     /*=================================================================================*/
 
-    /*
-     * Drag and drop active on target.
-     * @return
-     *      the specific EventHandler for the method setOnDragOver (target).
-     */
-    private EventHandler<DragEvent> getOnDragOver() {
+    @Override
+    protected EventHandler<DragEvent> getOnDragOver() {
 
         return new EventHandler<DragEvent>() {
 
@@ -122,12 +93,8 @@ public class DragAndDropImpl implements DragAndDrop {
 
     /*=================================================================================*/
 
-    /*
-     * Drag and drop ended on target.
-     * @return
-     *      the specific EventHandler for the method setOnDragDropped.
-     */
-    private EventHandler<DragEvent> getOnDragDropped() {
+    @Override
+    protected EventHandler<DragEvent> getOnDragDropped() {
 
         return new EventHandler<DragEvent>() {
 

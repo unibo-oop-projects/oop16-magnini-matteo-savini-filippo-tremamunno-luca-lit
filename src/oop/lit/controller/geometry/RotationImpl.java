@@ -9,10 +9,9 @@ import javafx.scene.Cursor;
 import javafx.scene.input.MouseEvent;
 
 /**
- * In this class ther're the methods that allow to have some EventHandler for rotation operations.
- * These methods return a specific EventHandler to use as argument when a setOnMouse* is called.
+ * Rotation EventHandlers implementation.
  */
-public class RotationImpl implements Rotation {
+public class RotationImpl extends Rotation {
 
     private final GameModel gm;
     private Vector2D origin = new Vector2DImpl();
@@ -20,8 +19,9 @@ public class RotationImpl implements Rotation {
 
     /**
      * Constructor of this class.
+     * 
      * @param gm
-     *      needed to allow to operate on Model.
+     *            needed to allow to operate on Model.
      */
     protected RotationImpl(final GameModel gm) {
         super();
@@ -29,18 +29,7 @@ public class RotationImpl implements Rotation {
     }
 
     @Override
-    public void makeSourceRotatable(final BoardElementView bev) {
-        bev.getCircle().setOnMousePressed(getOnMousePressed(bev));
-        bev.getCircle().setOnMouseReleased(getOnMouseReleased(bev));
-        bev.getCircle().setOnMouseDragged(getOnMouseDragged(bev));
-    }
-
-    /*
-     * Keep the starting point of the action.
-     * @return
-     *      the specific EventHandler for the method setOnMousePressed.
-     */
-    private EventHandler<MouseEvent> getOnMousePressed(final BoardElementView bev) {
+    protected EventHandler<MouseEvent> getOnMousePressed(final BoardElementView bev) {
         return new EventHandler<MouseEvent>() {
 
             @Override
@@ -54,14 +43,8 @@ public class RotationImpl implements Rotation {
         };
     }
 
-    /*
-     * It only changes the cursor when the rotation is finished.
-     * @param bev
-     *      the BoardElementView to be rotated.
-     * @return
-     *      the specific EventHandler for the method setOnMousepressed.
-     */
-    private EventHandler<MouseEvent> getOnMouseReleased(final BoardElementView bev) {
+    @Override
+    protected EventHandler<MouseEvent> getOnMouseReleased(final BoardElementView bev) {
         return new EventHandler<MouseEvent>() {
 
             @Override
@@ -74,14 +57,8 @@ public class RotationImpl implements Rotation {
         };
     }
 
-    /*
-     * Activate the rotation on the object that appears when its relative element is selected.
-     * @param bev
-     *      the BoardElementView to be rotated.
-     * @return
-     *      the specific EventHandler for the method setOnMouseDragged.
-     */
-    private EventHandler<MouseEvent> getOnMouseDragged(final BoardElementView bev) {
+    @Override
+    protected EventHandler<MouseEvent> getOnMouseDragged(final BoardElementView bev) {
         return new EventHandler<MouseEvent>() {
 
             @Override
