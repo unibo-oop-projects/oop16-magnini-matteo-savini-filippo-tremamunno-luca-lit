@@ -1,6 +1,6 @@
 package oop.lit.view.fundamentals;
 
-import oop.lit.controller.base.Selection;
+import oop.lit.controller.base.AbstractSelection;
 import oop.lit.model.GameElementModel;
 import oop.lit.model.SelectableElementGroupModel;
 
@@ -10,7 +10,7 @@ import oop.lit.model.SelectableElementGroupModel;
  */
 public class SelectableElementGroupView extends ElementGroupView {
 
-    private final Selection select;
+    private final AbstractSelection select;
 
     /**
      * The class constructor has to supply the parameter of type SelectableElementGroupModel (which extends
@@ -23,7 +23,7 @@ public class SelectableElementGroupView extends ElementGroupView {
      *            the instance of Selection that gives the class access to the method that allows
      *            us to attach the relative EventHandler
      */
-    public SelectableElementGroupView(final SelectableElementGroupModel group, final Selection selection) {
+    public SelectableElementGroupView(final SelectableElementGroupModel group, final AbstractSelection selection) {
         super(group);
         this.select = selection;
     }
