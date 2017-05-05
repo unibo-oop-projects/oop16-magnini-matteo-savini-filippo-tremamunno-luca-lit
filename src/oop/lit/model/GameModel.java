@@ -11,6 +11,10 @@ import oop.lit.model.game.Game;
  * A wrapper class for a Game, for better encapsulation.
  */
 public class GameModel {
+    /**
+     * The GameFactory for the default game.
+     */
+    public static final GameFactory DEFAULT_GAME_FACTORY = null; //TODO mettere SimpleGameFactory.
     private final Game<?, ?> game;
     private final BoardModel board;
 
