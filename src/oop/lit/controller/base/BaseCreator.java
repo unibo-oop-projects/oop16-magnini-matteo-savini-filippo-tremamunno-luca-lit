@@ -11,7 +11,7 @@ public class BaseCreator {
      * For the moment there is only one singleton, in future at list it would be also another one
      * to allow double click and/or right click.
      */
-    private final Selection selection;
+    private final AbstractSelection selection;
 
     /**
      * @param gm
@@ -25,7 +25,7 @@ public class BaseCreator {
     /**
      * @return the selection
      */
-    public final Selection getSelection() {
+    public final AbstractSelection getSelection() {
         return selection;
     }
 
