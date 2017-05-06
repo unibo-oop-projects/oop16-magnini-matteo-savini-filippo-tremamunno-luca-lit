@@ -3,7 +3,6 @@
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.control.Separator?>
-<?import javafx.scene.control.Tab?>
 <?import javafx.scene.control.TabPane?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.HBox?>
@@ -20,15 +19,7 @@
                   <Font name="Bauhaus 93" size="18.0" />
                </font></Label>
             <Separator fx:id="leftHorizontal" maxHeight="10.0" minHeight="10.0" prefHeight="10.0" prefWidth="250.0" />
-            <TabPane fx:id="leftPane" prefHeight="560.0" prefWidth="250.0" tabClosingPolicy="UNAVAILABLE">
-              <tabs>
-                <Tab text="Untitled Tab 1">
-                     <content>
-                        <VBox fx:id="tabVBox" prefHeight="200.0" prefWidth="100.0" />
-                     </content>
-                  </Tab>
-              </tabs>
-            </TabPane>
+            <TabPane fx:id="leftPane" prefHeight="560.0" prefWidth="250.0" tabClosingPolicy="UNAVAILABLE" />
          </children>
       </VBox>
    </left>

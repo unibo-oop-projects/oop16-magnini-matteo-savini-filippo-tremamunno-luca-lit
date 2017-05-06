@@ -6,7 +6,9 @@ import java.util.stream.Collectors;
 
 import javafx.event.Event;
 import javafx.event.EventHandler;
+import javafx.scene.control.ScrollPane;
 import javafx.scene.control.Tab;
+import javafx.scene.layout.VBox;
 import oop.lit.model.ElementGroupModel;
 import oop.lit.model.GameElementModel;
 import oop.lit.util.Observer;
@@ -18,6 +20,12 @@ import oop.lit.util.Observer;
 public class ElementGroupView implements Observer {
 
     private final Tab tab;
+    // Per maggiore chiarezza, il tab contiene al suo interno uno scrollPane che gli permette di allungarsi
+    // in profondità a piacimento, mentre lo scrollPane contiene a sua volta una vertical box la quale fa in
+    // modo che gli elementi visualizzati si impilino ordinatamente uno sopra l'altro.
+    private final ScrollPane tabScroll = new ScrollPane();
+    private final VBox viewBox;
+
     private final ElementGroupModel egm;
     private final List<GameElementView> gevList;
 
@@ -33,11 +41,15 @@ public class ElementGroupView implements Observer {
      */
     public ElementGroupView(final ElementGroupModel group, final Tab tab) {
         this.tab = tab;
+        this.tab.setContent(tabScroll);
         this.egm = group;
         this.egm.attach(this);
         this.gevList = this.egm.getElements().stream()
                                              .map(GameElementView::new)
                                              .collect(Collectors.toList());
+        this.viewBox = new VBox(this.gevList.size());
+        this.tabScroll.setContent(viewBox);
+        this.viewBox.getChildren().addAll(gevList);
     }
 
     /**
@@ -60,27 +72,31 @@ public class ElementGroupView implements Observer {
         final List<GameElementModel> fromGroupList = this.egm.getElements();
         final List<GameElementView> gevCopy = new ArrayList<>(this.gevList);
         final List<GameElementModel> fromViewList = gevCopy.stream()
-                                                     .map(GameElementView::getGameElementModel)
-                                                     .collect(Collectors.toList());
+                                                           .map(GameElementView::getGameElementModel)
+                                                           .collect(Collectors.toList());
         // I now have to find out if there's any discrepancy between the two lists, since their elements are
         // supposed to be in bijective correspondence. If there are, the method updates the lists.
         if (fromViewList.size() > fromGroupList.size()) {
             // I first have to get the sub-list of elements in (the copy of) gevList who do not have a counterpart
             // in egm. Once I've found it, I turn its entries in objects of type GameElementView and remove them
-            // from gevList.
+            // from gevList and the tab.
             fromViewList.removeAll(fromGroupList);
             final List<GameElementView> temp = fromViewList.stream()
-                                                     .map(GameElementView::new)
-                                                     .collect(Collectors.toList());
+                                                           .map(GameElementView::new)
+                                                           .collect(Collectors.toList());
             this.gevList.removeAll(temp);
+            this.viewBox.getChildren().removeAll(temp);
         } else {
             // Same as above, with the difference that I must now find the elements in the egm group that do not
             // have a counterpart in gevList (i.e. not yet displayed). Once I get that sub-list, the method will
-            // have to add its elements to gevList.
+            // have to add its elements to gevList and the tab.
             fromGroupList.removeAll(fromViewList);
             this.gevList.addAll(fromGroupList.stream()
                                              .map(GameElementView::new)
                                              .collect(Collectors.toList()));
+            this.viewBox.getChildren().addAll(fromGroupList.stream()
+                                                           .map(GameElementView::new)
+                                                           .collect(Collectors.toList()));
         }
     }
 

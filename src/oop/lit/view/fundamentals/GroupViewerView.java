@@ -13,13 +13,17 @@ import oop.lit.util.Observer;
  *
  */
 public class GroupViewerView implements Observer {
+
     private final TabPane tabPane;
     private final GroupViewerModel groupViewer;
     private final Map<SelectableElementGroupModel, SelectableElementGroupView> selectableMap = new HashMap<>();
     private final Map<ElementGroupModel, ElementGroupView> nonSelectableMap = new HashMap<>();
 
     /**
-     * 
+     * @param tabPane
+     *         the pane holding the tabs where the elements groups are displayed
+     * @param groupViewer
+     *         the object holding the groups that need to be shown
      */
     public GroupViewerView(final TabPane tabPane, final GroupViewerModel groupViewer) {
         this.tabPane = tabPane;
