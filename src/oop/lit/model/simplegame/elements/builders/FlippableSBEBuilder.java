@@ -5,6 +5,7 @@ import java.util.Optional;
 
 import oop.lit.model.simplegame.SimpleBoard;
 import oop.lit.model.simplegame.elements.FlippableSBE;
+import oop.lit.model.simplegame.elements.FlippableSBEImpl;
 import oop.lit.model.simplegame.elements.actions.FlippableSBEActionFactory;
 import oop.lit.model.util.images.ImageLoader.ModelImage;
 import oop.lit.util.Vector2D;
@@ -111,7 +112,7 @@ public class FlippableSBEBuilder {
             throw new IllegalStateException("Builder already used");
         }
         this.used = true;
-        return new FlippableSBE(sb.getName(), sb.getPosition(), sb.getSize(), sb.getRotation(), sb.getImage(),
+        return new FlippableSBEImpl(sb.getName(), sb.getPosition(), sb.getSize(), sb.getRotation(), sb.getImage(),
                 this.backFace, this.board, this.actionFactory);
     }
 }

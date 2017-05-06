@@ -1,6 +1,8 @@
 package oop.lit.model.simplegame.elements.builders;
 
+import oop.lit.model.simplegame.GroupActionFactory;
 import oop.lit.model.simplegame.elements.GroupSBE;
+import oop.lit.model.simplegame.elements.GroupSBEImpl;
 import oop.lit.model.simplegame.elements.actions.GroupSBEActionFactory;
 import oop.lit.model.util.images.ImageLoader.ModelImage;
 import oop.lit.util.Vector2D;
@@ -12,13 +14,17 @@ public class GroupSBEBuilder {
     private final SimpleBuilderCommonData sb = new SimpleBuilderCommonData();
     private boolean used; //= false;
     private final GroupSBEActionFactory actionFactory;
+    private final GroupActionFactory groupActionFactory;
 
     /**
      * @param actionFactory
      *      the action factory for the built element.
+     * @param groupActionFactory
+     *      the action factory for the inner group of the built element.
      */
-    public GroupSBEBuilder(final GroupSBEActionFactory actionFactory) {
+    public GroupSBEBuilder(final GroupSBEActionFactory actionFactory, final GroupActionFactory groupActionFactory) {
         this.actionFactory = actionFactory;
+        this.groupActionFactory = groupActionFactory;
     }
 
     /**
@@ -90,7 +96,7 @@ public class GroupSBEBuilder {
             throw new IllegalStateException("Builder already used");
         }
         this.used = true;
-        return new GroupSBE(sb.getName(), sb.getPosition(), sb.getSize(), sb.getRotation(), sb.getImage(),
-                this.actionFactory);
+        return new GroupSBEImpl(sb.getName(), sb.getPosition(), sb.getSize(), sb.getRotation(), sb.getImage(),
+                this.actionFactory, this.groupActionFactory);
     }
 }

@@ -5,6 +5,7 @@ import java.util.List;
 import java.util.Objects;
 
 import oop.lit.util.InputRequest;
+import oop.lit.util.InputRequestsFactory;
 
 /**
  * A partial implementation of an Action.
@@ -41,7 +42,7 @@ public abstract class AbstractAction implements Action {
     }
 
     @Override
-    public List<InputRequest<?>> getRequests() {
+    public List<InputRequest<?>> getRequests(final InputRequestsFactory irFactory) {
         this.checkPerformable();
         return Collections.emptyList();
     }

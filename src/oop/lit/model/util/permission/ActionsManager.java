@@ -10,7 +10,6 @@ import java.util.stream.Collectors;
 import oop.lit.model.Player;
 import oop.lit.model.actions.Action;
 import oop.lit.model.util.permission.PermissionHolder.Permission;
-import oop.lit.util.InputRequestsFactory;
 import oop.lit.util.Pair;
 
 /**
@@ -81,16 +80,32 @@ public class ActionsManager {
     }
 
     /**
-     * @param irFactory
-     *      the input request factory of the utilized view.
      * @param player
      *      the player this permission edit builder is about.
      * @return
      *      the builder for the permission edit action for the specified player.
      */
-    public PermissionEditActionBuilder getPermissionEditActionBuilder(final InputRequestsFactory irFactory, final Player player) {
-        final PermissionEditActionBuilder res = new PermissionEditActionBuilder(irFactory, player);
+    public PermissionEditActionBuilder getPermissionEditActionBuilder(final Player player) {
+        final PermissionEditActionBuilder res = new PermissionEditActionBuilder(player);
         permissionMap.values().forEach(pair -> res.addPermissionHolder(pair.getFirst()));
         return res;
+    }
+
+    /**
+     * @param action
+     *      an action.
+     * @param player
+     *      a player.
+     * @param isPlayerTurn
+     *      if it is the provided player turn.
+     * @return
+     *      if the provided player can perform the provided action (according to set permission).
+     */
+    public boolean canPlayerPerform(final Action action, final Player player, final boolean isPlayerTurn) {
+        final Pair<ActionPermissionHolder, Integer> pair = permissionMap.get(action);
+        if (pair != null) {
+            return pair.getFirst().canPlayerDo(player, isPlayerTurn);
+        }
+        return false;
     }
 }

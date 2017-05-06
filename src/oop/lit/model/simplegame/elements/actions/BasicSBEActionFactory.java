@@ -1,14 +1,15 @@
 package oop.lit.model.simplegame.elements.actions;
 
 import java.util.Arrays;
+import java.util.Collection;
 import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 import java.util.stream.Collectors;
 
 import oop.lit.model.actions.AbstractAction;
 import oop.lit.model.actions.Action;
-import oop.lit.model.simplegame.SimpleBoard;
 import oop.lit.model.simplegame.SimplePlayerHand;
 import oop.lit.model.simplegame.SimplePlayerManager;
 import oop.lit.model.simplegame.elements.BasicSBE;
@@ -23,23 +24,15 @@ import oop.lit.util.RandomSingleton;
  * An action factory for a Basic simple board element.
  */
 public class BasicSBEActionFactory extends SBEActionFactory {
-    private final InputRequestsFactory irFactory;
     private final SimplePlayerManager pManager;
-    private final SimpleBoard board;
 
     /**
-     * @param irFactory
-     *      the input request factory of the utilized view.
      * @param pManager
      *      this game player manager.
-     * @param board
-     *      this game board.
      */
-    public BasicSBEActionFactory(final InputRequestsFactory irFactory, final SimplePlayerManager pManager, final SimpleBoard board) {
-        super(irFactory, pManager);
-        this.irFactory = irFactory;
+    public BasicSBEActionFactory(final SimplePlayerManager pManager) {
+        super(pManager);
         this.pManager = pManager;
-        this.board = board;
     }
 
 //SEND TO GROUP ACTIONS
@@ -51,7 +44,17 @@ public class BasicSBEActionFactory extends SBEActionFactory {
      *      the action.
      */
     public Action getSendToGroupTopAction(final BasicSBE element) {
-        return new SendToGroupAction("Send to group top", element, this.irFactory, this.pManager, this.board) {
+        return this.getSendToGroupTopAction(Arrays.asList(element));
+    }
+    /**
+     * Get a send to group action. Sends the provided elements to the top of the group.
+     * @param elements
+     *      an collection of elements.
+     * @return
+     *      the action.
+     */
+    public Action getSendToGroupTopAction(final Collection<BasicSBE> elements) {
+        return new SendToGroupAction("Send to group top", elements, this.pManager) {
             @Override
             protected int getPosition(final GroupSBE chosenGroup) throws IllegalInputException {
                 return 0;
@@ -67,7 +70,17 @@ public class BasicSBEActionFactory extends SBEActionFactory {
      *      the action.
      */
     public Action getSendToGroupBottomAction(final BasicSBE element) {
-        return new SendToGroupAction("Send to group bottom", element, this.irFactory, this.pManager, this.board) {
+        return this.getSendToGroupBottomAction(Arrays.asList(element));
+    }
+    /**
+     * Get a send to group action. Sends the provided elements to the bottom of the group.
+     * @param elements
+     *      an collection of elements.
+     * @return
+     *      the action.
+     */
+    public Action getSendToGroupBottomAction(final Collection<BasicSBE> elements) {
+        return new SendToGroupAction("Send to group bottom", elements, this.pManager) {
             @Override
             protected int getPosition(final GroupSBE chosenGroup) throws IllegalInputException {
                 return chosenGroup.getContainedElementsSize();
@@ -83,7 +96,17 @@ public class BasicSBEActionFactory extends SBEActionFactory {
      *      the action.
      */
     public Action getSendToGroupRandomAction(final BasicSBE element) {
-        return new SendToGroupAction("Send to group random position", element, this.irFactory, this.pManager, this.board) {
+        return this.getSendToGroupRandomAction(Arrays.asList(element));
+    }
+    /**
+     * Get a send to group action. Sends the provided elements to a random position in the group.
+     * @param elements
+     *      a collection of elements.
+     * @return
+     *      the action.
+     */
+    public Action getSendToGroupRandomAction(final Collection<BasicSBE> elements) {
+        return new SendToGroupAction("Send to group random position", elements, this.pManager) {
             @Override
             protected int getPosition(final GroupSBE chosenGroup) throws IllegalInputException {
                 return RandomSingleton.get().nextInt(chosenGroup.getContainedElementsSize());
@@ -99,11 +122,21 @@ public class BasicSBEActionFactory extends SBEActionFactory {
      *      the action.
      */
     public Action getSendToGroupSpecificAction(final BasicSBE element) {
-        return new SendToGroupAction("Send to group specific position", element, this.irFactory, this.pManager, this.board) {
+        return this.getSendToGroupSpecificAction(Arrays.asList(element));
+    }
+    /**
+     * Get a send to group action. Sends the provided elements to the (user) specified position in the group.
+     * @param elements
+     *      an collection of elements.
+     * @return
+     *      the action.
+     */
+    public Action getSendToGroupSpecificAction(final Collection<BasicSBE> elements) {
+        return new SendToGroupAction("Send to group specific position", elements, this.pManager) {
             private Optional<InputRequest<Integer>> positionIR = Optional.empty();
             @Override
-            public List<InputRequest<?>> getRequests() {
-                final List<InputRequest<?>> requests = super.getRequests();
+            public List<InputRequest<?>> getRequests(final InputRequestsFactory irFactory) {
+                final List<InputRequest<?>> requests = super.getRequests(irFactory);
                 this.positionIR = Optional.of(irFactory.getIntInputRequest("position", Optional.empty()));
                 requests.add(this.positionIR.get());
                 return requests;
@@ -128,27 +161,38 @@ public class BasicSBEActionFactory extends SBEActionFactory {
     }
 
 //GET SEND TO HAND ACTION
-
     /**
-     * Get a send to group action. Sends the provided element to the top of the group.
+     * Get a send to group action. Sends the provided element to the playing
+     * player hand or a user defined hand if the player is a gm.
+     * 
      * @param element
-     *      an element.
+     *            an element.
+     * @return the action.
+     */
+    public Action getSendToHandAction(final BasicSBE element) {
+        return this.getSendToHandAction(Arrays.asList(element));
+    }
+    /**
+     * Get a send to group action. Sends the provided elements to the playing
+     * player hand or a user defined hand if the player is a gm.
+     * @param elements
+     *      a collection of elements.
      * @return
      *      the action.
      */
-    public Action getSendToHandAction(final BasicSBE element) {
+    public Action getSendToHandAction(final Collection<BasicSBE> elements) {
         return new AbstractAction("Send to hand") {
             private Optional<InputRequest<SimplePlayerHand>> handRequest;
             @Override
             public boolean canBePerformed() {
-                return element.isOnBoard() //l'elemento è nella board
+                return elements.stream().allMatch(BasicSBE::isOnBoard) //gli elementi sono nella board
                         && pManager.getPlayingPlayer().isPresent() //c'è un playingPlayer
                         && (pManager.getPlayerHand(pManager.getPlayingPlayer().get()).isPresent() //il playing player ha una mano associata o
                                 || (pManager.getPlayingPlayer().get().isGM() //il player è gm e c'è almeno una mano associata ad un player.
                                         && !pManager.getAllPlayersHand().isEmpty()));
             }
             @Override
-            public List<InputRequest<?>> getRequests() {
+            public List<InputRequest<?>> getRequests(final InputRequestsFactory irFactory) {
                 this.checkPerformable();
                 if (pManager.getPlayingPlayer().get().isGM()) {
                     this.handRequest = Optional.of(irFactory.getChoiceInputRequest(
@@ -174,17 +218,17 @@ public class BasicSBEActionFactory extends SBEActionFactory {
                     if (!value.isPresent()) {
                         throw new IllegalInputException("Insert a value for \"" + this.handRequest.get().getLabel() + "\"");
                     }
-                    element.sendToHand(value.get());
+                    elements.forEach(element -> element.sendToHand(value.get()));
                     this.handRequest = Optional.empty();
                 } else {
-                    element.sendToHand(pManager.getPlayerHand(pManager.getPlayingPlayer().get()).get());
+                    final SimplePlayerHand playerHand = pManager.getPlayerHand(pManager.getPlayingPlayer().get()).get();
+                    elements.forEach(element -> element.sendToHand(playerHand));
                 }
             }
         };
     }
 
 //GET SEND TO BOARD ACTION
-
     /**
      * Get a send to board action. Sends the provided element to the board it belongs to.
      * @param element
@@ -193,33 +237,41 @@ public class BasicSBEActionFactory extends SBEActionFactory {
      *      the action.
      */
     public Action getSendToBoardAction(final BasicSBE element) {
+        return this.getSendToBoardAction(Arrays.asList(element));
+    }
+    /**
+     * Get a send to board action. Sends the provided elements to the board it belongs to.
+     * @param elements
+     *      a collection of elements.
+     * @return
+     *      the action.
+     */
+    public Action getSendToBoardAction(final Collection<BasicSBE> elements) {
         return new AbstractAction("Send to board") {
             @Override
             public boolean canBePerformed() {
-                return !element.isOnBoard();
+                return elements.stream().allMatch(element -> !element.isOnBoard());
             }
             @Override
             public void perform() throws IllegalInputException {
                 this.checkPerformable();
-                element.sendToBoard();
+                elements.forEach(BasicSBE::sendToBoard);
             }
         };
 
     }
-    //classe basica per le send to group actions varie.
+
+    //classe basica per le send to group actions varie. Basta implementare il metodo getPosition (ed eventualmente aggiungere altre input request.
     private abstract static class SendToGroupAction extends AbstractAction {
-        private final InputRequestsFactory irFactory;
         private final SimplePlayerManager pManager;
-        private final SimpleBoard board;
-        private final BasicSBE element;
+        private final Collection<BasicSBE> elements;
         private Optional<InputRequest<GroupSBE>> groupChoice;
 
-        protected SendToGroupAction(final String label, final BasicSBE element, final InputRequestsFactory irFactory, final SimplePlayerManager pManager, final SimpleBoard board) {
+        protected SendToGroupAction(final String label, final Collection<BasicSBE> elements,
+                final SimplePlayerManager pManager) {
             super(label);
-            this.irFactory = irFactory;
-            this.board = board;
             this.pManager = pManager;
-            this.element = element;
+            this.elements = elements;
         }
 
         @Override
@@ -227,13 +279,13 @@ public class BasicSBEActionFactory extends SBEActionFactory {
             if (!this.pManager.getPlayingPlayer().isPresent()) {
                 return false;
             }
-            return this.element.isOnBoard() && !this.getPossibleGroups().isEmpty();
+            return this.elements.stream().allMatch(BasicSBE::isOnBoard) && !this.getPossibleGroups().isEmpty();
         }
         @Override
-        public List<InputRequest<?>> getRequests() {
+        public List<InputRequest<?>> getRequests(final InputRequestsFactory irFactory) {
             this.checkPerformable();
             this.groupChoice = Optional
-                    .of(this.irFactory.getChoiceInputRequest("group",
+                    .of(irFactory.getChoiceInputRequest("group",
                             CollectionsUtils.mapWithDifferentStrings(
                                     this.getPossibleGroups(),
                                     group -> group.getName().orElse("(no name")),
@@ -252,7 +304,8 @@ public class BasicSBEActionFactory extends SBEActionFactory {
             }
             final GroupSBE group = this.groupChoice.get().getStoredValue().get();
             try {
-                this.element.sendToGroup(group, getPosition(group));
+                final int position = this.getPosition(group);
+                this.elements.forEach(element -> element.sendToGroup(group, position));
             } catch (IllegalArgumentException e) {
                 throw new IllegalInputException("position not valid; must be between 1 and "
                         + (group.getContainedElementsSize() + 1) + " (for the provided group)");
@@ -260,13 +313,17 @@ public class BasicSBEActionFactory extends SBEActionFactory {
             this.groupChoice = Optional.empty();
         }
 
-        private List<GroupSBE> getPossibleGroups() {
-            final List<GroupSBE> groups = this.board.getGroups();
-            groups.removeIf(group -> !group.canPlayerAdd(
+        private Set<GroupSBE> getPossibleGroups() {
+            final Optional<Set<GroupSBE>> groups = CollectionsUtils.intersection(
+                    this.elements.stream().map(e -> e.getPossibleGroups()).collect(Collectors.toList()));
+            if (!groups.isPresent()) {
+                return Collections.emptySet();
+            }
+            groups.get().removeIf(group -> !group.canPlayerAdd(
                         this.pManager.getPlayingPlayer().get(),
                         this.pManager.isPlayerTurn(this.pManager.getPlayingPlayer().get())
                     ));
-            return groups;
+            return groups.get();
         }
 
         protected abstract int getPosition(GroupSBE chosenGroup) throws IllegalInputException;

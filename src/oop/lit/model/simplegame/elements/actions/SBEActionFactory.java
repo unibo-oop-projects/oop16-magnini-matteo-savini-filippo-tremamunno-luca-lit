@@ -7,22 +7,17 @@ import java.util.List;
 import oop.lit.model.simplegame.SimplePlayerManager;
 import oop.lit.model.util.permission.ActionsManager;
 import oop.lit.model.util.permission.PermissionEditActionBuilder;
-import oop.lit.util.InputRequestsFactory;
 
 /**
  * An action factory providing basic actions.
  */
 public class SBEActionFactory {
-    private final InputRequestsFactory irFactory;
     private final SimplePlayerManager pManager;
     /**
-     * @param irFactory
-     *      the input request factory of the utilized view.
      * @param pManager
      *      this game player manager.
      */
-    public SBEActionFactory(final InputRequestsFactory irFactory, final SimplePlayerManager pManager) {
-        this.irFactory = irFactory;
+    public SBEActionFactory(final SimplePlayerManager pManager) {
         this.pManager = pManager;
     }
     /**
@@ -41,7 +36,7 @@ public class SBEActionFactory {
         }
         final List<PermissionEditActionBuilder> res = new ArrayList<>();
         pManager.getPlayers().stream().filter(player -> !player.isGM()).forEach(player -> {
-            res.add(manager.getPermissionEditActionBuilder(irFactory, player));
+            res.add(manager.getPermissionEditActionBuilder(player));
         });
         return res;
     }
