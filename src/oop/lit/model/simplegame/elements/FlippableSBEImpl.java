@@ -2,6 +2,7 @@ package oop.lit.model.simplegame.elements;
 
 import java.awt.image.BufferedImage;
 import java.util.List;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
 
@@ -43,6 +44,7 @@ public class FlippableSBEImpl extends BasicSBEImpl implements FlippableSBE {
             final Optional<ModelImage> frontImage, final Optional<ModelImage> backImage,
             final SimpleBoard board, final FlippableSBEActionFactory actionFactory) {
         super(name, initialPosition, initialSize, initialRotation, frontImage, board, actionFactory);
+        Objects.requireNonNull(backImage);
         this.backImage = backImage;
         if (this.backImage.isPresent()) {
             this.backImage.get().attach(this); //il notifyChange è già in SimpleImageElement

@@ -38,7 +38,7 @@ public class SimpleBoard extends AbstractBoard<SimpleBoardElement> {
         if (actionFactory == null) {
             throw new IllegalStateException("Action factory was not set");
         }
-        return actionFactory.getGroupActions(this.getSelected(), playingPlayer, turnPlayers);
+        return actionFactory.getGroupActions(this, playingPlayer, turnPlayers);
     }
 
 }

@@ -13,9 +13,9 @@ import oop.lit.model.util.permission.PermissionHolder.Permission;
 import oop.lit.util.Pair;
 
 /**
- * Used to hold informations about what actions a player can perform and when.
+ * A permission manager supporting also actions permission information.
  */
-public class ActionsManager {
+public class ActionsManager extends PermissionManager {
     private final Map<Action, Pair<ActionPermissionHolder, Integer>> permissionMap = new HashMap<>(); //uso l'intero per tenere l'ordine di aggiunta.
     private int curr; // = 0
 
@@ -80,18 +80,6 @@ public class ActionsManager {
     }
 
     /**
-     * @param player
-     *      the player this permission edit builder is about.
-     * @return
-     *      the builder for the permission edit action for the specified player.
-     */
-    public PermissionEditActionBuilder getPermissionEditActionBuilder(final Player player) {
-        final PermissionEditActionBuilder res = new PermissionEditActionBuilder(player);
-        permissionMap.values().forEach(pair -> res.addPermissionHolder(pair.getFirst()));
-        return res;
-    }
-
-    /**
      * @param action
      *      an action.
      * @param player
@@ -107,5 +95,35 @@ public class ActionsManager {
             return pair.getFirst().canPlayerDo(player, isPlayerTurn);
         }
         return false;
+    }
+
+    @Override
+    protected PermissionEditActionBuilder getPermissionEditActionBuilder(final Player player) {
+        final PermissionEditActionBuilder res = super.getPermissionEditActionBuilder(player);
+        permissionMap.values().forEach(pair -> res.addPermissionHolder(pair.getFirst()));
+        return res;
+    }
+
+    /**
+     * A PermissionHolder holding information about an action permission.
+     */
+    private class ActionPermissionHolder extends PermissionHolder {
+        private final Action action;
+        /**
+         * @param action
+         *      the action this holder permission are about. 
+         */
+        protected ActionPermissionHolder(final Action action) {
+            super("(A) " + action.getLabel());
+            this.action = action;
+        }
+
+        /**
+         * @return
+         *      the action this holder permission are about.
+         */
+        public Action getAction() {
+            return this.action;
+        }
     }
 }

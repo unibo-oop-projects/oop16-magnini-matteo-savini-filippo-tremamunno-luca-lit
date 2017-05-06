@@ -5,7 +5,6 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Optional;
 import java.util.Set;
-import java.util.stream.Collectors;
 
 import oop.lit.model.GameElementModel;
 import oop.lit.model.Player;
@@ -15,7 +14,6 @@ import oop.lit.model.simplegame.GroupActionFactory;
 import oop.lit.model.simplegame.SimplePlayer;
 import oop.lit.model.simplegame.SimpleSelectableGroup;
 import oop.lit.model.simplegame.elements.actions.GroupSBEActionFactory;
-import oop.lit.model.simplegame.elements.actions.SBEActionFactory;
 import oop.lit.model.util.images.ImageLoader.ModelImage;
 import oop.lit.model.util.permission.PermissionHolder;
 import oop.lit.util.Vector2D;
@@ -23,8 +21,7 @@ import oop.lit.util.Vector2D;
 /**
  * A groupSBE implementation.
  */
-public class GroupSBEImpl extends ImageSBE implements GroupSBE {
-    private final SBEActionFactory actionFactory;
+public class GroupSBEImpl extends AbstractSBE implements GroupSBE {
     private final InnerGroup group;
     private final PermissionHolder addPermission = new PermissionHolder("Can add");
     private final SelectableElementGroupModel wrappedGroup;
@@ -52,10 +49,9 @@ public class GroupSBEImpl extends ImageSBE implements GroupSBE {
             final Optional<Vector2D> initialSize, final Optional<Double> initialRotation,
             final Optional<ModelImage> image, final GroupSBEActionFactory actionFactory,
             final GroupActionFactory groupActionFactory) {
-        super(name, initialPosition, initialSize, initialRotation, image);
+        super(name, initialPosition, initialSize, initialRotation, actionFactory, image);
         this.group = new InnerGroup(name, groupActionFactory);
         this.wrappedGroup = new SelectableElementGroupModel(group);
-        this.actionFactory = actionFactory;
 
         this.shuffleAction = actionFactory.getShuffleAction(this);
         this.useGroupAction = actionFactory.getUseGroupAction(this);
@@ -67,6 +63,7 @@ public class GroupSBEImpl extends ImageSBE implements GroupSBE {
         this.getActionsManager().addAction(actionFactory.getDrawSpecificAction(this));
         this.getActionsManager().addAction(this.seeGroupAction);
         this.getActionsManager().addAction(this.useGroupAction);
+        this.getActionsManager().addPermission(this.addPermission);
     }
 
     @Override
@@ -117,20 +114,8 @@ public class GroupSBEImpl extends ImageSBE implements GroupSBE {
     }
 
     @Override
-    public List<Action> getActions(final Player playingPlayer, final List<Player> turnPlayers) {
-        if (playingPlayer instanceof SimplePlayer && ((SimplePlayer) playingPlayer).isGM()) {
-            final List<Action> res = this.actionFactory.getPermissionEditAB(this.getActionsManager()).stream()
-                    .map(builder -> builder.addPermissionHolder(addPermission).build()).collect(Collectors.toList());
-            res.addAll(this.getActionsManager().getAllActions().stream().filter(Action::canBePerformed)
-                    .collect(Collectors.toList()));
-            return res;
-        }
-        return super.getActions(playingPlayer, turnPlayers);
-    }
-
-    @Override
     public Set<GroupActionTypes> getPossibleGroupActionsTypes(final Player playingPlayer, final List<Player> turnPlayers) {
-        final Set<GroupActionTypes> res = new HashSet<>();
+        final Set<GroupActionTypes> res = new HashSet<>(super.getPossibleGroupActionsTypes(playingPlayer, turnPlayers));
         if (this.getActions(playingPlayer, turnPlayers).contains(shuffleAction)) {
             res.add(GroupActionTypes.SHUFFLE);
         }
@@ -140,6 +125,12 @@ public class GroupSBEImpl extends ImageSBE implements GroupSBE {
     @Override
     public SelectableElementGroupModel getSelectableElementGroupModel() {
         return this.wrappedGroup;
+    }
+
+    @Override
+    public void removed() {
+        super.removed();
+        this.group.removed();
     }
 
     //Group class.

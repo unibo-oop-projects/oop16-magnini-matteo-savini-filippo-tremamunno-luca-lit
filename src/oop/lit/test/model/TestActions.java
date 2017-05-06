@@ -13,7 +13,6 @@ import org.junit.Test;
 import oop.lit.model.Player;
 import oop.lit.model.actions.AbstractAction;
 import oop.lit.model.util.permission.ActionsManager;
-import oop.lit.model.util.permission.BEActionsManager;
 import oop.lit.model.util.permission.PermissionHolder.Permission;
 import oop.lit.util.IllegalInputException;
 
@@ -67,22 +66,6 @@ public class TestActions {
         assertEquals(0, am.getActions(p2, false).size());
         am.setPermission(ac, new Player("p2"), Permission.ALWAYS);
         assertEquals(Arrays.asList(ac), am.getActions(p2, false));
-    }
-
-    @Test
-    public void testBEActionsManager() {
-        final BEActionsManager am = new BEActionsManager();
-        final Player p1 = new Player("p1");
-        final Player p2 = new Player("p2");
-
-        am.setMovePermission(p1, Permission.TURN_ONLY);
-        am.setMovePermission(p2, Permission.ALWAYS);
-
-        assertTrue(am.canMove(p1, true));
-        assertFalse(am.canMove(p1, false));
-        assertTrue(am.canMove(p2, true));
-        assertTrue(am.canMove(new Player("p2"), false));
-        assertFalse(am.canMove(new Player("p3"), false));
     }
 
     public static class TestAction extends AbstractAction {

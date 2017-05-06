@@ -21,7 +21,8 @@ public interface SimpleElement extends GameElement {
         SEND_TO_GROUP_RANDOM,
         SEND_TO_GROUP_SPECIFIC,
         SHUFFLE,
-        FLIP
+        FLIP,
+        REMOVE
     }
     /**
      * @param playingPlayer

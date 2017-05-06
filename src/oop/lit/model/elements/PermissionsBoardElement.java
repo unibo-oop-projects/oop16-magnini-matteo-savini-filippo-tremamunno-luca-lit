@@ -6,7 +6,8 @@ import java.util.stream.Collectors;
 
 import oop.lit.model.Player;
 import oop.lit.model.actions.Action;
-import oop.lit.model.util.permission.BEActionsManager;
+import oop.lit.model.util.permission.ActionsManager;
+import oop.lit.model.util.permission.PermissionHolder;
 import oop.lit.util.Vector2D;
 
 /**
@@ -14,7 +15,10 @@ import oop.lit.util.Vector2D;
  * Subclasses should add actions to the ActionsManager.
  */
 public abstract class PermissionsBoardElement extends AbstractBoardElement {
-    private final BEActionsManager am = new BEActionsManager();
+    private final ActionsManager am = new ActionsManager();
+    private final PermissionHolder movePermission = new PermissionHolder("Can move");
+    private final PermissionHolder scalePermission = new PermissionHolder("Can scale");
+    private final PermissionHolder rotatePermission = new PermissionHolder("Can rotate");
 
     /**
      * @param name
@@ -29,29 +33,32 @@ public abstract class PermissionsBoardElement extends AbstractBoardElement {
     protected PermissionsBoardElement(final Optional<String> name, final Optional<Vector2D> initialPosition,
             final Optional<Vector2D> initialSize, final Optional<Double> initialRotation) {
         super(name, initialPosition, initialSize, initialRotation);
+        this.am.addPermission(movePermission);
+        this.am.addPermission(scalePermission);
+        this.am.addPermission(rotatePermission);
     }
 
     /**
      * @return
      *      this element ActionsManager
      */
-    protected BEActionsManager getActionsManager() {
+    protected ActionsManager getActionsManager() {
         return this.am;
     }
 
     @Override
     public boolean canMove(final Player playingPlayer, final List<Player> turnPlayers) {
-        return this.am.canMove(playingPlayer, turnPlayers.contains(playingPlayer));
+        return this.movePermission.canPlayerDo(playingPlayer, turnPlayers.contains(playingPlayer));
     }
 
     @Override
     public boolean canScale(final Player playingPlayer, final List<Player> turnPlayers) {
-        return this.am.canScale(playingPlayer, turnPlayers.contains(playingPlayer));
+        return this.scalePermission.canPlayerDo(playingPlayer, turnPlayers.contains(playingPlayer));
     }
 
     @Override
     public boolean canRotate(final Player playingPlayer, final List<Player> turnPlayers) {
-        return this.am.canRotate(playingPlayer, turnPlayers.contains(playingPlayer));
+        return this.rotatePermission.canPlayerDo(playingPlayer, turnPlayers.contains(playingPlayer));
     }
 
     @Override

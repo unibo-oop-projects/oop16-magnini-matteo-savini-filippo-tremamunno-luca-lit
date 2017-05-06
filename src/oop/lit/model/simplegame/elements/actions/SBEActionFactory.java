@@ -4,9 +4,9 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
+import oop.lit.model.actions.Action;
 import oop.lit.model.simplegame.SimplePlayerManager;
 import oop.lit.model.util.permission.ActionsManager;
-import oop.lit.model.util.permission.PermissionEditActionBuilder;
 
 /**
  * An action factory providing basic actions.
@@ -21,8 +21,8 @@ public class SBEActionFactory {
         this.pManager = pManager;
     }
     /**
-     * Get a list containing all PermissionEditActionBuilder for all non-gm players,
-     * only if the playing player is a gm (relative to the provided ActionsManager).
+     * Get a list containing all PermissionEditActions for all non-gm players,
+     * only if the playing player is a gm.
      * If the playing player is not a gm (or is not present), 
      * or there are no non-gm players returns an empty list.
      * @param manager
@@ -30,13 +30,13 @@ public class SBEActionFactory {
      * @return
      *      the list.
      */
-    public List<PermissionEditActionBuilder> getPermissionEditAB(final ActionsManager manager) {
+    public List<Action> getPermissionEditActions(final ActionsManager manager) {
         if (!pManager.getPlayingPlayer().isPresent() || !pManager.getPlayingPlayer().get().isGM()) {
             return Collections.emptyList();
         }
-        final List<PermissionEditActionBuilder> res = new ArrayList<>();
+        final List<Action> res = new ArrayList<>();
         pManager.getPlayers().stream().filter(player -> !player.isGM()).forEach(player -> {
-            res.add(manager.getPermissionEditActionBuilder(player));
+            res.add(manager.getPermissionEditAction(player));
         });
         return res;
     }

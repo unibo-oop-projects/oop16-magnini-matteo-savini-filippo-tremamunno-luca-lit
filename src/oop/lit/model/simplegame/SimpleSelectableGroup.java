@@ -32,7 +32,7 @@ public class SimpleSelectableGroup<H extends SimpleElement> extends OrderedSelec
     @Override
     public List<Action> getSelectedActions(final Player playingPlayer, final List<Player> turnPlayers) {
         final List<Action> res = new ArrayList<>(super.getSelectedActions(playingPlayer, turnPlayers));
-        res.addAll(actionFactory.getGroupActions(this.getSelected(), playingPlayer, turnPlayers));
+        res.addAll(actionFactory.getGroupActions(this, playingPlayer, turnPlayers));
         return res;
     }
 

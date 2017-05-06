@@ -1,5 +1,6 @@
 package oop.lit.model.simplegame.elements;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
@@ -7,24 +8,20 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
-import java.util.stream.Collectors;
 
 import oop.lit.model.Player;
 import oop.lit.model.actions.Action;
 import oop.lit.model.simplegame.SimpleBoard;
-import oop.lit.model.simplegame.SimplePlayer;
 import oop.lit.model.simplegame.SimplePlayerHand;
 import oop.lit.model.simplegame.elements.actions.BasicSBEActionFactory;
-import oop.lit.model.simplegame.elements.actions.SBEActionFactory;
 import oop.lit.model.util.images.ImageLoader.ModelImage;
 import oop.lit.util.Vector2D;
 
 /**
  * An implementation for a BasicSBE.
  */
-public class BasicSBEImpl extends ImageSBE implements BasicSBE {
+public class BasicSBEImpl extends AbstractSBE implements BasicSBE {
     private final SimpleBoard board;
-    private final SBEActionFactory actionFactory;
     private final Map<Action, GroupActionTypes> actionsMap = new HashMap<>();
     private final Action sendToBoardAction;
     private Optional<GroupSBE> group = Optional.empty();
@@ -50,10 +47,9 @@ public class BasicSBEImpl extends ImageSBE implements BasicSBE {
             final Optional<Vector2D> initialSize, final Optional<Double> initialRotation,
             final Optional<ModelImage> image, final SimpleBoard board,
             final BasicSBEActionFactory actionFactory) {
-        super(name, initialPosition, initialSize, initialRotation, image);
+        super(name, initialPosition, initialSize, initialRotation, actionFactory, image);
         Objects.requireNonNull(board);
         this.board = board;
-        this.actionFactory = actionFactory;
 
         this.sendToBoardAction = actionFactory.getSendToBoardAction(this);
         this.actionsMap.put(this.sendToBoardAction, GroupActionTypes.SEND_TO_BOARD);
@@ -127,24 +123,17 @@ public class BasicSBEImpl extends ImageSBE implements BasicSBE {
 
     @Override
     public List<Action> getActions(final Player playingPlayer, final List<Player> turnPlayers) {
-        List<Action> res;
-        if (playingPlayer instanceof SimplePlayer && ((SimplePlayer) playingPlayer).isGM()) {
-            res = this.actionFactory.getPermissionEditAB(this.getActionsManager()).stream()
-                    .map(builder -> builder.build()).collect(Collectors.toList());
-            res.addAll(this.getActionsManager().getAllActions().stream().filter(Action::canBePerformed)
-                    .collect(Collectors.toList()));
-        } else {
-            res = super.getActions(playingPlayer, turnPlayers);
-        }
         if (this.sendToBoardAction.canBePerformed()) {
-            res.add(this.sendToBoardAction);
+            final List<Action> res = new ArrayList<>(super.getActions(playingPlayer, turnPlayers));
+            res.add(this.sendToBoardAction); //non è nell'actions manager.
+            return res;
         }
-        return res;
+        return super.getActions(playingPlayer, turnPlayers);
     }
 
     @Override
     public Set<GroupActionTypes> getPossibleGroupActionsTypes(final Player playingPlayer, final List<Player> turnPlayers) {
-        final Set<GroupActionTypes> res = new HashSet<>();
+        final Set<GroupActionTypes> res = new HashSet<>(super.getPossibleGroupActionsTypes(playingPlayer, turnPlayers));
         this.getActions(playingPlayer, turnPlayers).forEach(action -> {
             final GroupActionTypes type = actionsMap.get(action);
             if (type != null) {
