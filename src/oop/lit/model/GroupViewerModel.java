@@ -6,6 +6,7 @@ import oop.lit.util.Observable;
 
 /**
  * Holds groups that need to be shown.
+ * Notifies observers when group to be shown changes.
  */
 public interface GroupViewerModel extends Observable {
     /**

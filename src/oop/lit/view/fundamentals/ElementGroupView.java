@@ -4,6 +4,9 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
+import javafx.event.Event;
+import javafx.event.EventHandler;
+import javafx.scene.control.Tab;
 import oop.lit.model.ElementGroupModel;
 import oop.lit.model.GameElementModel;
 import oop.lit.util.Observer;
@@ -14,6 +17,7 @@ import oop.lit.util.Observer;
  */
 public class ElementGroupView implements Observer {
 
+    private final Tab tab;
     private final ElementGroupModel egm;
     private final List<GameElementView> gevList;
 
@@ -23,9 +27,12 @@ public class ElementGroupView implements Observer {
      * contained in the ElementGroupModel. 
      * 
      * @param group
-     *            the ElementGroupModel supplied to the ElementGroupView class
+     *         the ElementGroupModel supplied to the ElementGroupView class
+     * @param tab
+     *         the tab where the element group is going to be visualized
      */
-    public ElementGroupView(final ElementGroupModel group) {
+    public ElementGroupView(final ElementGroupModel group, final Tab tab) {
+        this.tab = tab;
         this.egm = group;
         this.egm.attach(this);
         this.gevList = this.egm.getElements().stream()
@@ -37,9 +44,9 @@ public class ElementGroupView implements Observer {
      * This method prepares the provided GameElementModel for being displayed.
      * 
      * @param element
-     *              to initialize a new GameElementView by supplying it to the class constructor
+     *         to initialize a new GameElementView by supplying it to the class constructor
      * @return
-     *       a new GameElementView created from the supplied parameter
+     *         a new GameElementView created from the supplied parameter
      */
     protected GameElementView getGameElement(final GameElementModel element) {
         return new GameElementView(element);
@@ -74,6 +81,25 @@ public class ElementGroupView implements Observer {
             this.gevList.addAll(fromGroupList.stream()
                                              .map(GameElementView::new)
                                              .collect(Collectors.toList()));
+        }
+    }
+
+    /**
+     * The method removes the tab where the group is shown from the graphic interface and detaches the
+     * observer (the class itself) from the ElementGroupModel.
+     */
+    public void remove() {
+        this.closeTab(this.tab);
+        this.egm.detach(this);
+    }
+
+    // Un metodo privato per gestire l'eliminazione del tab dal TabPane in modo dinamico.
+    private void closeTab(final Tab tab) {
+        final EventHandler<Event> handler = tab.getOnClosed();
+        if (null != handler) {
+            handler.handle(null);
+        } else {
+            tab.getTabPane().getTabs().remove(tab);
         }
     }
 
