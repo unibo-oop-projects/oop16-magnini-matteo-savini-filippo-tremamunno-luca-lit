@@ -1,7 +1,11 @@
 package oop.lit.util;
 
 import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
 import java.util.Map;
+import java.util.Optional;
+import java.util.Set;
 import java.util.function.Function;
 
 /**
@@ -40,5 +44,26 @@ public final class CollectionsUtils {
             res.put(name, element);
         }
         return res;
+    }
+
+    /**
+     * @param elements
+     *      some sets.
+     * @return
+     *      an optional of a set containing only elements contained in all
+     *      the provided sets, or an empty optional if the provided list does
+     *      not contain any set.
+     * @param <T>
+     *            the type of objects contained in the set.
+     */
+    public static <T> Optional<Set<T>> intersection(final List<Set<T>> elements) {
+        if (elements.isEmpty()) {
+            return Optional.empty();
+        }
+        final Set<T> res = new HashSet<>(elements.get(0));
+        for (int i = 0; i < elements.size() && !res.isEmpty(); i++) {
+            res.retainAll(elements.get(i));
+        }
+        return Optional.of(res);
     }
 }
