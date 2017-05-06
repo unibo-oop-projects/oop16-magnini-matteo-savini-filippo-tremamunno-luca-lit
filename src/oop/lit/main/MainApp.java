@@ -4,7 +4,6 @@ import java.io.IOException;
 
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
-import javafx.scene.Group;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.layout.AnchorPane;
@@ -21,6 +20,9 @@ import oop.lit.view.visible.RootLayoutController;
  */
 public class MainApp extends Application {
 
+    private static final double INTRO_HEIGHT = 300.0;
+    private static final double INTRO_WIDTH = 400.0;
+
     private Stage primaryStage;
     private BorderPane rootLayout;
 
@@ -35,13 +37,17 @@ public class MainApp extends Application {
      * Shows the initial screen of the LIT application, waiting for the user to click the button.
      */
     private void loadInitialScreen() {
-        final Group root = new Group();
-        final Scene initialScene = new Scene(root, 400, 300);
-
-        final Button clickHere = new Button("INIZIA");
         final BorderPane firstScreen = new BorderPane();
-        firstScreen.setPrefSize(initialScene.getWidth(), initialScene.getHeight());
+        final Button clickHere = new Button("INIZIA");
+        firstScreen.setPrefSize(INTRO_WIDTH, INTRO_HEIGHT);
         firstScreen.setCenter(clickHere);
+
+        final Scene initialScene = new Scene(firstScreen, INTRO_WIDTH, INTRO_HEIGHT);
+        this.primaryStage.setScene(initialScene);
+        this.primaryStage.setResizable(true);
+
+        this.primaryStage.setScene(initialScene);
+        this.primaryStage.show();
 
         clickHere.setOnMouseClicked(e -> {
             final Scene scene = new Scene(this.rootLayout);

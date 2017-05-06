@@ -11,7 +11,6 @@ import javafx.scene.layout.Pane;
 import javafx.scene.layout.VBox;
 import oop.lit.main.MainApp;
 import oop.lit.model.GameModel;
-import oop.lit.view.fundamentals.GroupViewerView;
 
 /**
  * A controller class for the actions permitted in the simulator environment.

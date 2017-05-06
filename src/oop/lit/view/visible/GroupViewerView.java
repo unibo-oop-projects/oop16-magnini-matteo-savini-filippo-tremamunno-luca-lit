@@ -1,4 +1,4 @@
-package oop.lit.view.fundamentals;
+package oop.lit.view.visible;
 
 import java.util.HashMap;
 import java.util.Map;

@@ -1,4 +1,4 @@
-package oop.lit.view.fundamentals;
+package oop.lit.view.visible;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -12,6 +12,7 @@ import javafx.scene.layout.VBox;
 import oop.lit.model.ElementGroupModel;
 import oop.lit.model.GameElementModel;
 import oop.lit.util.Observer;
+import oop.lit.view.fundamentals.GameElementView;
 
 /**
  * A class used to update, in accordance to the Observer pattern, changes brought to groups of

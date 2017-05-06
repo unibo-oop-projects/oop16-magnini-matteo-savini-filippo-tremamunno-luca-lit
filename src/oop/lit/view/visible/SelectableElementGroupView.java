@@ -1,9 +1,10 @@
-package oop.lit.view.fundamentals;
+package oop.lit.view.visible;
 
 import javafx.scene.control.Tab;
 import oop.lit.controller.base.AbstractSelection;
 import oop.lit.model.GameElementModel;
 import oop.lit.model.SelectableElementGroupModel;
+import oop.lit.view.fundamentals.GameElementView;
 
 /**
  * This class differs from ElementGroupView mostly because the objects of type GameElementView
