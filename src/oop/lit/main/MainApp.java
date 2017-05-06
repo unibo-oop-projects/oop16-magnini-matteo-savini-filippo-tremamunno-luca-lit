@@ -5,9 +5,13 @@ import java.io.IOException;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
+import javafx.scene.control.Button;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.BorderPane;
 import javafx.stage.Stage;
+import oop.lit.model.GameModel;
+import oop.lit.view.ViewImpl;
+import oop.lit.view.visible.EnvironmentLayoutController;
 import oop.lit.view.visible.RootLayoutController;
 
 /**
@@ -23,8 +27,24 @@ public class MainApp extends Application {
     public void start(final Stage primaryStage) throws IOException {
         this.primaryStage = primaryStage;
         this.primaryStage.setTitle("LIT - Ludoteca In Tasca");
+        this.loadInitialScreen();
         this.initRootLayout();
         this.showSimulatorEnvironment();
+    }
+
+    /**
+     * Shows the initial screen of the LIT application, waiting for the user to click the button.
+     */
+    private void loadInitialScreen() {
+        final BorderPane firstScreen = new BorderPane();
+        final Button clickHere = new Button("INIZIA");
+        firstScreen.setCenter(clickHere);
+        clickHere.setOnMouseClicked(e -> {
+            final Scene scene = new Scene(rootLayout);
+            new EnvironmentLayoutController(scene, GameModel.DEFAULT_GAME_FACTORY.getGame(new ViewImpl(scene)));
+            primaryStage.setScene(scene);
+        });
+        final Scene initialScene = new Scene(firstScreen);
     }
 
     /**
@@ -53,8 +73,6 @@ public class MainApp extends Application {
             loader.setLocation(MainApp.class.getResource("view/RootLayout.fxml"));
             rootLayout = (BorderPane) loader.load();
             // Mostra la scena contenente il root layout.
-            final Scene scene = new Scene(rootLayout);
-            primaryStage.setScene(scene);
             this.primaryStage.show();
             // Dà al controller accesso alla MainApp
             final RootLayoutController controller = loader.getController();
@@ -80,5 +98,4 @@ public class MainApp extends Application {
     public static void main(final String[] args) {
         launch(args);
     }
-
 }

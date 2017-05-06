@@ -3,54 +3,47 @@
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.control.Separator?>
-<?import javafx.scene.control.Tab?>
 <?import javafx.scene.control.TabPane?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
 
-<BorderPane prefHeight="600.0" prefWidth="1100.0" xmlns="http://javafx.com/javafx/8.0.111" xmlns:fx="http://javafx.com/fxml/1">
+<BorderPane prefHeight="600.0" prefWidth="1100.0" xmlns="http://javafx.com/javafx/8.0.111" xmlns:fx="http://javafx.com/fxml/1" fx:controller="oop.lit.view.visible.EnvironmentLayoutController">
    <left>
-      <VBox maxWidth="250.0" prefHeight="200.0" prefWidth="250.0" BorderPane.alignment="CENTER">
+      <VBox fx:id="elementVBox" maxWidth="250.0" prefHeight="200.0" prefWidth="250.0" BorderPane.alignment="CENTER">
          <children>
-            <Label alignment="CENTER" maxHeight="30.0" prefHeight="30.0" prefWidth="250.0" text="ELEMENTI" />
-            <Separator maxHeight="10.0" minHeight="10.0" prefHeight="10.0" prefWidth="250.0" />
-            <TabPane prefHeight="560.0" prefWidth="250.0" tabClosingPolicy="UNAVAILABLE">
-              <tabs>
-                <Tab text="Untitled Tab 1">
-                     <content>
-                        <VBox prefHeight="200.0" prefWidth="100.0" />
-                     </content>
-                  </Tab>
-                <Tab text="Untitled Tab 2">
-                     <content>
-                        <VBox prefHeight="200.0" prefWidth="100.0" />
-                     </content>
-                  </Tab>
-              </tabs>
-            </TabPane>
+            <Label fx:id="leftColumnTitle" alignment="CENTER" maxHeight="30.0" prefHeight="30.0" prefWidth="250.0" text="ELEMENTI">
+               <font>
+                  <Font name="Bauhaus 93" size="18.0" />
+               </font></Label>
+            <Separator fx:id="leftHorizontal" maxHeight="10.0" minHeight="10.0" prefHeight="10.0" prefWidth="250.0" />
+            <TabPane fx:id="leftPane" prefHeight="560.0" prefWidth="250.0" tabClosingPolicy="UNAVAILABLE" />
          </children>
       </VBox>
    </left>
    <right>
-      <VBox maxWidth="250.0" prefHeight="200.0" prefWidth="250.0" BorderPane.alignment="CENTER">
+      <VBox fx:id="optionVBox" maxWidth="250.0" prefHeight="200.0" prefWidth="250.0" BorderPane.alignment="CENTER">
          <children>
-            <Label alignment="CENTER" maxHeight="30.0" prefHeight="30.0" prefWidth="250.0" text="OPZIONI" />
-            <Separator maxHeight="10.0" minHeight="10.0" prefHeight="10.0" prefWidth="250.0" />
-            <ScrollPane prefHeight="560.0" prefWidth="250.0">
+            <Label fx:id="rightColumnTitle" alignment="CENTER" maxHeight="30.0" prefHeight="30.0" prefWidth="250.0" text="OPZIONI">
+               <font>
+                  <Font name="Bauhaus 93" size="18.0" />
+               </font></Label>
+            <Separator fx:id="rightHorizontal" maxHeight="10.0" minHeight="10.0" prefHeight="10.0" prefWidth="250.0" />
+            <ScrollPane fx:id="rightScroll" prefHeight="560.0" prefWidth="250.0">
                <content>
-                  <VBox prefHeight="560.0" prefWidth="250.0" />
+                  <VBox fx:id="scrollVBox" prefHeight="560.0" prefWidth="250.0" />
                </content></ScrollPane>
          </children>
       </VBox>
    </right>
    <center>
-      <HBox prefHeight="600.0" prefWidth="600.0" BorderPane.alignment="CENTER">
+      <HBox fx:id="boardHBox" prefHeight="600.0" prefWidth="600.0" BorderPane.alignment="CENTER">
          <children>
-            <Separator maxWidth="10.0" minWidth="10.0" orientation="VERTICAL" prefHeight="600.0" prefWidth="10.0" />
-            <Pane prefHeight="600.0" prefWidth="580.0" />
-            <Separator maxWidth="10.0" minWidth="10.0" orientation="VERTICAL" prefHeight="600.0" prefWidth="10.0" />
+            <Separator fx:id="leftVertical" maxWidth="10.0" minWidth="10.0" orientation="VERTICAL" prefHeight="600.0" prefWidth="10.0" />
+            <Pane fx:id="boardPane" prefHeight="600.0" prefWidth="580.0" />
+            <Separator fx:id="rightVertical" maxWidth="10.0" minWidth="10.0" orientation="VERTICAL" prefHeight="600.0" prefWidth="10.0" />
          </children>
       </HBox>
    </center>

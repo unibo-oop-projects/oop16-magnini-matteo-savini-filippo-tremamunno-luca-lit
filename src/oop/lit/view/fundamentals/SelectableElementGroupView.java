@@ -1,5 +1,6 @@
 package oop.lit.view.fundamentals;
 
+import javafx.scene.control.Tab;
 import oop.lit.controller.base.AbstractSelection;
 import oop.lit.model.GameElementModel;
 import oop.lit.model.SelectableElementGroupModel;
@@ -18,13 +19,16 @@ public class SelectableElementGroupView extends ElementGroupView {
      * initialize the field of type Selection.
      * 
      * @param group
-     *            the ElementGroupModel to be supplied to the constructor of the superclass
+     *         the ElementGroupModel to be supplied to the constructor of the superclass
+     * @param tab
+     *         the tab where the element group is going to be visualized
      * @param selection
-     *            the instance of Selection that gives the class access to the method that allows
-     *            us to attach the relative EventHandler
+     *         the instance of Selection that gives the class access to the method that allows
+     *         us to attach the relative EventHandler
      */
-    public SelectableElementGroupView(final SelectableElementGroupModel group, final AbstractSelection selection) {
-        super(group);
+    public SelectableElementGroupView(final SelectableElementGroupModel group, 
+                                      final Tab tab, final AbstractSelection selection) {
+        super(group, tab);
         this.select = selection;
     }
 

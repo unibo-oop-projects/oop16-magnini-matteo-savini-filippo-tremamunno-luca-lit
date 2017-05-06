@@ -1,15 +1,48 @@
 package oop.lit.controller.geometry;
 
+import javafx.event.EventHandler;
+import javafx.scene.input.MouseEvent;
 import oop.lit.view.fundamentals.BoardElementView;
 
 /**
  * Definition of generic methods to generate EventHandler to allow rotation.
  */
-public interface Rotation {
+public abstract class Rotation {
 
     /**
      * @param bev
      *      the BoardElementView that you want to be rotatable.
      */
-    void makeSourceRotatable(BoardElementView bev);
+    public void makeSourceRotatable(final BoardElementView bev) {
+        bev.getCircle().setOnMousePressed(getOnMousePressed(bev));
+        bev.getCircle().setOnMouseReleased(getOnMouseReleased(bev));
+        bev.getCircle().setOnMouseDragged(getOnMouseDragged(bev));
+    }
+
+    /**
+     * Keep the starting point of the action.
+     * @param bev
+     *      the BoardElementView that needs this specific EventHandler.
+     * @return
+     *      the specific EventHandler for the method setOnMousePressed.
+     */
+    protected abstract EventHandler<MouseEvent> getOnMousePressed(BoardElementView bev);
+
+    /**
+     * Changes the cursor when rotation operation is finished.
+     * @param bev
+     *      the BoardElementView that needs this specific EventHandler.
+     * @return
+     *      the specific EventHandler for the method setOnMousePressed.
+     */
+    protected abstract EventHandler<MouseEvent> getOnMouseReleased(BoardElementView bev);
+
+    /**
+     * Performs the rotation.
+     * @param bev
+     *      the BoardElementView that needs this specific EventHandler.
+     * @return
+     *      the specific EventHandler for the method setOnMousePressed.
+     */
+    protected abstract EventHandler<MouseEvent> getOnMouseDragged(BoardElementView bev);
 }
