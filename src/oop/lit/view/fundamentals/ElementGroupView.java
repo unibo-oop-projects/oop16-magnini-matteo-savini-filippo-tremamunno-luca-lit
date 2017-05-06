@@ -49,6 +49,7 @@ public class ElementGroupView implements Observer {
                                              .collect(Collectors.toList());
         this.viewBox = new VBox(this.gevList.size());
         this.tabScroll.setContent(viewBox);
+        this.viewBox.setFillWidth(true);
         this.viewBox.getChildren().addAll(gevList);
     }
 
