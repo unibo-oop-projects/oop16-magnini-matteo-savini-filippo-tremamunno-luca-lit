@@ -29,19 +29,32 @@ public class GroupViewer extends ObservableImpl implements GroupViewerModel {
      *      if the provided group is not visualizable.
      */
     public boolean showGroup(final ElementGroup<?> group) {
+        return this.showGroup(new ElementGroupModel(group));
+    }
+    /**
+     * Shows a group as a non selectable group (if it is not already showing).
+     * If the group was being shown as a SelectableElementGroup it will be now shown as a non selectable element group.
+     * @param group
+     *      the group to be shown
+     * @return
+     *      if the group is added to the shown (nonSelectable)Groups.
+     * @throws IllegalArgumentException
+     *      if the provided group is not visualizable.
+     */
+    public boolean showGroup(final ElementGroupModel group) {
         if (!group.isVisualizable()) {
             throw new IllegalArgumentException();
         }
-        final ElementGroupModel gm = new ElementGroupModel(group);
-        if (this.groups.contains(gm)) {
+        if (this.groups.contains(group)) {
             return false;
         }
-        this.selectableGroups.remove(gm);
-        this.addGroupObserver(gm);
-        this.groups.add(gm);
+        this.selectableGroups.remove(group);
+        this.addGroupObserver(group);
+        this.groups.add(group);
         this.notifyObservers();
         return true;
     }
+
     /**
      * Shows a group as a SelectableElementGroup (if it is not already showing).
      * If the group was being shown as a non selectable element group it will be now shown as a SelectableElementGroup.
@@ -53,16 +66,28 @@ public class GroupViewer extends ObservableImpl implements GroupViewerModel {
      *      if the provided group is not visualizable.
      */
     public boolean showSelectable(final SelectableElementGroup<?> group) {
+        return this.showSelectable(new SelectableElementGroupModel(group));
+    }
+    /**
+     * Shows a group as a SelectableElementGroup (if it is not already showing).
+     * If the group was being shown as a non selectable element group it will be now shown as a SelectableElementGroup.
+     * @param group
+     *      the group to be shown
+     * @return
+     *      if the group is added to the shown selectableGroups.
+     * @throws IllegalArgumentException
+     *      if the provided group is not visualizable.
+     */
+    public boolean showSelectable(final SelectableElementGroupModel group) {
         if (!group.isVisualizable()) {
             throw new IllegalArgumentException();
         }
-        final SelectableElementGroupModel gm = new SelectableElementGroupModel(group);
-        if (this.selectableGroups.contains(gm)) {
+        if (this.selectableGroups.contains(group)) {
             return false;
         }
-        this.groups.remove(gm);
-        this.addGroupObserver(gm);
-        this.selectableGroups.add(gm);
+        this.groups.remove(group);
+        this.addGroupObserver(group);
+        this.selectableGroups.add(group);
         this.notifyObservers();
         return true;
     }

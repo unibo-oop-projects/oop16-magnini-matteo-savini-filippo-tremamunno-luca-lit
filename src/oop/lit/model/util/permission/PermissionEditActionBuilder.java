@@ -23,19 +23,15 @@ import oop.lit.util.InputRequestsFactory;
  */
 public class PermissionEditActionBuilder {
     private final Map<PermissionHolder, Integer> holdersMap = new HashMap<>();
-    private final InputRequestsFactory irFactory;
     private final Player player;
     private int curr; //= 0
     private boolean used; //= false
 
     /**
-     * @param irFactory
-     *      the input request factory of the utilized view.
      * @param player
      *      the player this permission edit builder is about.
      */
-    public PermissionEditActionBuilder(final InputRequestsFactory irFactory, final Player player) {
-        this.irFactory = irFactory;
+    public PermissionEditActionBuilder(final Player player) {
         this.player = player;
     }
     /**
@@ -70,7 +66,7 @@ public class PermissionEditActionBuilder {
             private Optional<List<InputRequest<Permission>>> requests = Optional.empty();
 
             @Override
-            public List<InputRequest<?>> getRequests() {
+            public List<InputRequest<?>> getRequests(final InputRequestsFactory irFactory) {
                 final List<InputRequest<Permission>> res = new ArrayList<>();
                 holders.forEach(holder -> {
                     res.add(irFactory.getChoiceInputRequest(

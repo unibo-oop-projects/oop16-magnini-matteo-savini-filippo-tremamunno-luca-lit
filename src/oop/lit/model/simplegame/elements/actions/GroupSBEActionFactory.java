@@ -1,11 +1,14 @@
 package oop.lit.model.simplegame.elements.actions;
 
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
 
 import oop.lit.model.actions.AbstractAction;
 import oop.lit.model.actions.Action;
+import oop.lit.model.groups.GroupViewer;
 import oop.lit.model.simplegame.SimplePlayerManager;
 import oop.lit.model.simplegame.elements.GroupSBE;
 import oop.lit.util.IllegalInputException;
@@ -17,19 +20,60 @@ import oop.lit.util.RandomSingleton;
  * An action factory for a Group simple board element.
  */
 public class GroupSBEActionFactory extends SBEActionFactory {
-    private final InputRequestsFactory irFactory;
+    private final GroupViewer groupViewer;
 
     /**
-     * @param irFactory
-     *      the input request factory of the utilized view.
      * @param pManager
      *      this game player manager.
+     * @param groupViewer
+     *      this game group viewer.
      */
-    public GroupSBEActionFactory(final InputRequestsFactory irFactory, final SimplePlayerManager pManager) {
-        super(irFactory, pManager);
-        this.irFactory = irFactory;
+    public GroupSBEActionFactory(final SimplePlayerManager pManager, final GroupViewer groupViewer) {
+        super(pManager);
+        this.groupViewer = groupViewer;
     }
 
+    /**
+     * Get an action used to show the contained group in the group viewer as a non-selectable group.
+     * @param element
+     *      an element.
+     * @return
+     *      the action.
+     */
+    public Action getShowGroupAction(final GroupSBE element) {
+        return new AbstractAction("See group content") {
+            @Override
+            public boolean canBePerformed() {
+                return element.getSelectableElementGroupModel().isVisualizable();
+            }
+            @Override
+            public void perform() throws IllegalInputException {
+                this.checkPerformable();
+                groupViewer.showGroup(element.getSelectableElementGroupModel());
+            }
+        };
+    }
+    /**
+     * Get an action used to show the contained group in the group viewer as a selectable group;
+     * users will be able to select the contained elements and perform actions on the selected elements.
+     * @param element
+     *      an element.
+     * @return
+     *      the action.
+     */
+    public Action getUseGroupAction(final GroupSBE element) {
+        return new AbstractAction("Use group content") {
+            @Override
+            public boolean canBePerformed() {
+                return element.getSelectableElementGroupModel().isVisualizable();
+            }
+            @Override
+            public void perform() throws IllegalInputException {
+                this.checkPerformable();
+                groupViewer.showSelectable(element.getSelectableElementGroupModel());
+            }
+        };
+    }
     /**
      * Get a shuffle action for the provided element.
      * @param element
@@ -38,11 +82,21 @@ public class GroupSBEActionFactory extends SBEActionFactory {
      *      the action.
      */
     public Action getShuffleAction(final GroupSBE element) {
+        return this.getShuffleAction(Arrays.asList(element));
+    }
+    /**
+     * Get a shuffle action for the provided elements (shuffles them all at once.
+     * @param elements
+     *      a collection of elements.
+     * @return
+     *      the action.
+     */
+    public Action getShuffleAction(final Collection<GroupSBE> elements) {
         return new AbstractAction("Shuffle") {
             @Override
             public void perform() throws IllegalInputException {
                 this.checkPerformable();
-                element.shuffle();
+                elements.forEach(GroupSBE::shuffle);
             }
         };
     }
@@ -106,9 +160,9 @@ public class GroupSBEActionFactory extends SBEActionFactory {
         return new DrawAction("Draw specific", element) {
             private Optional<InputRequest<Integer>> positionRequest = Optional.empty();
             @Override
-            public List<InputRequest<?>> getRequests() {
+            public List<InputRequest<?>> getRequests(final InputRequestsFactory irFactory) {
                 this.checkPerformable();
-                final List<InputRequest<?>> res = new ArrayList<>(super.getRequests());
+                final List<InputRequest<?>> res = new ArrayList<>(super.getRequests(irFactory));
                 this.positionRequest = Optional.of(irFactory.getIntInputRequest("position", Optional.empty()));
                 res.add(this.positionRequest.get());
                 return res;

@@ -1,6 +1,7 @@
 package oop.lit.util;
 
 import java.io.Serializable;
+import java.util.Objects;
 
 /**
  * A simple immutable pair.
@@ -27,6 +28,8 @@ public class Pair<X, Y> implements Serializable {
      *      the second element.
      */
     public Pair(final X first, final Y second) {
+        Objects.requireNonNull(first);
+        Objects.requireNonNull(second);
         this.first = first;
         this.second = second;
     }
@@ -82,9 +85,6 @@ public class Pair<X, Y> implements Serializable {
         return true;
     }
 
-    /* (non-Javadoc)
-     * @see java.lang.Object#toString()
-     */
     @Override
     public String toString() {
         return "Pair [first=" + first + ", second=" + second + "]";

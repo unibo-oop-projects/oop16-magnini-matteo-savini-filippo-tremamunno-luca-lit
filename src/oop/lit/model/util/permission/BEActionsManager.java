@@ -2,7 +2,6 @@ package oop.lit.model.util.permission;
 
 import oop.lit.model.Player;
 import oop.lit.model.util.permission.PermissionHolder.Permission;
-import oop.lit.util.InputRequestsFactory;
 
 /**
  * An ActionsManager for a BoardElement.
@@ -78,8 +77,8 @@ public class BEActionsManager extends ActionsManager {
     }
 
     @Override
-    public PermissionEditActionBuilder getPermissionEditActionBuilder(final InputRequestsFactory irFactory, final Player player) {
-        return super.getPermissionEditActionBuilder(irFactory, player)
+    public PermissionEditActionBuilder getPermissionEditActionBuilder(final Player player) {
+        return super.getPermissionEditActionBuilder(player)
                 .addPermissionHolder(movePermission)
                 .addPermissionHolder(scalePermission)
                 .addPermissionHolder(rotatePermission);

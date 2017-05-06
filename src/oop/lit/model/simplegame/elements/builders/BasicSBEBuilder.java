@@ -2,6 +2,7 @@ package oop.lit.model.simplegame.elements.builders;
 
 import oop.lit.model.simplegame.SimpleBoard;
 import oop.lit.model.simplegame.elements.BasicSBE;
+import oop.lit.model.simplegame.elements.BasicSBEImpl;
 import oop.lit.model.simplegame.elements.actions.BasicSBEActionFactory;
 import oop.lit.model.util.images.ImageLoader.ModelImage;
 import oop.lit.util.Vector2D;
@@ -95,7 +96,7 @@ public class BasicSBEBuilder {
             throw new IllegalStateException("Builder already used");
         }
         this.used = true;
-        return new BasicSBE(sb.getName(), sb.getPosition(), sb.getSize(), sb.getRotation(), sb.getImage(), this.board,
+        return new BasicSBEImpl(sb.getName(), sb.getPosition(), sb.getSize(), sb.getRotation(), sb.getImage(), this.board,
                 this.actionFactory);
     }
 }
