@@ -2,9 +2,9 @@ package oop.lit.model.groups;
 
 import java.util.List;
 
+import oop.lit.model.Action;
 import oop.lit.model.GameElementModel;
 import oop.lit.model.Player;
-import oop.lit.model.actions.Action;
 import oop.lit.model.elements.GameElement;
 
 /**

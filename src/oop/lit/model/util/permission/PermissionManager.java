@@ -3,8 +3,8 @@ package oop.lit.model.util.permission;
 import java.util.ArrayList;
 import java.util.List;
 
+import oop.lit.model.Action;
 import oop.lit.model.Player;
-import oop.lit.model.actions.Action;
 
 /**
  * A class used to keep track of various PermissionHolders and get a PermissionEdit action to modify them.

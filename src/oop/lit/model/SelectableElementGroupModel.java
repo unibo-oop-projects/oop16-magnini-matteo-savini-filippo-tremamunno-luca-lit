@@ -3,7 +3,6 @@ package oop.lit.model;
 import java.util.Collections;
 import java.util.List;
 
-import oop.lit.model.actions.Action;
 import oop.lit.model.groups.SelectableElementGroup;
 
 /**

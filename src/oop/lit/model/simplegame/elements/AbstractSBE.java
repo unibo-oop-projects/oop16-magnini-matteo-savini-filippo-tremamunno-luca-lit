@@ -10,8 +10,8 @@ import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Collectors;
 
+import oop.lit.model.Action;
 import oop.lit.model.Player;
-import oop.lit.model.actions.Action;
 import oop.lit.model.elements.PermissionsBoardElement;
 import oop.lit.model.simplegame.SimplePlayer;
 import oop.lit.model.simplegame.elements.actions.SBEActionFactory;

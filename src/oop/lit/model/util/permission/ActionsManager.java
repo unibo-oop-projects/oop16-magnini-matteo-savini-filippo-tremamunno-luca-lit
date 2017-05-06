@@ -7,8 +7,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 
+import oop.lit.model.Action;
 import oop.lit.model.Player;
-import oop.lit.model.actions.Action;
 import oop.lit.model.util.permission.PermissionHolder.Permission;
 import oop.lit.util.Pair;
 

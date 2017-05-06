@@ -4,8 +4,8 @@ import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
 
+import oop.lit.model.Action;
 import oop.lit.model.Player;
-import oop.lit.model.actions.Action;
 import oop.lit.model.groups.AbstractBoard;
 import oop.lit.model.simplegame.elements.GroupSBE;
 import oop.lit.model.simplegame.elements.SimpleBoardElement;

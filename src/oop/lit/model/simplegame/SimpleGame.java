@@ -2,7 +2,7 @@ package oop.lit.model.simplegame;
 
 import java.util.List;
 
-import oop.lit.model.actions.Action;
+import oop.lit.model.Action;
 import oop.lit.model.game.Game;
 import oop.lit.model.groups.GroupViewer;
 import oop.lit.model.simplegame.elements.actions.FlippableSBEActionFactory;

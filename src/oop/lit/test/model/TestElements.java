@@ -11,8 +11,8 @@ import java.util.Optional;
 
 import org.junit.Test;
 
+import oop.lit.model.Action;
 import oop.lit.model.Player;
-import oop.lit.model.actions.Action;
 import oop.lit.model.elements.AbstractBoardElement;
 import oop.lit.model.elements.AbstractGameElement;
 import oop.lit.model.elements.BoardElement;

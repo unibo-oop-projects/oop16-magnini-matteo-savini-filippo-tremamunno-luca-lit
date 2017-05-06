@@ -7,9 +7,9 @@ import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Collectors;
 
+import oop.lit.model.Action;
 import oop.lit.model.Player;
 import oop.lit.model.actions.AbstractAction;
-import oop.lit.model.actions.Action;
 import oop.lit.model.groups.SelectableElementGroup;
 import oop.lit.model.simplegame.elements.BasicSBE;
 import oop.lit.model.simplegame.elements.FlippableSBE;

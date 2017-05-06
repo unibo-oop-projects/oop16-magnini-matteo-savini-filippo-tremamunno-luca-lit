@@ -2,7 +2,7 @@ package oop.lit.view;
 
 import java.util.Optional;
 
-import oop.lit.model.actions.Action;
+import oop.lit.model.Action;
 import oop.lit.util.InputRequestsFactory;
 
 /**

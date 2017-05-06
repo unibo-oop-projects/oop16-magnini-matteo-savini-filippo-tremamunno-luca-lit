@@ -6,8 +6,8 @@ import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
 
+import oop.lit.model.Action;
 import oop.lit.model.actions.AbstractAction;
-import oop.lit.model.actions.Action;
 import oop.lit.model.groups.GroupViewer;
 import oop.lit.model.simplegame.SimplePlayerManager;
 import oop.lit.model.simplegame.elements.GroupSBE;

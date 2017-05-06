@@ -6,10 +6,10 @@ import java.util.List;
 import java.util.Optional;
 import java.util.Set;
 
+import oop.lit.model.Action;
 import oop.lit.model.GameElementModel;
 import oop.lit.model.Player;
 import oop.lit.model.SelectableElementGroupModel;
-import oop.lit.model.actions.Action;
 import oop.lit.model.simplegame.GroupActionFactory;
 import oop.lit.model.simplegame.SimplePlayer;
 import oop.lit.model.simplegame.SimpleSelectableGroup;

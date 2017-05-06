@@ -12,9 +12,9 @@ import java.util.Optional;
 
 import org.junit.Test;
 
+import oop.lit.model.Action;
 import oop.lit.model.GameElementModel;
 import oop.lit.model.Player;
-import oop.lit.model.actions.Action;
 import oop.lit.model.elements.GameElement;
 import oop.lit.model.groups.AbstractSelectableElementGroup;
 import oop.lit.model.groups.ElementGroup;

@@ -3,8 +3,8 @@ package oop.lit.model.simplegame.elements.actions;
 import java.util.Arrays;
 import java.util.Collection;
 
+import oop.lit.model.Action;
 import oop.lit.model.actions.AbstractAction;
-import oop.lit.model.actions.Action;
 import oop.lit.model.simplegame.SimplePlayerManager;
 import oop.lit.model.simplegame.elements.FlippableSBE;
 import oop.lit.util.IllegalInputException;

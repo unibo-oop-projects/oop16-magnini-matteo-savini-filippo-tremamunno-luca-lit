@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-import oop.lit.model.actions.Action;
+import oop.lit.model.Action;
 import oop.lit.model.simplegame.SimplePlayerManager;
 import oop.lit.model.util.permission.ActionsManager;
 

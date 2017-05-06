@@ -9,8 +9,8 @@ import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
 
+import oop.lit.model.Action;
 import oop.lit.model.Player;
-import oop.lit.model.actions.Action;
 import oop.lit.model.simplegame.SimpleBoard;
 import oop.lit.model.simplegame.SimplePlayerHand;
 import oop.lit.model.simplegame.elements.actions.BasicSBEActionFactory;

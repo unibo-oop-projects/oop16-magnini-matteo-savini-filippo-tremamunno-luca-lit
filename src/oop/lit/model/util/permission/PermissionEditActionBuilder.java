@@ -10,9 +10,9 @@ import java.util.Optional;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
+import oop.lit.model.Action;
 import oop.lit.model.Player;
 import oop.lit.model.actions.AbstractAction;
-import oop.lit.model.actions.Action;
 import oop.lit.model.util.permission.PermissionHolder.Permission;
 import oop.lit.util.IllegalInputException;
 import oop.lit.util.InputRequest;

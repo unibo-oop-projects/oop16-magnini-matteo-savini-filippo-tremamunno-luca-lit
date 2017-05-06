@@ -4,7 +4,6 @@ import java.awt.image.BufferedImage;
 import java.util.List;
 import java.util.Optional;
 
-import oop.lit.model.actions.Action;
 import oop.lit.util.Observable;
 
 /**
