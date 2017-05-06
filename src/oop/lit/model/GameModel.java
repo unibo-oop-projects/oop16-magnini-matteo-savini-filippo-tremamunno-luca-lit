@@ -5,6 +5,7 @@ import java.util.List;
 import java.util.Optional;
 
 import oop.lit.model.game.Game;
+import oop.lit.model.simplegame.SimpleGame;
 
 /**
  * A wrapper class for a Game, for better encapsulation.
@@ -13,7 +14,9 @@ public class GameModel {
     /**
      * The GameFactory for the default game.
      */
-    public static final GameFactory DEFAULT_GAME_FACTORY = null; //TODO mettere SimpleGameFactory.
+    public static final GameFactory DEFAULT_GAME_FACTORY = (view) -> {
+        return new GameModel(new SimpleGame());
+    }; //TODO mettere SimpleGameFactory.
     private final Game<?, ?> game;
     private final BoardModel board;
 
