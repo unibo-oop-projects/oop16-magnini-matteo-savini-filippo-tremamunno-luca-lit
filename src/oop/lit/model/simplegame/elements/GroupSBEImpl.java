@@ -83,7 +83,7 @@ public class GroupSBEImpl extends AbstractSBE implements GroupSBE {
 
     @Override
     public Optional<Action> getMainAction(final Player playingPlayer, final List<Player> turnPlayers) {
-        final boolean isPlayerGM = playingPlayer instanceof SimplePlayer && ((SimplePlayer) playingPlayer).isGM();
+        final boolean isPlayerGM = SimplePlayer.isPlayerGM(playingPlayer);
         final boolean isPlayerTurn = turnPlayers.contains(playingPlayer);
         if (this.useGroupAction.canBePerformed()
                 && (this.getActionsManager().canPlayerPerform(this.useGroupAction, playingPlayer, isPlayerTurn)

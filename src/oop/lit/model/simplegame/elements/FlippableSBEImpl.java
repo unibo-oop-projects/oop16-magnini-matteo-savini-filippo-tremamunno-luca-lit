@@ -78,7 +78,7 @@ public class FlippableSBEImpl extends BasicSBEImpl implements FlippableSBE {
             return superMain;
         }
         if ((this.getActionsManager().canPlayerPerform(this.flipAction, playingPlayer, turnPlayers.contains(playingPlayer))
-                || (playingPlayer instanceof SimplePlayer && ((SimplePlayer) playingPlayer).isGM()))
+                || SimplePlayer.isPlayerGM(playingPlayer))
                 && this.flipAction.canBePerformed()) {
             return Optional.of(this.flipAction);
         }

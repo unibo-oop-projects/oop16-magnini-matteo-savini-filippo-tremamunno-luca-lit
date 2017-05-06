@@ -74,7 +74,7 @@ public abstract class AbstractSBE extends PermissionsBoardElement implements Obs
     @Override
     public Set<GroupActionTypes> getPossibleGroupActionsTypes(final Player playingPlayer, final List<Player> turnPlayers) {
         if ((this.removePermission.canPlayerDo(playingPlayer, turnPlayers.contains(playingPlayer)))
-                || (playingPlayer instanceof SimplePlayer && ((SimplePlayer) playingPlayer).isGM())) {
+                || SimplePlayer.isPlayerGM(playingPlayer)) {
             final Set<GroupActionTypes> res = new HashSet<>();
             res.add(GroupActionTypes.REMOVE);
             return res;

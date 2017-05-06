@@ -10,6 +10,7 @@ import java.util.stream.Collectors;
 
 import oop.lit.model.Action;
 import oop.lit.model.actions.AbstractAction;
+import oop.lit.model.actions.Actions;
 import oop.lit.model.simplegame.SimplePlayerHand;
 import oop.lit.model.simplegame.SimplePlayerManager;
 import oop.lit.model.simplegame.elements.BasicSBE;
@@ -143,13 +144,7 @@ public class BasicSBEActionFactory extends SBEActionFactory {
             }
             @Override
             protected int getPosition(final GroupSBE chosenGroup) throws IllegalInputException {
-                if (!this.positionIR.isPresent()) {
-                    throw new IllegalInputException("This action needs input");
-                }
-                if (!this.positionIR.get().getStoredValue().isPresent()) {
-                    throw new IllegalInputException("Insert a value for \"" + this.positionIR.get().getLabel() + "\"");
-                }
-                final int value = this.positionIR.get().getStoredValue().get();
+                final int value = Actions.checkPresentAndGet(this.positionIR);
                 if (value < 1 || value > chosenGroup.getContainedElementsSize() + 1) {
                     throw new IllegalInputException("Invalid value for \"" + this.positionIR.get().getLabel() + "\";\n"
                             + "Value must be between 1 and " + (chosenGroup.getContainedElementsSize() + 1));
@@ -214,11 +209,8 @@ public class BasicSBEActionFactory extends SBEActionFactory {
                     throw new IllegalInputException("This action needs input");
                 }
                 if (this.handRequest.isPresent()) {
-                    final Optional<SimplePlayerHand> value = this.handRequest.get().getStoredValue();
-                    if (!value.isPresent()) {
-                        throw new IllegalInputException("Insert a value for \"" + this.handRequest.get().getLabel() + "\"");
-                    }
-                    elements.forEach(element -> element.sendToHand(value.get()));
+                    final SimplePlayerHand hand = Actions.checkPresentAndGet(this.handRequest);
+                    elements.forEach(element -> element.sendToHand(hand));
                     this.handRequest = Optional.empty();
                 } else {
                     final SimplePlayerHand playerHand = pManager.getPlayerHand(pManager.getPlayingPlayer().get()).get();
@@ -296,13 +288,7 @@ public class BasicSBEActionFactory extends SBEActionFactory {
         @Override
         public void perform() throws IllegalInputException {
             this.checkPerformable();
-            if (!this.groupChoice.isPresent()) {
-                throw new IllegalInputException("Thi action needs input");
-            }
-            if (!this.groupChoice.get().getStoredValue().isPresent()) {
-                throw new IllegalInputException("insert value for \"" + this.groupChoice.get().getLabel() + "\"");
-            }
-            final GroupSBE group = this.groupChoice.get().getStoredValue().get();
+            final GroupSBE group = Actions.checkPresentAndGet(this.groupChoice);
             try {
                 final int position = this.getPosition(group);
                 this.elements.forEach(element -> element.sendToGroup(group, position));

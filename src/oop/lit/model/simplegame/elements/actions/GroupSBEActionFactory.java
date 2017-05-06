@@ -8,6 +8,7 @@ import java.util.Optional;
 
 import oop.lit.model.Action;
 import oop.lit.model.actions.AbstractAction;
+import oop.lit.model.actions.Actions;
 import oop.lit.model.groups.GroupViewer;
 import oop.lit.model.simplegame.SimplePlayerManager;
 import oop.lit.model.simplegame.elements.GroupSBE;
@@ -169,19 +170,13 @@ public class GroupSBEActionFactory extends SBEActionFactory {
             }
             @Override
             protected int getPosition() throws IllegalInputException {
-                if (!this.positionRequest.isPresent()) {
-                    throw new IllegalInputException("This action needs input");
-                }
-                final Optional<Integer> value = positionRequest.get().getStoredValue();
-                if (!value.isPresent()) {
-                    throw new IllegalInputException("Insert a value for \"" + positionRequest.get().getLabel() + "\"");
-                }
-                if (value.get() < 1 || value.get() > element.getContainedElementsSize() + 1) {
+                final Integer position = Actions.checkPresentAndGet(this.positionRequest);
+                if (position < 1 || position > (element.getContainedElementsSize() + 1)) {
                     throw new IllegalInputException("Invalid value for \"" + positionRequest.get().getLabel() + "\";\n"
                             + "Value must be between 1 and " + (element.getContainedElementsSize() + 1));
                 }
                 this.positionRequest = Optional.empty();
-                return value.get() - 1;
+                return position - 1;
             }
         };
     }

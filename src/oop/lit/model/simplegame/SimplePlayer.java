@@ -25,4 +25,14 @@ public class SimplePlayer extends Player {
     public boolean isGM() {
         return this.gm;
     }
+
+    /**
+     * @param player
+     *      a player
+     * @return
+     *      if the player is a (SimplePlayer) gm.
+     */
+    public static boolean isPlayerGM(final Player player) {
+        return (player instanceof SimplePlayer) && ((SimplePlayer) player).isGM();
+    }
 }
