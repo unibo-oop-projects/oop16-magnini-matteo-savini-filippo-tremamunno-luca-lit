@@ -4,6 +4,7 @@ import java.io.IOException;
 
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
+import javafx.scene.Group;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.layout.AnchorPane;
@@ -28,23 +29,27 @@ public class MainApp extends Application {
         this.primaryStage = primaryStage;
         this.primaryStage.setTitle("LIT - Ludoteca In Tasca");
         this.loadInitialScreen();
-        this.initRootLayout();
-        this.showSimulatorEnvironment();
     }
 
     /**
      * Shows the initial screen of the LIT application, waiting for the user to click the button.
      */
     private void loadInitialScreen() {
-        final BorderPane firstScreen = new BorderPane();
+        final Group root = new Group();
+        final Scene initialScene = new Scene(root, 400, 300);
+
         final Button clickHere = new Button("INIZIA");
+        final BorderPane firstScreen = new BorderPane();
+        firstScreen.setPrefSize(initialScene.getWidth(), initialScene.getHeight());
         firstScreen.setCenter(clickHere);
+
         clickHere.setOnMouseClicked(e -> {
-            final Scene scene = new Scene(rootLayout);
+            final Scene scene = new Scene(this.rootLayout);
             new EnvironmentLayoutController(scene, GameModel.DEFAULT_GAME_FACTORY.getGame(new ViewImpl(scene)));
             primaryStage.setScene(scene);
+            this.initRootLayout();
+            this.showSimulatorEnvironment();
         });
-        final Scene initialScene = new Scene(firstScreen);
     }
 
     /**
@@ -57,7 +62,7 @@ public class MainApp extends Application {
             loader.setLocation(MainApp.class.getResource("view/LitLayout.fxml"));
             final AnchorPane litLayout = (AnchorPane) loader.load();
             // Colloca il lit layout nell'area centrale del root layout.
-            rootLayout.setCenter(litLayout);
+            this.rootLayout.setCenter(litLayout);
         } catch (IOException e) {
             e.printStackTrace();
         }
@@ -71,7 +76,7 @@ public class MainApp extends Application {
             // Carica il root layout dal file fxml nella cartella view.
             final FXMLLoader loader = new FXMLLoader();
             loader.setLocation(MainApp.class.getResource("view/RootLayout.fxml"));
-            rootLayout = (BorderPane) loader.load();
+            this.rootLayout = (BorderPane) loader.load();
             // Mostra la scena contenente il root layout.
             this.primaryStage.show();
             // Dà al controller accesso alla MainApp
