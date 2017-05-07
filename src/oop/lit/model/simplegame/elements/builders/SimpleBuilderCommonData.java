@@ -4,7 +4,7 @@ import java.awt.image.BufferedImage;
 import java.util.Objects;
 import java.util.Optional;
 
-import oop.lit.model.util.images.ImageLoader.ModelImage;
+import oop.lit.model.util.images.ModelImage;
 import oop.lit.util.Vector2D;
 import oop.lit.util.Vector2DImpl;
 

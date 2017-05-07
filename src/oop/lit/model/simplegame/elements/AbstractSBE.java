@@ -15,7 +15,7 @@ import oop.lit.model.Player;
 import oop.lit.model.elements.PermissionsBoardElement;
 import oop.lit.model.simplegame.SimplePlayer;
 import oop.lit.model.simplegame.elements.actions.SBEActionFactory;
-import oop.lit.model.util.images.ImageLoader.ModelImage;
+import oop.lit.model.util.images.ModelImage;
 import oop.lit.model.util.permission.PermissionHolder;
 import oop.lit.util.Observer;
 import oop.lit.util.Vector2D;

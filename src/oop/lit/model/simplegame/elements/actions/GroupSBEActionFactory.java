@@ -5,6 +5,7 @@ import java.util.Arrays;
 import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
+import java.util.Random;
 
 import oop.lit.model.Action;
 import oop.lit.model.actions.AbstractAction;
@@ -15,7 +16,6 @@ import oop.lit.model.simplegame.elements.GroupSBE;
 import oop.lit.util.IllegalInputException;
 import oop.lit.util.InputRequest;
 import oop.lit.util.InputRequestsFactory;
-import oop.lit.util.RandomSingleton;
 
 /**
  * An action factory for a Group simple board element.
@@ -143,9 +143,10 @@ public class GroupSBEActionFactory extends SBEActionFactory {
      */
     public Action getDrawRandomAction(final GroupSBE element) {
         return new DrawAction("Draw random", element) {
+            private final Random ran = new Random(System.nanoTime());
             @Override
             protected int getPosition() throws IllegalInputException {
-                return RandomSingleton.get().nextInt(element.getContainedElementsSize());
+                return ran.nextInt(element.getContainedElementsSize());
             }
         };
     }

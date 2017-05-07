@@ -14,7 +14,7 @@ import oop.lit.model.simplegame.GroupActionFactory;
 import oop.lit.model.simplegame.SimplePlayer;
 import oop.lit.model.simplegame.SimpleSelectableGroup;
 import oop.lit.model.simplegame.elements.actions.GroupSBEActionFactory;
-import oop.lit.model.util.images.ImageLoader.ModelImage;
+import oop.lit.model.util.images.ModelImage;
 import oop.lit.model.util.permission.PermissionHolder;
 import oop.lit.util.Vector2D;
 

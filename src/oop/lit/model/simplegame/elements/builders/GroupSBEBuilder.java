@@ -4,7 +4,7 @@ import oop.lit.model.simplegame.GroupActionFactory;
 import oop.lit.model.simplegame.elements.GroupSBE;
 import oop.lit.model.simplegame.elements.GroupSBEImpl;
 import oop.lit.model.simplegame.elements.actions.GroupSBEActionFactory;
-import oop.lit.model.util.images.ImageLoader.ModelImage;
+import oop.lit.model.util.images.ModelImage;
 import oop.lit.util.Vector2D;
 
 /**

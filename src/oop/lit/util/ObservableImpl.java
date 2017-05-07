@@ -7,11 +7,12 @@ import java.util.WeakHashMap;
 
 /**
  * An implementation of an observable object.
+ * Attached observers are not serialized.
  */
 public class ObservableImpl implements Observable {
     //TODO test delle weak reference se effettivamente funziona
     //non posso usare List<WeakReference<Observer>> perché WeakReference non fa override di equals;
-    private final Map<Observer, Object> observersMap = new WeakHashMap<>();
+    private final transient Map<Observer, Object> observersMap = new WeakHashMap<>();
 
     /**
      * 

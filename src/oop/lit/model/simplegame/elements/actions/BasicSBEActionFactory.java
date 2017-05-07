@@ -5,6 +5,7 @@ import java.util.Collection;
 import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
+import java.util.Random;
 import java.util.Set;
 import java.util.stream.Collectors;
 
@@ -19,7 +20,6 @@ import oop.lit.util.CollectionsUtils;
 import oop.lit.util.IllegalInputException;
 import oop.lit.util.InputRequest;
 import oop.lit.util.InputRequestsFactory;
-import oop.lit.util.RandomSingleton;
 
 /**
  * An action factory for a Basic simple board element.
@@ -108,9 +108,10 @@ public class BasicSBEActionFactory extends SBEActionFactory {
      */
     public Action getSendToGroupRandomAction(final Collection<BasicSBE> elements) {
         return new SendToGroupAction("Send to group random position", elements, this.pManager) {
+            private final Random ran = new Random(System.nanoTime());
             @Override
             protected int getPosition(final GroupSBE chosenGroup) throws IllegalInputException {
-                return RandomSingleton.get().nextInt(chosenGroup.getContainedElementsSize());
+                return ran.nextInt(chosenGroup.getContainedElementsSize());
             }
         };
     }
@@ -192,8 +193,8 @@ public class BasicSBEActionFactory extends SBEActionFactory {
                 if (pManager.getPlayingPlayer().get().isGM()) {
                     this.handRequest = Optional.of(irFactory.getChoiceInputRequest(
                             "Player",
-                            pManager.getAllPlayersHand().entrySet().stream().collect(
-                                    Collectors.toMap(entry -> entry.getKey().getName(), entry -> entry.getValue())),
+                            CollectionsUtils.mapWithDifferentStrings(pManager.getAllPlayersHand().values(),
+                                    hand -> hand.getGroupName().orElse("(no name)")),
                             Optional.empty()
                             ));
                     return Arrays.asList(this.handRequest.get());

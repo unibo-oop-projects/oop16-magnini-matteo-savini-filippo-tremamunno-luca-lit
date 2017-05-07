@@ -5,6 +5,7 @@ import java.io.File;
 import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
+import java.lang.ref.WeakReference;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Map;
@@ -16,13 +17,13 @@ import java.util.stream.Collectors;
 
 import javax.imageio.ImageIO;
 
-import oop.lit.util.ObservableImpl;
+import oop.lit.util.CollectionsUtils;
 
 /**
  * A class used to load BufferedImages from a file, and store them for future use.
  */
 public final class ImageLoader {
-    private final Map<WrappedImage, Set<ModelImage>> loadedImages = new HashMap<>();
+    private transient Map<WrappedImage, Set<WeakReference<ModelImage>>> loadedImages = new HashMap<>(); //non final per serializzazione
 
     /**
      * @return
@@ -49,7 +50,7 @@ public final class ImageLoader {
         Objects.requireNonNull(image);
         if (image.getWrapped().isPresent()) {
             this.addWrapped(image.getWrapped().get());
-            this.loadedImages.get(image.getWrapped().get()).add(image);
+            this.loadedImages.get(image.getWrapped().get()).add(new WeakReference<>(image));
         }
     }
 
@@ -73,16 +74,24 @@ public final class ImageLoader {
 
     /**
      * Removes an image and changes all the ModelImages in this loader, containing the oldImage to display the newImage.
+     * If the new image is not present a default image chosen by the view will be used.
+     *
      * @param oldImage
      *      the image to be removed.
      * @param newImage
      *      the image that will be shown instead of the old one.
+     * @throws IllegalArgumentException
+     *      if newImage is present and it equals oldImage.
      */
     public void removeImage(final WrappedImage oldImage, final Optional<WrappedImage> newImage) {
         Objects.requireNonNull(oldImage);
-        final Set<ModelImage> oldImages = this.loadedImages.remove(oldImage);
+        if (newImage.isPresent() && oldImage.equals(newImage.get())) {
+            throw new IllegalArgumentException("New image and old image must be different");
+        }
+
+        final Set<WeakReference<ModelImage>> oldImages = this.loadedImages.remove(oldImage);
         if (oldImages != null) {
-            oldImages.forEach(image -> image.notifyImageChanged(newImage));
+            CollectionsUtils.doAndClean(oldImages, image -> image.notifyImageChanged(newImage));
             if (newImage.isPresent()) {
                 this.addWrapped(newImage.get());
                 this.loadedImages.get(newImage.get()).addAll(oldImages);
@@ -90,93 +99,46 @@ public final class ImageLoader {
         }
     }
 
+    /**
+     * @param image
+     *      an image.
+     * @return
+     *      a ModelImage containing initially the provided wrappedImage.
+     */
+    public ModelImage getModelImage(final WrappedImage image) {
+        this.addWrapped(image);
+        final Set<WeakReference<ModelImage>> modelImages = this.loadedImages.get(image);
+        final Optional<ModelImage> firstModelImage = CollectionsUtils.cleanAndGet(modelImages);
+        if (firstModelImage.isPresent()) {
+            return firstModelImage.get();
+        }
+        final ModelImage res = new ModelImage(image);
+        modelImages.add(new WeakReference<>(res));
+        return res;
+    }
+
     private void addWrapped(final WrappedImage image) {
         this.loadedImages.putIfAbsent(image, new HashSet<>());
     }
 
-    /**
-     * A container for a BufferedImage; if the contained image changes this will notify observers.
-     */
-    public static final class ModelImage extends ObservableImpl {
-        private Optional<WrappedImage> containedImage;
-
-        /**
-         * @return the contained image, if present.
-         */
-        public Optional<BufferedImage> getContainedImage() {
-            if (this.containedImage.isPresent()) {
-                return Optional.of(this.containedImage.get().get());
-            }
-            return Optional.empty();
-        }
-
-        private Optional<WrappedImage> getWrapped() {
-            return this.containedImage;
-        }
-
-        private void notifyImageChanged(final Optional<WrappedImage> newImage) {
-            if (!this.containedImage.equals(newImage)) {
-                this.containedImage = newImage;
-                this.notifyObservers();
-            }
-        }
-
-        // Non faccio override di equals e hashcode, così nella mappa di
-        // WrappedImage e Image corrispondenti posso usare un Set e non lista 
+    private void readObject(final ObjectInputStream in) throws ClassNotFoundException, IOException {
+        in.defaultReadObject();
+        this.loadedImages = new HashMap<>();
+        @SuppressWarnings("unchecked") //TODO ricontrollare
+        final Map<WrappedImage, Set<ModelImage>> readMap = (Map<WrappedImage, Set<ModelImage>>) in.readObject();
+        readMap.forEach((wrappedImage, set) -> {
+            this.loadedImages.put(wrappedImage,
+                    set.stream().map(mi -> new WeakReference<>(mi)).collect(Collectors.toSet()));
+        });
     }
-
-    /**
-     * A wrapper for a bufferedImage, making it serializable.
-     */
-    private static final class WrappedImage { //TODO serializable
-        private transient BufferedImage image;
-
-        /**
-         * @param image
-         *      the image to be wrapped.
-         */
-        protected WrappedImage(final BufferedImage image) {
-            Objects.requireNonNull(image);
-            this.image = image;
-        }
-
-        /**
-         * @return
-         *      the wrapped image.
-         */
-        public BufferedImage get() {
-            return this.image;
-        }
-
-        private void readObject(final ObjectInputStream in) throws ClassNotFoundException, IOException {
-            in.defaultReadObject();
-            this.image = ImageIO.read(in);
-        }
-        private void writeObject(final ObjectOutputStream out) throws IOException {
-            out.defaultWriteObject();
-            ImageIO.write(image, "png", out);
-        }
-
-        //TODO BufferedImage non fa override di equals; potrebbe essere un problema?
-        @Override
-        public int hashCode() {
-            final int prime = 31;
-            int result = 1;
-            result = prime * result + ((image == null) ? 0 : image.hashCode());
-            return result;
-        }
-        @Override
-        public boolean equals(final Object obj) {
-            if (this == obj) {
-                return true;
-            }
-            if (obj == null) {
-                return false;
-            }
-            if (!(obj instanceof WrappedImage)) {
-                return false;
-            }
-            return this.image == ((WrappedImage) obj).image;
-        }
+    private void writeObject(final ObjectOutputStream out) throws IOException {
+        out.defaultWriteObject();
+        final Map<WrappedImage, Set<ModelImage>> resMap = new HashMap<>();
+        this.loadedImages.forEach((wrappedImage, weakSet) -> {
+            final Set<ModelImage> resSet = new HashSet<>();
+            CollectionsUtils.doAndClean(weakSet, resSet::add);
+            resMap.put(wrappedImage, resSet);
+        });
+        out.writeObject(resMap);
     }
 }

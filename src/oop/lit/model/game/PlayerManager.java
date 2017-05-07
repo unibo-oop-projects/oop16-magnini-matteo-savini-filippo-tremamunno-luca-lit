@@ -1,18 +1,12 @@
 package oop.lit.model.game;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.HashMap;
-import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
 import oop.lit.model.Player;
 import oop.lit.model.groups.SelectableElementGroup;
-import oop.lit.util.ObservableImpl;
 
-//TODO classe model che contiene i gruppi da visualizzare. 
 /**
  * Used to manage players and their turn.
  * Observers will be notified when contained Players, PlayerHands, activePlayers or playingPlayers change.
@@ -20,16 +14,7 @@ import oop.lit.util.ObservableImpl;
  * @param <P> the type of Player stored
  * @param <H> the type of Group representing a player hand
  */
-public class PlayerManager<P extends Player, H extends SelectableElementGroup<?>> extends ObservableImpl {
-    /**
-     * A message informing the provided player was not added to the manager.
-     */
-    protected static final String NO_PLAYER_ERR = "Provided player was not added to this player manager.";
-
-    private final List<P> players = new ArrayList<>();
-    private List<P> activePlayers = new ArrayList<>();
-    private Optional<P> playingPlayer = Optional.empty();
-    private final Map<P, H> playerHands = new HashMap<>();
+public interface PlayerManager<P extends Player, H extends SelectableElementGroup<?>> {
 
     /**
      * Adds a player, only if there is no player with the same name already present.
@@ -40,14 +25,8 @@ public class PlayerManager<P extends Player, H extends SelectableElementGroup<?>
      * @return
      *      if the player was added.
      */
-    public boolean addPlayer(final P player) {
-        if (this.players.contains(player)) {
-            return false;
-        }
-        this.players.add(player);
-        this.notifyObservers();
-        return true;
-    }
+    boolean addPlayer(P player);
+
     /**
      * Removes a player.
      * Notifyes observers.
@@ -58,55 +37,37 @@ public class PlayerManager<P extends Player, H extends SelectableElementGroup<?>
      * @return
      *      if the player was removed (it was contained in this).
      */
-    public boolean removePlayer(final Player player) {
-        final boolean res = this.players.remove(player);
-        if (!res) {
-            return false;
-        }
-        if (playingPlayer.isPresent() && playingPlayer.get().equals(player)) {
-            this.playingPlayer = Optional.empty();
-        }
-        final H hand = this.playerHands.remove(player);
-        if (hand != null) {
-            hand.removed();
-        }
-        this.notifyObservers();
-        return true;
-    }
+    boolean removePlayer(Player player);
+
     /**
      * @return
      *      all players contained.
      */
-    public List<P> getPlayers() {
-        return new ArrayList<>(this.players);
-    }
+    List<P> getPlayers();
+
     /**
      * @param name
      *      the name of the player you want to get. can't be null;
      * @return
      *      an optional containing a player matching the provided name, or an empty optional if there was no match.
      */
-    public Optional<P> getPlayerByName(final String name) {
-        return getActualPlayer(new Player(name));
-    }
+    Optional<P> getPlayerByName(String name);
 
-//turns
+    //turns
     /**
      * @param player
      *      a player.
      * @return
      *      if it is the given player turn.
      */
-    public boolean isPlayerTurn(final Player player) {
-        return this.activePlayers.contains(player);
-    }
+    boolean isPlayerTurn(Player player);
+
     /**
      * @return
      *      the players playing the current turn.
      */
-    public List<P> getActivePlayers() {
-        return new ArrayList<>(this.activePlayers);
-    }
+    List<P> getActivePlayers();
+
     /**
      * Sets the active player.
      * Notifyes observers.
@@ -117,21 +78,9 @@ public class PlayerManager<P extends Player, H extends SelectableElementGroup<?>
      * @throws IllegalArgumentException
      *      if one or more of the provided players weren't added before.
      */
-    public void setActivePlayer(final Player... players) {
-        final List<P> newActive = new ArrayList<>();
-        //con il Set rimuovo in fretta i duplicati
-        for (final Player player : new HashSet<>(Arrays.asList(players))) {
-            final Optional<P> actualPlayer = this.getActualPlayer(player);
-            if (!actualPlayer.isPresent()) {
-                throw new IllegalArgumentException(NO_PLAYER_ERR);
-            }
-            newActive.add(actualPlayer.get());
-        }
-        this.activePlayers = newActive;
-        this.notifyObservers();
-    }
+    void setActivePlayer(Player... players);
 
-//playing (più giocatori su stesso computer)
+    //playing (più giocatori su stesso computer)
     /**
      * Sets the playing player (used for multiplayer).
      * Notifyes observers.
@@ -144,27 +93,13 @@ public class PlayerManager<P extends Player, H extends SelectableElementGroup<?>
      * @throws IllegalArgumentException
      *      if the provided player was not added before.
      */
-    public boolean setPlayingPlayer(final Player player) {
-        if (this.playingPlayer.isPresent() && this.playingPlayer.get().equals(player)) {
-            return false;
-        }
+    boolean setPlayingPlayer(Player player);
 
-        final Optional<P> actualPlayer = getActualPlayer(player);
-        if (!actualPlayer.isPresent()) {
-            throw new IllegalArgumentException(NO_PLAYER_ERR);
-        }
-        this.playingPlayer = actualPlayer;
-        this.notifyObservers();
-        return true;
-    }
     /**
      * @return the playing player or an empty optional if it was not set yet.
      */
-    public Optional<P> getPlayingPlayer() {
-        return this.playingPlayer;
-    }
+    Optional<P> getPlayingPlayer();
 
-//PlayerHand
     /**
      * Adds a PlayerHand relative to a player.
      * Notifyes observers.
@@ -177,49 +112,21 @@ public class PlayerManager<P extends Player, H extends SelectableElementGroup<?>
      * @throws IllegalArgumentException 
      *      if the provided player was not added or the and relative to that player was already added.
      */
-    public void addPlayerHand(final Player player, final H playerHand) {
-        if (playerHands.containsKey(player)) {
-            throw new IllegalArgumentException("provided player already has an hand associated.");
-        }
-        final Optional<P> actualPlayer = this.getActualPlayer(player); 
-        if (!actualPlayer.isPresent()) {
-            throw new IllegalArgumentException(NO_PLAYER_ERR);
-        }
-        playerHands.put(actualPlayer.get(), playerHand);
-        this.notifyObservers();
-    }
+    void addPlayerHand(Player player, H playerHand);
+
     /**
      * @param player
      *      a player
      * @return
      *      the hand of the provided player or an empty optional if there is no hand associated with the provided player.
      */
-    public Optional<H> getPlayerHand(final Player player) {
-        return Optional.ofNullable(playerHands.get(player));
-    }
+    Optional<H> getPlayerHand(Player player);
 
     /**
      * @return
      *      a map in which entry keys are players and values are their corresponding hand.
      *      If a player has no hand associated he will not be present as key.
      */
-    public Map<P, H> getAllPlayersHand() {
-        return new HashMap<>(this.playerHands);
-    }
+    Map<P, H> getAllPlayersHand();
 
-    /**
-     * Get the specific type of player from the generic one.
-     *
-     * @param player
-     *      a player.
-     * @return
-     *      an optional containing the actual player, if present.
-     */
-    protected Optional<P> getActualPlayer(final Player player) {
-        final int index = this.players.indexOf(player);
-        if (index == -1) {
-            return Optional.empty();
-        }
-        return Optional.of(this.players.get(index));
-    }
 }

@@ -4,7 +4,7 @@ import oop.lit.model.simplegame.SimpleBoard;
 import oop.lit.model.simplegame.elements.BasicSBE;
 import oop.lit.model.simplegame.elements.BasicSBEImpl;
 import oop.lit.model.simplegame.elements.actions.BasicSBEActionFactory;
-import oop.lit.model.util.images.ImageLoader.ModelImage;
+import oop.lit.model.util.images.ModelImage;
 import oop.lit.util.Vector2D;
 
 /**

@@ -11,7 +11,7 @@ import oop.lit.model.Player;
 import oop.lit.model.simplegame.SimpleBoard;
 import oop.lit.model.simplegame.SimplePlayer;
 import oop.lit.model.simplegame.elements.actions.FlippableSBEActionFactory;
-import oop.lit.model.util.images.ImageLoader.ModelImage;
+import oop.lit.model.util.images.ModelImage;
 import oop.lit.util.Vector2D;
 
 /**
