@@ -106,7 +106,7 @@ public class ElementGroupView implements Observer {
      * The method removes the tab where the group is shown from the graphic interface and detaches the
      * observer (the class itself) from the ElementGroupModel.
      */
-    public void remove() {
+    public void delete() {
         this.closeTab(this.tab);
         this.egm.detach(this);
     }
