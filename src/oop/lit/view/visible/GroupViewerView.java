@@ -43,6 +43,26 @@ public class GroupViewerView implements Observer {
         this.groupViewer = groupViewer;
         this.groupViewer.attach(this);
         this.select = select;
+        this.fillSelectableMap();
+        this.fillNonSelectableMap();
+    }
+
+    // Metodo privato chiamato dal costruttore per riempire la mappa dei gruppi selezionabili
+    // partendo dal campo groupViewer.
+    private void fillSelectableMap() {
+        final Set<SelectableElementGroupModel> selKeys = this.groupViewer.getSelectableGroups();
+        for (final SelectableElementGroupModel segm : selKeys) {
+            this.selectableMap.put(segm, new SelectableElementGroupView(segm, new Tab(), this.select));
+        }
+    }
+
+    // Metodo privato chiamato dal costruttore per riempire la mappa dei gruppi non selezionabili
+    // partendo dal campo groupViewer.
+    private void fillNonSelectableMap() {
+        final Set<ElementGroupModel> nonSelKeys = this.groupViewer.getNonSelectableGroups();
+        for (final ElementGroupModel egm : nonSelKeys) {
+            this.nonSelectableMap.put(egm, new ElementGroupView(egm, new Tab()));
+        } 
     }
 
     @Override
