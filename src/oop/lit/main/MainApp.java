@@ -1,5 +1,6 @@
 package oop.lit.main;
 
+import java.io.File;
 import java.io.IOException;
 
 import javafx.application.Application;
@@ -65,10 +66,10 @@ public class MainApp extends Application {
         try {
             // Carica l'ambiente di simulazione, cioè il LitLayout.
             final FXMLLoader loader = new FXMLLoader();
-            loader.setLocation(MainApp.class.getResource("view/LitLayout.fxml"));
-            final AnchorPane litLayout = (AnchorPane) loader.load();
+            loader.setLocation(new File("res/fxml/EnvironmentLayout.fxml").toURI().toURL());
+            final AnchorPane environmentLayout = (AnchorPane) loader.load();
             // Colloca il lit layout nell'area centrale del root layout.
-            this.rootLayout.setCenter(litLayout);
+            this.rootLayout.setCenter(environmentLayout);
         } catch (IOException e) {
             e.printStackTrace();
         }
@@ -81,7 +82,7 @@ public class MainApp extends Application {
         try {
             // Carica il root layout dal file fxml nella cartella view.
             final FXMLLoader loader = new FXMLLoader();
-            loader.setLocation(MainApp.class.getResource("view/RootLayout.fxml"));
+            loader.setLocation(new File("res/fxml/RootLayout.fxml").toURI().toURL());
             this.rootLayout = (BorderPane) loader.load();
             // Mostra la scena contenente il root layout.
             this.primaryStage.show();
