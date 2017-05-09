@@ -1,19 +1,14 @@
 package oop.lit.main;
 
-import java.io.File;
 import java.io.IOException;
 
 import javafx.application.Application;
-import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
-import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.BorderPane;
 import javafx.stage.Stage;
-import oop.lit.model.GameModel;
-import oop.lit.view.ViewImpl;
-import oop.lit.view.visible.EnvironmentLayoutController;
-import oop.lit.view.visible.RootLayoutController;
+import oop.lit.view.visible.EnvironmentLayout;
+import oop.lit.view.visible.LayoutMenu;
 
 /**
  * This class manages the correct initialization of all the graphic components (and relative controllers)
@@ -23,9 +18,11 @@ public class MainApp extends Application {
 
     private static final double INTRO_HEIGHT = 300.0;
     private static final double INTRO_WIDTH = 400.0;
+    private static final double ROOT_LAYOUT_HEIGHT = 625.0;
+    private static final double ROOT_LAYOUT_WIDTH = 1100.0;
 
     private Stage primaryStage;
-    private BorderPane rootLayout;
+    private final BorderPane seed = new BorderPane();
 
     @Override
     public void start(final Stage primaryStage) throws IOException {
@@ -35,7 +32,8 @@ public class MainApp extends Application {
     }
 
     /**
-     * Shows the initial screen of the LIT application, waiting for the user to click the button.
+     * Shows the initial screen of the LIT application, waiting for the user to click the button. Once
+     * it is clicked, it generates the functioning environment of the LIT application.
      */
     private void loadInitialScreen() {
         final BorderPane firstScreen = new BorderPane();
@@ -51,48 +49,13 @@ public class MainApp extends Application {
         this.primaryStage.show();
 
         clickHere.setOnMouseClicked(e -> {
-            final Scene scene = new Scene(this.rootLayout);
-            new EnvironmentLayoutController(scene, GameModel.DEFAULT_GAME_FACTORY.getGame(new ViewImpl(scene)));
+            final Scene scene = new Scene(this.seed, ROOT_LAYOUT_WIDTH, ROOT_LAYOUT_HEIGHT);
             primaryStage.setScene(scene);
-            this.initRootLayout();
-            this.showSimulatorEnvironment();
+            final EnvironmentLayout environment = new EnvironmentLayout(scene, gameModel, selection);
+            final LayoutMenu menu = new LayoutMenu();
+            this.seed.setCenter(environment.getEnvironment());
+            this.seed.setTop(menu.getRootMenu());
         });
-    }
-
-    /**
-     * Shows the simulator environment inside the root layout.
-     */
-    private void showSimulatorEnvironment() {
-        try {
-            // Carica l'ambiente di simulazione, cioè il LitLayout.
-            final FXMLLoader loader = new FXMLLoader();
-            loader.setLocation(new File("res/fxml/EnvironmentLayout.fxml").toURI().toURL());
-            final AnchorPane environmentLayout = (AnchorPane) loader.load();
-            // Colloca il lit layout nell'area centrale del root layout.
-            this.rootLayout.setCenter(environmentLayout);
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-    }
-
-    /**
-     * Initializes the root layout by loading the .fxml file and setting the scene.
-     */
-    private void initRootLayout() {
-        try {
-            // Carica il root layout dal file fxml nella cartella view.
-            final FXMLLoader loader = new FXMLLoader();
-            loader.setLocation(new File("res/fxml/RootLayout.fxml").toURI().toURL());
-            this.rootLayout = (BorderPane) loader.load();
-            // Mostra la scena contenente il root layout.
-            this.primaryStage.show();
-            // Dà al controller accesso alla MainApp
-            final RootLayoutController controller = loader.getController();
-            controller.setMainApp(this);
-            this.primaryStage.show();
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
     }
 
     /**

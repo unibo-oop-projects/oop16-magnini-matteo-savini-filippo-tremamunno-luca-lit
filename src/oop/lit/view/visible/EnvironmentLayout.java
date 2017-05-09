@@ -1,0 +1,142 @@
+package oop.lit.view.visible;
+
+import javafx.geometry.Orientation;
+import javafx.geometry.Pos;
+import javafx.scene.Scene;
+import javafx.scene.control.Label;
+import javafx.scene.control.ScrollPane;
+import javafx.scene.control.Separator;
+import javafx.scene.control.TabPane;
+import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.Pane;
+import javafx.scene.layout.VBox;
+import javafx.scene.text.Font;
+import oop.lit.controller.base.AbstractSelection;
+import oop.lit.main.MainApp;
+import oop.lit.model.GameModel;
+
+/**
+ * A controller class for the actions permitted in the simulator environment.
+ */
+public class EnvironmentLayout {
+
+    private static final String LEFT_TITLE = "ELEMENTI";
+    private static final String RIGHT_TITLE = "OPZIONI";
+    private static final double LAYOUT_HEIGHT = 600.0;
+    private static final double LAYOUT_WIDTH = 1100.0;
+    private static final double SEPARATOR_WIDTH = 10.0;
+    private static final double LABEL_FONT_SIZE = 18.0;
+    private static final double SIDE_COLUMN_WIDTH = 250.0;
+    private static final double TITLE_HEIGHT = 30.0;
+
+    private final BorderPane environment = new BorderPane();
+
+    private final VBox elementVBox = new VBox(3);
+    private final VBox optionVBox = new VBox(3);
+    private VBox tabVBox;
+    private final VBox scrollVBox = new VBox();
+    private final HBox boardHBox = new HBox(3);
+
+    private final Pane boardCanvas = new Pane();
+    private final TabPane leftPane = new TabPane();
+    private final ScrollPane rightScroll = new ScrollPane();
+
+    private final Label leftColumnTitle = new Label(LEFT_TITLE);
+    private final Label rightColumnTitle = new Label(RIGHT_TITLE);
+
+    private final Separator leftVertical = new Separator();
+    private final Separator rightVertical = new Separator();
+    private final Separator leftHorizontal = new Separator();
+    private final Separator rightHorizontal = new Separator();
+
+    private final Scene environmentScene;
+    private final GameModel gm;
+    private final AbstractSelection selection;
+
+    // Riferimento alla classe main dell'applicazione.
+    private MainApp mainApp;
+
+    /**
+     * The class constructor. It initializes non-graphic elements and assembles the graphic elements
+     * into the actual environment layout.
+     * 
+     * @param scene
+     *         the scene of the graphic interface
+     * @param gameModel
+     *         the model of the desired game
+     * @param selection
+     *         the instance of Selection that gives the class access to the method that allows
+     *         us to attach the relative EventHandler
+     */
+    public EnvironmentLayout(final Scene scene, final GameModel gameModel, 
+                                       final AbstractSelection selection) {
+        this.environmentScene = scene;
+        this.gm = gameModel;
+        this.selection = selection;
+
+        this.leftVertical.setOrientation(Orientation.VERTICAL);
+        this.leftVertical.setPrefSize(SEPARATOR_WIDTH, LAYOUT_HEIGHT);
+        this.leftVertical.setMinWidth(SEPARATOR_WIDTH);
+        this.leftVertical.setMaxWidth(SEPARATOR_WIDTH);
+
+        this.rightVertical.setOrientation(Orientation.VERTICAL);
+        this.rightVertical.setPrefSize(SEPARATOR_WIDTH, LAYOUT_HEIGHT);
+        this.rightVertical.setMinWidth(SEPARATOR_WIDTH);
+        this.rightVertical.setMaxWidth(SEPARATOR_WIDTH);
+
+        this.leftColumnTitle.setPrefSize(SIDE_COLUMN_WIDTH, TITLE_HEIGHT);
+        this.leftColumnTitle.setFont(new Font("Bauhaus 93", LABEL_FONT_SIZE));
+        this.leftColumnTitle.setAlignment(Pos.CENTER);
+
+        this.rightColumnTitle.setPrefSize(SIDE_COLUMN_WIDTH, TITLE_HEIGHT);
+        this.rightColumnTitle.setFont(new Font("Bauhaus 93", LABEL_FONT_SIZE));
+        this.rightColumnTitle.setAlignment(Pos.CENTER);
+
+        this.boardCanvas.setPrefSize(LAYOUT_HEIGHT - this.leftVertical.getPrefWidth() 
+                                     - this.rightVertical.getPrefWidth(), LAYOUT_HEIGHT);
+
+        this.rightScroll.setPrefSize(SIDE_COLUMN_WIDTH, LAYOUT_HEIGHT - TITLE_HEIGHT - SEPARATOR_WIDTH);
+        this.rightScroll.setContent(scrollVBox);
+        this.scrollVBox.setFillWidth(true);
+
+        this.elementVBox.getChildren().addAll(this.leftColumnTitle, this.leftHorizontal, this.leftPane);
+        this.elementVBox.setFillWidth(true);
+
+        this.optionVBox.getChildren().addAll(this.rightColumnTitle, this.rightHorizontal, this.rightScroll);
+        this.optionVBox.setFillWidth(true);
+
+        this.boardHBox.getChildren().addAll(this.leftVertical, this.boardCanvas, this.rightVertical);
+        this.boardHBox.setFillHeight(true);
+
+        this.environment.setPrefSize(LAYOUT_WIDTH, LAYOUT_HEIGHT);
+        this.environment.setLeft(elementVBox);
+        this.environment.setRight(optionVBox);
+        this.environment.setCenter(boardHBox);
+    }
+
+    // Questo metodo inizializza la classe controller. E' chiamato automaticamente dopo
+    // che il layout dell'ambiente di lavoro è stato inizializzato.
+    private void initialize() {
+        new GroupViewerView(this.leftPane, this.gm.getGroupViewer(), this.selection);
+    }
+
+    /**
+     * It is called by the main application to give a reference back to itself.
+     * 
+     * @param mainApp reference to the main class itself
+     */
+    public void setMainApp(final MainApp mainApp) {
+        this.mainApp = mainApp;
+    }
+
+    /**
+     * A getter for the main container of this class.
+     * 
+     * @return the border pane that is the main working environment of the LIT application.
+     */
+    public BorderPane getEnvironment() {
+        return this.environment;
+    }
+
+}
