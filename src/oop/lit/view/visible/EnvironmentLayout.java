@@ -3,6 +3,7 @@ package oop.lit.view.visible;
 import javafx.geometry.Orientation;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.control.Separator;
@@ -12,16 +13,18 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Font;
+import oop.lit.controller.Controller;
 import oop.lit.controller.base.AbstractSelection;
 import oop.lit.main.MainApp;
 import oop.lit.model.GameModel;
+import oop.lit.util.IllegalInputException;
 
 /**
  * A controller class for the actions permitted in the simulator environment.
  */
 public class EnvironmentLayout {
 
-    private static final String LEFT_TITLE = "ELEMENTI";
+    private static final String LEFT_TITLE = "GRUPPI";
     private static final String RIGHT_TITLE = "OPZIONI";
     private static final double LAYOUT_HEIGHT = 600.0;
     private static final double LAYOUT_WIDTH = 1100.0;
@@ -52,7 +55,7 @@ public class EnvironmentLayout {
 
     private final Scene environmentScene;
     private final GameModel gm;
-    private final AbstractSelection selection;
+    private final Controller controller;
 
     // Riferimento alla classe main dell'applicazione.
     private MainApp mainApp;
@@ -65,15 +68,14 @@ public class EnvironmentLayout {
      *         the scene of the graphic interface
      * @param gameModel
      *         the model of the desired game
-     * @param selection
-     *         the instance of Selection that gives the class access to the method that allows
-     *         us to attach the relative EventHandler
+     * @param controller
+     *         the game controller
      */
     public EnvironmentLayout(final Scene scene, final GameModel gameModel, 
-                                       final AbstractSelection selection) {
+                                       final Controller controller) {
         this.environmentScene = scene;
         this.gm = gameModel;
-        this.selection = selection;
+        this.controller = controller;
 
         this.leftVertical.setOrientation(Orientation.VERTICAL);
         this.leftVertical.setPrefSize(SEPARATOR_WIDTH, LAYOUT_HEIGHT);
@@ -113,12 +115,18 @@ public class EnvironmentLayout {
         this.environment.setLeft(elementVBox);
         this.environment.setRight(optionVBox);
         this.environment.setCenter(boardHBox);
-    }
 
-    // Questo metodo inizializza la classe controller. E' chiamato automaticamente dopo
-    // che il layout dell'ambiente di lavoro è stato inizializzato.
-    private void initialize() {
-        new GroupViewerView(this.leftPane, this.gm.getGroupViewer(), this.selection);
+        new GroupViewerView(leftPane, gm.getGroupViewer(), controller.baseConstructor().getSelection());
+
+        final Button b = new Button("Continua");
+        b.setOnMouseClicked(e -> {
+            try {
+                gm.getActions().get(0).perform();
+            } catch (IllegalInputException e1) {
+                e1.printStackTrace();
+            }
+        });
+        rightScroll.setContent(b);
     }
 
     /**

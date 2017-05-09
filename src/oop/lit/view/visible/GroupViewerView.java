@@ -1,6 +1,7 @@
 package oop.lit.view.visible;
 
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
 
@@ -74,31 +75,30 @@ public class GroupViewerView implements Observer {
         // aggiorno l'uno o le altre tramite metodi privati appositi.
         final Set<ElementGroupModel> nonSelectFromViewer = this.groupViewer.getNonSelectableGroups();
         final Set<SelectableElementGroupModel> selectFromViewer = this.groupViewer.getSelectableGroups();
-        final Set<ElementGroupModel> nonSelectFromMap = this.nonSelectableMap.keySet();
-        final Set<SelectableElementGroupModel> selectFromMap = this.selectableMap.keySet();
+        final Set<ElementGroupModel> nonSelectFromMap = new HashSet<>(this.nonSelectableMap.keySet());
+        final Set<SelectableElementGroupModel> selectFromMap = new HashSet<>(this.selectableMap.keySet());
 
-        if (selectFromMap.size() > selectFromViewer.size()) {
-            selectFromMap.removeAll(selectFromViewer);
-            for (final SelectableElementGroupModel segm : selectFromMap) {
-                this.removeSelectableEGM(segm);
-            }
-        } else {
-            selectFromViewer.removeAll(selectFromMap);
-            for (final SelectableElementGroupModel segm: selectFromViewer) {
-                this.addSelectableEGM(segm);
-            }
+        //TODO ora è molto brutto ma funzia; aggiustarlo più bello
+        Set<ElementGroupModel> changedNonSelectable = new HashSet<>(nonSelectFromViewer);
+        changedNonSelectable.removeAll(nonSelectFromMap);
+        for (final ElementGroupModel egm : changedNonSelectable) {
+            this.addEGM(egm);
+        }
+        changedNonSelectable = new HashSet<>(nonSelectFromMap);
+        changedNonSelectable.removeAll(nonSelectFromViewer);
+        for (final ElementGroupModel egm : changedNonSelectable) {
+            this.removeEGM(egm);
         }
 
-        if (nonSelectFromViewer.size() > nonSelectFromMap.size()) {
-            nonSelectFromMap.removeAll(nonSelectFromViewer);
-            for (final ElementGroupModel egm : nonSelectFromMap) {
-                this.removeEGM(egm);
-            }
-        } else {
-            nonSelectFromViewer.removeAll(nonSelectFromMap);
-            for (final ElementGroupModel egm: selectFromViewer) {
-                this.addEGM(egm);
-            }
+        Set<SelectableElementGroupModel> changedSelectable = new HashSet<>(selectFromViewer);
+        changedNonSelectable.removeAll(selectFromMap);
+        for (final SelectableElementGroupModel egm : changedSelectable) {
+            this.addSelectableEGM(egm);
+        }
+        changedSelectable = new HashSet<>(selectFromMap);
+        changedSelectable.removeAll(selectFromViewer);
+        for (final SelectableElementGroupModel egm : changedSelectable) {
+            this.removeSelectableEGM(egm);
         }
     }
 

@@ -7,6 +7,8 @@ import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.layout.BorderPane;
 import javafx.stage.Stage;
+import oop.lit.controller.Controller;
+import oop.lit.model.GameModel;
 import oop.lit.view.visible.EnvironmentLayout;
 import oop.lit.view.visible.LayoutMenu;
 
@@ -51,7 +53,8 @@ public class MainApp extends Application {
         clickHere.setOnMouseClicked(e -> {
             final Scene scene = new Scene(this.seed, ROOT_LAYOUT_WIDTH, ROOT_LAYOUT_HEIGHT);
             primaryStage.setScene(scene);
-            final EnvironmentLayout environment = new EnvironmentLayout(scene, gameModel, selection);
+            final GameModel gameModel = GameModel.DEFAULT_GAME_FACTORY.getGame();
+            final EnvironmentLayout environment = new EnvironmentLayout(scene, gameModel, new Controller(gameModel));
             final LayoutMenu menu = new LayoutMenu();
             this.seed.setCenter(environment.getEnvironment());
             this.seed.setTop(menu.getRootMenu());

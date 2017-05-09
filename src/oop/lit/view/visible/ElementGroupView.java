@@ -22,7 +22,7 @@ public class ElementGroupView implements Observer {
 
     private final Tab tab;
     // Per maggiore chiarezza, il tab contiene al suo interno uno scrollPane che gli permette di allungarsi
-    // in profondità a piacimento, mentre lo scrollPane contiene a sua volta una vertical box la quale fa in
+    // in profonditï¿½ a piacimento, mentre lo scrollPane contiene a sua volta una vertical box la quale fa in
     // modo che gli elementi visualizzati si impilino ordinatamente uno sopra l'altro.
     private final ScrollPane tabScroll = new ScrollPane();
     private final VBox viewBox;
@@ -48,8 +48,9 @@ public class ElementGroupView implements Observer {
         this.gevList = this.egm.getElements().stream()
                                              .map(GameElementView::new)
                                              .collect(Collectors.toList());
-        this.viewBox = new VBox(this.gevList.size());
+        this.viewBox = new VBox(this.gevList.size()); //Non ha senso quello che hai scritto... perchÃ¨ la separazione tra 2 immagini in verticale dovrebbe essere la dimensione di una lista?
         this.tabScroll.setContent(viewBox);
+        this.tabScroll.setFitToHeight(true);
         this.viewBox.setFillWidth(true);
         this.viewBox.getChildren().addAll(gevList);
     }
@@ -68,6 +69,26 @@ public class ElementGroupView implements Observer {
 
     @Override
     public void notifyChange() {
+        final List<GameElementModel> groupElements = new ArrayList<>(egm.getElements());
+        final List<GameElementModel> viewElements = gevList.stream().map(GameElementView::getGameElementModel).collect(Collectors.toList());
+
+        //TODO anche questo fa molto schifo, ma funziona; miglioralo
+        final List<GameElementModel> added = new ArrayList<>(groupElements);
+        added.removeAll(viewElements);
+        final List<GameElementView> addedView = added.stream()
+                .map(this::getGameElement) //se faccio il new mi perdo override di getGameElement; !ATTENTO!
+                .collect(Collectors.toList());
+        this.gevList.addAll(addedView);
+        this.viewBox.getChildren().addAll(addedView);
+        final List<GameElementModel> removed = new ArrayList<>(viewElements);
+        removed.removeAll(groupElements);
+        final List<GameElementView> removedView = this.viewBox.getChildren().stream()
+                .filter(e -> {
+                    return e instanceof GameElementView && removed.contains(((GameElementView) e).getGameElementModel());
+                }).map(e -> (GameElementView) e).collect(Collectors.toList());
+        this.viewBox.getChildren().removeAll(removedView);
+        this.gevList.removeAll(removedView);
+        /*
         // This method is called exclusively when the ElementGroupList undergo a change (addition or removal)
         // The first step of this method will use copies of the two lists (the one of GameElementModel objects
         // and the one of GameElementView objects to prevent possible data losses.
@@ -100,6 +121,7 @@ public class ElementGroupView implements Observer {
                                                            .map(GameElementView::new)
                                                            .collect(Collectors.toList()));
         }
+        */
     }
 
     /**
@@ -112,7 +134,7 @@ public class ElementGroupView implements Observer {
     }
 
     // Un metodo privato per gestire l'eliminazione del tab dal TabPane in modo dinamico.
-    private void closeTab(final Tab tab) {
+    private void closeTab(final Tab tab) { //TODO Devi cavarlo anche dal model!
         final EventHandler<Event> handler = tab.getOnClosed();
         if (null != handler) {
             handler.handle(null);

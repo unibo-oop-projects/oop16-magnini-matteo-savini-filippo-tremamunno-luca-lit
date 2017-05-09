@@ -1,9 +1,12 @@
 package oop.lit.view.fundamentals;
 
 import java.awt.image.BufferedImage;
+import java.io.File;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
+
+import javax.imageio.ImageIO;
 
 import javafx.embed.swing.SwingFXUtils;
 import javafx.scene.image.Image;
@@ -14,7 +17,9 @@ import javafx.scene.image.Image;
  * Converted images are stored.
  */
 public final class FXImageLoader {
+    //TODO non singleton.
     private static final FXImageLoader SINGLETON = new FXImageLoader();
+    private Image defaultImage;
     private final Map<BufferedImage, Image> images = new HashMap<>();
 
     /**
@@ -26,6 +31,11 @@ public final class FXImageLoader {
     }
 
     private FXImageLoader() {
+        try {
+            defaultImage = SwingFXUtils.toFXImage(ImageIO.read(new File("Default.png")), null);
+        } catch (Exception ex) {
+            System.exit(2);
+        }
     }
 
     /**
@@ -37,7 +47,7 @@ public final class FXImageLoader {
      */
     public Image getFXImage(final Optional<BufferedImage> bufferedImage) {
         if (!bufferedImage.isPresent()) {
-            return null; //TODO devo ritornare una immagine di default
+            return defaultImage; //TODO devo ritornare una immagine di default
         }
         Image res = images.get(bufferedImage.get());
         if (res == null) {
