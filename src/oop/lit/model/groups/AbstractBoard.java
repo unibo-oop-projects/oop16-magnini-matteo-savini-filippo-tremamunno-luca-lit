@@ -14,8 +14,12 @@ import oop.lit.util.Vector2D;
  * @param <H>
  *      the type of BoardElements held.
  */
-public abstract class AbstractBoard<H extends BoardElement> 
-        extends AbstractSelectableElementGroup<H> implements Board<H> {
+public abstract class AbstractBoard<H extends BoardElement> extends AbstractSelectableElementGroup<H>
+        implements Board<H> {
+    /**
+     * 
+     */
+    private static final long serialVersionUID = -1462523295845637651L;
 
     /**
      *

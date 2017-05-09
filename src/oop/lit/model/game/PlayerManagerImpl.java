@@ -6,6 +6,7 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Optional;
 
 import oop.lit.model.Player;
@@ -20,13 +21,18 @@ import oop.lit.util.ObservableImpl;
  */
 public class PlayerManagerImpl<P extends Player, H extends SelectableElementGroup<?>> extends ObservableImpl implements PlayerManager<P, H> {
     /**
+     * 
+     */
+    private static final long serialVersionUID = -3471210123100449457L;
+
+    /**
      * A message informing the provided player was not added to the manager.
      */
     protected static final String NO_PLAYER_ERR = "Provided player was not added to this player manager.";
 
     private final List<P> players = new ArrayList<>();
     private List<P> activePlayers = new ArrayList<>();
-    private Optional<P> playingPlayer = Optional.empty();
+    private P playingPlayer; //= null
     private final Map<P, H> playerHands = new HashMap<>();
 
     /**
@@ -59,13 +65,14 @@ public class PlayerManagerImpl<P extends Player, H extends SelectableElementGrou
      */
     @Override
     public boolean removePlayer(final Player player) {
+        Objects.requireNonNull(player);
         final boolean res = this.players.remove(player);
         if (!res) {
             return false;
         }
         //se era il playing player lo cavo
-        if (playingPlayer.isPresent() && playingPlayer.get().equals(player)) {
-            this.playingPlayer = Optional.empty();
+        if (player.equals(playingPlayer)) {
+            this.playingPlayer = null;
         }
         //se era tra i player di turno lo cavo.
         this.activePlayers.remove(player);
@@ -155,7 +162,8 @@ public class PlayerManagerImpl<P extends Player, H extends SelectableElementGrou
      */
     @Override
     public boolean setPlayingPlayer(final Player player) {
-        if (this.playingPlayer.isPresent() && this.playingPlayer.get().equals(player)) {
+        Objects.requireNonNull(player);
+        if (player.equals(playingPlayer)) {
             return false;
         }
 
@@ -163,7 +171,7 @@ public class PlayerManagerImpl<P extends Player, H extends SelectableElementGrou
         if (!actualPlayer.isPresent()) {
             throw new IllegalArgumentException(NO_PLAYER_ERR);
         }
-        this.playingPlayer = actualPlayer;
+        this.playingPlayer = actualPlayer.get();
         this.notifyObservers();
         return true;
     }
@@ -172,7 +180,7 @@ public class PlayerManagerImpl<P extends Player, H extends SelectableElementGrou
      */
     @Override
     public Optional<P> getPlayingPlayer() {
-        return this.playingPlayer;
+        return Optional.ofNullable(this.playingPlayer);
     }
 
 //PlayerHand

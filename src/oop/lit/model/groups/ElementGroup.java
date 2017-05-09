@@ -1,5 +1,6 @@
 package oop.lit.model.groups;
 
+import java.io.Serializable;
 import java.util.List;
 import java.util.Optional;
 
@@ -11,7 +12,7 @@ import oop.lit.util.Observable;
  * @param <H>
  *         the type of gameElements held
  */
-public interface ElementGroup<H extends GameElement> extends Observable {
+public interface ElementGroup<H extends GameElement> extends Observable, Serializable {
     /**
      * @return this group name.
      */

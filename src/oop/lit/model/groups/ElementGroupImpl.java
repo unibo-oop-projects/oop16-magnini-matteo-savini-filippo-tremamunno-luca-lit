@@ -16,9 +16,14 @@ import oop.lit.util.ObservableImpl;
  *         the type of gameElements held
  */
 public class ElementGroupImpl<H extends GameElement> extends ObservableImpl implements ElementGroup<H> {
+    /**
+     * 
+     */
+    private static final long serialVersionUID = 3956854921222330770L;
+
     private final List<H> elements;
     private boolean visualizable = true;
-    private final Optional<String> name;
+    private final String name;
 
     /**
      * Creates an empty ElementGroup.
@@ -40,7 +45,7 @@ public class ElementGroupImpl<H extends GameElement> extends ObservableImpl impl
      */
     public ElementGroupImpl(final List<? extends H> initialElements, final Optional<String> name) {
         this.elements = new ArrayList<>(initialElements);
-        this.name = name;
+        this.name = name.orElse(null);
     }
 
     /**
@@ -92,6 +97,6 @@ public class ElementGroupImpl<H extends GameElement> extends ObservableImpl impl
 
     @Override
     public Optional<String> getGroupName() {
-        return this.name;
+        return Optional.ofNullable(this.name);
     }
 }

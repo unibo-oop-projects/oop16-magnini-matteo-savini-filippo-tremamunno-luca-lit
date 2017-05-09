@@ -19,6 +19,10 @@ import oop.lit.util.IllegalInputException;
  *      the type of elements held.
  */
 public class OrderedSelectableGroup<H extends GameElement> extends AbstractSelectableElementGroup<H> {
+    /**
+     * 
+     */
+    private static final long serialVersionUID = -8508601291729482496L;
 
     /**
      * @param initialElements

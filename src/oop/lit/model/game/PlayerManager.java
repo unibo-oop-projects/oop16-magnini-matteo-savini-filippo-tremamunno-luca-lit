@@ -1,5 +1,6 @@
 package oop.lit.model.game;
 
+import java.io.Serializable;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -14,7 +15,7 @@ import oop.lit.model.groups.SelectableElementGroup;
  * @param <P> the type of Player stored
  * @param <H> the type of Group representing a player hand
  */
-public interface PlayerManager<P extends Player, H extends SelectableElementGroup<?>> {
+public interface PlayerManager<P extends Player, H extends SelectableElementGroup<?>> extends Serializable {
 
     /**
      * Adds a player, only if there is no player with the same name already present.
