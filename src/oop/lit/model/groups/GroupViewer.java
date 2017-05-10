@@ -1,5 +1,8 @@
 package oop.lit.model.groups;
 
+import java.io.IOException;
+import java.io.ObjectInputStream;
+import java.io.Serializable;
 import java.util.HashSet;
 import java.util.Set;
 
@@ -12,10 +15,14 @@ import oop.lit.util.Observer;
 /**
  * Implementation of a groupViewer.
  */
-public class GroupViewer extends ObservableImpl implements GroupViewerModel {
-    private final Set<ElementGroupModel> groups = new HashSet<>();
-    private final Set<SelectableElementGroupModel> selectableGroups = new HashSet<>();
-    private final Set<GroupObserver> observers = new HashSet<>(); 
+public class GroupViewer extends ObservableImpl implements GroupViewerModel, Serializable {
+    /**
+     * 
+     */
+    private static final long serialVersionUID = 888680232505863325L;
+    private transient Set<ElementGroupModel> groups = new HashSet<>();
+    private transient Set<SelectableElementGroupModel> selectableGroups = new HashSet<>();
+    private transient Set<GroupObserver> observers = new HashSet<>(); 
 
     //TODO migliorare con metodo privato per showGroup e showSelectable brevi;
     /**
@@ -176,5 +183,12 @@ public class GroupViewer extends ObservableImpl implements GroupViewerModel {
             }
             return true;
         }
+    }
+
+    private void readObject(final ObjectInputStream in) throws ClassNotFoundException, IOException {
+        in.defaultReadObject();
+        this.groups = new HashSet<>();
+        this.selectableGroups = new HashSet<>();
+        this.observers = new HashSet<>(); 
     }
 }
