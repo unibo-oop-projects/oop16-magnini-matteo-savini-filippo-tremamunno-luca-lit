@@ -6,6 +6,7 @@ import java.util.stream.Collectors;
 
 import javafx.event.Event;
 import javafx.event.EventHandler;
+import javafx.scene.Node;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.control.Tab;
 import javafx.scene.layout.VBox;
@@ -48,7 +49,7 @@ public class ElementGroupView implements Observer {
         this.gevList = this.egm.getElements().stream()
                                              .map(GameElementView::new)
                                              .collect(Collectors.toList());
-        this.viewBox = new VBox(this.gevList.size()); //Non ha senso quello che hai scritto... perchè la separazione tra 2 immagini in verticale dovrebbe essere la dimensione di una lista?
+        this.viewBox = new VBox(10);
         this.tabScroll.setContent(viewBox);
         this.tabScroll.setFitToHeight(true);
         this.viewBox.setFillWidth(true);
@@ -63,8 +64,11 @@ public class ElementGroupView implements Observer {
      * @return
      *         a new GameElementView created from the supplied parameter
      */
-    protected GameElementView getGameElement(final GameElementModel element) {
-        return new GameElementView(element);
+    protected GameElementView getGameElementView(final GameElementModel element, final Node parent) {
+        final GameElementView res = new GameElementView(element);
+        res.setPreserveRatio(true);
+        res.setFitWidth(parent.getBoundsInLocal().getWidth());
+        return res;
     }
 
     @Override
@@ -76,7 +80,7 @@ public class ElementGroupView implements Observer {
         final List<GameElementModel> added = new ArrayList<>(groupElements);
         added.removeAll(viewElements);
         final List<GameElementView> addedView = added.stream()
-                .map(this::getGameElement) //se faccio il new mi perdo override di getGameElement; !ATTENTO!
+                .map(element -> getGameElementView(element, viewBox)) //se faccio il new mi perdo override di getGameElement; !ATTENTO!
                 .collect(Collectors.toList());
         this.gevList.addAll(addedView);
         this.viewBox.getChildren().addAll(addedView);
@@ -88,40 +92,6 @@ public class ElementGroupView implements Observer {
                 }).map(e -> (GameElementView) e).collect(Collectors.toList());
         this.viewBox.getChildren().removeAll(removedView);
         this.gevList.removeAll(removedView);
-        /*
-        // This method is called exclusively when the ElementGroupList undergo a change (addition or removal)
-        // The first step of this method will use copies of the two lists (the one of GameElementModel objects
-        // and the one of GameElementView objects to prevent possible data losses.
-        final List<GameElementModel> fromGroupList = this.egm.getElements();
-        final List<GameElementView> gevCopy = new ArrayList<>(this.gevList);
-        final List<GameElementModel> fromViewList = gevCopy.stream()
-                                                           .map(GameElementView::getGameElementModel)
-                                                           .collect(Collectors.toList());
-        // I now have to find out if there's any discrepancy between the two lists, since their elements are
-        // supposed to be in bijective correspondence. If there are, the method updates the lists.
-        if (fromViewList.size() > fromGroupList.size()) {
-            // I first have to get the sub-list of elements in (the copy of) gevList who do not have a counterpart
-            // in egm. Once I've found it, I turn its entries in objects of type GameElementView and remove them
-            // from gevList and the tab.
-            fromViewList.removeAll(fromGroupList);
-            final List<GameElementView> temp = fromViewList.stream()
-                                                           .map(GameElementView::new)
-                                                           .collect(Collectors.toList());
-            this.gevList.removeAll(temp);
-            this.viewBox.getChildren().removeAll(temp);
-        } else {
-            // Same as above, with the difference that I must now find the elements in the egm group that do not
-            // have a counterpart in gevList (i.e. not yet displayed). Once I get that sub-list, the method will
-            // have to add its elements to gevList and the tab.
-            fromGroupList.removeAll(fromViewList);
-            this.gevList.addAll(fromGroupList.stream()
-                                             .map(GameElementView::new)
-                                             .collect(Collectors.toList()));
-            this.viewBox.getChildren().addAll(fromGroupList.stream()
-                                                           .map(GameElementView::new)
-                                                           .collect(Collectors.toList()));
-        }
-        */
     }
 
     /**

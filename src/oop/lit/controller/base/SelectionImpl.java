@@ -2,71 +2,103 @@ package oop.lit.controller.base;
 
 import javafx.scene.input.MouseEvent;
 import oop.lit.model.GameModel;
-import oop.lit.model.elements.GameElement;
+import oop.lit.util.IllegalInputException;
 import oop.lit.view.fundamentals.GameElementView;
+import oop.lit.view.visible.SelectableElementGroupView;
 
 /**
- * An implementation for selection operation.
+ * An implementation for selection operations.
  */
 public class SelectionImpl extends DefaultClicks {
 
     /**
      * Constructor.
+     * 
      * @param gm
-     *      the GameModel.
+     *            the GameModel.
      */
     protected SelectionImpl(final GameModel gm) {
         super(gm);
-        // TODO Auto-generated constructor stub
     }
 
     @Override
     protected void singleClickPerformed(final MouseEvent e) {
-        /* If the element isn't selectable */
-
-        /* 
-         * TODO Deve chiedere al GameElementView a quale gruppo appartiene
-         *      Verificare se esiste il Player e se l'azione è performabile
-         *      Seleziona l'elemento o come specificato sotto.
+        /*
+         * Checks:
+         * - if the source (where the mouse clicks) is not a GameElementView then clear the selection;
+         * - else
+         *      - if the PlayingPlayer exists and the source is selectable
+         *              - if multi-selection is not on then clear the selection;
+         *              - if the element is in the selection then it is deselected;
+         *              - else the element is selected.
          */
-        if (!(e.getSource() instanceof GameElement)) {
+        if (!(e.getSource() instanceof GameElementView)) {
             getGm().getBoard().clearSelection();
         } else {
             final GameElementView source = (GameElementView) e.getSource();
-
-            /* If the element is selectable but Crlt is not pressed */
-            if (!getMultiSelection()) {
-                getGm().getBoard().clearSelection();
-            }
-
-            /* In both case Ctrl is pressed or not:
-             * - deselect the element if it's already selected;
-             * - select the element if it's not selected.
-             */
-            if (getGm().getBoard().getSelected().contains(source.getGameElementModel())) {
-                getGm().getBoard().deselect(source.getGameElementModel());
-            } else {
-                getGm().getBoard().select(source.getGameElementModel());
+            if (getGm().getPlayingPlayer().isPresent() && source.getGroup() instanceof SelectableElementGroupView) {
+                if (!getMultiSelection()) {
+                    getGm().getBoard().clearSelection();
+                }
+                if (getGm().getBoard().getSelected().contains(source.getGameElementModel())) {
+                    getGm().getBoard().deselect(source.getGameElementModel());
+                } else {
+                    getGm().getBoard().select(source.getGameElementModel());
+                }
             }
         }
     }
 
     @Override
     protected void doubleClickPerformed(final MouseEvent e) {
-        /* 
-         * TODO Deve chiedere al GameElementView a quale gruppo appartiene
-         *      Verificare se esiste il Player e se l'azione è performabile.
-         *      Se possibile esegue l'azione principale.
+        /*
+         * Checks:
+         * - if the source (where the mouse clicks) is a GameElementView
+         *      - if the PlayingPlayer exists and the source is selectable
+         *              and a main action is present and it can be performed then it is performed.
          */
+        if (e.getSource() instanceof GameElementView) {
+            final GameElementView source = (GameElementView) e.getSource();
+            if (getGm().getPlayingPlayer().isPresent()
+                    && source.getGroup() instanceof SelectableElementGroupView
+                    && source.getGameElementModel()
+                            .getMainAction(getGm().getPlayingPlayer().get(), getGm().getPlayers()).isPresent()
+                    && source.getGameElementModel()
+                            .getMainAction(getGm().getPlayingPlayer().get(), getGm().getPlayers()).get()
+                            .canBePerformed()) {
+                try {
+                    source.getGameElementModel().getMainAction(getGm().getPlayingPlayer().get(), getGm().getPlayers())
+                            .get().perform();
+                } catch (IllegalInputException e1) {
+                    e1.printStackTrace();
+                }
+            }
+        }
     }
 
     @Override
     protected void rightClickPerformed(final MouseEvent e) {
-        /* 
-         * TODO Deve chiedere al GameElementView a quale gruppo appartiene
-         *      Verificare se esiste il Player e se l'azione è performabile.
-         *      Restituisce le azioni possibili.
+        /*
+         * Checks:
+         * - if the source (where the mouse clicks) is a GameElementView
+         *      - if the PlayingPlayer exists and the source is selectable
+         *              - if the source is not selected then clear the selection and add it to selection;
+         *              return the actions.
          */
-    }
+        if (e.getSource() instanceof GameElementView) {
+            final GameElementView source = (GameElementView) e.getSource();
 
+            if (getGm().getPlayingPlayer().isPresent() && source.getGroup() instanceof SelectableElementGroupView) {
+                if (!getGm().getBoard().getSelected().contains(source.getGameElementModel())) {
+                    getGm().getBoard().clearSelection();
+                    getGm().getBoard().select(source.getGameElementModel());
+                }
+                System.out.println("Avoid PMD: 'These nested if statements could be combined'");
+                /*
+                 * TODO Parte in cui restituisco le azioni possibili. Bisogna decidere in che modo avverto la
+                 * view di far comparire una finestra con le opzioni del giocatore.
+                 */
+            }
+        }
+    }
 }

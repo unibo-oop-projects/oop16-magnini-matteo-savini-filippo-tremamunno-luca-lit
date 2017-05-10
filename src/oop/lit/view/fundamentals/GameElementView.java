@@ -3,6 +3,7 @@ package oop.lit.view.fundamentals;
 import javafx.scene.image.ImageView;
 import oop.lit.model.GameElementModel;
 import oop.lit.util.Observer;
+import oop.lit.view.visible.ElementGroupView;
 
 /**
  * The class wraps a GameElementModel and also works as its observer.
@@ -11,6 +12,7 @@ import oop.lit.util.Observer;
 public class GameElementView extends ImageView implements Observer {
 
     private final GameElementModel gem;
+    private ElementGroupView egv;
 
     /**
      * Public constructor for initializing the GameElementModel field, attaching an observer to it
@@ -41,4 +43,19 @@ public class GameElementView extends ImageView implements Observer {
         return this.gem;
     }
 
+    /**
+     * @return
+     *      the ElementGroupView to which GameElementView belongs.
+     */
+    public ElementGroupView getGroup() {
+        /*
+         * Unwritten field: oop.lit.view.fundamentals.GameElementView.egv
+         * [Troubling(12), Normal confidence]
+         * 
+         * Questo perchè non è istanziato egv da nessuna parte. Quando si crea un
+         * GameElementModel questo campo dovrà contenere il gruppo al quale è
+         * associato. Necessario per permettere le operazioni del Controller.
+         */
+        return this.egv;
+    }
 }
