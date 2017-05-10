@@ -1,5 +1,6 @@
 package oop.lit.view.visible;
 
+import javafx.scene.Node;
 import javafx.scene.control.Tab;
 import oop.lit.controller.base.AbstractSelection;
 import oop.lit.model.GameElementModel;
@@ -36,7 +37,7 @@ public class SelectableElementGroupView extends ElementGroupView {
     // The method in ElementGroupView must be overridden so that it doesn't just return a new, bare-bones
     // GameElementView, but rather one with the required eventHandlers attached.
     @Override
-    public GameElementView getGameElement(final GameElementModel element) {
+    public GameElementView getGameElementView(final GameElementModel element, final Node parent) {
         final GameElementView selectableGEV = new GameElementView(element);
         select.makeSourceSelectable(selectableGEV);
         return selectableGEV;

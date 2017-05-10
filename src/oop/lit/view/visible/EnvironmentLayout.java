@@ -57,6 +57,7 @@ public class EnvironmentLayout {
     private final GameModel gm;
     private final Controller controller;
 
+    private final GroupViewerView gv;
     // Riferimento alla classe main dell'applicazione.
     private MainApp mainApp;
 
@@ -116,7 +117,7 @@ public class EnvironmentLayout {
         this.environment.setRight(optionVBox);
         this.environment.setCenter(boardHBox);
 
-        new GroupViewerView(leftPane, gm.getGroupViewer(), controller.baseConstructor().getSelection());
+        gv = new GroupViewerView(leftPane, gm.getGroupViewer(), controller.baseConstructor().getSelection());
 
         final Button b = new Button("Continua");
         b.setOnMouseClicked(e -> {
