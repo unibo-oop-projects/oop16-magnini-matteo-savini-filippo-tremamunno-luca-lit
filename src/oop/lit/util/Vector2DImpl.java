@@ -4,7 +4,10 @@ package oop.lit.util;
  * An implemented bidimentional vector.
  */
 public class Vector2DImpl implements Vector2D {
-
+    /**
+     * 
+     */
+    private static final long serialVersionUID = 2393266850478847722L;
     private static final double MARGIN = 20.0;
     private final double x;
     private final double y;

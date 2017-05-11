@@ -1,9 +1,11 @@
 package oop.lit.util;
 
+import java.io.Serializable;
+
 /**
  *  A bidimensional vector.
  */
-public interface Vector2D {
+public interface Vector2D extends Serializable {
 
     /**
      * @return
