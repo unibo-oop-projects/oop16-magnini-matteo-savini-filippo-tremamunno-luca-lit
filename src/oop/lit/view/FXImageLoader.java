@@ -1,4 +1,4 @@
-package oop.lit.view.fundamentals;
+package oop.lit.view;
 
 import java.awt.image.BufferedImage;
 import java.io.File;

@@ -2,7 +2,7 @@ package oop.lit.controller.geometry;
 
 import javafx.event.EventHandler;
 import javafx.scene.input.MouseEvent;
-import oop.lit.view.fundamentals.BoardElementView;
+import oop.lit.view.BoardElementView;
 
 /**
  * Definition of generic methods to generate EventHandler to allow rotation.

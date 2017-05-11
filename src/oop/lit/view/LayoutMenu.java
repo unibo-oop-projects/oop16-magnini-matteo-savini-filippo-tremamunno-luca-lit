@@ -1,4 +1,4 @@
-package oop.lit.view.visible;
+package oop.lit.view;
 
 import javafx.scene.control.Menu;
 import javafx.scene.control.MenuBar;

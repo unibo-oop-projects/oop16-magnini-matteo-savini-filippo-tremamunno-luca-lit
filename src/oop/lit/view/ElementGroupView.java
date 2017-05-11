@@ -1,4 +1,4 @@
-package oop.lit.view.visible;
+package oop.lit.view;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -12,8 +12,8 @@ import javafx.scene.control.Tab;
 import javafx.scene.layout.VBox;
 import oop.lit.model.ElementGroupModel;
 import oop.lit.model.GameElementModel;
+import oop.lit.model.GroupViewerModel;
 import oop.lit.util.Observer;
-import oop.lit.view.fundamentals.GameElementView;
 
 /**
  * A class used to update, in accordance to the Observer pattern, changes brought to groups of
@@ -29,7 +29,8 @@ public class ElementGroupView implements Observer {
     private final VBox viewBox;
 
     private final ElementGroupModel egm;
-    private final List<GameElementView> gevList;
+    private final GroupViewerModel gvm;
+    private final List<GameElementView> gevList = new ArrayList<>();
 
     /**
      * Public constructor to initialize the ElementGroupModel field, plus attaching the observer (the class
@@ -40,15 +41,18 @@ public class ElementGroupView implements Observer {
      *         the ElementGroupModel supplied to the ElementGroupView class
      * @param tab
      *         the tab where the element group is going to be visualized
+     * @param viewer
+     *         the element holding the groups that need to be shown
      */
-    public ElementGroupView(final ElementGroupModel group, final Tab tab) {
+    public ElementGroupView(final ElementGroupModel group, final Tab tab, final GroupViewerModel viewer) {
         this.tab = tab;
         this.tab.setContent(tabScroll);
         this.egm = group;
         this.egm.attach(this);
-        this.gevList = this.egm.getElements().stream()
-                                             .map(GameElementView::new)
-                                             .collect(Collectors.toList());
+        this.gvm = viewer;
+        for (final GameElementModel em : this.egm.getElements()) {
+            this.gevList.add(new GameElementView(em, this));
+        }
         this.viewBox = new VBox(10);
         this.tabScroll.setContent(viewBox);
         this.tabScroll.setFitToHeight(true);
@@ -61,11 +65,13 @@ public class ElementGroupView implements Observer {
      * 
      * @param element
      *         to initialize a new GameElementView by supplying it to the class constructor
+     * @param parent
+     *         the parent node which hosts the GameElementView in the GUI
      * @return
      *         a new GameElementView created from the supplied parameter
      */
     protected GameElementView getGameElementView(final GameElementModel element, final Node parent) {
-        final GameElementView res = new GameElementView(element);
+        final GameElementView res = new GameElementView(element, this);
         res.setPreserveRatio(true);
         res.setFitWidth(parent.getBoundsInLocal().getWidth());
         return res;
@@ -73,8 +79,10 @@ public class ElementGroupView implements Observer {
 
     @Override
     public void notifyChange() {
-        final List<GameElementModel> groupElements = new ArrayList<>(egm.getElements());
-        final List<GameElementModel> viewElements = gevList.stream().map(GameElementView::getGameElementModel).collect(Collectors.toList());
+        final List<GameElementModel> groupElements = new ArrayList<>(this.egm.getElements());
+        final List<GameElementModel> viewElements = this.gevList.stream()
+                                                                .map(GameElementView::getGameElementModel)
+                                                                .collect(Collectors.toList());
 
         //TODO anche questo fa molto schifo, ma funziona; miglioralo
         final List<GameElementModel> added = new ArrayList<>(groupElements);
@@ -103,12 +111,14 @@ public class ElementGroupView implements Observer {
         this.egm.detach(this);
     }
 
-    // Un metodo privato per gestire l'eliminazione del tab dal TabPane in modo dinamico.
-    private void closeTab(final Tab tab) { //TODO Devi cavarlo anche dal model!
+    // Un metodo privato per gestire l'eliminazione del tab dal TabPane in modo dinamico e del GroupModel
+    // dell'elemento dal GroupViewer.
+    private void closeTab(final Tab tab) {
         final EventHandler<Event> handler = tab.getOnClosed();
         if (null != handler) {
             handler.handle(null);
         } else {
+            this.gvm.stopShowing(this.egm);
             tab.getTabPane().getTabs().remove(tab);
         }
     }

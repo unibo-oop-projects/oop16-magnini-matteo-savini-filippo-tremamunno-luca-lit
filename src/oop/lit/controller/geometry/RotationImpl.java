@@ -3,7 +3,7 @@ package oop.lit.controller.geometry;
 import oop.lit.model.GameModel;
 import oop.lit.util.Vector2D;
 import oop.lit.util.Vector2DImpl;
-import oop.lit.view.fundamentals.BoardElementView;
+import oop.lit.view.BoardElementView;
 import javafx.event.EventHandler;
 import javafx.scene.Cursor;
 import javafx.scene.input.MouseEvent;

@@ -9,7 +9,7 @@ import javafx.scene.input.TransferMode;
 import oop.lit.model.GameModel;
 import oop.lit.util.Vector2D;
 import oop.lit.util.Vector2DImpl;
-import oop.lit.view.fundamentals.BoardElementView;
+import oop.lit.view.BoardElementView;
 
 /**
  * Drag and drop EventHandlers implementation.

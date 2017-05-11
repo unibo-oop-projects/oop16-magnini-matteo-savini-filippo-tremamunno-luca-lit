@@ -1,11 +1,11 @@
-package oop.lit.view.visible;
+package oop.lit.view;
 
 import javafx.scene.Node;
 import javafx.scene.control.Tab;
 import oop.lit.controller.base.AbstractSelection;
 import oop.lit.model.GameElementModel;
+import oop.lit.model.GroupViewerModel;
 import oop.lit.model.SelectableElementGroupModel;
-import oop.lit.view.fundamentals.GameElementView;
 
 /**
  * This class differs from ElementGroupView mostly because the objects of type GameElementView
@@ -27,10 +27,13 @@ public class SelectableElementGroupView extends ElementGroupView {
      * @param selection
      *         the instance of Selection that gives the class access to the method that allows
      *         us to attach the relative EventHandler
+     * @param viewer
+     *         the element holding the groups that need to be shown
      */
     public SelectableElementGroupView(final SelectableElementGroupModel group, 
-                                      final Tab tab, final AbstractSelection selection) {
-        super(group, tab);
+                                      final Tab tab, final GroupViewerModel viewer, 
+                                      final AbstractSelection selection) {
+        super(group, tab, viewer);
         this.select = selection;
     }
 
@@ -38,7 +41,7 @@ public class SelectableElementGroupView extends ElementGroupView {
     // GameElementView, but rather one with the required eventHandlers attached.
     @Override
     public GameElementView getGameElementView(final GameElementModel element, final Node parent) {
-        final GameElementView selectableGEV = new GameElementView(element);
+        final GameElementView selectableGEV = new GameElementView(element, this);
         select.makeSourceSelectable(selectableGEV);
         return selectableGEV;
     }

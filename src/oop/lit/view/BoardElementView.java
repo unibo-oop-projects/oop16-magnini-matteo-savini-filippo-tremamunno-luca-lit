@@ -1,4 +1,4 @@
-package oop.lit.view.fundamentals;
+package oop.lit.view;
 
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
@@ -30,8 +30,8 @@ public class BoardElementView extends GameElementView {
      * @param bem
      *         to create a field which has access to all the methods of the BoardElementModel interface
      */
-    public BoardElementView(final BoardElementModel bem) {
-        super(bem);
+    public BoardElementView(final BoardElementModel bem, final ElementGroupView group) {
+        super(bem, group);
         this.bem = bem;
         this.bem.attach(this);
         this.oldPosition = bem.getPosition();

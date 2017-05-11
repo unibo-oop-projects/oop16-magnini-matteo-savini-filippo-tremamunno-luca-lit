@@ -4,8 +4,8 @@ import javafx.event.EventHandler;
 import javafx.scene.Scene;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
-import oop.lit.view.fundamentals.BoardView;
-import oop.lit.view.fundamentals.GameElementView;
+import oop.lit.view.BoardView;
+import oop.lit.view.GameElementView;
 
 /**
  * Definition of generic methods to generate EventHandler to allow most common types of selection.

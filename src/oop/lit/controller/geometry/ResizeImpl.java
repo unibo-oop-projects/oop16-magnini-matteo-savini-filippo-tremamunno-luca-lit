@@ -6,7 +6,7 @@ import javafx.scene.input.MouseEvent;
 import oop.lit.model.GameModel;
 import oop.lit.util.Vector2D;
 import oop.lit.util.Vector2DImpl;
-import oop.lit.view.fundamentals.BoardElementView;
+import oop.lit.view.BoardElementView;
 
 /**
  * Specific implementation of the interface Resize.

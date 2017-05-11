@@ -1,4 +1,4 @@
-package oop.lit.view.visible;
+package oop.lit.view;
 
 import javafx.geometry.Orientation;
 import javafx.geometry.Pos;
@@ -14,7 +14,6 @@ import javafx.scene.layout.Pane;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Font;
 import oop.lit.controller.Controller;
-import oop.lit.controller.base.AbstractSelection;
 import oop.lit.main.MainApp;
 import oop.lit.model.GameModel;
 import oop.lit.util.IllegalInputException;
@@ -105,9 +104,11 @@ public class EnvironmentLayout {
 
         this.elementVBox.getChildren().addAll(this.leftColumnTitle, this.leftHorizontal, this.leftPane);
         this.elementVBox.setFillWidth(true);
+        this.elementVBox.setMaxWidth(SIDE_COLUMN_WIDTH);
 
         this.optionVBox.getChildren().addAll(this.rightColumnTitle, this.rightHorizontal, this.rightScroll);
         this.optionVBox.setFillWidth(true);
+        this.optionVBox.setMaxWidth(SIDE_COLUMN_WIDTH);
 
         this.boardHBox.getChildren().addAll(this.leftVertical, this.boardCanvas, this.rightVertical);
         this.boardHBox.setFillHeight(true);

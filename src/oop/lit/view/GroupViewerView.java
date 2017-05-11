@@ -1,4 +1,4 @@
-package oop.lit.view.visible;
+package oop.lit.view;
 
 import java.util.HashMap;
 import java.util.HashSet;
@@ -53,7 +53,7 @@ public class GroupViewerView implements Observer {
     private void fillSelectableMap() {
         final Set<SelectableElementGroupModel> selKeys = this.groupViewer.getSelectableGroups();
         for (final SelectableElementGroupModel segm : selKeys) {
-            this.selectableMap.put(segm, new SelectableElementGroupView(segm, new Tab(), this.select));
+            this.selectableMap.put(segm, new SelectableElementGroupView(segm, new Tab(), this.groupViewer, this.select));
         }
     }
 
@@ -62,7 +62,7 @@ public class GroupViewerView implements Observer {
     private void fillNonSelectableMap() {
         final Set<ElementGroupModel> nonSelKeys = this.groupViewer.getNonSelectableGroups();
         for (final ElementGroupModel egm : nonSelKeys) {
-            this.nonSelectableMap.put(egm, new ElementGroupView(egm, new Tab()));
+            this.nonSelectableMap.put(egm, new ElementGroupView(egm, new Tab(), this.groupViewer));
         } 
     }
 
@@ -105,7 +105,7 @@ public class GroupViewerView implements Observer {
     // Metodo privato per aggiungere un gruppo di elementi di gioco all'interfaccia grafica 
     // dell'applicazione ed il suo relativo Tab al Tab Panel degli elementi.
     private void addEGM(final ElementGroupModel element) {
-        this.nonSelectableMap.put(element, new ElementGroupView(element, this.addTab()));
+        this.nonSelectableMap.put(element, new ElementGroupView(element, this.addTab(), this.groupViewer));
     }
 
     // Metodo privato per rimuovere un gruppo di elementi di gioco dall'interfaccia grafica 
@@ -118,7 +118,8 @@ public class GroupViewerView implements Observer {
     // Metodo privato per aggiungere un gruppo selezionabile all'interfaccia grafica dell'applicazione 
     // ed il suo relativo Tab al Tab Panel degli elementi.
     private void addSelectableEGM(final SelectableElementGroupModel element) {
-        this.selectableMap.put(element, new SelectableElementGroupView(element, this.addTab(), select));
+        this.selectableMap.put(element, new SelectableElementGroupView(element, this.addTab(), 
+                                                                       this.groupViewer, select));
     }
 
     // Metodo privato per rimuovere un gruppo selezionabile dall'interfaccia grafica dell'applicazione 

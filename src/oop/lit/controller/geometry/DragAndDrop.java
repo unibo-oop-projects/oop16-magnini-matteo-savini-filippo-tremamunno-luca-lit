@@ -3,8 +3,8 @@ package oop.lit.controller.geometry;
 import javafx.event.EventHandler;
 import javafx.scene.input.DragEvent;
 import javafx.scene.input.MouseEvent;
-import oop.lit.view.fundamentals.BoardElementView;
-import oop.lit.view.fundamentals.BoardView;
+import oop.lit.view.BoardElementView;
+import oop.lit.view.BoardView;
 
 /**
  * Definition of generic methods to generate EventHandler to allow drag and drop.

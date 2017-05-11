@@ -1,4 +1,4 @@
-package oop.lit.view.fundamentals;
+package oop.lit.view;
 
 import javafx.fxml.FXML;
 import javafx.scene.layout.Pane;

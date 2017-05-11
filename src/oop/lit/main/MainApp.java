@@ -3,20 +3,25 @@ package oop.lit.main;
 import java.io.IOException;
 
 import javafx.application.Application;
+import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
+import javafx.scene.control.Label;
 import javafx.scene.layout.BorderPane;
 import javafx.stage.Stage;
 import oop.lit.controller.Controller;
 import oop.lit.model.GameModel;
-import oop.lit.view.visible.EnvironmentLayout;
-import oop.lit.view.visible.LayoutMenu;
+import oop.lit.view.EnvironmentLayout;
+import oop.lit.view.LayoutMenu;
 
 /**
  * This class manages the correct initialization of all the graphic components (and relative controllers)
  * of the LIT application when it starts being used.
  */
 public class MainApp extends Application {
+
+    private static final double JAVA_VERSION = getVersion();
+    private static final double REQUIRED = 1.8;
 
     private static final double INTRO_HEIGHT = 300.0;
     private static final double INTRO_WIDTH = 400.0;
@@ -69,11 +74,28 @@ public class MainApp extends Application {
         return this.primaryStage;
     }
 
+    private static double getVersion() {
+        final String version = System.getProperty("java.version");
+        int pos = version.indexOf('.');
+        pos = version.indexOf('.', pos + 1);
+        return Double.parseDouble(version.substring(0, pos));
+    }
+
     /**
      * The main method of the application.
      * @param args the supplied command-line arguments as an array of String objects.
      */
     public static void main(final String[] args) {
-        launch(args);
+        if (JAVA_VERSION >= REQUIRED) {
+            launch(args);
+        } else {
+            final BorderPane denialScreen = new BorderPane();
+            final Label denialMessage = new Label("La tua versione di Java non è compatibile\n"
+                                                  + "con i requisiti minimi richiesti per una\n"
+                                                  + "corretta esecuzione dell'applicazione.");
+            denialScreen.setPrefSize(INTRO_WIDTH, INTRO_HEIGHT);
+            denialMessage.setAlignment(Pos.CENTER);
+            denialScreen.setCenter(denialMessage);
+        }
     }
 }

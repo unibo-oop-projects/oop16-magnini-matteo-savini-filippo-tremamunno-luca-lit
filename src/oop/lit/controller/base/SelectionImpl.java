@@ -3,8 +3,8 @@ package oop.lit.controller.base;
 import javafx.scene.input.MouseEvent;
 import oop.lit.model.GameModel;
 import oop.lit.util.IllegalInputException;
-import oop.lit.view.fundamentals.GameElementView;
-import oop.lit.view.visible.SelectableElementGroupView;
+import oop.lit.view.GameElementView;
+import oop.lit.view.SelectableElementGroupView;
 
 /**
  * An implementation for selection operations.
