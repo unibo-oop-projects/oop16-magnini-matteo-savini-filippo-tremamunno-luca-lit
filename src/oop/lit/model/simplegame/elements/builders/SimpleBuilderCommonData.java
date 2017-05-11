@@ -4,7 +4,7 @@ import java.awt.image.BufferedImage;
 import java.util.Objects;
 import java.util.Optional;
 
-import oop.lit.model.util.images.ModelImage;
+import oop.lit.model.util.images.WrappedImage;
 import oop.lit.util.Vector2D;
 import oop.lit.util.Vector2DImpl;
 
@@ -16,7 +16,7 @@ public class SimpleBuilderCommonData {
     private Optional<Vector2D> position;
     private Optional<Vector2D> size;
     private Optional<Double> rotation;
-    private Optional<ModelImage> image;
+    private Optional<WrappedImage> image;
 
     /**
      *
@@ -77,7 +77,7 @@ public class SimpleBuilderCommonData {
      * @param image
      *      the image of the element.
      */
-    public void setImage(final ModelImage image) {
+    public void setImage(final WrappedImage image) {
         Objects.requireNonNull(image);
         this.image = Optional.of(image);
     }
@@ -98,8 +98,8 @@ public class SimpleBuilderCommonData {
      * @return the size
      */
     public Optional<Vector2D> getSize() {
-        if (!this.size.isPresent() && this.image.isPresent() && this.image.get().getContainedImage().isPresent()) {
-            final BufferedImage bImage =  this.image.get().getContainedImage().get();
+        if (!this.size.isPresent() && this.image.isPresent()) {
+            final BufferedImage bImage =  this.image.get().get();
             return Optional.of(new Vector2DImpl(bImage.getWidth(), bImage.getHeight()));
         }
         return this.size;
@@ -113,7 +113,7 @@ public class SimpleBuilderCommonData {
     /**
      * @return the image
      */
-    public Optional<ModelImage> getImage() {
+    public Optional<WrappedImage> getImage() {
         return image;
     }
 }

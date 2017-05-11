@@ -5,7 +5,7 @@ import java.util.Set;
 import oop.lit.model.simplegame.SimplePlayerHand;
 
 /**
- * An implementation of a board element.
+ * A basic board element for a simple game.
  * TODO javadoc su azioni
  */
 public interface BasicSBE extends SimpleBoardElement {

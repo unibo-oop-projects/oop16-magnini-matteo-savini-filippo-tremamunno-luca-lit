@@ -4,7 +4,7 @@ import oop.lit.model.simplegame.SimpleBoard;
 import oop.lit.model.simplegame.elements.BasicSBE;
 import oop.lit.model.simplegame.elements.BasicSBEImpl;
 import oop.lit.model.simplegame.elements.actions.BasicSBEActionFactory;
-import oop.lit.model.util.images.ModelImage;
+import oop.lit.model.util.images.WrappedImage;
 import oop.lit.util.Vector2D;
 
 /**
@@ -79,7 +79,7 @@ public class BasicSBEBuilder {
      *      the image of the element.
      * @return this
      */
-    public BasicSBEBuilder setImage(final ModelImage image) {
+    public BasicSBEBuilder setImage(final WrappedImage image) {
         sb.setImage(image);
         return this;
     }

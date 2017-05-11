@@ -1,5 +1,8 @@
 package oop.lit.model.simplegame;
 
+import java.io.IOException;
+import java.io.ObjectInputStream;
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -15,14 +18,19 @@ import oop.lit.model.util.images.ImageLoader;
 /**
  * Main class for a simple game.
  */
-public class SimpleGame implements Game<SimpleBoard, SimplePlayerManager> {
+public class SimpleGame implements Game<SimpleBoard, SimplePlayerManager>, Serializable {
+    /**
+     * 
+     */
+    private static final long serialVersionUID = 5120464345297557866L;
     private final SimpleBoard board;
     private final SimplePlayerManager pManager;
     private final GroupViewer gViewer;
-    private final List<Action> gmOnlyActions = new ArrayList<>();
-    private final Action changePlayerAction;
-    private final Action addPlayerAction;
-    private final Action showHandAction;
+    private final SimpleGameActionFactory actionFactory;
+    private transient List<Action> gmOnlyActions;
+    private transient Action changePlayerAction;
+    private transient Action addPlayerAction;
+    private transient Action showHandAction;
 
     /**
      * 
@@ -34,18 +42,10 @@ public class SimpleGame implements Game<SimpleBoard, SimplePlayerManager> {
         final GroupSBEActionFactory groupElementActionFactory = new GroupSBEActionFactory(this.pManager, this.gViewer);
         final GroupActionFactory groupActionFactory = new GroupActionFactory(flippableActionFactory, groupElementActionFactory);
         this.board = new SimpleBoard(groupActionFactory);
-
-        final SimpleGameActionFactory actionFactory = new SimpleGameActionFactory(this.board, this.pManager, this.gViewer,
+        this.actionFactory = new SimpleGameActionFactory(this.board, this.pManager, this.gViewer,
                 flippableActionFactory, groupElementActionFactory, groupActionFactory, new ImageLoader());
-        this.gmOnlyActions.add(actionFactory.getAddBasicElementAction());
-        this.gmOnlyActions.add(actionFactory.getAddFlippableElementAction());
-        this.gmOnlyActions.add(actionFactory.getAddGroupElementAction());
-        this.gmOnlyActions.add(actionFactory.getRemovePlayerAction());
-        this.gmOnlyActions.add(actionFactory.getLoadImageAction());
-        this.gmOnlyActions.add(actionFactory.getSetTurnAction());
-        this.showHandAction = actionFactory.getShowHandAction();
-        this.changePlayerAction = actionFactory.getChangePlayerAction();
-        this.addPlayerAction = actionFactory.getAddPlayerAction();
+
+        this.initActions();
     }
     @Override
     public SimpleBoard getBoard() {
@@ -74,5 +74,23 @@ public class SimpleGame implements Game<SimpleBoard, SimplePlayerManager> {
             res = Arrays.asList(this.changePlayerAction, this.showHandAction);
         }
         return res.stream().filter(Action::canBePerformed).collect(Collectors.toList());
+    }
+
+    private void initActions() {
+        this.gmOnlyActions = new ArrayList<>();
+        this.gmOnlyActions.add(actionFactory.getAddBasicElementAction());
+        this.gmOnlyActions.add(actionFactory.getAddFlippableElementAction());
+        this.gmOnlyActions.add(actionFactory.getAddGroupElementAction());
+        this.gmOnlyActions.add(actionFactory.getRemovePlayerAction());
+        this.gmOnlyActions.add(actionFactory.getLoadImageAction());
+        this.gmOnlyActions.add(actionFactory.getSetTurnAction());
+        this.showHandAction = actionFactory.getShowHandAction();
+        this.changePlayerAction = actionFactory.getChangePlayerAction();
+        this.addPlayerAction = actionFactory.getAddPlayerAction();
+    }
+
+    private void readObject(final ObjectInputStream in) throws ClassNotFoundException, IOException {
+        in.defaultReadObject();
+        this.initActions();
     }
 }

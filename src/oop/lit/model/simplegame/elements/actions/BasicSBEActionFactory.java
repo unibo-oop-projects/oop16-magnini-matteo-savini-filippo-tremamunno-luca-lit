@@ -25,6 +25,10 @@ import oop.lit.util.InputRequestsFactory;
  * An action factory for a Basic simple board element.
  */
 public class BasicSBEActionFactory extends SBEActionFactory {
+    /**
+     * 
+     */
+    private static final long serialVersionUID = 944014331379816833L;
     private final SimplePlayerManager pManager;
 
     /**

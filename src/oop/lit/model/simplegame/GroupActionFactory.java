@@ -1,5 +1,6 @@
 package oop.lit.model.simplegame;
 
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -24,7 +25,11 @@ import oop.lit.util.IllegalInputException;
 /**
  * An action factory for groups of elements.
  */
-public class GroupActionFactory {
+public class GroupActionFactory implements Serializable {
+    /**
+     * 
+     */
+    private static final long serialVersionUID = 2582310598307525079L;
     private final FlippableSBEActionFactory flippableFactory;
     private final GroupSBEActionFactory groupFactory;
 

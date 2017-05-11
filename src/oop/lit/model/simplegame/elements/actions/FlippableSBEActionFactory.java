@@ -14,6 +14,10 @@ import oop.lit.util.IllegalInputException;
  */
 public class FlippableSBEActionFactory extends BasicSBEActionFactory {
     /**
+     * 
+     */
+    private static final long serialVersionUID = -8273662211664588181L;
+    /**
      * @param pManager
      *      this game player manager.
      */

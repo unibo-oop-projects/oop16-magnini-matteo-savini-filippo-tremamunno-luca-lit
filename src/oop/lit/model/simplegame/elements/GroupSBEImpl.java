@@ -1,10 +1,11 @@
 package oop.lit.model.simplegame.elements;
 
+import java.io.IOException;
+import java.io.ObjectInputStream;
+import java.util.Arrays;
 import java.util.Collections;
-import java.util.HashSet;
 import java.util.List;
 import java.util.Optional;
-import java.util.Set;
 
 import oop.lit.model.Action;
 import oop.lit.model.GameElementModel;
@@ -14,7 +15,7 @@ import oop.lit.model.simplegame.GroupActionFactory;
 import oop.lit.model.simplegame.SimplePlayer;
 import oop.lit.model.simplegame.SimpleSelectableGroup;
 import oop.lit.model.simplegame.elements.actions.GroupSBEActionFactory;
-import oop.lit.model.util.images.ModelImage;
+import oop.lit.model.util.images.WrappedImage;
 import oop.lit.model.util.permission.PermissionHolder;
 import oop.lit.util.Vector2D;
 
@@ -22,12 +23,17 @@ import oop.lit.util.Vector2D;
  * A groupSBE implementation.
  */
 public class GroupSBEImpl extends AbstractSBE implements GroupSBE {
+    /**
+     * 
+     */
+    private static final long serialVersionUID = 3590344525078158315L;
     private final InnerGroup group;
-    private final PermissionHolder addPermission = new PermissionHolder("Can add");
-    private final SelectableElementGroupModel wrappedGroup;
-    private final Action shuffleAction;
-    private final Action seeGroupAction;
-    private final Action useGroupAction;
+    private final PermissionHolder addToGroupPermission = new PermissionHolder("Can add");
+    private final GroupSBEActionFactory actionFactory;
+
+    private transient SelectableElementGroupModel wrappedGroup;
+    private transient Action seeGroupAction;
+    private transient Action useGroupAction;
 
     /**
      * @param name
@@ -47,23 +53,14 @@ public class GroupSBEImpl extends AbstractSBE implements GroupSBE {
      */
     public GroupSBEImpl(final Optional<String> name, final Optional<Vector2D> initialPosition,
             final Optional<Vector2D> initialSize, final Optional<Double> initialRotation,
-            final Optional<ModelImage> image, final GroupSBEActionFactory actionFactory,
+            final Optional<WrappedImage> image, final GroupSBEActionFactory actionFactory,
             final GroupActionFactory groupActionFactory) {
         super(name, initialPosition, initialSize, initialRotation, actionFactory, image);
         this.group = new InnerGroup(name, groupActionFactory);
         this.wrappedGroup = new SelectableElementGroupModel(group);
-
-        this.shuffleAction = actionFactory.getShuffleAction(this);
-        this.useGroupAction = actionFactory.getUseGroupAction(this);
-        this.seeGroupAction = actionFactory.getShowGroupAction(this);
-        this.getActionsManager().addAction(this.shuffleAction);
-        this.getActionsManager().addAction(actionFactory.getDrawFromTopAction(this));
-        this.getActionsManager().addAction(actionFactory.getDrawFromBottomAction(this));
-        this.getActionsManager().addAction(actionFactory.getDrawRandomAction(this));
-        this.getActionsManager().addAction(actionFactory.getDrawSpecificAction(this));
-        this.getActionsManager().addAction(this.seeGroupAction);
-        this.getActionsManager().addAction(this.useGroupAction);
-        this.getActionsManager().addPermission(this.addPermission);
+        this.actionFactory = actionFactory;
+        this.getActionsManager().addPermission(addToGroupPermission);
+        this.initActions(false);
     }
 
     @Override
@@ -110,20 +107,14 @@ public class GroupSBEImpl extends AbstractSBE implements GroupSBE {
     }
     @Override
     public boolean canPlayerAdd(final Player player, final boolean isPlayerTurn) {
-        return addPermission.canPlayerDo(player, isPlayerTurn);
-    }
-
-    @Override
-    public Set<GroupActionTypes> getPossibleGroupActionsTypes(final Player playingPlayer, final List<Player> turnPlayers) {
-        final Set<GroupActionTypes> res = new HashSet<>(super.getPossibleGroupActionsTypes(playingPlayer, turnPlayers));
-        if (this.getActions(playingPlayer, turnPlayers).contains(shuffleAction)) {
-            res.add(GroupActionTypes.SHUFFLE);
-        }
-        return res;
+        return addToGroupPermission.canPlayerDo(player, isPlayerTurn);
     }
 
     @Override
     public SelectableElementGroupModel getSelectableElementGroupModel() {
+        if (this.wrappedGroup == null) {
+            this.wrappedGroup = new SelectableElementGroupModel(group);
+        }
         return this.wrappedGroup;
     }
 
@@ -133,8 +124,38 @@ public class GroupSBEImpl extends AbstractSBE implements GroupSBE {
         this.group.removed();
     }
 
+    private void initActions(final boolean deserialized) {
+        final Action shuffleAction = actionFactory.getShuffleAction(this);
+        final Action drawFromTopAction = actionFactory.getDrawFromTopAction(this);
+        final Action drawFromBottomAction = actionFactory.getDrawFromBottomAction(this);
+        final Action drawRandomAction = actionFactory.getDrawRandomAction(this);
+        final Action drawSpecificAction = actionFactory.getDrawSpecificAction(this);
+        this.useGroupAction = actionFactory.getUseGroupAction(this);
+        this.seeGroupAction = actionFactory.getShowGroupAction(this);
+
+        final List<Action> managerActions = Arrays.asList(shuffleAction, drawFromTopAction, drawFromBottomAction,
+                drawRandomAction, drawSpecificAction, this.seeGroupAction, this.useGroupAction);
+
+        if (deserialized) {
+            this.restoreActions(managerActions);
+        } else {
+            this.addActionsToManager(managerActions);
+        }
+    }
+
+    private void readObject(final ObjectInputStream in) throws ClassNotFoundException, IOException {
+        in.defaultReadObject();
+        this.getActionsManager().addPermission(addToGroupPermission);
+        this.initActions(true);
+    }
+
     //Group class.
     private static class InnerGroup extends SimpleSelectableGroup<BasicSBE> {
+        /**
+         * 
+         */
+        private static final long serialVersionUID = 8888636484285607750L;
+
         protected InnerGroup(final Optional<String> name, final GroupActionFactory groupActionFactory) {
             super(name, groupActionFactory);
         }

@@ -1,10 +1,9 @@
 package oop.lit.model.simplegame.elements;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.HashSet;
+import java.io.IOException;
+import java.io.ObjectInputStream;
+import java.util.Arrays;
 import java.util.List;
-import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
@@ -14,18 +13,23 @@ import oop.lit.model.Player;
 import oop.lit.model.simplegame.SimpleBoard;
 import oop.lit.model.simplegame.SimplePlayerHand;
 import oop.lit.model.simplegame.elements.actions.BasicSBEActionFactory;
-import oop.lit.model.util.images.ModelImage;
+import oop.lit.model.util.images.WrappedImage;
 import oop.lit.util.Vector2D;
 
 /**
  * An implementation for a BasicSBE.
  */
 public class BasicSBEImpl extends AbstractSBE implements BasicSBE {
+    /**
+     * 
+     */
+    private static final long serialVersionUID = 2406386827273204823L;
+    private final BasicSBEActionFactory actionFactory;
     private final SimpleBoard board;
-    private final Map<Action, GroupActionTypes> actionsMap = new HashMap<>();
-    private final Action sendToBoardAction;
-    private Optional<GroupSBE> group = Optional.empty();
-    private Optional<SimplePlayerHand> playerHand = Optional.empty();
+    private GroupSBE group;
+    private SimplePlayerHand playerHand;
+
+    private transient Action sendToBoardAction;
 
     /**
      * @param name
@@ -45,42 +49,25 @@ public class BasicSBEImpl extends AbstractSBE implements BasicSBE {
      */
     public BasicSBEImpl(final Optional<String> name, final Optional<Vector2D> initialPosition,
             final Optional<Vector2D> initialSize, final Optional<Double> initialRotation,
-            final Optional<ModelImage> image, final SimpleBoard board,
+            final Optional<WrappedImage> image, final SimpleBoard board,
             final BasicSBEActionFactory actionFactory) {
         super(name, initialPosition, initialSize, initialRotation, actionFactory, image);
         Objects.requireNonNull(board);
         this.board = board;
+        this.actionFactory = actionFactory;
 
-        this.sendToBoardAction = actionFactory.getSendToBoardAction(this);
-        this.actionsMap.put(this.sendToBoardAction, GroupActionTypes.SEND_TO_BOARD);
-
-        final Action sendToHand = actionFactory.getSendToHandAction(this);
-        final Action sendToGroupTop = actionFactory.getSendToGroupTopAction(this);
-        final Action sendToGroupBottom = actionFactory.getSendToGroupBottomAction(this);
-        final Action sendToGroupRandom = actionFactory.getSendToGroupRandomAction(this);
-        final Action sendToGroupSpecific = actionFactory.getSendToGroupSpecificAction(this);
-        this.actionsMap.put(sendToHand, GroupActionTypes.SEND_TO_HAND);
-        this.actionsMap.put(sendToGroupTop, GroupActionTypes.SEND_TO_GROUP_TOP);
-        this.actionsMap.put(sendToGroupBottom, GroupActionTypes.SEND_TO_GROUP_BOTTOM);
-        this.actionsMap.put(sendToGroupRandom, GroupActionTypes.SEND_TO_GROUP_RANDOM);
-        this.actionsMap.put(sendToGroupSpecific, GroupActionTypes.SEND_TO_GROUP_SPECIFIC);
-        this.getActionsManager().addAction(sendToHand);
-        this.getActionsManager().addAction(sendToGroupTop);
-        this.getActionsManager().addAction(sendToGroupBottom);
-        this.getActionsManager().addAction(sendToGroupRandom);
-        this.getActionsManager().addAction(sendToGroupSpecific);
-        //costruttore protected perché voglio instanziare solo tramite builder (non inner class) + non voglio rendere la classe final.
+        this.initActions(false);
     }
 
     @Override
     public boolean sendToGroup(final GroupSBE group, final int position) {
         Objects.requireNonNull(group);
-        if (this.group.isPresent() && this.group.get().equals(group)) {
+        if (this.group != null && this.group.equals(group)) {
             return false;
         }
-        this.removeAndSetEmpty();
+        this.removeAndSetNull();
         group.addElement(this, position);
-        this.group = Optional.of(group);
+        this.group = group;
         return true;
     }
     @Override
@@ -89,28 +76,27 @@ public class BasicSBEImpl extends AbstractSBE implements BasicSBE {
     }
     @Override
     public boolean sendToBoard() {
-        if (!this.group.isPresent() && !this.playerHand.isPresent()) {
+        if (this.group == null && this.playerHand == null) {
             return false;
         }
-        this.removeAndSetEmpty();
+        this.removeAndSetNull();
         this.board.addElement(this);
         return true;
     }
     @Override
     public boolean sendToHand(final SimplePlayerHand hand) {
         Objects.requireNonNull(hand);
-        if (this.playerHand.isPresent() && this.playerHand.get().equals(hand)) {
+        if (this.playerHand != null && this.playerHand.equals(hand)) {
             return false;
         }
-        this.removeAndSetEmpty();
+        this.removeAndSetNull();
         hand.addElement(this);
-        this.playerHand = Optional.of(hand);
+        this.playerHand = hand;
         return true;
     }
-
     @Override
     public boolean isOnBoard() {
-        return !this.playerHand.isPresent() && !this.group.isPresent();
+        return this.playerHand == null && this.group == null;
     }
 
     @Override
@@ -121,39 +107,46 @@ public class BasicSBEImpl extends AbstractSBE implements BasicSBE {
         return Optional.empty();
     }
 
-    @Override
-    public List<Action> getActions(final Player playingPlayer, final List<Player> turnPlayers) {
-        if (this.sendToBoardAction.canBePerformed()) {
-            final List<Action> res = new ArrayList<>(super.getActions(playingPlayer, turnPlayers));
-            res.add(this.sendToBoardAction); //non è nell'actions manager.
-            return res;
-        }
-        return super.getActions(playingPlayer, turnPlayers);
-    }
-
-    @Override
-    public Set<GroupActionTypes> getPossibleGroupActionsTypes(final Player playingPlayer, final List<Player> turnPlayers) {
-        final Set<GroupActionTypes> res = new HashSet<>(super.getPossibleGroupActionsTypes(playingPlayer, turnPlayers));
-        this.getActions(playingPlayer, turnPlayers).forEach(action -> {
-            final GroupActionTypes type = actionsMap.get(action);
-            if (type != null) {
-                res.add(type);
-            }
-        });
-        return res;
-    }
-
-    private void removeAndSetEmpty() {
-        if (!this.group.isPresent() && !this.playerHand.isPresent()) { //non serve chiedere alla board di rimuovere se non sono nella board
+    /**
+     * Removes the element from the board/
+     */
+    private void removeAndSetNull() {
+        if (this.playerHand != null) {
+            this.playerHand.removeElement(this);
+        } else if (this.group != null) {
+            this.group.removeElement(this);
+        } else {
             this.board.removeElement(this);
         }
-        if (this.playerHand.isPresent()) {
-            this.playerHand.get().removeElement(this);
+        this.group = null;
+        this.playerHand = null;
+    }
+
+    private void initActions(final boolean deserialized) {
+        this.sendToBoardAction = actionFactory.getSendToBoardAction(this);
+        this.addActions(Arrays.asList(this.sendToBoardAction));
+
+        final Action sendToHand = actionFactory.getSendToHandAction(this);
+        final Action sendToGroupTop = actionFactory.getSendToGroupTopAction(this);
+        final Action sendToGroupBottom = actionFactory.getSendToGroupBottomAction(this);
+        final Action sendToGroupRandom = actionFactory.getSendToGroupRandomAction(this);
+        final Action sendToGroupSpecific = actionFactory.getSendToGroupSpecificAction(this);
+        this.addActionType(sendToHand, GroupActionTypes.SEND_TO_HAND);
+        this.addActionType(sendToGroupTop, GroupActionTypes.SEND_TO_GROUP_TOP);
+        this.addActionType(sendToGroupBottom, GroupActionTypes.SEND_TO_GROUP_BOTTOM);
+        this.addActionType(sendToGroupRandom, GroupActionTypes.SEND_TO_GROUP_RANDOM);
+        this.addActionType(sendToGroupSpecific, GroupActionTypes.SEND_TO_GROUP_SPECIFIC);
+        final List<Action> managerActions = Arrays.asList(sendToHand, sendToGroupTop, sendToGroupBottom,
+                sendToGroupRandom, sendToGroupSpecific);
+        if (deserialized) {
+            this.restoreActions(managerActions);
+        } else {
+            this.addActionsToManager(managerActions);
         }
-        if (this.group.isPresent()) {
-            this.group.get().removeElement(this);
-        }
-        this.group = Optional.empty();
-        this.playerHand = Optional.empty();
+    }
+
+    private void readObject(final ObjectInputStream in) throws ClassNotFoundException, IOException {
+        in.defaultReadObject();
+        this.initActions(true);
     }
 }

@@ -15,7 +15,7 @@ import oop.lit.util.Vector2D;
 /**
  * A BoardElement managing who can perform actions, move, scale and rotate the element through a BEActionsManager.
  * Subclasses should add actions to the ActionsManager.
- * Permission information about actions are not serialized.
+ * Permission information are not serialized.
  */
 public abstract class PermissionsBoardElement extends AbstractBoardElement {
     /**

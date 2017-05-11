@@ -61,7 +61,7 @@ public class PermissionEditActionBuilder {
             throw new IllegalStateException("Builder was already used");
         }
         this.used = true;
-        return new AbstractAction("Edit " + player.getName() + "permission") {
+        return new AbstractAction("Edit " + player.getName() + " permission") {
             private final List<PermissionHolder> holders = getSortedHolders();
             private Optional<List<InputRequest<Permission>>> requests = Optional.empty();
 

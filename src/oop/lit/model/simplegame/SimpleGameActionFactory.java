@@ -2,6 +2,7 @@ package oop.lit.model.simplegame;
 
 import java.io.File;
 import java.io.IOException;
+import java.io.Serializable;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
@@ -29,7 +30,11 @@ import oop.lit.util.InputRequestsFactory;
  * An action factory for a simple game.
  * The canBePerformed method result of the actions provided by this factory depends only on the provided playerManager state.
  */
-public class SimpleGameActionFactory {
+public class SimpleGameActionFactory implements Serializable {
+    /**
+     * 
+     */
+    private static final long serialVersionUID = 2707527727675709457L;
     private final SimpleBoard board;
     private final SimplePlayerManager pManager;
     private final GroupViewer gViewer;
@@ -257,7 +262,7 @@ public class SimpleGameActionFactory {
                     builder.setName(name.get());
                 }
                 if (image.isPresent()) {
-                    builder.setImage(imageLoader.getModelImage(image.get()));
+                    builder.setImage(image.get());
                 }
                 board.addElement(builder.build());
                 this.nameIR = Optional.empty();
@@ -293,7 +298,7 @@ public class SimpleGameActionFactory {
                     builder.setName(name.get());
                 }
                 if (image.isPresent()) {
-                    builder.setImage(imageLoader.getModelImage(image.get()));
+                    builder.setImage(image.get());
                 }
                 board.addElement(builder.build());
                 this.nameIR = Optional.empty();
@@ -333,10 +338,10 @@ public class SimpleGameActionFactory {
                     builder.setName(name.get());
                 }
                 if (frontImage.isPresent()) {
-                    builder.setFrontImage(imageLoader.getModelImage(frontImage.get()));
+                    builder.setFrontImage(frontImage.get());
                 }
                 if (backImage.isPresent()) {
-                    builder.setBackImage(imageLoader.getModelImage(backImage.get()));
+                    builder.setBackImage(backImage.get());
                 }
                 board.addElement(builder.build());
                 this.nameIR = Optional.empty();
