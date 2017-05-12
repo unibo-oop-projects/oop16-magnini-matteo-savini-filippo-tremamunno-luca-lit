@@ -1,5 +1,6 @@
 package oop.lit.model.util.permission;
 
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -9,7 +10,11 @@ import oop.lit.model.Player;
 /**
  * A class used to keep track of various PermissionHolders and get a PermissionEdit action to modify them.
  */
-public class PermissionManager {
+public class PermissionManager implements Serializable {
+    /**
+     * 
+     */
+    private static final long serialVersionUID = -3964374890577068611L;
     private final List<PermissionHolder> addedPermission = new ArrayList<>();
     /**
      * Adds a permission holder.

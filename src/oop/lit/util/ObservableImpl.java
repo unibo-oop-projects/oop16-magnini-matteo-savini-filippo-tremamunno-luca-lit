@@ -7,7 +7,6 @@ import java.util.WeakHashMap;
 
 /**
  * An implementation of an observable object.
- * Attached observers are not serialized.
  */
 public class ObservableImpl implements Observable {
     //TODO test delle weak reference se effettivamente funziona
@@ -18,7 +17,7 @@ public class ObservableImpl implements Observable {
      * 
      */
     protected ObservableImpl() {
-        //Non voglio instanziarlo di per se, e non ha senso farlo abstract.
+        //Non voglio instanziarlo di per se, e non ha metodi abstract.
     }
 
     @Override

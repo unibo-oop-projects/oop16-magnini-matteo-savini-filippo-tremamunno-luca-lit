@@ -16,6 +16,11 @@ import oop.lit.model.elements.GameElement;
  */
 public abstract class AbstractSelectableElementGroup<H extends GameElement>
         extends ElementGroupImpl<H> implements SelectableElementGroup<H> {
+    /**
+     * 
+     */
+    private static final long serialVersionUID = -1781801851476421954L;
+
     private final List<H> selectedElements = new ArrayList<>();
     /**
      * Creates an empty ElementGroup.

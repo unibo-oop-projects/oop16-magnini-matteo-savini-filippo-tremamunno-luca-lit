@@ -10,6 +10,10 @@ import oop.lit.util.Vector2DImpl;
  * Complete implementations need to implement getActions, getMainAction, getImage, canMove, canScale and canRotate methods.
  */
 public abstract class AbstractBoardElement extends AbstractGameElement implements BoardElement {
+    /**
+     * 
+     */
+    private static final long serialVersionUID = 9134953918367122768L;
     private static final Vector2D DEFAULT_POSITION = new Vector2DImpl(0, 0);
     private static final Vector2D DEFAULT_SIZE = new Vector2DImpl(1, 1);
     private static final double DEFAULT_ROTATION = 0;

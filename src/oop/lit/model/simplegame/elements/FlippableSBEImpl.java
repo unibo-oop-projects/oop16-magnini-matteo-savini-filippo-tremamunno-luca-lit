@@ -1,26 +1,42 @@
 package oop.lit.model.simplegame.elements;
 
 import java.awt.image.BufferedImage;
+import java.io.IOException;
+import java.io.ObjectInputStream;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
-import java.util.Set;
 
 import oop.lit.model.Action;
 import oop.lit.model.Player;
 import oop.lit.model.simplegame.SimpleBoard;
 import oop.lit.model.simplegame.SimplePlayer;
 import oop.lit.model.simplegame.elements.actions.FlippableSBEActionFactory;
-import oop.lit.model.util.images.ModelImage;
+import oop.lit.model.util.images.WrappedImage;
+import oop.lit.model.util.permission.PermissionHolder;
 import oop.lit.util.Vector2D;
 
 /**
  * An implementation for a FlippableSBE.
  */
 public class FlippableSBEImpl extends BasicSBEImpl implements FlippableSBE {
-    private boolean faceUp; // = false
-    private final Optional<ModelImage> backImage;
-    private final Action flipAction;
+    /**
+     * 
+     */
+    private static final long serialVersionUID = -5888061712718216689L;
+
+    private enum ActionType {
+        FLIP
+    };
+    private boolean faceUp;
+    private final WrappedImage backImage;
+    private final FlippableSBEActionFactory actionFactory;
+    private final Map<ActionType, PermissionHolder> permissionMap = new HashMap<>();
+
+    private transient Action flipAction;
+
     /**
      * @param name
      *      the name of this element.
@@ -41,17 +57,13 @@ public class FlippableSBEImpl extends BasicSBEImpl implements FlippableSBE {
      */
     public FlippableSBEImpl(final Optional<String> name, final Optional<Vector2D> initialPosition,
             final Optional<Vector2D> initialSize, final Optional<Double> initialRotation,
-            final Optional<ModelImage> frontImage, final Optional<ModelImage> backImage,
+            final Optional<WrappedImage> frontImage, final Optional<WrappedImage> backImage,
             final SimpleBoard board, final FlippableSBEActionFactory actionFactory) {
         super(name, initialPosition, initialSize, initialRotation, frontImage, board, actionFactory);
         Objects.requireNonNull(backImage);
-        this.backImage = backImage;
-        if (this.backImage.isPresent()) {
-            this.backImage.get().attach(this); //il notifyChange è già in SimpleImageElement
-        }
-
-        this.flipAction = actionFactory.getFlipAction(this);
-        this.getActionsManager().addAction(flipAction);
+        this.backImage = backImage.orElse(null);
+        this.actionFactory = actionFactory;
+        this.initActions();
     }
 
     @Override
@@ -65,8 +77,8 @@ public class FlippableSBEImpl extends BasicSBEImpl implements FlippableSBE {
         if (this.faceUp) {
             return super.getImage();
         }
-        if (this.backImage.isPresent()) {
-            return this.backImage.get().getContainedImage();
+        if (this.backImage != null) {
+            return Optional.of(this.backImage.get());
         }
         return Optional.empty();
     }
@@ -85,12 +97,14 @@ public class FlippableSBEImpl extends BasicSBEImpl implements FlippableSBE {
         return Optional.empty();
     }
 
-    @Override
-    public Set<GroupActionTypes> getPossibleGroupActionsTypes(final Player playingPlayer, final List<Player> turnPlayers) {
-        final Set<GroupActionTypes> res = super.getPossibleGroupActionsTypes(playingPlayer, turnPlayers);
-        if (this.getActions(playingPlayer, turnPlayers).contains(flipAction)) {
-            res.add(GroupActionTypes.FLIP);
-        }
-        return res;
+    private void initActions() {
+        this.flipAction = this.actionFactory.getFlipAction(this);
+        this.addActionType(this.flipAction, GroupActionTypes.FLIP);
+        this.addToManager(this.flipAction, ActionType.FLIP, this.permissionMap);
+    }
+
+    private void readObject(final ObjectInputStream in) throws ClassNotFoundException, IOException {
+        in.defaultReadObject();
+        this.initActions();
     }
 }

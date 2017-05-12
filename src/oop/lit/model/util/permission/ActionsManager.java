@@ -1,10 +1,13 @@
 package oop.lit.model.util.permission;
 
+import java.io.IOException;
+import java.io.ObjectInputStream;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Map.Entry;
 import java.util.stream.Collectors;
 
 import oop.lit.model.Action;
@@ -14,25 +17,45 @@ import oop.lit.util.Pair;
 
 /**
  * A permission manager supporting also actions permission information.
+ * Permission information about actions are not serialized.
  */
 public class ActionsManager extends PermissionManager {
-    private final Map<Action, Pair<ActionPermissionHolder, Integer>> permissionMap = new HashMap<>(); //uso l'intero per tenere l'ordine di aggiunta.
-    private int curr; // = 0
+    /**
+     * 
+     */
+    private static final long serialVersionUID = 170203790665819768L;
+    private static final String NO_ACTION_ERR = "Provided action was not added to this";
+    private transient Map<Action, Pair<PermissionHolder, Integer>> permissionMap = new HashMap<>(); //uso l'intero per tenere l'ordine di aggiunta.
+    private transient int curr; // = 0
 
     /**
      * Adds an action to the manager, if it wasn't already added.
+     * Creates a new PermissionHolder for the provided action.
      * @param action
      *      an action to be added.
      * @return
      *      if the action was added.
      */
     public boolean addAction(final Action action) {
+        return this.addAction(action, new PermissionHolder("(A) " + action.getLabel()));
+    }
+    /**
+     * Adds an action to the manager, if it wasn't already added.
+     * @param action
+     *      an action to be added.
+     * @param holder
+     *      the PermissionHolder to be used for the provided Action.
+     * @return
+     *      if the action was added.
+     */
+    public boolean addAction(final Action action, final PermissionHolder holder) {
         if (this.permissionMap.containsKey(action)) {
             return false;
         }
-        this.permissionMap.put(action, new Pair<>(new ActionPermissionHolder(action), this.curr++));
+        this.permissionMap.put(action, new Pair<>(holder, this.curr++));
         return true;
     }
+
     /**
      * Sets player permission to perform the provided action. 
      * @param action
@@ -46,9 +69,9 @@ public class ActionsManager extends PermissionManager {
      *      if the action was not previously added to this
      */
     public void setPermission(final Action action, final Player player, final Permission permission) {
-        final Pair<ActionPermissionHolder, Integer> value = this.permissionMap.get(action);
+        final Pair<PermissionHolder, Integer> value = this.permissionMap.get(action);
         if (value == null) {
-            throw new IllegalArgumentException("Provided action was not added to this");
+            throw new IllegalArgumentException(NO_ACTION_ERR);
         }
         value.getFirst().setPlayerPermission(player, permission);
     }
@@ -72,8 +95,9 @@ public class ActionsManager extends PermissionManager {
      *      the actions the provided player can perform (according to set permission).
      */
     public List<Action> getActions(final Player player, final boolean isPlayerTurn) {
-        final List<Action> res = this.permissionMap.values().stream().map(pair -> pair.getFirst())
-                .filter(ph -> ph.canPlayerDo(player, isPlayerTurn)).map(ActionPermissionHolder::getAction)
+        final List<Action> res = this.permissionMap.entrySet().stream()
+                .filter(entry -> entry.getValue().getFirst().canPlayerDo(player, isPlayerTurn))
+                .map(Entry::getKey)
                 .collect(Collectors.toList());
         res.sort(Comparator.comparing(action -> this.permissionMap.get(action).getSecond()));
         return res;
@@ -90,11 +114,29 @@ public class ActionsManager extends PermissionManager {
      *      if the provided player can perform the provided action (according to set permission).
      */
     public boolean canPlayerPerform(final Action action, final Player player, final boolean isPlayerTurn) {
-        final Pair<ActionPermissionHolder, Integer> pair = permissionMap.get(action);
+        final Pair<PermissionHolder, Integer> pair = permissionMap.get(action);
         if (pair != null) {
             return pair.getFirst().canPlayerDo(player, isPlayerTurn);
         }
         return false;
+    }
+
+    /**
+     * Gets the PermissionHolder associated with the provided action. 
+     * @param action
+     *      an action that was added in this manager.
+     * @return
+     *      the PermissionHolder associated with the provided action.
+     *
+     * @throws IllegalArgumentException
+     *      if the action was not previously added to this
+     */
+    public PermissionHolder getActionPermissionHolder(final Action action) {
+        final Pair<PermissionHolder, Integer> value = this.permissionMap.get(action);
+        if (value == null) {
+            throw new IllegalArgumentException(NO_ACTION_ERR);
+        }
+        return value.getFirst();
     }
 
     @Override
@@ -104,26 +146,8 @@ public class ActionsManager extends PermissionManager {
         return res;
     }
 
-    /**
-     * A PermissionHolder holding information about an action permission.
-     */
-    private class ActionPermissionHolder extends PermissionHolder {
-        private final Action action;
-        /**
-         * @param action
-         *      the action this holder permission are about. 
-         */
-        protected ActionPermissionHolder(final Action action) {
-            super("(A) " + action.getLabel());
-            this.action = action;
-        }
-
-        /**
-         * @return
-         *      the action this holder permission are about.
-         */
-        public Action getAction() {
-            return this.action;
-        }
+    private void readObject(final ObjectInputStream in) throws ClassNotFoundException, IOException {
+        in.defaultReadObject();
+        this.permissionMap = new HashMap<>();
     }
 }

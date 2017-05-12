@@ -1,5 +1,6 @@
 package oop.lit.model.util.permission;
 
+import java.io.Serializable;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
@@ -9,7 +10,13 @@ import oop.lit.model.Player;
 /**
  * A class used to hold permissions informations about something only certain players can perform. 
  */
-public class PermissionHolder {
+public class PermissionHolder implements Serializable {
+    /**
+     * 
+     */
+    private static final long serialVersionUID = 882509198890285858L;
+    private final String label;
+    private final Map<Player, Permission> permissionInfo = new HashMap<>();
     /**
      * Types of permissions.
      */
@@ -35,8 +42,6 @@ public class PermissionHolder {
             return this.readableName;
         }
     }
-    private final String label;
-    private final Map<Player, Permission> permissionInfo = new HashMap<>();
 
     /**
      * @param label

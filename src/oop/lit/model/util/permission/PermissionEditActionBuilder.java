@@ -2,10 +2,7 @@ package oop.lit.model.util.permission;
 
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.Comparator;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 import java.util.Optional;
 import java.util.function.Function;
 import java.util.stream.Collectors;
@@ -22,9 +19,8 @@ import oop.lit.util.InputRequestsFactory;
  * A builder for a permission edit action for a specific player.
  */
 public class PermissionEditActionBuilder {
-    private final Map<PermissionHolder, Integer> holdersMap = new HashMap<>();
+    private final List<PermissionHolder> holders = new ArrayList<>();
     private final Player player;
-    private int curr; //= 0
     private boolean used; //= false
 
     /**
@@ -35,14 +31,14 @@ public class PermissionEditActionBuilder {
         this.player = player;
     }
     /**
-     * Adds a permission holder if it was not already added.
+     * Adds a permission holder.
      * @param holder
      *      a permission holder.
      * @return
      *      this.
      */
     public PermissionEditActionBuilder addPermissionHolder(final PermissionHolder holder) {
-        this.holdersMap.putIfAbsent(holder, this.curr++);
+        this.holders.add(holder);
         return this;
     }
 
@@ -54,28 +50,26 @@ public class PermissionEditActionBuilder {
      *      if no permission was set or if this builder was already used.
      */
     public Action build() {
-        if (this.holdersMap.isEmpty()) {
+        if (this.holders.isEmpty()) {
             throw new IllegalStateException("No permission holder set");
         }
         if (this.used) {
             throw new IllegalStateException("Builder was already used");
         }
         this.used = true;
-        return new AbstractAction("Edit " + player.getName() + "permission") {
-            private final List<PermissionHolder> holders = getSortedHolders();
+        return new AbstractAction("Edit " + player.getName() + " permission") {
             private Optional<List<InputRequest<Permission>>> requests = Optional.empty();
 
             @Override
             public List<InputRequest<?>> getRequests(final InputRequestsFactory irFactory) {
-                final List<InputRequest<Permission>> res = new ArrayList<>();
-                holders.forEach(holder -> {
-                    res.add(irFactory.getChoiceInputRequest(
-                            holder.getLabel(), 
+                this.requests = Optional.of(
+                    holders.stream().map(holder ->
+                        irFactory.getChoiceInputRequest(
+                            holder.getLabel(),
                             Arrays.asList(Permission.values()).stream()
-                                    .collect(Collectors.toMap(Permission::toString, Function.identity())),
-                            Optional.of(holder.getPlayerPermission(player).toString())));
-                });
-                this.requests = Optional.of(res);
+                                .collect(Collectors.toMap(Permission::toString, Function.identity())),
+                            Optional.of(holder.getPlayerPermission(player).toString())))
+                    .collect(Collectors.toList()));
                 return new ArrayList<>(this.requests.get());
             }
             @Override
@@ -88,16 +82,10 @@ public class PermissionEditActionBuilder {
                     throw new IllegalInputException("Insert all values");
                 }
                 for (int i = 0; i < holders.size(); i++) {
-                    this.holders.get(i).setPlayerPermission(player, this.requests.get().get(i).getStoredValue().get());
+                    holders.get(i).setPlayerPermission(player, this.requests.get().get(i).getStoredValue().get());
                 }
                 this.requests = Optional.empty();
             }
         };
-    }
-
-    private List<PermissionHolder> getSortedHolders() {
-        final List<PermissionHolder> res = new ArrayList<>(holdersMap.keySet());
-        res.sort(Comparator.comparing(this.holdersMap::get));
-        return res;
     }
 }

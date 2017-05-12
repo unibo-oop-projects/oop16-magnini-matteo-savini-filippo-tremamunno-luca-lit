@@ -16,6 +16,10 @@ import oop.lit.model.simplegame.elements.SimpleElement;
  *      the type of elements held.
  */
 public class SimpleSelectableGroup<H extends SimpleElement> extends OrderedSelectableGroup<H> {
+    /**
+     * 
+     */
+    private static final long serialVersionUID = 8085852989517407555L;
     private final GroupActionFactory actionFactory;
 
     /**

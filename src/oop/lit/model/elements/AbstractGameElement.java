@@ -10,7 +10,11 @@ import oop.lit.util.ObservableImpl;
  * Complete implementations need to implement getActions, getMainAction and getImage methods.
  */
 public abstract class AbstractGameElement extends ObservableImpl implements GameElement {
-    private final Optional<String> name;
+    /**
+     * 
+     */
+    private static final long serialVersionUID = -3877402256164264263L;
+    private final String name;
 
     /**
      * Creates a new AbstractGameElement, assigning it automatically an id not used before.
@@ -19,12 +23,12 @@ public abstract class AbstractGameElement extends ObservableImpl implements Game
      */
     protected AbstractGameElement(final Optional<String> name) {
         Objects.requireNonNull(name);
-        this.name = name;
+        this.name = name.orElse(null);
     }
 
     @Override
     public final Optional<String> getName() {
-        return this.name;
+        return Optional.ofNullable(this.name);
     }
 
     @Override 

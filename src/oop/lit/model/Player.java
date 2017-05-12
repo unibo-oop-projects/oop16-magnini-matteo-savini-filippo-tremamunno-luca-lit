@@ -1,11 +1,16 @@
 package oop.lit.model;
 
+import java.io.Serializable;
 import java.util.Objects;
 
 /**
  * A player.
  */
-public class Player {
+public class Player implements Serializable {
+    /**
+     * 
+     */
+    private static final long serialVersionUID = 5929879534705874146L;
     private final String name;
     /**
      * @param name

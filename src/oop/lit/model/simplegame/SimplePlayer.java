@@ -6,6 +6,10 @@ import oop.lit.model.Player;
  * A player with the concept of gm players; a gm player should be able to perform an action even if he has no permissions to perform it.
  */
 public class SimplePlayer extends Player {
+    /**
+     * 
+     */
+    private static final long serialVersionUID = 2200275777852698910L;
     private final boolean gm;
     /**
      * @param name

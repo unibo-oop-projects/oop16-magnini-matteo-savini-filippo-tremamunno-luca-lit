@@ -7,7 +7,7 @@ import oop.lit.model.simplegame.SimpleBoard;
 import oop.lit.model.simplegame.elements.FlippableSBE;
 import oop.lit.model.simplegame.elements.FlippableSBEImpl;
 import oop.lit.model.simplegame.elements.actions.FlippableSBEActionFactory;
-import oop.lit.model.util.images.ModelImage;
+import oop.lit.model.util.images.WrappedImage;
 import oop.lit.util.Vector2D;
 
 /**
@@ -18,7 +18,7 @@ public class FlippableSBEBuilder {
     private boolean used; //= false;
     private final SimpleBoard board;
     private final FlippableSBEActionFactory actionFactory;
-    private Optional<ModelImage> backFace = Optional.empty();
+    private Optional<WrappedImage> backFace = Optional.empty();
 
     /**
      * @param board
@@ -83,7 +83,7 @@ public class FlippableSBEBuilder {
      *      the image of the element's front face.
      * @return this
      */
-    public FlippableSBEBuilder setFrontImage(final ModelImage image) {
+    public FlippableSBEBuilder setFrontImage(final WrappedImage image) {
         sb.setImage(image);
         return this;
     }
@@ -94,7 +94,7 @@ public class FlippableSBEBuilder {
      *      the image of the element's back face.
      * @return this
      */
-    public FlippableSBEBuilder setBackImage(final ModelImage image) {
+    public FlippableSBEBuilder setBackImage(final WrappedImage image) {
         Objects.requireNonNull(image);
         this.backFace = Optional.of(image);
         return this;

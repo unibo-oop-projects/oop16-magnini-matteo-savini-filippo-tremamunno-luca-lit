@@ -10,6 +10,11 @@ import oop.lit.model.simplegame.elements.BasicSBE;
  */
 public class SimplePlayerHand extends SimpleSelectableGroup<BasicSBE> {
     /**
+     * 
+     */
+    private static final long serialVersionUID = -267412591965485312L;
+
+    /**
      * @param player
      *      this player this hand belongs to.
      * @param actionFactory

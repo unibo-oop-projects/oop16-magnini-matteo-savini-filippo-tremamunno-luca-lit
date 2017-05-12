@@ -45,7 +45,6 @@ public final class WrappedImage implements Serializable {
         ImageIO.write(image, "png", out);
     }
 
-    //TODO BufferedImage non fa override di equals; potrebbe essere un problema?
     @Override
     public int hashCode() {
         final int prime = 31;

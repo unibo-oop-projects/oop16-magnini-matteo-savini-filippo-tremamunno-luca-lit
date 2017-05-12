@@ -1,5 +1,6 @@
 package oop.lit.model.elements;
 
+import java.io.Serializable;
 import java.util.List;
 
 import oop.lit.model.Action;
@@ -9,7 +10,7 @@ import oop.lit.model.Player;
 /**
  * A generic element of the game, which can perform some actions.
  */
-public interface GameElement extends GameElementModel {
+public interface GameElement extends GameElementModel, Serializable {
     /**
      * @param playingPlayer
      *      the player asking the actions

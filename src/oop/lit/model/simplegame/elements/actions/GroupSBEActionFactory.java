@@ -21,6 +21,10 @@ import oop.lit.util.InputRequestsFactory;
  * An action factory for a Group simple board element.
  */
 public class GroupSBEActionFactory extends SBEActionFactory {
+    /**
+     * 
+     */
+    private static final long serialVersionUID = 4213985482502009519L;
     private final GroupViewer groupViewer;
 
     /**

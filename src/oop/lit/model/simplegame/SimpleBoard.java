@@ -14,6 +14,10 @@ import oop.lit.model.simplegame.elements.SimpleBoardElement;
  * A board of simple board elements.
  */
 public class SimpleBoard extends AbstractBoard<SimpleBoardElement> {
+    /**
+     * 
+     */
+    private static final long serialVersionUID = 7902205310565648230L;
     private final GroupActionFactory actionFactory;
 
     /**
