@@ -52,7 +52,6 @@ public class MainApp extends Application {
         this.primaryStage.setScene(initialScene);
         this.primaryStage.setResizable(true);
 
-        this.primaryStage.setScene(initialScene);
         this.primaryStage.show();
 
         clickHere.setOnMouseClicked(e -> {
@@ -74,6 +73,24 @@ public class MainApp extends Application {
         return this.primaryStage;
     }
 
+    // Metodo privato statico per generare il messaggio all'utente che non abbia Java 8 installato sulla
+    // sua macchina.
+    private static void showDenialMessage() {
+        final Stage denialStage = new Stage();
+        final BorderPane denialScreen = new BorderPane();
+        final Label denialMessage = new Label("La tua versione di Java non è compatibile\n"
+                                              + "con i requisiti minimi richiesti per una\n"
+                                              + "corretta esecuzione dell'applicazione.");
+        denialScreen.setPrefSize(INTRO_WIDTH, INTRO_HEIGHT);
+        denialMessage.setAlignment(Pos.CENTER);
+        denialScreen.setCenter(denialMessage);
+
+        final Scene denialScene = new Scene(denialScreen);
+        denialStage.setScene(denialScene);
+    }
+
+    // Metodo privato statico che permette al main di ottenere la versione di Java installata nel sistema
+    // in un formato appropriato per un confronto con il requisito, espresso come un numero double.
     private static double getVersion() {
         final String version = System.getProperty("java.version");
         int pos = version.indexOf('.');
@@ -86,16 +103,14 @@ public class MainApp extends Application {
      * @param args the supplied command-line arguments as an array of String objects.
      */
     public static void main(final String[] args) {
+        // Dato l'uso frequente di stream e sintassi Lambda all'interno dell'applicazione, è importante
+        // verificare che la corretta versione di Java (la 8) sia installata all'interno del sistema. Se
+        // tale requisito è soddisfatto l'applicazione può iniziare la sua esecuzione, altrimenti l'utente
+        // viene informato di tale incompatibilità.
         if (JAVA_VERSION >= REQUIRED) {
             launch(args);
         } else {
-            final BorderPane denialScreen = new BorderPane();
-            final Label denialMessage = new Label("La tua versione di Java non è compatibile\n"
-                                                  + "con i requisiti minimi richiesti per una\n"
-                                                  + "corretta esecuzione dell'applicazione.");
-            denialScreen.setPrefSize(INTRO_WIDTH, INTRO_HEIGHT);
-            denialMessage.setAlignment(Pos.CENTER);
-            denialScreen.setCenter(denialMessage);
+            showDenialMessage();
         }
     }
 }

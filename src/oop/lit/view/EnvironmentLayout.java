@@ -11,6 +11,7 @@ import javafx.scene.control.TabPane;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
+import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Font;
 import oop.lit.controller.Controller;
@@ -34,11 +35,10 @@ public class EnvironmentLayout {
 
     private final BorderPane environment = new BorderPane();
 
-    private final VBox elementVBox = new VBox(3);
-    private final VBox optionVBox = new VBox(3);
-    private VBox tabVBox;
+    private final VBox elementVBox = new VBox();
+    private final VBox optionVBox = new VBox();
     private final VBox scrollVBox = new VBox();
-    private final HBox boardHBox = new HBox(3);
+    private final HBox boardHBox = new HBox();
 
     private final Pane boardCanvas = new Pane();
     private final TabPane leftPane = new TabPane();
@@ -56,7 +56,7 @@ public class EnvironmentLayout {
     private final GameModel gm;
     private final Controller controller;
 
-    private final GroupViewerView gv;
+    private final GroupViewerView gvv;
     // Riferimento alla classe main dell'applicazione.
     private MainApp mainApp;
 
@@ -88,10 +88,12 @@ public class EnvironmentLayout {
         this.rightVertical.setMaxWidth(SEPARATOR_WIDTH);
 
         this.leftColumnTitle.setPrefSize(SIDE_COLUMN_WIDTH, TITLE_HEIGHT);
+        this.leftColumnTitle.setMinSize(SIDE_COLUMN_WIDTH, TITLE_HEIGHT);
         this.leftColumnTitle.setFont(new Font("Bauhaus 93", LABEL_FONT_SIZE));
         this.leftColumnTitle.setAlignment(Pos.CENTER);
 
         this.rightColumnTitle.setPrefSize(SIDE_COLUMN_WIDTH, TITLE_HEIGHT);
+        this.rightColumnTitle.setMinSize(SIDE_COLUMN_WIDTH, TITLE_HEIGHT);
         this.rightColumnTitle.setFont(new Font("Bauhaus 93", LABEL_FONT_SIZE));
         this.rightColumnTitle.setAlignment(Pos.CENTER);
 
@@ -102,23 +104,26 @@ public class EnvironmentLayout {
         this.rightScroll.setContent(scrollVBox);
         this.scrollVBox.setFillWidth(true);
 
-        this.elementVBox.getChildren().addAll(this.leftColumnTitle, this.leftHorizontal, this.leftPane);
+        VBox.setVgrow(this.leftPane, Priority.ALWAYS);
         this.elementVBox.setFillWidth(true);
+        this.elementVBox.getChildren().addAll(this.leftColumnTitle, this.leftHorizontal, this.leftPane);
         this.elementVBox.setMaxWidth(SIDE_COLUMN_WIDTH);
 
-        this.optionVBox.getChildren().addAll(this.rightColumnTitle, this.rightHorizontal, this.rightScroll);
+        VBox.setVgrow(this.rightScroll, Priority.ALWAYS);
         this.optionVBox.setFillWidth(true);
+        this.optionVBox.getChildren().addAll(this.rightColumnTitle, this.rightHorizontal, this.rightScroll);
         this.optionVBox.setMaxWidth(SIDE_COLUMN_WIDTH);
 
-        this.boardHBox.getChildren().addAll(this.leftVertical, this.boardCanvas, this.rightVertical);
+        HBox.setHgrow(this.boardCanvas, Priority.ALWAYS);
         this.boardHBox.setFillHeight(true);
+        this.boardHBox.getChildren().addAll(this.leftVertical, this.boardCanvas, this.rightVertical);
 
         this.environment.setPrefSize(LAYOUT_WIDTH, LAYOUT_HEIGHT);
         this.environment.setLeft(elementVBox);
         this.environment.setRight(optionVBox);
         this.environment.setCenter(boardHBox);
 
-        gv = new GroupViewerView(leftPane, gm.getGroupViewer(), controller.baseConstructor().getSelection());
+        this.gvv = new GroupViewerView(leftPane, gm.getGroupViewer(), controller.baseConstructor().getSelection());
 
         final Button b = new Button("Continua");
         b.setOnMouseClicked(e -> {
