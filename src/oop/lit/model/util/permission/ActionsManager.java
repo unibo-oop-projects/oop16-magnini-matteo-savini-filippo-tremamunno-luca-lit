@@ -1,5 +1,7 @@
 package oop.lit.model.util.permission;
 
+import java.io.IOException;
+import java.io.ObjectInputStream;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashMap;
@@ -15,11 +17,16 @@ import oop.lit.util.Pair;
 
 /**
  * A permission manager supporting also actions permission information.
+ * Permission information about actions are not serialized.
  */
 public class ActionsManager extends PermissionManager {
+    /**
+     * 
+     */
+    private static final long serialVersionUID = 170203790665819768L;
     private static final String NO_ACTION_ERR = "Provided action was not added to this";
-    private final Map<Action, Pair<PermissionHolder, Integer>> permissionMap = new HashMap<>(); //uso l'intero per tenere l'ordine di aggiunta.
-    private int curr; // = 0
+    private transient Map<Action, Pair<PermissionHolder, Integer>> permissionMap = new HashMap<>(); //uso l'intero per tenere l'ordine di aggiunta.
+    private transient int curr; // = 0
 
     /**
      * Adds an action to the manager, if it wasn't already added.
@@ -137,5 +144,10 @@ public class ActionsManager extends PermissionManager {
         final PermissionEditActionBuilder res = super.getPermissionEditActionBuilder(player);
         permissionMap.values().forEach(pair -> res.addPermissionHolder(pair.getFirst()));
         return res;
+    }
+
+    private void readObject(final ObjectInputStream in) throws ClassNotFoundException, IOException {
+        in.defaultReadObject();
+        this.permissionMap = new HashMap<>();
     }
 }

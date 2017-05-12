@@ -3,8 +3,9 @@ package oop.lit.model.simplegame.elements;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
 import java.io.ObjectInputStream;
-import java.util.Arrays;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
 
@@ -14,6 +15,7 @@ import oop.lit.model.simplegame.SimpleBoard;
 import oop.lit.model.simplegame.SimplePlayer;
 import oop.lit.model.simplegame.elements.actions.FlippableSBEActionFactory;
 import oop.lit.model.util.images.WrappedImage;
+import oop.lit.model.util.permission.PermissionHolder;
 import oop.lit.util.Vector2D;
 
 /**
@@ -24,9 +26,14 @@ public class FlippableSBEImpl extends BasicSBEImpl implements FlippableSBE {
      * 
      */
     private static final long serialVersionUID = -5888061712718216689L;
+
+    private enum ActionType {
+        FLIP
+    };
     private boolean faceUp;
     private final WrappedImage backImage;
     private final FlippableSBEActionFactory actionFactory;
+    private final Map<ActionType, PermissionHolder> permissionMap = new HashMap<>();
 
     private transient Action flipAction;
 
@@ -56,7 +63,7 @@ public class FlippableSBEImpl extends BasicSBEImpl implements FlippableSBE {
         Objects.requireNonNull(backImage);
         this.backImage = backImage.orElse(null);
         this.actionFactory = actionFactory;
-        this.initActions(false);
+        this.initActions();
     }
 
     @Override
@@ -90,20 +97,14 @@ public class FlippableSBEImpl extends BasicSBEImpl implements FlippableSBE {
         return Optional.empty();
     }
 
-    private void initActions(final boolean deserialized) {
-        this.flipAction = actionFactory.getFlipAction(this);
+    private void initActions() {
+        this.flipAction = this.actionFactory.getFlipAction(this);
         this.addActionType(this.flipAction, GroupActionTypes.FLIP);
-
-        final List<Action> managerActions = Arrays.asList(this.flipAction);
-        if (deserialized) {
-            this.restoreActions(managerActions);
-        } else {
-            this.addActionsToManager(managerActions);
-        }
+        this.addToManager(this.flipAction, ActionType.FLIP, this.permissionMap);
     }
 
     private void readObject(final ObjectInputStream in) throws ClassNotFoundException, IOException {
         in.defaultReadObject();
-        this.initActions(true);
+        this.initActions();
     }
 }

@@ -3,7 +3,9 @@ package oop.lit.model.simplegame.elements;
 import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.util.Arrays;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
@@ -14,6 +16,7 @@ import oop.lit.model.simplegame.SimpleBoard;
 import oop.lit.model.simplegame.SimplePlayerHand;
 import oop.lit.model.simplegame.elements.actions.BasicSBEActionFactory;
 import oop.lit.model.util.images.WrappedImage;
+import oop.lit.model.util.permission.PermissionHolder;
 import oop.lit.util.Vector2D;
 
 /**
@@ -24,7 +27,12 @@ public class BasicSBEImpl extends AbstractSBE implements BasicSBE {
      * 
      */
     private static final long serialVersionUID = 2406386827273204823L;
+
+    private enum ActionType {
+        HAND, GROUP_TOP, GROUP_BOT, GROUP_RAN, GROUP_SPEC
+    };
     private final BasicSBEActionFactory actionFactory;
+    private final Map<ActionType, PermissionHolder> permissionMap = new HashMap<>();
     private final SimpleBoard board;
     private GroupSBE group;
     private SimplePlayerHand playerHand;
@@ -56,7 +64,7 @@ public class BasicSBEImpl extends AbstractSBE implements BasicSBE {
         this.board = board;
         this.actionFactory = actionFactory;
 
-        this.initActions(false);
+        this.initActions();
     }
 
     @Override
@@ -122,7 +130,7 @@ public class BasicSBEImpl extends AbstractSBE implements BasicSBE {
         this.playerHand = null;
     }
 
-    private void initActions(final boolean deserialized) {
+    private void initActions() {
         this.sendToBoardAction = actionFactory.getSendToBoardAction(this);
         this.addActions(Arrays.asList(this.sendToBoardAction));
 
@@ -136,17 +144,15 @@ public class BasicSBEImpl extends AbstractSBE implements BasicSBE {
         this.addActionType(sendToGroupBottom, GroupActionTypes.SEND_TO_GROUP_BOTTOM);
         this.addActionType(sendToGroupRandom, GroupActionTypes.SEND_TO_GROUP_RANDOM);
         this.addActionType(sendToGroupSpecific, GroupActionTypes.SEND_TO_GROUP_SPECIFIC);
-        final List<Action> managerActions = Arrays.asList(sendToHand, sendToGroupTop, sendToGroupBottom,
-                sendToGroupRandom, sendToGroupSpecific);
-        if (deserialized) {
-            this.restoreActions(managerActions);
-        } else {
-            this.addActionsToManager(managerActions);
-        }
+        this.addToManager(sendToHand, ActionType.HAND, this.permissionMap);
+        this.addToManager(sendToGroupTop, ActionType.GROUP_TOP, this.permissionMap);
+        this.addToManager(sendToGroupBottom, ActionType.GROUP_BOT, this.permissionMap);
+        this.addToManager(sendToGroupRandom, ActionType.GROUP_RAN, this.permissionMap);
+        this.addToManager(sendToGroupSpecific, ActionType.GROUP_SPEC, this.permissionMap);
     }
 
     private void readObject(final ObjectInputStream in) throws ClassNotFoundException, IOException {
         in.defaultReadObject();
-        this.initActions(true);
+        this.initActions();
     }
 }

@@ -13,7 +13,7 @@ import oop.lit.model.util.permission.ActionsManager;
 /**
  * A GameElement managing who can perform actions thorugh an ActionsManager.
  * Subclasses should add actions to the ActionsManager.
- * Permission information are not serialized.
+ * Permission information about actions are not serialized.
  */
 public abstract class PermissionsGameElement extends AbstractGameElement {
     /**

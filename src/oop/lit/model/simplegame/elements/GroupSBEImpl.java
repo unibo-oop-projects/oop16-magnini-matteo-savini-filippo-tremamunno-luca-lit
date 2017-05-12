@@ -2,9 +2,10 @@ package oop.lit.model.simplegame.elements;
 
 import java.io.IOException;
 import java.io.ObjectInputStream;
-import java.util.Arrays;
 import java.util.Collections;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 
 import oop.lit.model.Action;
@@ -27,9 +28,15 @@ public class GroupSBEImpl extends AbstractSBE implements GroupSBE {
      * 
      */
     private static final long serialVersionUID = 3590344525078158315L;
+
+    private enum ActionType {
+        SHUFFLE, DRAW_TOP, DRAW_BOT, DRAW_RAN, DRAW_SPEC, SEE, USE
+    };
+
     private final InnerGroup group;
     private final PermissionHolder addToGroupPermission = new PermissionHolder("Can add");
     private final GroupSBEActionFactory actionFactory;
+    private final Map<ActionType, PermissionHolder> permissionMap = new HashMap<>();
 
     private transient SelectableElementGroupModel wrappedGroup;
     private transient Action seeGroupAction;
@@ -60,7 +67,7 @@ public class GroupSBEImpl extends AbstractSBE implements GroupSBE {
         this.wrappedGroup = new SelectableElementGroupModel(group);
         this.actionFactory = actionFactory;
         this.getActionsManager().addPermission(addToGroupPermission);
-        this.initActions(false);
+        this.initActions();
     }
 
     @Override
@@ -124,7 +131,7 @@ public class GroupSBEImpl extends AbstractSBE implements GroupSBE {
         this.group.removed();
     }
 
-    private void initActions(final boolean deserialized) {
+    private void initActions() {
         final Action shuffleAction = actionFactory.getShuffleAction(this);
         final Action drawFromTopAction = actionFactory.getDrawFromTopAction(this);
         final Action drawFromBottomAction = actionFactory.getDrawFromBottomAction(this);
@@ -133,20 +140,20 @@ public class GroupSBEImpl extends AbstractSBE implements GroupSBE {
         this.useGroupAction = actionFactory.getUseGroupAction(this);
         this.seeGroupAction = actionFactory.getShowGroupAction(this);
 
-        final List<Action> managerActions = Arrays.asList(shuffleAction, drawFromTopAction, drawFromBottomAction,
-                drawRandomAction, drawSpecificAction, this.seeGroupAction, this.useGroupAction);
+        this.addActionType(shuffleAction, GroupActionTypes.SHUFFLE);
 
-        if (deserialized) {
-            this.restoreActions(managerActions);
-        } else {
-            this.addActionsToManager(managerActions);
-        }
+        this.addToManager(shuffleAction, ActionType.SHUFFLE, this.permissionMap);
+        this.addToManager(drawFromTopAction, ActionType.DRAW_TOP, this.permissionMap);
+        this.addToManager(drawFromBottomAction, ActionType.DRAW_BOT, this.permissionMap);
+        this.addToManager(drawRandomAction, ActionType.DRAW_RAN, this.permissionMap);
+        this.addToManager(drawSpecificAction, ActionType.DRAW_SPEC, this.permissionMap);
+        this.addToManager(this.useGroupAction, ActionType.USE, this.permissionMap);
+        this.addToManager(this.seeGroupAction, ActionType.SEE, this.permissionMap);
     }
 
     private void readObject(final ObjectInputStream in) throws ClassNotFoundException, IOException {
         in.defaultReadObject();
-        this.getActionsManager().addPermission(addToGroupPermission);
-        this.initActions(true);
+        this.initActions();
     }
 
     //Group class.

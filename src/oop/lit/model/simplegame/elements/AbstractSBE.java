@@ -32,9 +32,6 @@ public abstract class AbstractSBE extends PermissionsBoardElement implements Sim
     private final SBEActionFactory actionFactory;
     private final WrappedImage image;
     private final PermissionHolder removePermission = new PermissionHolder("Remove");
-    private final List<PermissionHolder> managerActionsPermission = new ArrayList<>();
-    private transient int managerActionsPermissionCounter;
-    private transient boolean restored = true;
     private transient List<Action> noManagerActions = new ArrayList<>();
     private transient Map<Action, GroupActionTypes> actionTypes = new HashMap<>();
 
@@ -117,37 +114,30 @@ public abstract class AbstractSBE extends PermissionsBoardElement implements Sim
     }
 
     /**
-     * Adds the provided actions to the ActionsManager.
-     * During serialization PermissionHolder of actions added through this method will be serialized.
-     * @param actions
-     *      a list of actions.
+     * Adds the provided action to this ActionsManager.
+     * If there is a PermissionHolder in the provided map corresponding to the provided key,
+     * that value will be the provided action PermissionHolder in the map.
+     * If there is no mapping for the provided key, a default PermissionHolder will
+     * be assigned to the provided action (depends on the ActionsManager),
+     * then that permission holder will also be mapped to the provided key.
+     *
+     * @param action
+     *            the action.
+     * @param key
+     *            the key.
+     * @param permissionMap
+     *            the map associating some keys to permissionHolders
+     *
+     * @param <T>
+     *            the type of the key object in the provided map.
      */
-    protected void addActionsToManager(final List<Action> actions) {
-        actions.stream().forEach(action -> {
+    protected <T> void addToManager(final Action action, final T key, final Map<T, PermissionHolder> permissionMap) {
+        final PermissionHolder holder = permissionMap.get(key);
+        if (holder == null) {
             this.getActionsManager().addAction(action);
-            this.managerActionsPermission.add(this.getActionsManager().getActionPermissionHolder(action));
-        });
-    }
-
-    /**
-     * Adds the provided actions to the ActionsManager, to be used instead of "addToManager" after deserialization.
-     * Sets the permission for the provided action depending on the deserialized PermissionHolder.
-     * @param actions
-     *      a list of actions.
-     * @throws IllegalStateException
-     *      if the deserialized PermissionHolders have already been used (or this hasn't been deserialized).
-     */
-    protected void restoreActions(final List<Action> actions) {
-        if (this.restored
-                || actions.size() > (this.managerActionsPermission.size() - this.managerActionsPermissionCounter)) {
-            throw new IllegalStateException();
-        }
-        actions.forEach(action -> {
-            this.getActionsManager().addAction(action,
-                    this.managerActionsPermission.get(managerActionsPermissionCounter++));
-        });
-        if (this.managerActionsPermissionCounter == this.managerActionsPermission.size()) {
-            this.restored = true;
+            permissionMap.put(key, this.getActionsManager().getActionPermissionHolder(action));
+        } else {
+            this.getActionsManager().addAction(action, holder);
         }
     }
 
@@ -155,6 +145,5 @@ public abstract class AbstractSBE extends PermissionsBoardElement implements Sim
         in.defaultReadObject();
         this.noManagerActions = new ArrayList<>();
         this.actionTypes = new HashMap<>();
-        this.getActionsManager().addPermission(this.removePermission);
     }
 }
