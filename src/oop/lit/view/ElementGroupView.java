@@ -56,6 +56,7 @@ public class ElementGroupView implements Observer {
         this.viewBox = new VBox(10);
         this.tabScroll.setContent(viewBox);
         this.tabScroll.setFitToHeight(true);
+        this.tabScroll.setFitToWidth(true);
         this.viewBox.setFillWidth(true);
         this.viewBox.getChildren().addAll(gevList);
     }
@@ -88,16 +89,19 @@ public class ElementGroupView implements Observer {
         final List<GameElementModel> added = new ArrayList<>(groupElements);
         added.removeAll(viewElements);
         final List<GameElementView> addedView = added.stream()
-                .map(element -> getGameElementView(element, viewBox)) //se faccio il new mi perdo override di getGameElement; !ATTENTO!
-                .collect(Collectors.toList());
+                                                     .map(element -> getGameElementView(element, viewBox))
+                                                     .collect(Collectors.toList());
         this.gevList.addAll(addedView);
         this.viewBox.getChildren().addAll(addedView);
         final List<GameElementModel> removed = new ArrayList<>(viewElements);
         removed.removeAll(groupElements);
         final List<GameElementView> removedView = this.viewBox.getChildren().stream()
-                .filter(e -> {
-                    return e instanceof GameElementView && removed.contains(((GameElementView) e).getGameElementModel());
-                }).map(e -> (GameElementView) e).collect(Collectors.toList());
+                                                                            .filter(e -> {
+                                                                                return e instanceof GameElementView
+                                                                                && removed.contains(((GameElementView) e)
+                                                                                .getGameElementModel());
+                                                                          }).map(e -> (GameElementView) e)
+                                                                            .collect(Collectors.toList());
         this.viewBox.getChildren().removeAll(removedView);
         this.gevList.removeAll(removedView);
     }

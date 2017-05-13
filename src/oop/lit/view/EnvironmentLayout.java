@@ -123,7 +123,8 @@ public class EnvironmentLayout {
         this.environment.setRight(optionVBox);
         this.environment.setCenter(boardHBox);
 
-        this.gvv = new GroupViewerView(leftPane, gm.getGroupViewer(), controller.baseConstructor().getSelection());
+        this.gvv = new GroupViewerView(this.leftPane, this.gm.getGroupViewer(), 
+                                       this.controller.baseConstructor().getSelection());
 
         final Button b = new Button("Continua");
         b.setOnMouseClicked(e -> {
