@@ -4,10 +4,12 @@ import java.io.IOException;
 
 import javafx.application.Application;
 import javafx.geometry.Pos;
+import javafx.geometry.Rectangle2D;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.BorderPane;
+import javafx.stage.Screen;
 import javafx.stage.Stage;
 import oop.lit.controller.Controller;
 import oop.lit.model.GameModel;
@@ -43,6 +45,10 @@ public class MainApp extends Application {
      * it is clicked, it generates the functioning environment of the LIT application.
      */
     private void loadInitialScreen() {
+        final Rectangle2D screenBounds = Screen.getPrimary().getVisualBounds();
+        this.primaryStage.setX((screenBounds.getWidth() - this.primaryStage.getWidth()) / 2.0);
+        this.primaryStage.setY((screenBounds.getHeight() - this.primaryStage.getHeight()) / 2.0);
+
         final BorderPane firstScreen = new BorderPane();
         final Button clickHere = new Button("INIZIA");
         firstScreen.setPrefSize(INTRO_WIDTH, INTRO_HEIGHT);
@@ -57,11 +63,14 @@ public class MainApp extends Application {
         clickHere.setOnMouseClicked(e -> {
             final Scene scene = new Scene(this.seed, ROOT_LAYOUT_WIDTH, ROOT_LAYOUT_HEIGHT);
             primaryStage.setScene(scene);
+
             final GameModel gameModel = GameModel.DEFAULT_GAME_FACTORY.getGame();
             final EnvironmentLayout environment = new EnvironmentLayout(scene, gameModel, new Controller(gameModel));
             final LayoutMenu menu = new LayoutMenu();
             this.seed.setCenter(environment.getEnvironment());
             this.seed.setTop(menu.getRootMenu());
+
+            this.primaryStage.show();
         });
     }
 
@@ -78,8 +87,8 @@ public class MainApp extends Application {
     private static void showDenialMessage() {
         final Stage denialStage = new Stage();
         final BorderPane denialScreen = new BorderPane();
-        final Label denialMessage = new Label("La tua versione di Java non è compatibile\n"
-                                              + "con i requisiti minimi richiesti per una\n"
+        final Label denialMessage = new Label("La tua versione di Java non Ã¨ compatibile" + "\n"
+                                              + "con i requisiti minimi richiesti per una" + "\n"
                                               + "corretta esecuzione dell'applicazione.");
         denialScreen.setPrefSize(INTRO_WIDTH, INTRO_HEIGHT);
         denialMessage.setAlignment(Pos.CENTER);
@@ -103,10 +112,10 @@ public class MainApp extends Application {
      * @param args the supplied command-line arguments as an array of String objects.
      */
     public static void main(final String[] args) {
-        // Dato l'uso frequente di stream e sintassi Lambda all'interno dell'applicazione, è importante
+        // Dato l'uso frequente di stream e sintassi Lambda all'interno dell'applicazione, Ã¨ importante
         // verificare che la corretta versione di Java (la 8) sia installata all'interno del sistema. Se
-        // tale requisito è soddisfatto l'applicazione può iniziare la sua esecuzione, altrimenti l'utente
-        // viene informato di tale incompatibilità.
+        // tale requisito Ã¨ soddisfatto l'applicazione puÃ² iniziare la sua esecuzione, altrimenti l'utente
+        // viene informato di tale incompatibilitÃ .
         if (JAVA_VERSION >= REQUIRED) {
             launch(args);
         } else {

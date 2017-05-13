@@ -31,6 +31,8 @@ public class BoardElementView extends GameElementView {
      * 
      * @param bem
      *         to create a field which has access to all the methods of the BoardElementModel interface
+     * @param group
+     *         the group the BoardElementModel is associated to (needed for superclass constructor
      */
     public BoardElementView(final BoardElementModel bem, final ElementGroupView group) {
         super(bem, group);
