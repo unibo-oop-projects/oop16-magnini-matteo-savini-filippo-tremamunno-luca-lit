@@ -44,26 +44,8 @@ public class GroupViewerView implements Observer {
         this.groupViewer = groupViewer;
         this.groupViewer.attach(this);
         this.select = select;
-        this.fillSelectableMap();
-        this.fillNonSelectableMap();
-    }
-
-    // Metodo privato chiamato dal costruttore per riempire la mappa dei gruppi selezionabili
-    // partendo dal campo groupViewer.
-    private void fillSelectableMap() {
-        final Set<SelectableElementGroupModel> selKeys = this.groupViewer.getSelectableGroups();
-        for (final SelectableElementGroupModel segm : selKeys) {
-            this.selectableMap.put(segm, new SelectableElementGroupView(segm, new Tab(), this.groupViewer, this.select));
-        }
-    }
-
-    // Metodo privato chiamato dal costruttore per riempire la mappa dei gruppi non selezionabili
-    // partendo dal campo groupViewer.
-    private void fillNonSelectableMap() {
-        final Set<ElementGroupModel> nonSelKeys = this.groupViewer.getNonSelectableGroups();
-        for (final ElementGroupModel egm : nonSelKeys) {
-            this.nonSelectableMap.put(egm, new ElementGroupView(egm, new Tab(), this.groupViewer));
-        } 
+        this.groupViewer.getNonSelectableGroups().forEach(this::addEGM);
+        this.groupViewer.getSelectableGroups().forEach(this::addSelectableEGM);
     }
 
     @Override
@@ -78,7 +60,7 @@ public class GroupViewerView implements Observer {
         final Set<ElementGroupModel> nonSelectFromMap = new HashSet<>(this.nonSelectableMap.keySet());
         final Set<SelectableElementGroupModel> selectFromMap = new HashSet<>(this.selectableMap.keySet());
 
-        //TODO ora è molto brutto ma funzia; aggiustarlo più bello
+        //TODO ora ï¿½ molto brutto ma funzia; aggiustarlo piï¿½ bello
         Set<ElementGroupModel> changedNonSelectable = new HashSet<>(nonSelectFromViewer);
         changedNonSelectable.removeAll(nonSelectFromMap);
         for (final ElementGroupModel egm : changedNonSelectable) {
@@ -105,28 +87,41 @@ public class GroupViewerView implements Observer {
     // Metodo privato per aggiungere un gruppo di elementi di gioco all'interfaccia grafica 
     // dell'applicazione ed il suo relativo Tab al Tab Panel degli elementi.
     private void addEGM(final ElementGroupModel element) {
-        this.nonSelectableMap.put(element, new ElementGroupView(element, this.addTab(), this.groupViewer));
+        final Tab tab = this.addTab(); 
+        final ElementGroupView egv = new ElementGroupView(element, tab);
+        this.nonSelectableMap.put(element, egv);
+        tab.setOnClosed(e -> {
+            this.nonSelectableMap.remove(element);
+            this.groupViewer.stopShowing(element);
+            egv.removed();
+        });
     }
 
     // Metodo privato per rimuovere un gruppo di elementi di gioco dall'interfaccia grafica 
     // dell'applicazione ed il suo relativo Tab dal Tab Panel degli elementi.
     private void removeEGM(final ElementGroupModel element) {
         final ElementGroupView temp = this.nonSelectableMap.remove(element);
-        temp.delete();
+        temp.closeTab();
     }
 
     // Metodo privato per aggiungere un gruppo selezionabile all'interfaccia grafica dell'applicazione 
     // ed il suo relativo Tab al Tab Panel degli elementi.
     private void addSelectableEGM(final SelectableElementGroupModel element) {
-        this.selectableMap.put(element, new SelectableElementGroupView(element, this.addTab(), 
-                                                                       this.groupViewer, select));
+        final Tab tab = this.addTab();
+        final SelectableElementGroupView segv = new SelectableElementGroupView(element, tab, select);
+        this.selectableMap.put(element, segv);
+        tab.setOnClosed(e -> {
+            this.nonSelectableMap.remove(element);
+            this.groupViewer.stopShowing(element);
+            segv.removed();
+        });
     }
 
     // Metodo privato per rimuovere un gruppo selezionabile dall'interfaccia grafica dell'applicazione 
     // ed il suo relativo Tab dal Tab Panel degli elementi.
     private void removeSelectableEGM(final SelectableElementGroupModel element) {
         final SelectableElementGroupView temp = this.selectableMap.remove(element);
-        temp.delete();
+        temp.closeTab();
     }
 
     // Metodo privato ad uso e consumo dei metodi di rimozione e aggiunta qui sopra. Inizializza un nuovo 

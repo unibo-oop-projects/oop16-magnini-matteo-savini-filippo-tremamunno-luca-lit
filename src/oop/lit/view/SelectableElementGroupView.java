@@ -4,7 +4,6 @@ import javafx.scene.Node;
 import javafx.scene.control.Tab;
 import oop.lit.controller.base.AbstractSelection;
 import oop.lit.model.GameElementModel;
-import oop.lit.model.GroupViewerModel;
 import oop.lit.model.SelectableElementGroupModel;
 
 /**
@@ -27,13 +26,10 @@ public class SelectableElementGroupView extends ElementGroupView {
      * @param selection
      *         the instance of Selection that gives the class access to the method that allows
      *         us to attach the relative EventHandler
-     * @param viewer
-     *         the element holding the groups that need to be shown
      */
     public SelectableElementGroupView(final SelectableElementGroupModel group, 
-                                      final Tab tab, final GroupViewerModel viewer, 
-                                      final AbstractSelection selection) {
-        super(group, tab, viewer);
+                                      final Tab tab, final AbstractSelection selection) {
+        super(group, tab);
         this.select = selection;
     }
 

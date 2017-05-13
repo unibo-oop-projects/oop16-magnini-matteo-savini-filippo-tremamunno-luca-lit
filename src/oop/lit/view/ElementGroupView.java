@@ -12,7 +12,6 @@ import javafx.scene.control.Tab;
 import javafx.scene.layout.VBox;
 import oop.lit.model.ElementGroupModel;
 import oop.lit.model.GameElementModel;
-import oop.lit.model.GroupViewerModel;
 import oop.lit.util.Observer;
 
 /**
@@ -23,13 +22,12 @@ public class ElementGroupView implements Observer {
 
     private final Tab tab;
     // Per maggiore chiarezza, il tab contiene al suo interno uno scrollPane che gli permette di allungarsi
-    // in profondità a piacimento, mentre lo scrollPane contiene a sua volta una vertical box la quale fa in
+    // in profonditï¿½ a piacimento, mentre lo scrollPane contiene a sua volta una vertical box la quale fa in
     // modo che gli elementi visualizzati si impilino ordinatamente uno sopra l'altro.
     private final ScrollPane tabScroll = new ScrollPane();
     private final VBox viewBox;
 
     private final ElementGroupModel egm;
-    private final GroupViewerModel gvm;
     private final List<GameElementView> gevList = new ArrayList<>();
 
     /**
@@ -41,15 +39,12 @@ public class ElementGroupView implements Observer {
      *         the ElementGroupModel supplied to the ElementGroupView class
      * @param tab
      *         the tab where the element group is going to be visualized
-     * @param viewer
-     *         the element holding the groups that need to be shown
      */
-    public ElementGroupView(final ElementGroupModel group, final Tab tab, final GroupViewerModel viewer) {
+    public ElementGroupView(final ElementGroupModel group, final Tab tab) {
         this.tab = tab;
         this.tab.setContent(tabScroll);
         this.egm = group;
         this.egm.attach(this);
-        this.gvm = viewer;
         for (final GameElementModel em : this.egm.getElements()) {
             this.gevList.add(new GameElementView(em, this));
         }
@@ -57,7 +52,6 @@ public class ElementGroupView implements Observer {
         this.tabScroll.setContent(viewBox);
         this.tabScroll.setFitToHeight(true);
         this.tabScroll.setFitToWidth(true);
-        this.viewBox.setFillWidth(true);
         this.viewBox.getChildren().addAll(gevList);
     }
 
@@ -74,7 +68,7 @@ public class ElementGroupView implements Observer {
     protected GameElementView getGameElementView(final GameElementModel element, final Node parent) {
         final GameElementView res = new GameElementView(element, this);
         res.setPreserveRatio(true);
-        res.setFitWidth(parent.getBoundsInLocal().getWidth());
+        res.fitWidthProperty().bind(this.tabScroll.widthProperty());
         return res;
     }
 
@@ -107,23 +101,20 @@ public class ElementGroupView implements Observer {
     }
 
     /**
-     * The method removes the tab where the group is shown from the graphic interface and detaches the
-     * observer (the class itself) from the ElementGroupModel.
+     * To be called when the tab is closed.
      */
-    public void delete() {
-        this.closeTab(this.tab);
+    public void removed() {
         this.egm.detach(this);
     }
 
-    // Un metodo privato per gestire l'eliminazione del tab dal TabPane in modo dinamico e del GroupModel
-    // dell'elemento dal GroupViewer.
-    private void closeTab(final Tab tab) {
-        final EventHandler<Event> handler = tab.getOnClosed();
+    /**
+     * Closes the tab relative to this ElementGroup.
+     */
+    public void closeTab() {
+        final EventHandler<Event> handler = this.tab.getOnClosed();
+        this.tab.getTabPane().getTabs().remove(this.tab);
         if (null != handler) {
             handler.handle(null);
-        } else {
-            this.gvm.stopShowing(this.egm);
-            tab.getTabPane().getTabs().remove(tab);
         }
     }
 
