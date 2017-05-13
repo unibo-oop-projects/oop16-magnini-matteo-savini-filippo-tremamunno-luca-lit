@@ -31,7 +31,7 @@ public class TestGame implements Game<TestBoard, PlayerManager<Player, TestGroup
     private final TestElement e2 = new TestElement(Optional.of("e1"), "Larga.png");
     private final TestElement e3 = new TestElement(Optional.of("e1"), "256.png");
     private final TestElement e4 = new TestElement(Optional.of("e1"), "1024.png");
-    private final List<Runnable> coseDaFare = Arrays.asList(() -> {
+    /*private final List<Runnable> coseDaFare = Arrays.asList(() -> {
         pManager.addPlayer(p1);
         pManager.setPlayingPlayer(p1);
         pManager.setActivePlayer(p1);
@@ -61,7 +61,7 @@ public class TestGame implements Game<TestBoard, PlayerManager<Player, TestGroup
     	group2.addElement(new TestElement(Optional.of("ciao"), "256.png"));
     	group2.addElement(new TestElement(Optional.of("ciao"), "Alta.png"));
     	group2.addElement(new TestElement(Optional.of("ciao"), "128.png"));
-    });
+    });*/
     private int i;
 
     @Override

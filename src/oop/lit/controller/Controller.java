@@ -14,7 +14,9 @@ import oop.lit.model.GameModel;
  */
 public class Controller {
 
-    private final GameModel gm;
+    //private final GameModel gm;
+    private final GeometryCreator gc;
+    private final BaseCreator bc;
 
     /**
      * Constructor for Controller.
@@ -24,28 +26,25 @@ public class Controller {
      */
     public Controller(final GameModel gm) {
         super();
-        this.gm = gm;
+        //this.gm = gm;
+        this.gc = new GeometryCreator(gm);
+        this.bc = new BaseCreator(gm);
+        
     }
 
-    /*=================================================================================*/
-    /*================================ GEOMETRY CREATOR ===============================*/
-    /*=================================================================================*/
     /**
      * @return
      *      a GeometryCreator.
      */
-    public GeometryCreator geometryCreator() {
-        return new GeometryCreator(gm);
+    public GeometryCreator getGeometry() {
+        return this.gc;
     }
 
-    /*=================================================================================*/
-    /*================================== BASE CREATOR =================================*/
-    /*=================================================================================*/
     /**
      * @return
      *      a BaseCreator.
      */
-    public BaseCreator baseConstructor() {
-        return new BaseCreator(gm);
+    public BaseCreator getBase() {
+        return this.bc;
     }
 }

@@ -76,7 +76,7 @@ public class EnvironmentLayout {
         this.gm = gameModel;
         this.controller = controller;
         this.gvv = new GroupViewerView(this.leftPane, this.gm.getGroupViewer(), 
-                this.controller.baseConstructor().getSelection());
+                this.controller.getBase().getSelection());
         this.boardCanvas = new BoardView(gm.getBoard(), gvv.getBoardTab(), controller);
 
         this.leftVertical.setOrientation(Orientation.VERTICAL);
