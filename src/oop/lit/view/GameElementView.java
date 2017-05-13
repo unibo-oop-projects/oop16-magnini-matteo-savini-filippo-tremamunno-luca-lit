@@ -39,7 +39,7 @@ public class GameElementView extends ImageView implements Observer {
      * A simple getter for the main field of this class.
      * 
      * @return
-     *       the GameElementModel.
+     *         the GameElementModel.
      */
     public GameElementModel getGameElementModel() {
         return this.gem;
@@ -47,7 +47,7 @@ public class GameElementView extends ImageView implements Observer {
 
     /**
      * @return
-     *      the ElementGroupView to which GameElementView belongs.
+     *         the ElementGroupView to which GameElementView belongs.
      */
     public ElementGroupView getGroup() {
         return this.egv;

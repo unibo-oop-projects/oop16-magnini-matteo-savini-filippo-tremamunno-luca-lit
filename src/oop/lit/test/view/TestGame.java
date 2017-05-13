@@ -11,14 +11,19 @@ import oop.lit.model.elements.BoardElement;
 import oop.lit.model.elements.GameElement;
 import oop.lit.model.game.Game;
 import oop.lit.model.game.PlayerManager;
+import oop.lit.model.game.PlayerManagerImpl;
 import oop.lit.model.groups.Board;
 import oop.lit.model.groups.GroupViewer;
 import oop.lit.model.groups.SelectableElementGroup;
 import oop.lit.util.IllegalInputException;
+import oop.lit.util.Vector2DImpl;
 
 //CHECKSTYLE:OFF
-public class TestGame implements Game<Board<BoardElement>, PlayerManager<Player, SelectableElementGroup<GameElement>>> {
+public class TestGame implements Game<TestBoard, PlayerManager<Player, TestGroup>> {
     private final GroupViewer gv = new GroupViewer();
+    private final TestBoard board = new TestBoard();
+    private final PlayerManager<Player, TestGroup> pManager = new PlayerManagerImpl<>();
+    private final Player p1 = new Player("Player1");
     private final TestGroup group1 = new TestGroup(Optional.of("Gruppo 1"));
     private final TestGroup group2 = new TestGroup(Optional.of("Gruppo 2"));
     private final TestGroup group3 = new TestGroup(Optional.of("Gruppo 3"));
@@ -27,6 +32,15 @@ public class TestGame implements Game<Board<BoardElement>, PlayerManager<Player,
     private final TestElement e3 = new TestElement(Optional.of("e1"), "256.png");
     private final TestElement e4 = new TestElement(Optional.of("e1"), "1024.png");
     private final List<Runnable> coseDaFare = Arrays.asList(() -> {
+        pManager.addPlayer(p1);
+        pManager.setPlayingPlayer(p1);
+        pManager.setActivePlayer(p1);
+        board.addElement(e3);
+        //e3.move(new Vector2DImpl(-200,100));
+        board.addElement(e2);
+        e2.move(new Vector2DImpl(0,100));
+    },
+            () -> {
         gv.showGroup(group1);
     }, () -> {
         group1.addElement(e3);
@@ -51,13 +65,13 @@ public class TestGame implements Game<Board<BoardElement>, PlayerManager<Player,
     private int i;
 
     @Override
-    public Board<BoardElement> getBoard() {
-        return null;
+    public TestBoard getBoard() {
+        return this.board;
     }
 
     @Override
-    public PlayerManager<Player, SelectableElementGroup<GameElement>> getPlayerManager() {
-        return null;
+    public PlayerManager<Player, TestGroup> getPlayerManager() {
+        return pManager;
     }
 
     @Override
@@ -71,6 +85,12 @@ public class TestGame implements Game<Board<BoardElement>, PlayerManager<Player,
             @Override
             public void perform() throws IllegalInputException {
                 faiProssima();
+            }
+        },
+        new AbstractAction("2") {
+            @Override
+            public void perform() throws IllegalInputException {
+                System.out.println(board.getSelected());
             }
         });
     }

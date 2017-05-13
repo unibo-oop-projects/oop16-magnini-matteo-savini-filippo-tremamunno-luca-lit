@@ -29,6 +29,13 @@ public class DragAndDropImpl extends DragAndDrop {
         this.gm = gm;
     }
 
+    private Vector2D getOrigin() {
+        return this.origin;
+    }
+
+    private void setOrigin(final Vector2D origin) {
+        this.origin = origin;
+    }
     /*=================================================================================*/
 
     @Override
@@ -42,14 +49,17 @@ public class DragAndDropImpl extends DragAndDrop {
                    /* Allow any transfer mode */
                    final Dragboard db = bev.startDragAndDrop(TransferMode.ANY);
                    final ClipboardContent content = new ClipboardContent();
-                   content.putImage(bev.getImage());
+                   content.putString("");
                    db.setContent(content);
                    bev.setResize(false);
 
                    /* Keep trace of the origin */
-                   origin = new Vector2DImpl(e.getX(), e.getY());
+                   setOrigin(new Vector2DImpl(e.getX(), e.getY()));
+                   System.out.println("ORIGINE: " + getOrigin());
+                   System.out.println("CAZZO");
 
                    e.consume();
+                   System.out.println("ORIGINE1: " + getOrigin());
                }
            };
    }
@@ -81,10 +91,8 @@ public class DragAndDropImpl extends DragAndDrop {
             @Override
             public void handle(final DragEvent e) {
 
-                if (e.getDragboard().hasImage()) {
-                    /* Allow for both copying and moving, whatever user chooses */
-                    e.acceptTransferModes(TransferMode.COPY_OR_MOVE);
-                }
+                /* Allow for both copying and moving, whatever user chooses */
+                e.acceptTransferModes(TransferMode.COPY_OR_MOVE);
 
                 e.consume();
             }
@@ -109,12 +117,15 @@ public class DragAndDropImpl extends DragAndDrop {
                 }
 
                 /* Keep trace of the vector distance between origin and destination */
-                final Vector2D distance = new Vector2DImpl(e.getX(), e.getY()).sub(origin);
+                final Vector2D distance = new Vector2DImpl(e.getX(), e.getY()).sub(getOrigin());
 
                 /* All selected elements are moved */
                 if (gm.getPlayingPlayer().isPresent()
-                        && gm.getBoard().canScaleSelected(gm.getPlayingPlayer().get(), gm.getActivePlayers())) {
+                        /*&& gm.getBoard().canScaleSelected(gm.getPlayingPlayer().get(), gm.getActivePlayers())*/) {
                     gm.getBoard().moveSelected(distance);
+                    System.out.println("ARRIVO: " + new Vector2DImpl(e.getX(), e.getY()));
+                    System.out.println("ORIGINE: " + getOrigin());
+                    System.out.println("SPOSTAMENTO: " + distance);
                 }
 
                 /* let the source know whether the image was successfully transferred and used */

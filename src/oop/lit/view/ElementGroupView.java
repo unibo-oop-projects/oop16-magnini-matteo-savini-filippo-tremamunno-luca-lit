@@ -22,7 +22,7 @@ public class ElementGroupView implements Observer {
 
     private final Tab tab;
     // Per maggiore chiarezza, il tab contiene al suo interno uno scrollPane che gli permette di allungarsi
-    // in profondit� a piacimento, mentre lo scrollPane contiene a sua volta una vertical box la quale fa in
+    // in profondità a piacimento, mentre lo scrollPane contiene a sua volta una vertical box la quale fa in
     // modo che gli elementi visualizzati si impilino ordinatamente uno sopra l'altro.
     private final ScrollPane tabScroll = new ScrollPane();
     private final VBox viewBox;

@@ -11,7 +11,7 @@ import oop.lit.model.SelectableElementGroupModel;
  * which are going to be added must possess the EventHandler that makes selection possible.
  */
 public class SelectableElementGroupView extends ElementGroupView {
-
+    private final SelectableElementGroupModel gm;
     private final AbstractSelection select;
 
     /**
@@ -30,6 +30,7 @@ public class SelectableElementGroupView extends ElementGroupView {
     public SelectableElementGroupView(final SelectableElementGroupModel group, 
                                       final Tab tab, final AbstractSelection selection) {
         super(group, tab);
+        this.gm = group;
         this.select = selection;
     }
 
@@ -40,6 +41,10 @@ public class SelectableElementGroupView extends ElementGroupView {
         final GameElementView selectableGEV = new GameElementView(element, this);
         select.makeSourceSelectable(selectableGEV);
         return selectableGEV;
+    }
+
+    public SelectableElementGroupModel getGroupModel() {
+        return this.gm;
     }
 
 }

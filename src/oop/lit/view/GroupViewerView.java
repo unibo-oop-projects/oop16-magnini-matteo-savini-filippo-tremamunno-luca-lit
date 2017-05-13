@@ -20,7 +20,7 @@ import oop.lit.util.Observer;
 public class GroupViewerView implements Observer {
 
     private final TabPane tabPane;
-
+    private final Tab boardTab;
     private final GroupViewerModel groupViewer;
     private final Map<SelectableElementGroupModel, SelectableElementGroupView> selectableMap = new HashMap<>();
     private final Map<ElementGroupModel, ElementGroupView> nonSelectableMap = new HashMap<>();
@@ -41,6 +41,8 @@ public class GroupViewerView implements Observer {
      */
     public GroupViewerView(final TabPane tabPane, final GroupViewerModel groupViewer, final AbstractSelection select) {
         this.tabPane = tabPane;
+        this.boardTab = this.addTab();
+        this.boardTab.setClosable(false);
         this.groupViewer = groupViewer;
         this.groupViewer.attach(this);
         this.select = select;
@@ -84,6 +86,9 @@ public class GroupViewerView implements Observer {
         }
     }
 
+    public Tab getBoardTab() {
+        return this.boardTab;
+    }
     // Metodo privato per aggiungere un gruppo di elementi di gioco all'interfaccia grafica 
     // dell'applicazione ed il suo relativo Tab al Tab Panel degli elementi.
     private void addEGM(final ElementGroupModel element) {

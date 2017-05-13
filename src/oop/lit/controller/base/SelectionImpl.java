@@ -2,6 +2,7 @@ package oop.lit.controller.base;
 
 import javafx.scene.input.MouseEvent;
 import oop.lit.model.GameModel;
+import oop.lit.model.SelectableElementGroupModel;
 import oop.lit.util.IllegalInputException;
 import oop.lit.view.GameElementView;
 import oop.lit.view.SelectableElementGroupView;
@@ -33,17 +34,19 @@ public class SelectionImpl extends DefaultClicks {
          *              - else the element is selected.
          */
         if (!(e.getSource() instanceof GameElementView)) {
-            getGm().getBoard().clearSelection();
+            //getGm().getBoard().clearSelection();
         } else {
             final GameElementView source = (GameElementView) e.getSource();
             if (getGm().getPlayingPlayer().isPresent() && source.getGroup() instanceof SelectableElementGroupView) {
-                if (!getMultiSelection()) {
-                    getGm().getBoard().clearSelection();
-                }
-                if (getGm().getBoard().getSelected().contains(source.getGameElementModel())) {
-                    getGm().getBoard().deselect(source.getGameElementModel());
+                final SelectableElementGroupModel sourceGroup = ((SelectableElementGroupView) source.getGroup()).getGroupModel();
+                if (sourceGroup.getSelected().contains(source.getGameElementModel())) {
+                    sourceGroup.deselect(source.getGameElementModel());
                 } else {
-                    getGm().getBoard().select(source.getGameElementModel());
+                    if (!getMultiSelection()) {
+                        sourceGroup.clearSelection();
+                    }
+                    sourceGroup.select(source.getGameElementModel());
+                    System.out.println("POSIZIONE: X = " + source.getX() + " Y = " + source.getY());
                 }
             }
         }

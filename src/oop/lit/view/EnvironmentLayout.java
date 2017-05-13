@@ -10,7 +10,6 @@ import javafx.scene.control.Separator;
 import javafx.scene.control.TabPane;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
-import javafx.scene.layout.Pane;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Font;
@@ -40,7 +39,7 @@ public class EnvironmentLayout {
     private final VBox scrollVBox = new VBox();
     private final HBox boardHBox = new HBox();
 
-    private final Pane boardCanvas = new Pane();
+    private final BoardView boardCanvas;
     private final TabPane leftPane = new TabPane();
     private final ScrollPane rightScroll = new ScrollPane();
 
@@ -76,6 +75,9 @@ public class EnvironmentLayout {
         this.environmentScene = scene;
         this.gm = gameModel;
         this.controller = controller;
+        this.gvv = new GroupViewerView(this.leftPane, this.gm.getGroupViewer(), 
+                this.controller.baseConstructor().getSelection());
+        this.boardCanvas = new BoardView(gm.getBoard(), gvv.getBoardTab(), controller);
 
         this.leftVertical.setOrientation(Orientation.VERTICAL);
         this.leftVertical.setPrefSize(SEPARATOR_WIDTH, LAYOUT_HEIGHT);
@@ -123,9 +125,6 @@ public class EnvironmentLayout {
         this.environment.setRight(optionVBox);
         this.environment.setCenter(boardHBox);
 
-        this.gvv = new GroupViewerView(this.leftPane, this.gm.getGroupViewer(), 
-                                       this.controller.baseConstructor().getSelection());
-
         final Button b = new Button("Continua");
         b.setOnMouseClicked(e -> {
             try {
@@ -134,7 +133,15 @@ public class EnvironmentLayout {
                 e1.printStackTrace();
             }
         });
-        rightScroll.setContent(b);
+        final Button b1 = new Button("Stampa selezionati");
+        b1.setOnMouseClicked(e -> {
+            try {
+                gm.getActions().get(1).perform();
+            } catch (IllegalInputException e1) {
+                e1.printStackTrace();
+            }
+        });
+        scrollVBox.getChildren().addAll(b, b1);
     }
 
     /**
@@ -153,6 +160,24 @@ public class EnvironmentLayout {
      */
     public BorderPane getEnvironment() {
         return this.environment;
+    }
+
+    /**
+     * A getter for the width property of the board canvas.
+     * 
+     * @return the width of the main simulator environment.
+     */
+    protected double getBoardWidth() {
+        return this.boardCanvas.getWidth();
+    }
+
+    /**
+     * A getter for the height property of the board canvas.
+     * 
+     * @return the height of the main simulator environment.
+     */
+    protected double getBoardHeight() {
+        return this.boardCanvas.getHeight();
     }
 
 }

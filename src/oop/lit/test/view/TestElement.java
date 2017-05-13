@@ -11,13 +11,14 @@ import javax.imageio.ImageIO;
 import oop.lit.model.Action;
 import oop.lit.model.Player;
 import oop.lit.model.elements.AbstractBoardElement;
+import oop.lit.util.Vector2DImpl;
 
 //CHECKSTYLE:OFF
 public class TestElement extends AbstractBoardElement {
     private BufferedImage image;
 
     public TestElement(final Optional<String> name, final String imagePath) {
-        super(name, Optional.empty(), Optional.empty(), Optional.empty());
+        super(name, Optional.empty(), Optional.of(new Vector2DImpl(200,400)), Optional.empty());
         try {
             this.image = ImageIO.read(new File(imagePath));
         } catch (IOException e) {
@@ -28,17 +29,17 @@ public class TestElement extends AbstractBoardElement {
 
     @Override
     public boolean canMove(Player playingPlayer, List<Player> turnPlayers) {
-        return false;
+        return true;
     }
 
     @Override
     public boolean canScale(Player playingPlayer, List<Player> turnPlayers) {
-        return false;
+        return true;
     }
 
     @Override
     public boolean canRotate(Player playingPlayer, List<Player> turnPlayers) {
-        return false;
+        return true;
     }
 
     @Override
@@ -48,7 +49,7 @@ public class TestElement extends AbstractBoardElement {
 
     @Override
     public Optional<Action> getMainAction(Player playingPlayer, List<Player> turnPlayers) {
-        return null;
+        return Optional.empty();
     }
 
     @Override

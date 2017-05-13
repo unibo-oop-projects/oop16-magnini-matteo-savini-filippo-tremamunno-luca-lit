@@ -1,5 +1,6 @@
 package oop.lit.view;
 
+import javafx.scene.layout.Pane;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
 import oop.lit.model.BoardElementModel;
@@ -14,6 +15,7 @@ public class BoardElementView extends GameElementView {
     private static final double RADIUS = 8.0;
     private static final double OFFSET = 16.0;
     private final BoardElementModel bem;
+    private final Pane clipPane = new Pane();
     private Vector2D oldPosition;
     private double oldRotation;
     private final double startingSemiDiagonal;
@@ -34,12 +36,12 @@ public class BoardElementView extends GameElementView {
         super(bem, group);
         this.bem = bem;
         this.bem.attach(this);
+        this.refresh();
         this.oldPosition = bem.getPosition();
         this.oldRotation = bem.getRotation();
-        this.startingSemiDiagonal =
-                Math.sqrt(Math.pow(bem.getSize().getX(), 2) + Math.pow(bem.getSize().getY(), 2)) / 2;
+        this.startingSemiDiagonal = Math.sqrt(Math.pow(bem.getSize().getX(), 2) + Math.pow(bem.getSize().getY(), 2)) / 2;
         this.ratio = Math.asin(bem.getSize().getY() / (2 * startingSemiDiagonal));
-        setCircle();
+        //setCircle();
     }
 
     /**
@@ -58,10 +60,10 @@ public class BoardElementView extends GameElementView {
     // corrente, poi fa lo stesso per i campi oldPosition e oldRotation che serviranno alla prossima
     // trasformazione (di rotazione o traslazione).
     private void refresh() {
-        this.setTranslateX(getCardinalPoint().getX() + bem.getPosition().sub(oldPosition).getX());
-        this.setTranslateY(getCardinalPoint().getY() + bem.getPosition().sub(oldPosition).getY());
-        this.setScaleX(bem.getSize().getX());
-        this.setScaleY(bem.getSize().getY());
+        this.setTranslateX(bem.getPosition().getX());
+        this.setTranslateY(bem.getPosition().getY());
+        this.fitHeightProperty().set(bem.getSize().getX());
+        this.fitWidthProperty().set(bem.getSize().getY());
         this.setRotate(oldRotation + bem.getRotation());
         this.setCircle();
 
@@ -88,10 +90,13 @@ public class BoardElementView extends GameElementView {
     private void setCircle() {
         this.circle.setRadius(RADIUS);
         this.circle.setFill(Color.GREEN);
-        this.circle.setCenterX(bem.getPosition().getX()
+        /*this.circle.setCenterX(bem.getPosition().getX()
                 + Math.sin(Math.toRadians(bem.getRotation()) * (bem.getSize().getX() / 2) + OFFSET));
         this.circle.setCenterY(bem.getPosition().getY()
-                + Math.cos(Math.toRadians(bem.getRotation()) * (bem.getSize().getY() / 2) + OFFSET));
+                + Math.cos(Math.toRadians(bem.getRotation()) * (bem.getSize().getY() / 2) + OFFSET));*/
+        this.circle.setCenterX(getCardinalPoint().getX());
+        this.circle.setCenterY(getCardinalPoint().getY());
+        System.out.println("SEMIDIAGONALE: " + startingSemiDiagonal);
     }
 
     /**
@@ -142,13 +147,13 @@ public class BoardElementView extends GameElementView {
                 getBoundsInParent().getMinY() + getBoundsInParent().getHeight() / 2);
     }
 
-    // Il punto cardinale è un punto peculiare nello spazio della scena ed è individuale per ogni
+    // Il punto cardinale Ã¨ un punto peculiare nello spazio della scena ed Ã¨ individuale per ogni
     // ImageView. Soddisfa le seguenti 4 regole:
-    // 1) all'inizio è nello stesso punto del vertice nord-est dell'ImageView;
-    // 2) è immune a trasformazioni di rotazione;
-    // 3) è immune a trasformazioni di ridimensionamento;
+    // 1) all'inizio ï¿½ nello stesso punto del vertice nord-est dell'ImageView;
+    // 2) ï¿½ immune a trasformazioni di rotazione;
+    // 3) ï¿½ immune a trasformazioni di ridimensionamento;
     // 4) cambia in caso di trasformazioni di traslazione.
-    // Il punto cardinale è necessario al fine di eseguire correttamente operazioni di traslazione.
+    // Il punto cardinale Ã¨ necessario al fine di eseguire correttamente operazioni di traslazione.
     private Vector2D getCardinalPoint() {
         return new Vector2DImpl(getPosition().getX() - Math.cos(ratio) * startingSemiDiagonal,
                 getPosition().getY() - Math.sin(ratio) * startingSemiDiagonal);

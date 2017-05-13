@@ -1,20 +1,91 @@
 package oop.lit.view;
 
-import javafx.fxml.FXML;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.stream.Collectors;
+
+import javafx.scene.control.Tab;
 import javafx.scene.layout.Pane;
-import javafx.scene.shape.Rectangle;
+import oop.lit.controller.Controller;
+import oop.lit.model.BoardElementModel;
+import oop.lit.model.BoardModel;
+import oop.lit.model.GameElementModel;
+import oop.lit.util.Observer;
 
 /**
- * Wrapper for Board Model. Un modo di vedere tutti gli elementi di una board, a cui si attacca come observer.
- * Più o meno fa quello che fa il SEGView, quindi potrebbe anche estenderlo. La differenza principale è che
- * mentre il SEGView visualizza solo gli elementi in lista, qui devi visualizzare gli elementi con posizioni e
- * dimensioni specifiche. Visto che non si può vedere tutta, la board deve avere metodi per muovere una sorta
- * di telecamera virtuale, magari anche con zoom, che si occuperà il controller di chiamare. Quindi la board
- * view in base alla posizione e zoom di questa telecamera deve anche decidere come visualizzare gli elementi.
+ * Wrapper for Board Model. Un modo di vedere tutti gli elementi di una board, a
+ * cui si attacca come observer. PiÃ¹ o meno fa quello che fa il SEGView, quindi
+ * potrebbe anche estenderlo. La differenza principale Ã¨ che mentre il SEGView
+ * visualizza solo gli elementi in lista, qui devi visualizzare gli elementi con
+ * posizioni e dimensioni specifiche. Visto che non si puÃ² vedere tutta, la
+ * board deve avere metodi per muovere una sorta di telecamera virtuale, magari
+ * anche con zoom, che si occuperÃ  il controller di chiamare. Quindi la board
+ * view in base alla posizione e zoom di questa telecamera deve anche decidere
+ * come visualizzare gli elementi.
  */
-public class BoardView extends Rectangle {
+public class BoardView extends Pane implements Observer {
 
-    @FXML
-    private final Pane canvas = new Pane();
+    private final BoardModel board;
+    private final SelectableElementGroupView boardGroup;
+    private final List<BoardElementView> bevList = new ArrayList<>();
+    private final Controller controller;
+//    private final ElementGroupModel groupT = new ElementGroupModel(new TestGroup(Optional.of("Gruppo generico")));
+//    private final ElementGroupView egv = new ElementGroupView(groupT, new Tab());
+//    private final TestElement test = new TestElement(Optional.of("Im256"), "256.png");
+//    private final TestElement test2 = new TestElement(Optional.of("Im256"), "256.png");
+//    private final BoardElementView gev = new BoardElementView(test, egv);
+//    private final BoardElementView gev2 = new BoardElementView(test2, egv);
+
+    /**
+     * The class constructor.
+     */
+    public BoardView(BoardModel board, Tab boardTab, Controller controller) {
+        this.controller = controller;
+        this.board = board;
+        this.boardGroup = new SelectableElementGroupView(board, boardTab, controller.baseConstructor().getSelection());
+        this.board.attach(this);
+        controller.baseConstructor().getSelection().makeTargetFitForSelection(this);
+        controller.geometryCreator().getDragAndDrop().makeTargetFitDragAndDrop(this);
+        //controller.baseConstructor().getSelection().makeSceneFitForMultiSelection(getScene());
+    }
+
+    @Override
+    public void notifyChange() {
+        final List<BoardElementModel> boardElements = new ArrayList<>(this.board.getBoardElements());
+        final List<BoardElementModel> viewElements = this.bevList.stream()
+                                                                .map(BoardElementView::getBoardElement)
+                                                                .collect(Collectors.toList());
+
+        final List<BoardElementModel> added = new ArrayList<>(boardElements);
+        added.removeAll(viewElements);
+
+        added.stream().map(this::setBEV).forEach(bev -> {
+            this.bevList.add(bev);
+            this.getChildren().add(bev);
+            this.getChildren().add(bev.getCircle());
+        });
+
+        final List<GameElementModel> removed = new ArrayList<>(viewElements);
+        removed.removeAll(boardElements);
+
+        final List<BoardElementView> removedView = this.getChildren().stream()
+                .filter(e -> {
+                    return e instanceof BoardElementView
+                    && removed.contains(((BoardElementView) e)
+                    .getBoardElement());
+              }).map(e -> (BoardElementView) e)
+                .collect(Collectors.toList());
+        this.getChildren().removeAll(removedView);
+        this.bevList.removeAll(removedView);
+    }
+
+    private BoardElementView setBEV(final BoardElementModel bem) {
+        final BoardElementView bev =  new BoardElementView(bem, this.boardGroup);
+        controller.baseConstructor().getSelection().makeSourceSelectable(bev);
+        controller.geometryCreator().getDragAndDrop().makeSourceDraggableAndDroppable(bev);
+        //controller.geometryCreator().getRotation().makeSourceRotatable(bev);
+        //controller.geometryCreator().getResize().makeSourceResizable(bev);
+        return bev;
+    }
 
 }
