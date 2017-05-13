@@ -54,7 +54,7 @@ public class DragAndDropImpl extends DragAndDrop {
                    bev.setResize(false);
 
                    /* Keep trace of the origin */
-                   setOrigin(new Vector2DImpl(e.getX(), e.getY()));
+                   setOrigin(new Vector2DImpl(e.getSceneX(), e.getSceneY()));
                    System.out.println("ORIGINE: " + getOrigin());
                    System.out.println("CAZZO");
 
@@ -117,13 +117,13 @@ public class DragAndDropImpl extends DragAndDrop {
                 }
 
                 /* Keep trace of the vector distance between origin and destination */
-                final Vector2D distance = new Vector2DImpl(e.getX(), e.getY()).sub(getOrigin());
+                final Vector2D distance = new Vector2DImpl(e.getSceneX(), e.getSceneY()).sub(getOrigin());
 
                 /* All selected elements are moved */
                 if (gm.getPlayingPlayer().isPresent()
                         /*&& gm.getBoard().canScaleSelected(gm.getPlayingPlayer().get(), gm.getActivePlayers())*/) {
                     gm.getBoard().moveSelected(distance);
-                    System.out.println("ARRIVO: " + new Vector2DImpl(e.getX(), e.getY()));
+                    System.out.println("ARRIVO: " + new Vector2DImpl(e.getSceneX(), e.getSceneY()));
                     System.out.println("ORIGINE: " + getOrigin());
                     System.out.println("SPOSTAMENTO: " + distance);
                 }
