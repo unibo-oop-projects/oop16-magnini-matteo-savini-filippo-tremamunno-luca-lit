@@ -1,17 +1,13 @@
 package oop.lit.util;
 
 import java.util.HashSet;
-import java.util.Map;
 import java.util.Set;
-import java.util.WeakHashMap;
 
 /**
  * An implementation of an observable object.
  */
 public class ObservableImpl implements Observable {
-    //TODO test delle weak reference se effettivamente funziona
-    //non posso usare List<WeakReference<Observer>> perché WeakReference non fa override di equals;
-    private final transient Map<Observer, Object> observersMap = new WeakHashMap<>();
+    private final Set<Observer> observers = new HashSet<>();
 
     /**
      * 
@@ -22,19 +18,21 @@ public class ObservableImpl implements Observable {
 
     @Override
     public final void attach(final Observer o) {
-        observersMap.put(o, null);
+        observers.add(o);
     }
 
     @Override
     public final void detach(final Observer o) {
-        observersMap.remove(o);
+        observers.remove(o);
     }
 
     /**
      * notifies all attached observers.
      */
     protected final void notifyObservers() {
-        final Set<Observer> observers = new HashSet<>(observersMap.keySet());
-        observers.forEach(Observer::notifyChange);
+        // non posso lavorare con il foreach direttamente su il set, altrimenti
+        // se un elemento vuole fare il detach durante la notify change ho
+        // errore
+        observers.stream().forEach(Observer::notifyChange);
     }
 }
