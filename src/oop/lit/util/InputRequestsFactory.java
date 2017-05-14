@@ -69,23 +69,27 @@ public interface InputRequestsFactory {
     <T> InputRequest<T> getChoiceInputRequest(String label, Map<String, T> choices, Optional<String> initialKey);
 
     /**
-     * Get an inputRequest used to ask user to choose between a set of possible choices, represented by an image.
-     * If the user does not make a choice the stored value in the InputRequest will be an empty optional.
+     * Get an inputRequest used to ask user to choose between a set of possible
+     * choices, represented by an image. If the user does not make a choice the
+     * stored value in the InputRequest will be an empty optional.
+     * 
      * @param label
-     *      the label of the inputRequest
+     *            the label of the inputRequest
      * @param choices
-     *      a map using as keys an image representation of a possible choice, and as values the corresponding choice.
+     *            a map using as keys a string representation of a possible
+     *            choice, and as values a pair containing an image
+     *            representetion of the choice and the choice.
      * @param initialKey
-     *      the initial key, shown to the user.
-     * @return
-     *      the input request.
+     *            the initial key, shown to the user.
+     * @return the input request.
      * @param <T>
-     *      the type of input needed.
+     *            the type of input needed.
      *
      * @throws IllegalArgumentException
-     *      if the provided initialKey is present, but not contained in the map.
+     *             if the provided initialKey is present, but not contained in
+     *             the map.
      */
-    <T> InputRequest<T> getImageChoiceInputRequest(String label, Map<BufferedImage, T> choices, Optional<BufferedImage> initialKey);
+    <T> InputRequest<T> getImageChoiceInputRequest(String label, Map<String, Pair<BufferedImage, T>> choices, Optional<String> initialKey);
 
     /**
      * Get an InputRequest used to ask user for a file.

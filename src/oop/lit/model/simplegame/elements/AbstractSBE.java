@@ -82,7 +82,7 @@ public abstract class AbstractSBE extends PermissionsBoardElement implements Sim
     @Override
     public List<Action> getActions(final Player playingPlayer, final List<Player> turnPlayers) {
         final List<Action> res = this.noManagerActions.stream().filter(Action::canBePerformed).collect(Collectors.toList());
-        if (playingPlayer instanceof SimplePlayer && ((SimplePlayer) playingPlayer).isGM()) {
+        if (SimplePlayer.isPlayerGM(playingPlayer)) {
             res.addAll(actionFactory.getPermissionEditActions(this.getActionsManager()));
             res.addAll(this.getActionsManager().getAllActions().stream().filter(Action::canBePerformed)
                     .collect(Collectors.toList()));

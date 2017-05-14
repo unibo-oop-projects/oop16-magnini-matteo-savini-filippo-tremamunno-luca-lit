@@ -14,11 +14,13 @@ import oop.lit.model.groups.GroupViewer;
 import oop.lit.model.simplegame.elements.actions.FlippableSBEActionFactory;
 import oop.lit.model.simplegame.elements.actions.GroupSBEActionFactory;
 import oop.lit.model.util.images.ImageLoader;
+import oop.lit.util.ObservableImpl;
+import oop.lit.util.Observer;
 
 /**
  * Main class for a simple game.
  */
-public class SimpleGame implements Game<SimpleBoard, SimplePlayerManager>, Serializable {
+public class SimpleGame extends ObservableImpl implements Game<SimpleBoard, SimplePlayerManager>, Serializable {
     /**
      * 
      */
@@ -45,7 +47,7 @@ public class SimpleGame implements Game<SimpleBoard, SimplePlayerManager>, Seria
         this.actionFactory = new SimpleGameActionFactory(this.board, this.pManager, this.gViewer,
                 flippableActionFactory, groupElementActionFactory, groupActionFactory, new ImageLoader());
 
-        this.initActions();
+        this.initTransient();
     }
     @Override
     public SimpleBoard getBoard() {
@@ -76,7 +78,7 @@ public class SimpleGame implements Game<SimpleBoard, SimplePlayerManager>, Seria
         return res.stream().filter(Action::canBePerformed).collect(Collectors.toList());
     }
 
-    private void initActions() {
+    private void initTransient() {
         this.gmOnlyActions = new ArrayList<>();
         this.gmOnlyActions.add(actionFactory.getAddBasicElementAction());
         this.gmOnlyActions.add(actionFactory.getAddFlippableElementAction());
@@ -87,10 +89,22 @@ public class SimpleGame implements Game<SimpleBoard, SimplePlayerManager>, Seria
         this.showHandAction = actionFactory.getShowHandAction();
         this.changePlayerAction = actionFactory.getChangePlayerAction();
         this.addPlayerAction = actionFactory.getAddPlayerAction();
+
+        new PMObserver();
     }
 
     private void readObject(final ObjectInputStream in) throws ClassNotFoundException, IOException {
         in.defaultReadObject();
-        this.initActions();
+        this.initTransient();
+    }
+
+    private final class PMObserver implements Observer {
+        protected PMObserver() {
+            SimpleGame.this.pManager.attach(this);
+        }
+        @Override
+        public void notifyChange() {
+            SimpleGame.this.notifyObservers();
+        }
     }
 }

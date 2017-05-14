@@ -5,17 +5,20 @@ import java.util.List;
 import java.util.Optional;
 
 import oop.lit.model.game.Game;
-import oop.lit.test.view.TestGame;
+import oop.lit.model.simplegame.SimpleGame;
+import oop.lit.util.Observable;
+import oop.lit.util.Observer;
 
 /**
  * A wrapper class for a Game, for better encapsulation.
+ * Notifies observers when possible actions that can be performed on the game change.
  */
-public class GameModel {
+public class GameModel implements Observable {
     /**
      * The GameFactory for the default game.
      */
     public static final GameFactory DEFAULT_GAME_FACTORY = () -> {
-        return new GameModel(new TestGame());
+        return new GameModel(new SimpleGame());
     }; //TODO mettere SimpleGameFactory.
     private final Game<?, ?> game;
     private final BoardModel board;
@@ -69,5 +72,13 @@ public class GameModel {
      */
     public List<Action> getActions() {
         return this.game.getActions();
+    }
+    @Override
+    public void attach(final Observer o) {
+        game.attach(o);
+    }
+    @Override
+    public void detach(final Observer o) {
+        game.detach(o);
     }
 }

@@ -98,10 +98,11 @@ public class SimpleBuilderCommonData {
      * @return the size
      */
     public Optional<Vector2D> getSize() {
+        /*
         if (!this.size.isPresent() && this.image.isPresent()) {
             final BufferedImage bImage =  this.image.get().get();
             return Optional.of(new Vector2DImpl(bImage.getWidth(), bImage.getHeight()));
-        }
+        }*/
         return this.size;
     }
     /**

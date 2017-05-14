@@ -67,7 +67,6 @@ public class ElementGroupImpl<H extends GameElement> extends ObservableImpl impl
             return false;
         } else {
             this.elements.add(element);
-            //TODO potrebbe causare problemi?
             this.notifyObservers();
             return true;
         }
@@ -90,7 +89,7 @@ public class ElementGroupImpl<H extends GameElement> extends ObservableImpl impl
     @Override
     public void removed() {
         this.visualizable = false;
-        this.elements.forEach(GameElement::removed);
+        this.elements.stream().forEach(GameElement::removed);
         this.elements.clear();
         this.notifyObservers();
     }

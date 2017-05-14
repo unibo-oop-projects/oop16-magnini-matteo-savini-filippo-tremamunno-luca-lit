@@ -5,14 +5,16 @@ import java.util.List;
 import oop.lit.model.Action;
 import oop.lit.model.groups.Board;
 import oop.lit.model.groups.GroupViewer;
+import oop.lit.util.Observable;
 
 /**
  * Main model interface.
+ * Notifies observers when possible actions that can be performed on the game change.
  *
  * @param <B> the type of board this game uses.
  * @param <P> the type of PlayerManager this game uses.
  */
-public interface Game<B extends Board<?>, P extends PlayerManager<?, ?>> {
+public interface Game<B extends Board<?>, P extends PlayerManager<?, ?>> extends Observable {
     /**
      * @return
      *      this game board.
