@@ -19,6 +19,7 @@ import oop.lit.util.InputRequestsFactory;
 public class ActionPerformer {
     private static final String UNEXPECTED_ERROR = "An unexpected error has occured while trying to perform provided action";
     private static final String ACTION_NO_PERFORMABLE = "This action can't be performed right now";
+    private static final boolean SHOW_DEBUG_INFO = false;
     private final InputRequestsFactory irFactory = new InputRequestsFactoryFX();
 
     /**
@@ -64,13 +65,15 @@ public class ActionPerformer {
                                 }
                                 action.perform();
                                 actionPerformed = true;
-                                System.out.println("Action requests to string");
-                                System.out.println(actionRequests.stream().map(r -> {
-                                    if (r.getStoredValue().isPresent()) {
-                                        return r.getStoredValue().get().toString();
-                                    }
-                                    return "No value set";
-                                }).collect(Collectors.toList()));
+                                if (SHOW_DEBUG_INFO) {
+                                    System.out.println("Action requests to string");
+                                    System.out.println(actionRequests.stream().map(r -> {
+                                        if (r.getStoredValue().isPresent()) {
+                                            return r.getStoredValue().get().toString();
+                                        }
+                                        return "No value set";
+                                    }).collect(Collectors.toList()));
+                                }
                             } catch (IllegalInputException e) {
                                 this.displayError(e.getMessage());
                             }
