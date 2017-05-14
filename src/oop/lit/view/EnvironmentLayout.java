@@ -1,5 +1,8 @@
 package oop.lit.view;
 
+import java.util.stream.Collectors;
+
+import javafx.geometry.Insets;
 import javafx.geometry.Orientation;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
@@ -8,14 +11,19 @@ import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.control.Separator;
 import javafx.scene.control.TabPane;
+import javafx.scene.layout.Background;
+import javafx.scene.layout.BackgroundFill;
 import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.CornerRadii;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
+import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 import oop.lit.controller.Controller;
 import oop.lit.main.MainApp;
 import oop.lit.model.GameModel;
+import oop.lit.model.Player;
 import oop.lit.util.IllegalInputException;
 
 /**
@@ -101,6 +109,8 @@ public class EnvironmentLayout {
 
         this.boardCanvas.setPrefSize(LAYOUT_HEIGHT - this.leftVertical.getPrefWidth() 
                                      - this.rightVertical.getPrefWidth(), LAYOUT_HEIGHT);
+        this.boardCanvas.setBackground(new Background(new BackgroundFill(Color.BISQUE, CornerRadii.EMPTY, 
+                                                                         Insets.EMPTY)));
 
         this.rightScroll.setPrefSize(SIDE_COLUMN_WIDTH, LAYOUT_HEIGHT - TITLE_HEIGHT - SEPARATOR_WIDTH);
         this.rightScroll.setContent(scrollVBox);
@@ -133,6 +143,7 @@ public class EnvironmentLayout {
                 e1.printStackTrace();
             }
         });
+
         final Button b1 = new Button("Stampa selezionati");
         b1.setOnMouseClicked(e -> {
             try {
@@ -141,7 +152,13 @@ public class EnvironmentLayout {
                 e1.printStackTrace();
             }
         });
-        scrollVBox.getChildren().addAll(b, b1);
+
+        final Button b2 = new Button("Test con ir");
+        b2.setOnMouseClicked(e -> {
+            new ActionPerformer().performAction(gm.getActions().get(2));
+            System.out.println(gm.getPlayers().stream().map(Player::getName).collect(Collectors.toList()));
+        });
+        scrollVBox.getChildren().addAll(b, b1, b2);
     }
 
     /**

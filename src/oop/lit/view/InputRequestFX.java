@@ -10,7 +10,10 @@ import oop.lit.util.InputRequest;
  */
 public interface InputRequestFX<T> extends InputRequest<T> {
     /**
-     * @return a javafx pane containing all nodes necessary to the user for providing the input
+     * Returns a javafx pane containing all nodes necessary to the user for providing the input.
+     * A visualization of the label is contained in the pane.
+     * @return
+     *      the pane. 
      */
     Pane getFXPane();
 }
