@@ -4,14 +4,17 @@ import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
 import java.io.Serializable;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Map;
+import java.util.Map.Entry;
 import java.util.Objects;
 import java.util.Set;
-import java.util.function.Function;
 import java.util.stream.Collectors;
 
 import javax.imageio.ImageIO;
+
+import oop.lit.util.Pair;
 
 /**
  * A class used to load BufferedImages from a file, and store them for future use.
@@ -21,49 +24,66 @@ public final class ImageLoader implements Serializable {
      * 
      */
     private static final long serialVersionUID = -6771803771120324062L;
-    private final Set<WrappedImage> loadedImages = new HashSet<>(); //non final per serializzazione
-
+    private final Map<String, WrappedImage> loadedImages = new HashMap<>();
     /**
      * @return
      *      a set of all images that were loaded.
      */
     public Set<WrappedImage> getImages() {
-        return new HashSet<>(this.loadedImages);
+        return new HashSet<>(this.loadedImages.values());
     }
 
     /**
      * @return
-     *      a map containing as keys all the BufferedImages loaded, and as value the corresponding wrappedImage
+     *      a map containing as keys all the loaded images names, and as value the corresponding bufferedImage and wrappedImage.
      */
-    public Map<BufferedImage, WrappedImage> getImagesMap() {
-        return this.loadedImages.stream().collect(Collectors.toMap(WrappedImage::get, Function.identity()));
+    public Map<String, Pair<BufferedImage, WrappedImage>> getImagesMap() {
+        return this.loadedImages.entrySet().stream().collect(
+                Collectors.toMap(Entry::getKey, entry -> new Pair<>(entry.getValue().get(), entry.getValue())));
     }
 
     /**
      * Adds an image to this, if it was not already present.
      * @param image
      *      an image to be added to this.
+     * @param name
+     *      a name for the image.
      */
-    public void addImage(final WrappedImage image) {
+    public void addImage(final WrappedImage image, final String name) {
         Objects.requireNonNull(image);
-        loadedImages.add(image);
+        if (!this.loadedImages.values().contains(image)) {
+            this.loadedImages.put(this.getUniqueName(name), image);
+        }
     }
 
     /**
      * Decodes an image from a file; stores the BufferedImage for future use.
      * @param file
      *      the image file.
+     * @param name
+     *      a name for the loaded image.
      *
      * @throws IllegalArgumentException
      *      if the provided file is not an image or null.
      * @throws IOException
      *      if an error occurs during reading.
      */
-    public void loadImage(final File file) throws IOException {
+    public void loadImage(final File file, final String name) throws IOException {
         final BufferedImage image = ImageIO.read(file);
         if (image == null) {
-            throw new IllegalArgumentException("provided file is not an image");
+            throw new IllegalArgumentException("Provided file is not an image");
         }
-        loadedImages.add(new WrappedImage(image));
+        this.loadedImages.put(this.getUniqueName(name), new WrappedImage(image));
+    }
+
+    private String getUniqueName(final String name) {
+        if (this.loadedImages.containsKey(name)) {
+            int i = 1;
+            while (this.loadedImages.containsKey(name + " (" + i + ")")) {
+                i++;
+            }
+            return name + " (" + i + ")";
+        }
+        return name;
     }
 }

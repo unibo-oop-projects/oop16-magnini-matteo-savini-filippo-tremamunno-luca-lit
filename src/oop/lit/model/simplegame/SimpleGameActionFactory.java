@@ -143,23 +143,26 @@ public class SimpleGameActionFactory implements Serializable {
     public Action getLoadImageAction() {
         return new AbstractAction("Load image") {
             private Optional<InputRequest<File>> fileIR = Optional.empty();
+            private Optional<InputRequest<String>> nameIr = Optional.empty();
             @Override
             public List<InputRequest<?>> getRequests(final InputRequestsFactory irFactory) {
                 this.checkPerformable();
                 this.fileIR = Optional.of(irFactory.getFileInputRequest("Image", FileType.IMAGE));
-                return Arrays.asList(this.fileIR.get());
+                this.nameIr = Optional.of(irFactory.getStringInputRequest("Image name", Optional.empty()));
+                return Arrays.asList(this.fileIR.get(), this.nameIr.get());
             }
             @Override
             public void perform() throws IllegalInputException {
                 this.checkPerformable();
                 try {
-                    imageLoader.loadImage(Actions.checkPresentAndGet(this.fileIR));
+                    imageLoader.loadImage(Actions.checkPresentAndGet(this.fileIR), Actions.checkPresentAndGet(this.nameIr));
                 } catch (IllegalArgumentException e) {
-                    throw new IllegalInputException("Provided file is not an image.");
+                    throw new IllegalInputException(e.getMessage());
                 } catch (IOException e)  {
-                    throw new IllegalInputException("Can't read provided file.");
+                    throw new IllegalInputException(e.getMessage());
                 }
                 fileIR = Optional.empty();
+                nameIr = Optional.empty();
             }
         };
     }

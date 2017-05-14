@@ -134,7 +134,7 @@ public class EnvironmentLayout {
         this.environment.setLeft(elementVBox);
         this.environment.setRight(optionVBox);
         this.environment.setCenter(boardHBox);
-
+/*
         final Button b = new Button("Continua");
         b.setOnMouseClicked(e -> {
             try {
@@ -143,7 +143,6 @@ public class EnvironmentLayout {
                 e1.printStackTrace();
             }
         });
-
         final Button b1 = new Button("Stampa selezionati");
         b1.setOnMouseClicked(e -> {
             try {
@@ -159,6 +158,8 @@ public class EnvironmentLayout {
             System.out.println(gm.getPlayers().stream().map(Player::getName).collect(Collectors.toList()));
         });
         scrollVBox.getChildren().addAll(b, b1, b2);
+        */
+        new GameActionsView(gm, new ActionPerformer(), this.scrollVBox);
     }
 
     /**
