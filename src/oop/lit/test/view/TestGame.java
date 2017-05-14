@@ -4,27 +4,18 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
-
 import oop.lit.model.Action;
 import oop.lit.model.Player;
 import oop.lit.model.actions.AbstractAction;
-<<<<<<< HEAD
-=======
 import oop.lit.model.actions.Actions;
->>>>>>> cc3b0d35db2854957dbc373c239899cfd2367640
 import oop.lit.model.game.Game;
 import oop.lit.model.game.PlayerManager;
 import oop.lit.model.game.PlayerManagerImpl;
 import oop.lit.model.groups.GroupViewer;
-<<<<<<< HEAD
 import oop.lit.util.IllegalInputException;
-=======
 import oop.lit.util.CollectionsUtils;
-import oop.lit.util.IllegalInputException;
 import oop.lit.util.InputRequest;
 import oop.lit.util.InputRequestsFactory;
-import oop.lit.util.Vector2DImpl;
->>>>>>> cc3b0d35db2854957dbc373c239899cfd2367640
 
 //CHECKSTYLE:OFF
 public class TestGame implements Game<TestBoard, PlayerManager<Player, TestGroup>> {
@@ -42,12 +33,9 @@ public class TestGame implements Game<TestBoard, PlayerManager<Player, TestGroup
     private final TestElement e2 = new TestElement(Optional.of("e1"), "Larga.png");
     private final TestElement e3 = new TestElement(Optional.of("e1"), "256.png");
     private final TestElement e4 = new TestElement(Optional.of("e1"), "1024.png");
-<<<<<<< HEAD
     private final List<Runnable> coseDaFare = new ArrayList<>();
     /*private final List<Runnable> coseDaFare = Arrays.asList(() -> {
-=======
     private final List<Runnable> coseDaFare = Arrays.asList(() -> {
->>>>>>> cc3b0d35db2854957dbc373c239899cfd2367640
         pManager.addPlayer(p1);
         pManager.setPlayingPlayer(p1);
         pManager.setActivePlayer(p1);
@@ -77,7 +65,7 @@ public class TestGame implements Game<TestBoard, PlayerManager<Player, TestGroup
     	group2.addElement(new TestElement(Optional.of("ciao"), "256.png"));
     	group2.addElement(new TestElement(Optional.of("ciao"), "Alta.png"));
     	group2.addElement(new TestElement(Optional.of("ciao"), "128.png"));
-    });
+    });*/
     private int i;
 
     

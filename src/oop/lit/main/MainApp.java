@@ -89,13 +89,8 @@ public class MainApp extends Application {
     private static void showDenialMessage() {
         final Stage denialStage = new Stage();
         final BorderPane denialScreen = new BorderPane();
-<<<<<<< HEAD
-        final Label denialMessage = new Label("La tua versione di Java non � compatibile\n"
-                                              + "con i requisiti minimi richiesti per una\n"
-=======
         final Label denialMessage = new Label("La tua versione di Java non è compatibile" + "\n"
                                               + "con i requisiti minimi richiesti per una" + "\n"
->>>>>>> cc3b0d35db2854957dbc373c239899cfd2367640
                                               + "corretta esecuzione dell'applicazione.");
         denialScreen.setPrefSize(INTRO_WIDTH, INTRO_HEIGHT);
         denialMessage.setAlignment(Pos.CENTER);
@@ -119,17 +114,10 @@ public class MainApp extends Application {
      * @param args the supplied command-line arguments as an array of String objects.
      */
     public static void main(final String[] args) {
-<<<<<<< HEAD
-        // Dato l'uso frequente di stream e sintassi Lambda all'interno dell'applicazione, � importante
-        // verificare che la corretta versione di Java (la 8) sia installata all'interno del sistema. Se
-        // tale requisito � soddisfatto l'applicazione pu� iniziare la sua esecuzione, altrimenti l'utente
-        // viene informato di tale incompatibilit�.
-=======
         // Dato l'uso frequente di stream e sintassi Lambda all'interno dell'applicazione, è importante
         // verificare che la corretta versione di Java (la 8) sia installata all'interno del sistema. Se
         // tale requisito è soddisfatto l'applicazione può iniziare la sua esecuzione, altrimenti l'utente
         // viene informato di tale incompatibilità.
->>>>>>> cc3b0d35db2854957dbc373c239899cfd2367640
         if (JAVA_VERSION >= REQUIRED) {
             launch(args);
         } else {
