@@ -2,6 +2,7 @@ package oop.lit.view;
 
 import java.util.stream.Collectors;
 
+import javafx.geometry.Insets;
 import javafx.geometry.Orientation;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
@@ -10,10 +11,14 @@ import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.control.Separator;
 import javafx.scene.control.TabPane;
+import javafx.scene.layout.Background;
+import javafx.scene.layout.BackgroundFill;
 import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.CornerRadii;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
+import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 import oop.lit.controller.Controller;
 import oop.lit.main.MainApp;
@@ -104,6 +109,8 @@ public class EnvironmentLayout {
 
         this.boardCanvas.setPrefSize(LAYOUT_HEIGHT - this.leftVertical.getPrefWidth() 
                                      - this.rightVertical.getPrefWidth(), LAYOUT_HEIGHT);
+        this.boardCanvas.setBackground(new Background(new BackgroundFill(Color.BISQUE, CornerRadii.EMPTY, 
+                                                                         Insets.EMPTY)));
 
         this.rightScroll.setPrefSize(SIDE_COLUMN_WIDTH, LAYOUT_HEIGHT - TITLE_HEIGHT - SEPARATOR_WIDTH);
         this.rightScroll.setContent(scrollVBox);

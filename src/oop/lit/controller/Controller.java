@@ -29,7 +29,6 @@ public class Controller {
         //this.gm = gm;
         this.gc = new GeometryCreator(gm);
         this.bc = new BaseCreator(gm);
-        
     }
 
     /**

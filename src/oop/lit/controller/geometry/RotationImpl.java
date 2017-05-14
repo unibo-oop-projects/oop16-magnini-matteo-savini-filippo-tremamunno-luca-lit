@@ -67,7 +67,7 @@ public class RotationImpl extends Rotation {
                 destination = new Vector2DImpl(e.getSceneX(), e.getSceneY());
                 if (gm.getPlayingPlayer().isPresent()
                         && gm.getBoard().canRotateSelected(gm.getPlayingPlayer().get(), gm.getActivePlayers())) {
-                    gm.getBoard().rotateSelected(bev.getBoardElement().getPosition().getAngle(origin, destination));
+                    gm.getBoard().rotateSelected((bev.getBoardElement().getPosition().getAngle(origin, destination)));
                 }
                 origin = new Vector2DImpl(bev.getCircle().getCenterX(), bev.getCircle().getCenterY());
 
