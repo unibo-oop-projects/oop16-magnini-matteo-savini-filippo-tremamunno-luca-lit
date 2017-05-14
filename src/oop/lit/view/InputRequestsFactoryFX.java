@@ -7,7 +7,6 @@ import java.util.Optional;
 
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.ChoiceBox;
-import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.HBox;
@@ -124,13 +123,13 @@ public class InputRequestsFactoryFX implements InputRequestsFactory {
         }.init();
     }
     @Override
-    public <T> InputRequest<T> getImageChoiceInputRequest(String label, Map<BufferedImage, T> choices,
-            Optional<BufferedImage> initialKey) {
+    public <T> InputRequest<T> getImageChoiceInputRequest(final String label, final Map<BufferedImage, T> choices,
+            final Optional<BufferedImage> initialKey) {
         // TODO Auto-generated method stub
         return null;
     }
     @Override
-    public InputRequest<File> getFileInputRequest(String label, FileType fileType) {
+    public InputRequest<File> getFileInputRequest(final String label, final FileType fileType) {
         // TODO Auto-generated method stub
         return null;
     }

@@ -86,9 +86,16 @@ public class GroupViewerView implements Observer {
         }
     }
 
+    /**
+     * A getter for each group's container.
+     * 
+     * @return boardTab
+     *         the tab associated to each group of elements
+     */
     public Tab getBoardTab() {
         return this.boardTab;
     }
+
     // Metodo privato per aggiungere un gruppo di elementi di gioco all'interfaccia grafica 
     // dell'applicazione ed il suo relativo Tab al Tab Panel degli elementi.
     private void addEGM(final ElementGroupModel element) {

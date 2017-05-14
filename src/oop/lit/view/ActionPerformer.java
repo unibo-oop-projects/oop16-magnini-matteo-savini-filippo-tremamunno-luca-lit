@@ -18,7 +18,7 @@ import oop.lit.util.InputRequestsFactory;
  */
 public class ActionPerformer {
     private static final String UNEXPECTED_ERROR = "An unexpected error has occured while trying to perform provided action";
-    private static final String ACTION_NO_PERFORMABLE = "This action can't be performed right now";
+    private static final String ACTION_NOT_PERFORMABLE = "This action can't be performed right now";
     private final InputRequestsFactory irFactory = new InputRequestsFactoryFX();
 
     /**
@@ -80,7 +80,7 @@ public class ActionPerformer {
                 }
             }
         } catch (IllegalStateException e) {
-            this.displayError(ACTION_NO_PERFORMABLE);
+            this.displayError(ACTION_NOT_PERFORMABLE);
         }
     }
 

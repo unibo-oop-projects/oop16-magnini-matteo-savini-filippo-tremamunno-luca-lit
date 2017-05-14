@@ -38,8 +38,15 @@ public class BoardView extends Pane implements Observer {
 
     /**
      * The class constructor.
+     * 
+     * @param board
+     *         the game board, which notifies observers when contained or selected elements change
+     * @param boardTab
+     *         a tab keeping trace of all the game elements currently on the board
+     * @param controller
+     *         the controller behind this application's view
      */
-    public BoardView(BoardModel board, Tab boardTab, Controller controller) {
+    public BoardView(final BoardModel board, final Tab boardTab, final Controller controller) {
         this.controller = controller;
         this.board = board;
         this.boardGroup = new SelectableElementGroupView(board, boardTab, controller.getBase().getSelection());
@@ -53,8 +60,8 @@ public class BoardView extends Pane implements Observer {
     public void notifyChange() {
         final List<BoardElementModel> boardElements = new ArrayList<>(this.board.getBoardElements());
         final List<BoardElementModel> viewElements = this.bevList.stream()
-                                                                .map(BoardElementView::getBoardElement)
-                                                                .collect(Collectors.toList());
+                                                                 .map(BoardElementView::getBoardElement)
+                                                                 .collect(Collectors.toList());
 
         final List<BoardElementModel> added = new ArrayList<>(boardElements);
         added.removeAll(viewElements);
@@ -69,12 +76,12 @@ public class BoardView extends Pane implements Observer {
         removed.removeAll(boardElements);
 
         final List<BoardElementView> removedView = this.getChildren().stream()
-                .filter(e -> {
-                    return e instanceof BoardElementView
-                    && removed.contains(((BoardElementView) e)
-                    .getBoardElement());
-              }).map(e -> (BoardElementView) e)
-                .collect(Collectors.toList());
+                                                                     .filter(e -> {
+                                                                         return e instanceof BoardElementView
+                                                                         && removed.contains(((BoardElementView) e)
+                                                                                   .getBoardElement());
+                                                                   }).map(e -> (BoardElementView) e)
+                                                                     .collect(Collectors.toList());
         this.getChildren().removeAll(removedView);
         this.bevList.removeAll(removedView);
     }

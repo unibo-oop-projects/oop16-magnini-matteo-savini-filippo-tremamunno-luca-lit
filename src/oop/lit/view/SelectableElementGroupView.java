@@ -43,6 +43,12 @@ public class SelectableElementGroupView extends ElementGroupView {
         return selectableGEV;
     }
 
+    /**
+     * A getter for the model of this view.
+     * 
+     * @return gm
+     *         the SelectableElementGroupModel
+     */
     public SelectableElementGroupModel getGroupModel() {
         return this.gm;
     }
