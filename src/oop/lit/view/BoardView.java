@@ -87,5 +87,4 @@ public class BoardView extends Pane implements Observer {
         //controller.geometryCreator().getResize().makeSourceResizable(bev);
         return bev;
     }
-
 }

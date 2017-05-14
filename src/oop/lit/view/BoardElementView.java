@@ -12,12 +12,11 @@ import oop.lit.util.Vector2DImpl;
  */
 public class BoardElementView extends GameElementView {
 
-    private static final double RADIUS = 8.0;
-    private static final double OFFSET = 16.0;
+    private static final double CIRCLE_RADIUS = 8.0;
+    private static final double CIRCLE_OFFSET = 16.0;
     private final BoardElementModel bem;
     private final Pane clipPane = new Pane();
-    private Vector2D oldPosition;
-    private double oldRotation;
+
     private final double startingSemiDiagonal;
     private final double ratio;
     private final Circle circle = new Circle();
@@ -37,8 +36,6 @@ public class BoardElementView extends GameElementView {
         this.bem = bem;
         this.bem.attach(this);
         this.refresh();
-        this.oldPosition = bem.getPosition();
-        this.oldRotation = bem.getRotation();
         this.startingSemiDiagonal = Math.sqrt(Math.pow(bem.getSize().getX(), 2) + Math.pow(bem.getSize().getY(), 2)) / 2;
         this.ratio = Math.asin(bem.getSize().getY() / (2 * startingSemiDiagonal));
         //setCircle();
@@ -62,13 +59,10 @@ public class BoardElementView extends GameElementView {
     private void refresh() {
         this.setTranslateX(bem.getPosition().getX());
         this.setTranslateY(bem.getPosition().getY());
-        this.fitHeightProperty().set(bem.getSize().getX());
-        this.fitWidthProperty().set(bem.getSize().getY());
-        this.setRotate(oldRotation + bem.getRotation());
+        this.setScaleX(bem.getSize().getX());
+        this.setScaleY(bem.getSize().getY());
+        this.setRotate(bem.getRotation());
         this.setCircle();
-
-        oldPosition = bem.getPosition();
-        oldRotation = bem.getRotation();
     }
 
     /**
@@ -88,7 +82,7 @@ public class BoardElementView extends GameElementView {
     }
 
     private void setCircle() {
-        this.circle.setRadius(RADIUS);
+        this.circle.setRadius(CIRCLE_RADIUS);
         this.circle.setFill(Color.GREEN);
         /*this.circle.setCenterX(bem.getPosition().getX()
                 + Math.sin(Math.toRadians(bem.getRotation()) * (bem.getSize().getX() / 2) + OFFSET));
