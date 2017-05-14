@@ -11,14 +11,13 @@ import javax.imageio.ImageIO;
 import oop.lit.model.Action;
 import oop.lit.model.Player;
 import oop.lit.model.elements.AbstractBoardElement;
-import oop.lit.util.Vector2DImpl;
 
 //CHECKSTYLE:OFF
 public class TestElement extends AbstractBoardElement {
     private BufferedImage image;
 
     public TestElement(final Optional<String> name, final String imagePath) {
-        super(name, Optional.empty(), Optional.of(new Vector2DImpl(200,400)), Optional.empty());
+        super(name, Optional.empty(), Optional.empty(), Optional.empty());
         try {
             this.image = ImageIO.read(new File(imagePath));
         } catch (IOException e) {

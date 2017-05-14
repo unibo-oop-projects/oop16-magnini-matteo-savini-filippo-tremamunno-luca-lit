@@ -18,8 +18,8 @@ public class BoardElementView extends GameElementView {
     private final Pane clipPane = new Pane();
     private Vector2D oldPosition;
     private double oldRotation;
-    private final double startingSemiDiagonal;
-    private final double ratio;
+    private double startingSemiDiagonal;
+    private double ratio;
     private final Circle circle = new Circle();
     private boolean dragAndDrop = true;
     private boolean resize = true;
@@ -39,8 +39,8 @@ public class BoardElementView extends GameElementView {
         this.refresh();
         this.oldPosition = bem.getPosition();
         this.oldRotation = bem.getRotation();
-        this.startingSemiDiagonal = Math.sqrt(Math.pow(bem.getSize().getX(), 2) + Math.pow(bem.getSize().getY(), 2)) / 2;
-        this.ratio = Math.asin(bem.getSize().getY() / (2 * startingSemiDiagonal));
+        //this.startingSemiDiagonal = Math.sqrt(Math.pow(getImage().getWidth(), 2) + Math.pow(getImage().getHeight(), 2)) / 2;
+        //this.ratio = Math.asin(bem.getSize().getY() / (2 * startingSemiDiagonal));
         //setCircle();
     }
 
@@ -60,12 +60,16 @@ public class BoardElementView extends GameElementView {
     // corrente, poi fa lo stesso per i campi oldPosition e oldRotation che serviranno alla prossima
     // trasformazione (di rotazione o traslazione).
     private void refresh() {
+        this.startingSemiDiagonal = Math.sqrt(Math.pow(getImage().getWidth(), 2) + Math.pow(getImage().getHeight(), 2)) / 2;
+        this.ratio = Math.asin(bem.getSize().getY() / (2 * startingSemiDiagonal));
         this.setTranslateX(bem.getPosition().getX());
         this.setTranslateY(bem.getPosition().getY());
-        this.fitHeightProperty().set(bem.getSize().getX());
-        this.fitWidthProperty().set(bem.getSize().getY());
-        this.setRotate(oldRotation + bem.getRotation());
+        this.setScaleX(bem.getSize().getX());
+        this.setScaleY(bem.getSize().getY());
+        this.setRotate(/*oldRotation +*/ bem.getRotation());
         this.setCircle();
+        System.out.println("REAL POSITION: " + getPosition());
+        System.out.println("ROTAZIONE: " + bem.getRotation());
 
         oldPosition = bem.getPosition();
         oldRotation = bem.getRotation();
@@ -90,13 +94,14 @@ public class BoardElementView extends GameElementView {
     private void setCircle() {
         this.circle.setRadius(RADIUS);
         this.circle.setFill(Color.GREEN);
-        /*this.circle.setCenterX(bem.getPosition().getX()
-                + Math.sin(Math.toRadians(bem.getRotation()) * (bem.getSize().getX() / 2) + OFFSET));
-        this.circle.setCenterY(bem.getPosition().getY()
-                + Math.cos(Math.toRadians(bem.getRotation()) * (bem.getSize().getY() / 2) + OFFSET));*/
-        this.circle.setCenterX(getCardinalPoint().getX());
-        this.circle.setCenterY(getCardinalPoint().getY());
-        System.out.println("SEMIDIAGONALE: " + startingSemiDiagonal);
+        this.circle.setCenterX(getPosition().getX()
+                + (Math.sin(Math.toRadians(bem.getRotation())) * ((getImage().getWidth() / 2) + OFFSET)));
+        this.circle.setCenterY(getPosition().getY()
+                - (Math.cos(Math.toRadians(bem.getRotation())) * ((getImage().getHeight() / 2) + OFFSET)));
+        /*this.circle.setCenterX(getPosition().getX());
+        this.circle.setCenterY(getPosition().getY());*/
+        System.out.println("X POSITION: " + getPosition().getX());
+        System.out.println("CERCHIO: X = " + circle.getCenterX() + " Y = " + circle.getCenterY());
     }
 
     /**

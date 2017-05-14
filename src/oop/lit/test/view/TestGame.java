@@ -1,5 +1,6 @@
 package oop.lit.test.view;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
@@ -7,16 +8,11 @@ import java.util.Optional;
 import oop.lit.model.Action;
 import oop.lit.model.Player;
 import oop.lit.model.actions.AbstractAction;
-import oop.lit.model.elements.BoardElement;
-import oop.lit.model.elements.GameElement;
 import oop.lit.model.game.Game;
 import oop.lit.model.game.PlayerManager;
 import oop.lit.model.game.PlayerManagerImpl;
-import oop.lit.model.groups.Board;
 import oop.lit.model.groups.GroupViewer;
-import oop.lit.model.groups.SelectableElementGroup;
 import oop.lit.util.IllegalInputException;
-import oop.lit.util.Vector2DImpl;
 
 //CHECKSTYLE:OFF
 public class TestGame implements Game<TestBoard, PlayerManager<Player, TestGroup>> {
@@ -31,6 +27,7 @@ public class TestGame implements Game<TestBoard, PlayerManager<Player, TestGroup
     private final TestElement e2 = new TestElement(Optional.of("e1"), "Larga.png");
     private final TestElement e3 = new TestElement(Optional.of("e1"), "256.png");
     private final TestElement e4 = new TestElement(Optional.of("e1"), "1024.png");
+    private final List<Runnable> coseDaFare = new ArrayList<>();
     /*private final List<Runnable> coseDaFare = Arrays.asList(() -> {
         pManager.addPlayer(p1);
         pManager.setPlayingPlayer(p1);
@@ -63,6 +60,33 @@ public class TestGame implements Game<TestBoard, PlayerManager<Player, TestGroup
     	group2.addElement(new TestElement(Optional.of("ciao"), "128.png"));
     });*/
     private int i;
+
+    
+    public TestGame() {
+        super();
+        coseDaFare.add(() -> {
+            pManager.addPlayer(p1);
+            pManager.setPlayingPlayer(p1);
+            pManager.setActivePlayer(p1);
+            board.addElement(e3);
+            // e3.move(new Vector2DImpl(-200,100));
+                board.addElement(e2);
+                // e2.move(new Vector2DImpl(0, 100));
+            });
+        coseDaFare.add(() -> {
+            gv.showGroup(group1);
+        });
+        coseDaFare.add(() -> {
+            group1.addElement(e3);
+            group1.addElement(e2);
+            group1.addElement(e1);
+        });
+        coseDaFare.add(() -> {
+            group1.removeElement(e3);
+        });
+        
+        
+    }
 
     @Override
     public TestBoard getBoard() {

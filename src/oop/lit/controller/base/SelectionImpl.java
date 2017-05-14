@@ -33,21 +33,18 @@ public class SelectionImpl extends DefaultClicks {
          *              - if the element is in the selection then it is deselected;
          *              - else the element is selected.
          */
-        if (!(e.getSource() instanceof GameElementView)) {
-            //getGm().getBoard().clearSelection();
-        } else {
-            final GameElementView source = (GameElementView) e.getSource();
-            if (getGm().getPlayingPlayer().isPresent() && source.getGroup() instanceof SelectableElementGroupView) {
-                final SelectableElementGroupModel sourceGroup = ((SelectableElementGroupView) source.getGroup()).getGroupModel();
-                if (sourceGroup.getSelected().contains(source.getGameElementModel())) {
-                    sourceGroup.deselect(source.getGameElementModel());
-                } else {
-                    if (!getMultiSelection()) {
-                        sourceGroup.clearSelection();
-                    }
-                    sourceGroup.select(source.getGameElementModel());
-                    System.out.println("POSIZIONE: X = " + source.getX() + " Y = " + source.getY());
+        final GameElementView source = (GameElementView) e.getSource();
+        if (getGm().getPlayingPlayer().isPresent() && source.getGroup() instanceof SelectableElementGroupView) {
+            final SelectableElementGroupModel sourceGroup = ((SelectableElementGroupView) source.getGroup())
+                    .getGroupModel();
+            if (sourceGroup.getSelected().contains(source.getGameElementModel())) {
+                sourceGroup.deselect(source.getGameElementModel());
+            } else {
+                if (!getMultiSelection()) {
+                    sourceGroup.clearSelection();
                 }
+                sourceGroup.select(source.getGameElementModel());
+                System.out.println("POSIZIONE: X = " + source.getX() + " Y = " + source.getY());
             }
         }
     }
