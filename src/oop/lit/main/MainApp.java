@@ -65,7 +65,9 @@ public class MainApp extends Application {
             primaryStage.setScene(scene);
 
             final GameModel gameModel = GameModel.DEFAULT_GAME_FACTORY.getGame();
-            final EnvironmentLayout environment = new EnvironmentLayout(scene, gameModel, new Controller(gameModel));
+            final Controller controller = new Controller(gameModel);
+            final EnvironmentLayout environment = new EnvironmentLayout(scene, gameModel, controller);
+            controller.getBase().getSelection().makeSceneFitForMultiSelection(scene);
             final LayoutMenu menu = new LayoutMenu();
             this.seed.setCenter(environment.getEnvironment());
             this.seed.setTop(menu.getRootMenu());

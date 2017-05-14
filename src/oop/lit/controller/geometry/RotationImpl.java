@@ -64,13 +64,16 @@ public class RotationImpl extends Rotation {
             @Override
             public void handle(final MouseEvent e) {
 
-                destination = new Vector2DImpl(e.getSceneX(), e.getSceneY());
+                destination = new Vector2DImpl(e.getX(), e.getY());
                 if (gm.getPlayingPlayer().isPresent()
                         && gm.getBoard().canRotateSelected(gm.getPlayingPlayer().get(), gm.getActivePlayers())) {
-                    gm.getBoard().rotateSelected((bev.getBoardElement().getPosition().getAngle(origin, destination)));
+                    gm.getBoard().rotateSelected((bev.getPosition().getAngle(origin, destination)));
                 }
+                System.out.println("ORIGINE: " + origin);
+                System.out.println("DESTINAZIONE: " + destination);
+                System.out.println("POSIZIONE: " + bev.getPosition());
                 origin = new Vector2DImpl(bev.getCircle().getCenterX(), bev.getCircle().getCenterY());
-
+                System.out.println("ROTAZIONE: " + (bev.getPosition().getAngle(origin, destination)));
                 e.consume();
             }
         };

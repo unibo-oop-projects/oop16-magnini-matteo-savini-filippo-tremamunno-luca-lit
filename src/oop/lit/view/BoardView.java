@@ -83,7 +83,7 @@ public class BoardView extends Pane implements Observer {
         final BoardElementView bev =  new BoardElementView(bem, this.boardGroup);
         controller.getBase().getSelection().makeSourceSelectable(bev);
         controller.getGeometry().getDragAndDrop().makeSourceDraggableAndDroppable(bev);
-        //controller.geometryCreator().getRotation().makeSourceRotatable(bev);
+        controller.getGeometry().getRotation().makeSourceRotatable(bev);
         //controller.geometryCreator().getResize().makeSourceResizable(bev);
         return bev;
     }

@@ -7,9 +7,11 @@ import javafx.scene.input.Dragboard;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.input.TransferMode;
 import oop.lit.model.GameModel;
+import oop.lit.model.SelectableElementGroupModel;
 import oop.lit.util.Vector2D;
 import oop.lit.util.Vector2DImpl;
 import oop.lit.view.BoardElementView;
+import oop.lit.view.SelectableElementGroupView;
 
 /**
  * Drag and drop EventHandlers implementation.
@@ -43,26 +45,26 @@ public class DragAndDropImpl extends DragAndDrop {
 
         return new EventHandler<MouseEvent>() {
 
-               @Override
-               public void handle(final MouseEvent e) {
+            @Override
+            public void handle(final MouseEvent e) {
 
-                   /* Allow any transfer mode */
-                   final Dragboard db = bev.startDragAndDrop(TransferMode.ANY);
-                   final ClipboardContent content = new ClipboardContent();
-                   content.putString("");
-                   db.setContent(content);
-                   bev.setResize(false);
+                /* Allow any transfer mode */
+                final SelectableElementGroupModel sourceGroup = ((SelectableElementGroupView) bev.getGroup())
+                        .getGroupModel();
+                if (sourceGroup.getSelected().contains(bev.getGameElementModel())) {
+                    final Dragboard db = bev.startDragAndDrop(TransferMode.ANY);
+                    final ClipboardContent content = new ClipboardContent();
+                    content.putString("");
+                    db.setContent(content);
+                    bev.setResize(false);
 
-                   /* Keep trace of the origin */
-                   setOrigin(new Vector2DImpl(e.getSceneX(), e.getSceneY()));
-                   System.out.println("ORIGINE: " + getOrigin());
-                   System.out.println("CAZZO");
-
-                   e.consume();
-                   System.out.println("ORIGINE1: " + getOrigin());
-               }
-           };
-   }
+                    /* Keep trace of the origin */
+                    setOrigin(new Vector2DImpl(e.getSceneX(), e.getSceneY()));
+                }
+                e.consume();
+            }
+        };
+    }
 
     /*=================================================================================*/
 
