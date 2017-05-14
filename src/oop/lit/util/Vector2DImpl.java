@@ -86,7 +86,7 @@ public class Vector2DImpl implements Vector2D {
         if (isPositiveAngle(origin, destination)) {
             return Math.toDegrees(angle);
         } else {
-            return Math.toDegrees(angle - Math.PI);
+            return Math.toDegrees(-angle);
         }
     }
 

@@ -1,6 +1,5 @@
 package oop.lit.view;
 
-import javafx.scene.layout.Pane;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
 import oop.lit.model.BoardElementModel;
@@ -15,14 +14,10 @@ public class BoardElementView extends GameElementView {
     private static final double CIRCLE_RADIUS = 8.0;
     private static final double CIRCLE_OFFSET = 16.0;
     private final BoardElementModel bem;
-    private final Pane clipPane = new Pane();
-    private Vector2D oldPosition;
-    private double oldRotation;
-    private double startingSemiDiagonal;
-    private double ratio;
     private final Circle circle = new Circle();
     private boolean dragAndDrop = true;
     private boolean resize = true;
+    private int initialHeight;
 
     /**
      * Public constructor for initializing the BoardElementModel field, attaching an observer (the class
@@ -38,14 +33,8 @@ public class BoardElementView extends GameElementView {
         super(bem, group);
         this.bem = bem;
         this.bem.attach(this);
+        this.initialHeight = bem.getImage().get().getHeight();
         this.refresh();
-        this.oldPosition = bem.getPosition();
-        this.oldRotation = bem.getRotation();
-        //this.startingSemiDiagonal = Math.sqrt(Math.pow(getImage().getWidth(), 2) + Math.pow(getImage().getHeight(), 2)) / 2;
-        //this.ratio = Math.asin(bem.getSize().getY() / (2 * startingSemiDiagonal));
-        this.startingSemiDiagonal = Math.sqrt(Math.pow(bem.getSize().getX(), 2) + Math.pow(bem.getSize().getY(), 2)) / 2;
-        this.ratio = Math.asin(bem.getSize().getY() / (2 * startingSemiDiagonal));
-        //setCircle();
     }
 
     /**
@@ -64,19 +53,13 @@ public class BoardElementView extends GameElementView {
     // corrente, poi fa lo stesso per i campi oldPosition e oldRotation che serviranno alla prossima
     // trasformazione (di rotazione o traslazione).
     private void refresh() {
-        this.startingSemiDiagonal = Math.sqrt(Math.pow(getImage().getWidth(), 2) + Math.pow(getImage().getHeight(), 2)) / 2;
-        this.ratio = Math.asin(bem.getSize().getY() / (2 * startingSemiDiagonal));
         this.setTranslateX(bem.getPosition().getX());
         this.setTranslateY(bem.getPosition().getY());
         this.setScaleX(bem.getSize().getX());
         this.setScaleY(bem.getSize().getY());
-        this.setRotate(/*oldRotation +*/ bem.getRotation());
+        this.setRotate(bem.getRotation());
         this.setCircle();
-        System.out.println("REAL POSITION: " + getPosition());
-        System.out.println("ROTAZIONE: " + bem.getRotation());
 
-        oldPosition = bem.getPosition();
-        oldRotation = bem.getRotation();
         this.setRotate(bem.getRotation());
         this.setCircle();
     }
@@ -101,22 +84,12 @@ public class BoardElementView extends GameElementView {
         this.circle.setRadius(CIRCLE_RADIUS);
         this.circle.setFill(Color.GREEN);
         this.circle.setCenterX(getPosition().getX()
-                + (Math.sin(Math.toRadians(bem.getRotation())) * ((getImage().getWidth() / 2) + CIRCLE_OFFSET)));
+                + ((Math.sin(Math.toRadians(bem.getRotation()))) * ((initialHeight / 2) + CIRCLE_OFFSET)));
         this.circle.setCenterY(getPosition().getY()
-                - (Math.cos(Math.toRadians(bem.getRotation())) * ((getImage().getHeight() / 2) + CIRCLE_OFFSET)));
-        /*this.circle.setCenterX(getPosition().getX());
-        this.circle.setCenterY(getPosition().getY());*/
-        System.out.println("X POSITION: " + getPosition().getX());
-        System.out.println("CERCHIO: X = " + circle.getCenterX() + " Y = " + circle.getCenterY());
-        /*this.circle.setRadius(CIRCLE_RADIUS);
-        this.circle.setFill(Color.GREEN);
-        this.circle.setCenterX(bem.getPosition().getX()
-                + Math.sin(Math.toRadians(bem.getRotation()) * (bem.getSize().getX() / 2) + OFFSET));
-        this.circle.setCenterY(bem.getPosition().getY()
-                + Math.cos(Math.toRadians(bem.getRotation()) * (bem.getSize().getY() / 2) + OFFSET));
-        this.circle.setCenterX(getCardinalPoint().getX());
-        this.circle.setCenterY(getCardinalPoint().getY());*/
-        System.out.println("SEMIDIAGONALE: " + startingSemiDiagonal);
+                - ((Math.cos(Math.toRadians(bem.getRotation()))) * ((initialHeight / 2) + CIRCLE_OFFSET)));
+        if (!((SelectableElementGroupView) getGroup()).getGroupModel().getSelected().contains(bem)) {
+            this.circle.setRadius(0);
+        }
     }
 
     /**
@@ -158,24 +131,12 @@ public class BoardElementView extends GameElementView {
         this.resize = resize;
     }
 
-    // Di qui in poi si trovano due metodi privati che servono a calcolare il punto
-    // cardinale. Maggiori informazioni nei commenti sopra ciascun metodo.
-
-    // Restituisce la posizione corrente del centro del cerchio.
-    private Vector2D getPosition() {
+    /**
+     * @return
+     *      the center position of this element.
+     */
+    public Vector2D getPosition() {
         return new Vector2DImpl(getBoundsInParent().getMinX() + getBoundsInParent().getWidth() / 2,
                 getBoundsInParent().getMinY() + getBoundsInParent().getHeight() / 2);
-    }
-
-    // Il punto cardinale è un punto peculiare nello spazio della scena ed è individuale per ogni
-    // ImageView. Soddisfa le seguenti 4 regole:
-    // 1) all'inizio � nello stesso punto del vertice nord-est dell'ImageView;
-    // 2) � immune a trasformazioni di rotazione;
-    // 3) � immune a trasformazioni di ridimensionamento;
-    // 4) cambia in caso di trasformazioni di traslazione.
-    // Il punto cardinale è necessario al fine di eseguire correttamente operazioni di traslazione.
-    private Vector2D getCardinalPoint() {
-        return new Vector2DImpl(getPosition().getX() - Math.cos(ratio) * startingSemiDiagonal,
-                getPosition().getY() - Math.sin(ratio) * startingSemiDiagonal);
     }
 }

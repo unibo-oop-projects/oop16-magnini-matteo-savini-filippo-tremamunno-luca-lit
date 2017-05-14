@@ -4,6 +4,7 @@ import javafx.scene.input.MouseEvent;
 import oop.lit.model.GameModel;
 import oop.lit.model.SelectableElementGroupModel;
 import oop.lit.util.IllegalInputException;
+import oop.lit.view.BoardView;
 import oop.lit.view.GameElementView;
 import oop.lit.view.SelectableElementGroupView;
 
@@ -24,39 +25,28 @@ public class SelectionImpl extends DefaultClicks {
 
     @Override
     protected void singleClickPerformed(final MouseEvent e) {
-        /*
-         * Checks:
-         * - if the source (where the mouse clicks) is not a GameElementView then clear the selection;
-         * - else
-         *      - if the PlayingPlayer exists and the source is selectable
-         *              - if multi-selection is not on then clear the selection;
-         *              - if the element is in the selection then it is deselected;
-         *              - else the element is selected.
-         */
-        final GameElementView source = (GameElementView) e.getSource();
-        if (getGm().getPlayingPlayer().isPresent() && source.getGroup() instanceof SelectableElementGroupView) {
-            final SelectableElementGroupModel sourceGroup = ((SelectableElementGroupView) source.getGroup())
-                    .getGroupModel();
-            if (sourceGroup.getSelected().contains(source.getGameElementModel())) {
-                sourceGroup.deselect(source.getGameElementModel());
-            } else {
-                if (!getMultiSelection()) {
-                    sourceGroup.clearSelection();
+        if (e.getSource() instanceof GameElementView) {
+            final GameElementView source = (GameElementView) e.getSource();
+            if (getGm().getPlayingPlayer().isPresent() && source.getGroup() instanceof SelectableElementGroupView) {
+                final SelectableElementGroupModel sourceGroup = ((SelectableElementGroupView) source.getGroup())
+                        .getGroupModel();
+                if (sourceGroup.getSelected().contains(source.getGameElementModel())) {
+                    sourceGroup.deselect(source.getGameElementModel());
+                } else {
+                    if (!getMultiSelection()) {
+                        sourceGroup.clearSelection();
+                    }
+                    sourceGroup.select(source.getGameElementModel());
                 }
-                sourceGroup.select(source.getGameElementModel());
-                System.out.println("POSIZIONE: X = " + source.getX() + " Y = " + source.getY());
             }
+        }
+        if (e.getSource() instanceof BoardView) {
+            getGm().getBoard().clearSelection();
         }
     }
 
     @Override
     protected void doubleClickPerformed(final MouseEvent e) {
-        /*
-         * Checks:
-         * - if the source (where the mouse clicks) is a GameElementView
-         *      - if the PlayingPlayer exists and the source is selectable
-         *              and a main action is present and it can be performed then it is performed.
-         */
         if (e.getSource() instanceof GameElementView) {
             final GameElementView source = (GameElementView) e.getSource();
             if (getGm().getPlayingPlayer().isPresent()
@@ -78,13 +68,6 @@ public class SelectionImpl extends DefaultClicks {
 
     @Override
     protected void rightClickPerformed(final MouseEvent e) {
-        /*
-         * Checks:
-         * - if the source (where the mouse clicks) is a GameElementView
-         *      - if the PlayingPlayer exists and the source is selectable
-         *              - if the source is not selected then clear the selection and add it to selection;
-         *              return the actions.
-         */
         if (e.getSource() instanceof GameElementView) {
             final GameElementView source = (GameElementView) e.getSource();
 
@@ -99,6 +82,9 @@ public class SelectionImpl extends DefaultClicks {
                  * view di far comparire una finestra con le opzioni del giocatore.
                  */
             }
+        }
+        if (e.getSource() instanceof BoardView) {
+            getGm().getBoard().clearSelection();
         }
     }
 }
