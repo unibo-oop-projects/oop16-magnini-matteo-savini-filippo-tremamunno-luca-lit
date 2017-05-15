@@ -114,7 +114,7 @@ public class GroupSBEImpl extends AbstractSBE implements GroupSBE {
     }
     @Override
     public boolean canPlayerAdd(final Player player, final boolean isPlayerTurn) {
-        return addToGroupPermission.canPlayerDo(player, isPlayerTurn);
+        return SimplePlayer.isPlayerGM(player) || addToGroupPermission.canPlayerDo(player, isPlayerTurn);
     }
 
     @Override

@@ -94,6 +94,13 @@ public class SimpleGame extends ObservableImpl implements Game<SimpleBoard, Simp
                 System.out.println(board.getSelectedActions(pManager.getPlayingPlayer().get(), pManager.getActivePlayers()).stream().map(Action::getLabel).collect(Collectors.toList()));
             }
         });
+        res.add(new AbstractAction("Print board selected actions first element") {
+            @Override
+            public void perform() throws IllegalInputException {
+                System.out.println("Azioni primo selezionato");
+                System.out.println(board.getSelected().get(0).getActions(pManager.getPlayingPlayer().get(), pManager.getActivePlayers()).stream().map(Action::getLabel).collect(Collectors.toList()));
+            }
+        });
 
         return res.stream().filter(Action::canBePerformed).collect(Collectors.toList());
     }
