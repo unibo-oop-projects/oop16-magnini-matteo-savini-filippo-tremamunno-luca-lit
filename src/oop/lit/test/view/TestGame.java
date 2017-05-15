@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
+
 import oop.lit.model.Action;
 import oop.lit.model.Player;
 import oop.lit.model.actions.AbstractAction;
@@ -16,6 +17,7 @@ import oop.lit.util.IllegalInputException;
 import oop.lit.util.CollectionsUtils;
 import oop.lit.util.InputRequest;
 import oop.lit.util.InputRequestsFactory;
+import oop.lit.util.Observer;
 
 //CHECKSTYLE:OFF
 public class TestGame implements Game<TestBoard, PlayerManager<Player, TestGroup>> {
@@ -148,5 +150,17 @@ public class TestGame implements Game<TestBoard, PlayerManager<Player, TestGroup
 
     private void faiProssima() {
         coseDaFare.get(i++).run();
+    }
+
+    @Override
+    public void attach(Observer o) {
+        // TODO Auto-generated method stub
+        
+    }
+
+    @Override
+    public void detach(Observer o) {
+        // TODO Auto-generated method stub
+        
     }
 }

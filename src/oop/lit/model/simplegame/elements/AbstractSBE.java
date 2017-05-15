@@ -61,6 +61,18 @@ public abstract class AbstractSBE extends PermissionsBoardElement implements Sim
     }
 
     @Override
+    public boolean canMove(Player playingPlayer, List<Player> turnPlayers) {
+        return SimplePlayer.isPlayerGM(playingPlayer) || super.canRotate(playingPlayer, turnPlayers);
+    }
+    @Override
+    public boolean canRotate(Player playingPlayer, List<Player> turnPlayers) {
+        return SimplePlayer.isPlayerGM(playingPlayer) || super.canRotate(playingPlayer, turnPlayers);
+    }
+    @Override
+    public boolean canScale(Player playingPlayer, List<Player> turnPlayers) {
+        return SimplePlayer.isPlayerGM(playingPlayer) || super.canRotate(playingPlayer, turnPlayers);
+    }
+    @Override
     public Optional<BufferedImage> getImage() {
         if (this.image != null) {
             return Optional.of(this.image.get());
