@@ -72,6 +72,23 @@ public class ElementGroupView implements Observer {
         return res;
     }
 
+    /**
+     * This method receives in input a list of gameElementModel and finds the gameElementView items in gevList
+     * that have matching fields of type gameElementModel.
+     * 
+     * @param searched
+     *         the list of gameElementModel we need to find their respective gameElementView
+     * @return 
+     *         a copy of gevList cleansed of the items that don't match the gameElementModel passed to
+     *         this method
+     */
+    protected List<GameElementView> retrieveGameElementView(final List<GameElementModel> searched) {
+        final List<GameElementView> gevCopy = new ArrayList<>(this.getGevList());
+        return gevCopy.stream()
+                      .filter(e -> !searched.contains(e.getGameElementModel()))
+                      .collect(Collectors.toList());
+    }
+
     @Override
     public void notifyChange() {
         final List<GameElementModel> groupElements = new ArrayList<>(this.egm.getElements());
