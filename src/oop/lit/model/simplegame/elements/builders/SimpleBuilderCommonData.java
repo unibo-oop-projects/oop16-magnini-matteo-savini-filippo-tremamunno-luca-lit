@@ -1,12 +1,10 @@
 package oop.lit.model.simplegame.elements.builders;
 
-import java.awt.image.BufferedImage;
 import java.util.Objects;
 import java.util.Optional;
 
 import oop.lit.model.util.images.WrappedImage;
 import oop.lit.util.Vector2D;
-import oop.lit.util.Vector2DImpl;
 
 /**
  * Partial builder for a BoardElement with an image, used just to hold information.

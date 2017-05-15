@@ -111,10 +111,12 @@ public class ElementGroupView implements Observer {
      * Closes the tab relative to this ElementGroup.
      */
     public void closeTab() {
-        final EventHandler<Event> handler = this.tab.getOnClosed();
-        this.tab.getTabPane().getTabs().remove(this.tab);
-        if (null != handler) {
-            handler.handle(null);
+        if (this.tab.getTabPane() != null) { //se non è null vuol dire che non è stato l'utente a chiuderlo, ma il model a richiederlo; devo quindi effettivamente rimuovere il tab.
+            final EventHandler<Event> handler = this.tab.getOnClosed();
+            this.tab.getTabPane().getTabs().remove(this.tab);
+            if (null != handler) {
+                handler.handle(null);
+            }
         }
     }
 

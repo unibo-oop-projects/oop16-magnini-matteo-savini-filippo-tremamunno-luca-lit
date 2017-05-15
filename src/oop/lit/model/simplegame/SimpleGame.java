@@ -4,7 +4,6 @@ import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.Serializable;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -66,15 +65,17 @@ public class SimpleGame extends ObservableImpl implements Game<SimpleBoard, Simp
 
     @Override
     public List<Action> getActions() {
-        List<Action> res;
+        final List<Action> res = new ArrayList<>();
         if (!pManager.getPlayingPlayer().isPresent()) {
-            res = Arrays.asList(this.changePlayerAction, this.addPlayerAction);
+            res.add(this.addPlayerAction);
         } else if (pManager.getPlayingPlayer().get().isGM()) {
-            res = new ArrayList<>(this.gmOnlyActions);
+            res.addAll(this.gmOnlyActions);
             res.add(this.showHandAction);
+            res.add(this.addPlayerAction);
         } else {
-            res = Arrays.asList(this.changePlayerAction, this.showHandAction);
+            res.add(this.showHandAction);
         }
+        res.add(this.changePlayerAction);
         return res.stream().filter(Action::canBePerformed).collect(Collectors.toList());
     }
 
