@@ -1,6 +1,6 @@
 package oop.lit.model;
 
-import java.util.Collections;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
@@ -11,7 +11,7 @@ import oop.lit.util.Observer;
 
 /**
  * A wrapper class for a Game, for better encapsulation.
- * Notifies observers when possible actions that can be performed on the game change.
+ * Notifies observers when possible actions that can be performed on the game change, or the game players.
  */
 public class GameModel implements Observable {
     /**
@@ -49,14 +49,14 @@ public class GameModel implements Observable {
      * @return this game players.
      */
     public List<Player> getPlayers() {
-        return Collections.unmodifiableList(this.game.getPlayerManager().getPlayers());
+        return new ArrayList<>(this.game.getPlayerManager().getPlayers());
     }
 
     /**
      * @return the players playing this turn
      */
     public List<Player> getActivePlayers() {
-        return Collections.unmodifiableList(this.game.getPlayerManager().getActivePlayers());
+        return new ArrayList<>(this.game.getPlayerManager().getActivePlayers());
     }
     //In alcuni casi l'ordine della lista potrebbe avere un significato
 

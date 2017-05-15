@@ -19,7 +19,7 @@ public interface GameElement extends GameElementModel, Serializable {
      *
      * @return the list of actions that can be performed by this element, by the given player, in this moment.
      */
-    List<Action> getActions(Player playingPlayer, List<Player> turnPlayers);
+    List<Action> getActions(Player playingPlayer, List<? extends Player> turnPlayers);
 
     /**
      * A method to be called when the element needs to be removed.

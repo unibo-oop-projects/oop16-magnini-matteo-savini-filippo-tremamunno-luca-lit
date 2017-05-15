@@ -14,7 +14,7 @@ public class TestBoard extends AbstractBoard<TestElement> {
     private static final long serialVersionUID = 1L;
 
     @Override
-    public List<Action> getSelectedActions(Player playingPlayer, List<Player> turnPlayers) {
+    public List<Action> getSelectedActions(Player playingPlayer, List<? extends Player> turnPlayers) {
         return null;
     }
 

@@ -27,27 +27,27 @@ public class TestElement extends AbstractBoardElement {
     }
 
     @Override
-    public boolean canMove(Player playingPlayer, List<Player> turnPlayers) {
+    public boolean canMove(Player playingPlayer, List<? extends Player> turnPlayers) {
         return true;
     }
 
     @Override
-    public boolean canScale(Player playingPlayer, List<Player> turnPlayers) {
+    public boolean canScale(Player playingPlayer, List<? extends Player> turnPlayers) {
         return true;
     }
 
     @Override
-    public boolean canRotate(Player playingPlayer, List<Player> turnPlayers) {
+    public boolean canRotate(Player playingPlayer, List<? extends Player> turnPlayers) {
         return true;
     }
 
     @Override
-    public List<Action> getActions(Player playingPlayer, List<Player> turnPlayers) {
+    public List<Action> getActions(Player playingPlayer, List<? extends Player> turnPlayers) {
         return null;
     }
 
     @Override
-    public Optional<Action> getMainAction(Player playingPlayer, List<Player> turnPlayers) {
+    public Optional<Action> getMainAction(Player playingPlayer, List<? extends Player> turnPlayers) {
         return Optional.empty();
     }
 

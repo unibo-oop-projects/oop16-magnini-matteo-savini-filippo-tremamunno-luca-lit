@@ -84,7 +84,7 @@ public class FlippableSBEImpl extends BasicSBEImpl implements FlippableSBE {
     }
 
     @Override
-    public Optional<Action> getMainAction(final Player playingPlayer, final List<Player> turnPlayers) {
+    public Optional<Action> getMainAction(final Player playingPlayer, final List<? extends Player> turnPlayers) {
         final Optional<Action> superMain = super.getMainAction(playingPlayer, turnPlayers);
         if (superMain.isPresent()) {
             return superMain;

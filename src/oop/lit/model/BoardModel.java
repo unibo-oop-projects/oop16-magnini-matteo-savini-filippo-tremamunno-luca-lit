@@ -1,6 +1,6 @@
 package oop.lit.model;
 
-import java.util.Collections;
+import java.util.ArrayList;
 import java.util.List;
 
 import oop.lit.model.elements.BoardElement;
@@ -102,17 +102,17 @@ public class BoardModel extends SelectableElementGroupModel {
     }
 
     /**
-     * @return a unmodifiable list containing all selected elements as board elements.
+     * @return a list containing all selected elements as board elements.
      * @see oop.lit.model.groups.SelectableElementGroup#getSelected()
      */
     public List<BoardElementModel> getSelectedBoardElements() {
-        return Collections.unmodifiableList(board.getSelected());
+        return new ArrayList<>(board.getSelected());
     }
     /**
-     * @return an unmodifiable list containing all elements as board elements.
+     * @return a list containing all elements as board elements.
      * @see oop.lit.model.groups.ElementGroup#getElements()
      */
     public List<BoardElementModel> getBoardElements() {
-        return Collections.unmodifiableList(board.getElements());
+        return new ArrayList<>(board.getElements());
     }
 }

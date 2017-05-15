@@ -26,7 +26,7 @@ public interface BoardElement extends GameElement, BoardElementModel {
      * @return
      *      if the player can move this element now.
      */
-    boolean canMove(Player playingPlayer, List<Player> turnPlayers);
+    boolean canMove(Player playingPlayer, List<? extends Player> turnPlayers);
 
     /**
      * Scales the element around its center.
@@ -46,7 +46,7 @@ public interface BoardElement extends GameElement, BoardElementModel {
      * @return
      *      if the player can scale this element
      */
-    boolean canScale(Player playingPlayer, List<Player> turnPlayers);
+    boolean canScale(Player playingPlayer, List<? extends Player> turnPlayers);
 
     /**
      * Rotates the element around its center.
@@ -64,5 +64,5 @@ public interface BoardElement extends GameElement, BoardElementModel {
      * @return
      *      if the player can rotate this element
      */
-    boolean canRotate(Player playingPlayer, List<Player> turnPlayers);
+    boolean canRotate(Player playingPlayer, List<? extends Player> turnPlayers);
 }

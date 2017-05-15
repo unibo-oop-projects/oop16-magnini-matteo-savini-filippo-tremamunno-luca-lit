@@ -37,7 +37,7 @@ public abstract class PermissionsGameElement extends AbstractGameElement {
         return this.am;
     }
     @Override
-    public List<Action> getActions(final Player playingPlayer, final List<Player> turnPlayers) {
+    public List<Action> getActions(final Player playingPlayer, final List<? extends Player> turnPlayers) {
         return this.am.getActions(playingPlayer, turnPlayers.contains(playingPlayer)).stream()
                 .filter(Action::canBePerformed).collect(Collectors.toList());
     }

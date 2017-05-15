@@ -34,6 +34,13 @@ public class SelectableElementGroupView extends ElementGroupView {
         this.select = selection;
     }
 
+    @Override
+    public void notifyChange() {
+        super.notifyChange();
+
+        
+    }
+
     // The method in ElementGroupView must be overridden so that it doesn't just return a new, bare-bones
     // GameElementView, but rather one with the required eventHandlers attached.
     @Override

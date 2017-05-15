@@ -146,12 +146,16 @@ public class TestGroupViewer {
     }
 
     public static class TestRemovableGroup extends AbstractSelectableElementGroup<GameElement> {
+        /**
+         * 
+         */
+        private static final long serialVersionUID = 7225119857755466668L;
         private boolean visualizable = true;
         public TestRemovableGroup() {
             super(Optional.empty());
         }
         @Override
-        public List<Action> getSelectedActions(final Player playingPlayer, final List<Player> turnPlayers) {
+        public List<Action> getSelectedActions(final Player playingPlayer, final List<? extends Player> turnPlayers) {
             return Collections.emptyList();
         }
         @Override

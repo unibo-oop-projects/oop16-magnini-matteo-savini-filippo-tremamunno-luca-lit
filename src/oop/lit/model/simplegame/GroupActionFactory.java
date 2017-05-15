@@ -61,7 +61,7 @@ public class GroupActionFactory implements Serializable {
      * @return the actions list.
      */
     public List<Action> getGroupActions(final SelectableElementGroup<? extends SimpleElement> group,
-            final Player playingPlayer, final List<Player> turnPlayers) {
+            final Player playingPlayer, final List<? extends Player> turnPlayers) {
         final List<? extends SimpleElement> selectedElements = group.getSelected();
         if (selectedElements.isEmpty()) {
             return Collections.emptyList();

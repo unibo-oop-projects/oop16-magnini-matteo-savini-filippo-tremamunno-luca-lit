@@ -29,7 +29,7 @@ public abstract class AbstractBoard<H extends BoardElement> extends AbstractSele
     }
 
     @Override
-    public boolean canMoveSelected(final Player playingPlayer, final List<Player> turnPlayers) {
+    public boolean canMoveSelected(final Player playingPlayer, final List<? extends Player> turnPlayers) {
         return this.checkPredicate(el -> el.canMove(playingPlayer, turnPlayers));
     }
 
@@ -39,7 +39,7 @@ public abstract class AbstractBoard<H extends BoardElement> extends AbstractSele
     }
 
     @Override
-    public boolean canScaleSelected(final Player playingPlayer, final List<Player> turnPlayers) {
+    public boolean canScaleSelected(final Player playingPlayer, final List<? extends Player> turnPlayers) {
         return this.checkPredicate(el -> el.canMove(playingPlayer, turnPlayers));
     }
 
@@ -49,7 +49,7 @@ public abstract class AbstractBoard<H extends BoardElement> extends AbstractSele
     }
 
     @Override
-    public boolean canRotateSelected(final Player playingPlayer, final List<Player> turnPlayers) {
+    public boolean canRotateSelected(final Player playingPlayer, final List<? extends Player> turnPlayers) {
         return this.checkPredicate(el -> el.canMove(playingPlayer, turnPlayers));
     }
 

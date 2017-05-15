@@ -61,15 +61,15 @@ public abstract class AbstractSBE extends PermissionsBoardElement implements Sim
     }
 
     @Override
-    public boolean canMove(Player playingPlayer, List<Player> turnPlayers) {
+    public boolean canMove(final Player playingPlayer, final List<? extends Player> turnPlayers) {
         return SimplePlayer.isPlayerGM(playingPlayer) || super.canRotate(playingPlayer, turnPlayers);
     }
     @Override
-    public boolean canRotate(Player playingPlayer, List<Player> turnPlayers) {
+    public boolean canRotate(final Player playingPlayer, final List<? extends Player> turnPlayers) {
         return SimplePlayer.isPlayerGM(playingPlayer) || super.canRotate(playingPlayer, turnPlayers);
     }
     @Override
-    public boolean canScale(Player playingPlayer, List<Player> turnPlayers) {
+    public boolean canScale(final Player playingPlayer, final List<? extends Player> turnPlayers) {
         return SimplePlayer.isPlayerGM(playingPlayer) || super.canRotate(playingPlayer, turnPlayers);
     }
     @Override
@@ -81,7 +81,7 @@ public abstract class AbstractSBE extends PermissionsBoardElement implements Sim
     }
 
     @Override
-    public Set<GroupActionTypes> getPossibleGroupActionsTypes(final Player playingPlayer, final List<Player> turnPlayers) {
+    public Set<GroupActionTypes> getPossibleGroupActionsTypes(final Player playingPlayer, final List<? extends Player> turnPlayers) {
         final Set<GroupActionTypes> res = this.getActions(playingPlayer, turnPlayers).stream()
                 .filter(this.actionTypes::containsKey).map(this.actionTypes::get).collect(Collectors.toSet());
         if ((this.removePermission.canPlayerDo(playingPlayer, turnPlayers.contains(playingPlayer)))
@@ -92,7 +92,7 @@ public abstract class AbstractSBE extends PermissionsBoardElement implements Sim
     }
 
     @Override
-    public List<Action> getActions(final Player playingPlayer, final List<Player> turnPlayers) {
+    public List<Action> getActions(final Player playingPlayer, final List<? extends Player> turnPlayers) {
         final List<Action> res = this.noManagerActions.stream().filter(Action::canBePerformed).collect(Collectors.toList());
         if (SimplePlayer.isPlayerGM(playingPlayer)) {
             res.addAll(actionFactory.getPermissionEditActions(this.getActionsManager()));

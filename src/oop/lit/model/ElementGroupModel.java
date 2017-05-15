@@ -1,6 +1,6 @@
 package oop.lit.model;
 
-import java.util.Collections;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
@@ -53,11 +53,11 @@ public class ElementGroupModel implements Observable {
     }
 
     /**
-     * @return a unmodifiablelist containing all the elements in this group
+     * @return a list containing all the elements in this group
      * @see oop.lit.model.groups.ElementGroup#getElements()
      */
     public List<GameElementModel> getElements() {
-        return Collections.unmodifiableList(this.group.getElements());
+        return new ArrayList<>(this.group.getElements());
     }
 
     /**
