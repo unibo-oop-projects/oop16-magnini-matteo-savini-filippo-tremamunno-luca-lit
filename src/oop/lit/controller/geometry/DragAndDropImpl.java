@@ -6,6 +6,7 @@ import javafx.scene.input.DragEvent;
 import javafx.scene.input.Dragboard;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.input.TransferMode;
+import oop.lit.model.BoardModel;
 import oop.lit.model.GameModel;
 import oop.lit.model.SelectableElementGroupModel;
 import oop.lit.util.Vector2D;
@@ -49,9 +50,10 @@ public class DragAndDropImpl extends DragAndDrop {
             public void handle(final MouseEvent e) {
 
                 /* Allow any transfer mode */
-                final SelectableElementGroupModel sourceGroup = ((SelectableElementGroupView) bev.getGroup())
-                        .getGroupModel();
-                if (sourceGroup.getSelected().contains(bev.getGameElementModel())) {
+                final BoardModel sourceGroup = ((BoardModel) ((SelectableElementGroupView) bev.getGroup())
+                        .getGroupModel());
+                if (sourceGroup.getSelected().contains(bev.getGameElementModel()) && gm.getPlayingPlayer().isPresent()
+                        && gm.getBoard().canMoveSelected(gm.getPlayingPlayer().get(), gm.getActivePlayers())) {
                     final Dragboard db = bev.startDragAndDrop(TransferMode.ANY);
                     final ClipboardContent content = new ClipboardContent();
                     content.putString("");
