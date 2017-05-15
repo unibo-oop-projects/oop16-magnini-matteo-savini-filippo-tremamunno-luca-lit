@@ -17,7 +17,7 @@ public class BoardElementView extends GameElementView {
     private final Circle circle = new Circle();
     private boolean dragAndDrop = true;
     private boolean resize = true;
-    private int initialHeight;
+    private final int initialHeight;
 
     /**
      * Public constructor for initializing the BoardElementModel field, attaching an observer (the class

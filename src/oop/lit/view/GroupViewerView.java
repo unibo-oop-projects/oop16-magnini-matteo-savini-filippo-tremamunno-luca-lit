@@ -62,7 +62,7 @@ public class GroupViewerView implements Observer {
         final Set<ElementGroupModel> nonSelectFromMap = new HashSet<>(this.nonSelectableMap.keySet());
         final Set<SelectableElementGroupModel> selectFromMap = new HashSet<>(this.selectableMap.keySet());
 
-        //TODO ora � molto brutto ma funzia; aggiustarlo pi� bello
+        //TODO ora è molto brutto ma funzia; aggiustarlo più bello
         Set<ElementGroupModel> changedNonSelectable = new HashSet<>(nonSelectFromViewer);
         changedNonSelectable.removeAll(nonSelectFromMap);
         for (final ElementGroupModel egm : changedNonSelectable) {

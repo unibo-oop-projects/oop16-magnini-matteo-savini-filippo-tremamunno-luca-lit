@@ -1,5 +1,9 @@
 package oop.lit.view;
 
+import java.util.ArrayList;
+import java.util.List;
+import java.util.stream.Collectors;
+
 import javafx.scene.Node;
 import javafx.scene.control.Tab;
 import oop.lit.controller.base.AbstractSelection;
@@ -32,6 +36,36 @@ public class SelectableElementGroupView extends ElementGroupView {
         super(group, tab);
         this.gm = group;
         this.select = selection;
+    }
+
+    @Override
+    public void notifyChange() {
+        super.notifyChange();
+
+        for (final GameElementView gev : super.getGevList()) {
+            gev.setSelectionBorder(false);
+        }
+        final List<GameElementView> toSelect = this.retrieveGameElementView(this.gm.getSelected());
+        for (final GameElementView gev : toSelect) {
+            gev.setSelectionBorder(true);
+        }
+    }
+
+    /**
+     * This method receives in input a list of gameElementModel and finds the gameElementView items in gevList
+     * that have matching fields of type gameElementModel.
+     * 
+     * @param searched
+     *         the list of gameElementModel we need to find their respective gameElementView
+     * @return 
+     *         a copy of gevList cleansed of the items that don't match the gameElementModel passed to
+     *         this method
+     */
+    protected List<GameElementView> retrieveGameElementView(final List<GameElementModel> searched) {
+        final List<GameElementView> gevCopy = new ArrayList<>(super.getGevList());
+        return gevCopy.stream()
+                      .filter(e -> !searched.contains(e.getGameElementModel()))
+                      .collect(Collectors.toList());
     }
 
     // The method in ElementGroupView must be overridden so that it doesn't just return a new, bare-bones

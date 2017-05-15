@@ -120,4 +120,13 @@ public class ElementGroupView implements Observer {
         }
     }
 
+    /**
+     * A getter for the gevList field.
+     * 
+     * @return the list of gameElementView items
+     */
+    protected List<GameElementView> getGevList() {
+        return this.gevList;
+    }
+
 }
