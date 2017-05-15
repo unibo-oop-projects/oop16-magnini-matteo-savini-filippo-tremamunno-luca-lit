@@ -1,5 +1,7 @@
 package oop.lit.view;
 
+import java.util.List;
+
 import javafx.scene.Node;
 import javafx.scene.control.Tab;
 import oop.lit.controller.base.AbstractSelection;
@@ -38,7 +40,13 @@ public class SelectableElementGroupView extends ElementGroupView {
     public void notifyChange() {
         super.notifyChange();
 
-        
+        for (final GameElementView gev : super.getGevList()) {
+            gev.setSelectionBorder(false);
+        }
+        final List<GameElementView> toSelect = super.retrieveGameElementView(this.gm.getSelected());
+        for (final GameElementView gev : toSelect) {
+            gev.setSelectionBorder(true);
+        }
     }
 
     // The method in ElementGroupView must be overridden so that it doesn't just return a new, bare-bones
