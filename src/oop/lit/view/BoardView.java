@@ -56,8 +56,29 @@ public class BoardView extends Pane implements Observer {
         //controller.baseConstructor().getSelection().makeSceneFitForMultiSelection(getScene());
     }
 
+    /**
+     * This method receives in input a list of boardElementModel and finds the boardElementView items in bevList
+     * that have matching fields of type boardElementModel.
+     * 
+     * @param searched
+     *         the list of boardElementModel we need to find their respective boardElementView
+     * @return 
+     *         a copy of bevList cleansed of the items that don't match the boardElementModel passed to
+     *         this method
+     */
+    protected List<BoardElementView> retrieveBoardElementView(final List<BoardElementModel> searched) {
+        final List<BoardElementView> bevCopy = new ArrayList<>(this.getBevList());
+        return bevCopy.stream()
+                      .filter(e -> !searched.contains(e.getBoardElement()))
+                      .collect(Collectors.toList());
+    }
+
     @Override
     public void notifyChange() {
+        for (final BoardElementView bev : this.bevList) {
+            bev.setSelectionBorder(false);
+        }
+
         final List<BoardElementModel> boardElements = new ArrayList<>(this.board.getBoardElements());
         final List<BoardElementModel> viewElements = this.bevList.stream()
                                                                  .map(BoardElementView::getBoardElement)
@@ -84,6 +105,11 @@ public class BoardView extends Pane implements Observer {
                                                                      .collect(Collectors.toList());
         this.getChildren().removeAll(removedView);
         this.bevList.removeAll(removedView);
+
+        final List<BoardElementView> toSelect = this.retrieveBoardElementView(this.board.getSelectedBoardElements());
+        for (final BoardElementView bev : toSelect) {
+            bev.setSelectionBorder(true);
+        }
     }
 
     private BoardElementView setBEV(final BoardElementModel bem) {
@@ -93,5 +119,14 @@ public class BoardView extends Pane implements Observer {
         controller.getGeometry().getRotation().makeSourceRotatable(bev);
         //controller.geometryCreator().getResize().makeSourceResizable(bev);
         return bev;
+    }
+
+    /**
+     * A getter for the bevList field.
+     * 
+     * @return the list of boardElementView items
+     */
+    public List<BoardElementView> getBevList() {
+        return this.bevList;
     }
 }

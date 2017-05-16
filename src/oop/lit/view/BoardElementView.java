@@ -64,6 +64,15 @@ public class BoardElementView extends GameElementView {
         this.setCircle();
     }
 
+    // L'override del metodo setSelectionBorder nella superclasse fa sì che nella board gli elementi
+    // selezionati non presentino solo il riquadro evidenziato, ma anche il cerchietto che permette
+    // all'utente di manipolarli.
+    @Override
+    public void setSelectionBorder(final boolean state) {
+        super.setSelectionBorder(state);
+        this.circle.setVisible(state);
+    }
+
     /**
      * @return 
      *       the wrapped element.
