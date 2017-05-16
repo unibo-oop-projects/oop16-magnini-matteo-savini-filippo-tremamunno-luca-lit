@@ -54,5 +54,5 @@ public interface SelectableElementGroup<H extends GameElement> extends ElementGr
      *
      * @return a list of action that can be performed by the selected elements
      */
-    List<Action> getSelectedActions(Player playingPlayer, List<Player> turnPlayers);
+    List<Action> getSelectedActions(Player playingPlayer, List<? extends Player> turnPlayers);
 }

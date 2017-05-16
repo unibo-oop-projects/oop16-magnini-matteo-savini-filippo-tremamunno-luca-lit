@@ -38,7 +38,7 @@ public class SimpleBoard extends AbstractBoard<SimpleBoardElement> {
     }
 
     @Override
-    public List<Action> getSelectedActions(final Player playingPlayer, final List<Player> turnPlayers) {
+    public List<Action> getSelectedActions(final Player playingPlayer, final List<? extends Player> turnPlayers) {
         if (actionFactory == null) {
             throw new IllegalStateException("Action factory was not set");
         }

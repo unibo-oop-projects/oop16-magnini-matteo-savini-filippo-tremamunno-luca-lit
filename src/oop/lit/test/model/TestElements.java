@@ -60,15 +60,19 @@ public class TestElements {
     }
 
     public static class GE extends AbstractGameElement {
+        /**
+         * 
+         */
+        private static final long serialVersionUID = 6742092939083173293L;
         public GE(final Optional<String> name) {
             super(name);
         }
         @Override
-        public List<Action> getActions(final Player playingPlayer, final List<Player> turnPlayers) {
+        public List<Action> getActions(final Player playingPlayer, final List<? extends Player> turnPlayers) {
             return Collections.emptyList();
         }
         @Override
-        public Optional<Action> getMainAction(final Player playingPlayer, final List<Player> turnPlayers) {
+        public Optional<Action> getMainAction(final Player playingPlayer, final List<? extends Player> turnPlayers) {
             return Optional.empty();
         }
         @Override
@@ -78,33 +82,38 @@ public class TestElements {
     }
 
     public static class BE extends AbstractBoardElement {
+        /**
+         * 
+         */
+        private static final long serialVersionUID = 6255467631272735725L;
+
         public BE(final Optional<String> name, final Optional<Vector2D> initialPosition, final Optional<Vector2D> initialSize,
                 final Optional<Double> initialRotation) {
             super(name, initialPosition, initialSize, initialRotation);
         }
 
         @Override
-        public boolean canMove(final Player playingPlayer, final List<Player> turnPlayers) {
+        public boolean canMove(final Player playingPlayer, final List<? extends Player> turnPlayers) {
             return false;
         }
 
         @Override
-        public boolean canScale(final Player playingPlayer, final List<Player> turnPlayers) {
+        public boolean canScale(final Player playingPlayer, final List<? extends Player> turnPlayers) {
             return false;
         }
 
         @Override
-        public boolean canRotate(final Player playingPlayer, final List<Player> turnPlayers) {
+        public boolean canRotate(final Player playingPlayer, final List<? extends Player> turnPlayers) {
             return false;
         }
 
         @Override
-        public List<Action> getActions(final Player playingPlayer, final List<Player> turnPlayers) {
+        public List<Action> getActions(final Player playingPlayer, final List<? extends Player> turnPlayers) {
             return Collections.emptyList();
         }
 
         @Override
-        public Optional<Action> getMainAction(final Player playingPlayer, final List<Player> turnPlayers) {
+        public Optional<Action> getMainAction(final Player playingPlayer, final List<? extends Player> turnPlayers) {
             return Optional.empty();
         }
 

@@ -13,7 +13,7 @@ public class TestGroup extends AbstractSelectableElementGroup<TestElement> {
     }
 
     @Override
-    public List<Action> getSelectedActions(Player playingPlayer, List<Player> turnPlayers) {
+    public List<Action> getSelectedActions(Player playingPlayer, List<? extends Player> turnPlayers) {
         return null;
     }
 

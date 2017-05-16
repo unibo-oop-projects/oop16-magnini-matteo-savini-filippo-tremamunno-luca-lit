@@ -6,7 +6,7 @@ import oop.lit.view.controller.rotate.RotateImpl;
 import oop.lit.view.controller.selection_and_actions.SelectionAndActionsImpl;
 
 /**
- * Ciao.
+ * ViewControllerManager is a bridge between View and Controller.
  */
 public interface ViewControllerManager {
 

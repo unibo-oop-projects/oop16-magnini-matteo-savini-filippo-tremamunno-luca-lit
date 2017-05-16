@@ -62,12 +62,13 @@ public class MainApp extends Application {
 
         clickHere.setOnMouseClicked(e -> {
             final Scene scene = new Scene(this.seed, ROOT_LAYOUT_WIDTH, ROOT_LAYOUT_HEIGHT);
+            scene.getStylesheets().add(getClass().getResource("application.css").toExternalForm());
             primaryStage.setScene(scene);
 
             final GameModel gameModel = GameModel.DEFAULT_GAME_FACTORY.getGame();
             final Controller controller = new Controller(gameModel, primaryStage);
             final EnvironmentLayout environment = new EnvironmentLayout(scene, gameModel, controller);
-            controller.getBase().getSelection().makeSceneFitForMultiSelection(scene);
+            //controller.getBase().getSelection().makeSceneFitForMultiSelection(scene);
             final LayoutMenu menu = new LayoutMenu();
             this.seed.setCenter(environment.getEnvironment());
             this.seed.setTop(menu.getRootMenu());

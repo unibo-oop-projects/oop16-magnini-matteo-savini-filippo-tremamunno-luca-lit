@@ -43,7 +43,7 @@ public class OrderedSelectableGroup<H extends GameElement> extends AbstractSelec
     }
 
     @Override
-    public List<Action> getSelectedActions(final Player playingPlayer, final List<Player> turnPlayers) {
+    public List<Action> getSelectedActions(final Player playingPlayer, final List<? extends Player> turnPlayers) {
         if (this.getSelected().isEmpty()) {
             return Collections.emptyList();
         }

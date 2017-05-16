@@ -108,7 +108,7 @@ public class BasicSBEImpl extends AbstractSBE implements BasicSBE {
     }
 
     @Override
-    public Optional<Action> getMainAction(final Player playingPlayer, final List<Player> turnPlayers) {
+    public Optional<Action> getMainAction(final Player playingPlayer, final List<? extends Player> turnPlayers) {
         if (this.sendToBoardAction.canBePerformed()) {
             return Optional.of(this.sendToBoardAction);
         }

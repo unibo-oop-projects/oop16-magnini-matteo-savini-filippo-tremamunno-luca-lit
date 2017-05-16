@@ -86,7 +86,7 @@ public class GroupSBEImpl extends AbstractSBE implements GroupSBE {
     }
 
     @Override
-    public Optional<Action> getMainAction(final Player playingPlayer, final List<Player> turnPlayers) {
+    public Optional<Action> getMainAction(final Player playingPlayer, final List<? extends Player> turnPlayers) {
         final boolean isPlayerGM = SimplePlayer.isPlayerGM(playingPlayer);
         final boolean isPlayerTurn = turnPlayers.contains(playingPlayer);
         if (this.useGroupAction.canBePerformed()
@@ -114,7 +114,7 @@ public class GroupSBEImpl extends AbstractSBE implements GroupSBE {
     }
     @Override
     public boolean canPlayerAdd(final Player player, final boolean isPlayerTurn) {
-        return addToGroupPermission.canPlayerDo(player, isPlayerTurn);
+        return SimplePlayer.isPlayerGM(player) || addToGroupPermission.canPlayerDo(player, isPlayerTurn);
     }
 
     @Override

@@ -32,5 +32,5 @@ public interface SimpleElement extends GameElement {
      *
      * @return the list of group actions types that can be performed by this element, by the given player, in this moment.
      */
-    Set<GroupActionTypes> getPossibleGroupActionsTypes(Player playingPlayer, List<Player> turnPlayers);
+    Set<GroupActionTypes> getPossibleGroupActionsTypes(Player playingPlayer, List<? extends Player> turnPlayers);
 }

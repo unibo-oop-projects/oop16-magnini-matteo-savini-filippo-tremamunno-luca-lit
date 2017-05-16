@@ -52,22 +52,22 @@ public abstract class PermissionsBoardElement extends AbstractBoardElement {
     }
 
     @Override
-    public boolean canMove(final Player playingPlayer, final List<Player> turnPlayers) {
+    public boolean canMove(final Player playingPlayer, final List<? extends Player> turnPlayers) {
         return this.movePermission.canPlayerDo(playingPlayer, turnPlayers.contains(playingPlayer));
     }
 
     @Override
-    public boolean canScale(final Player playingPlayer, final List<Player> turnPlayers) {
+    public boolean canScale(final Player playingPlayer, final List<? extends Player> turnPlayers) {
         return this.scalePermission.canPlayerDo(playingPlayer, turnPlayers.contains(playingPlayer));
     }
 
     @Override
-    public boolean canRotate(final Player playingPlayer, final List<Player> turnPlayers) {
+    public boolean canRotate(final Player playingPlayer, final List<? extends Player> turnPlayers) {
         return this.rotatePermission.canPlayerDo(playingPlayer, turnPlayers.contains(playingPlayer));
     }
 
     @Override
-    public List<Action> getActions(final Player playingPlayer, final List<Player> turnPlayers) {
+    public List<Action> getActions(final Player playingPlayer, final List<? extends Player> turnPlayers) {
         return this.am.getActions(playingPlayer, turnPlayers.contains(playingPlayer)).stream()
                 .filter(Action::canBePerformed).collect(Collectors.toList());
     }

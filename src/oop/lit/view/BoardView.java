@@ -51,8 +51,8 @@ public class BoardView extends Pane implements Observer {
         this.board = board;
         this.boardGroup = new SelectableElementGroupView(board, boardTab, controller.getBase().getSelection());
         this.board.attach(this);
-        controller.getBase().getSelection().makeTargetFitForSelection(this);
-        controller.getGeometry().getDragAndDrop().makeTargetFitDragAndDrop(this);
+        //controller.getBase().getSelection().makeTargetFitForSelection(this);
+        //controller.getGeometry().getDragAndDrop().makeTargetFitDragAndDrop(this);
         //controller.baseConstructor().getSelection().makeSceneFitForMultiSelection(getScene());
     }
 
@@ -88,9 +88,9 @@ public class BoardView extends Pane implements Observer {
 
     private BoardElementView setBEV(final BoardElementModel bem) {
         final BoardElementView bev =  new BoardElementView(bem, this.boardGroup);
-        controller.getBase().getSelection().makeSourceSelectable(bev);
-        controller.getGeometry().getDragAndDrop().makeSourceDraggableAndDroppable(bev);
-        controller.getGeometry().getRotation().makeSourceRotatable(bev);
+        //controller.getBase().getSelection().makeSourceSelectable(bev);
+        //controller.getGeometry().getDragAndDrop().makeSourceDraggableAndDroppable(bev);
+        //controller.getGeometry().getRotation().makeSourceRotatable(bev);
         //controller.geometryCreator().getResize().makeSourceResizable(bev);
         return bev;
     }

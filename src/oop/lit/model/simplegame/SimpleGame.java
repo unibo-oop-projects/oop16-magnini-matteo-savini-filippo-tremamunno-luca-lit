@@ -8,11 +8,13 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 import oop.lit.model.Action;
+import oop.lit.model.actions.AbstractAction;
 import oop.lit.model.game.Game;
 import oop.lit.model.groups.GroupViewer;
 import oop.lit.model.simplegame.elements.actions.FlippableSBEActionFactory;
 import oop.lit.model.simplegame.elements.actions.GroupSBEActionFactory;
 import oop.lit.model.util.images.ImageLoader;
+import oop.lit.util.IllegalInputException;
 import oop.lit.util.ObservableImpl;
 import oop.lit.util.Observer;
 
@@ -76,6 +78,30 @@ public class SimpleGame extends ObservableImpl implements Game<SimpleBoard, Simp
             res.add(this.showHandAction);
         }
         res.add(this.changePlayerAction);
+
+        //DEBUG ACTIONS
+        res.add(new AbstractAction("Print board selected") {
+            @Override
+            public void perform() throws IllegalInputException {
+                System.out.println("Elementi selezionati");
+                System.out.println(board.getSelected().stream().map(e -> e.getName().orElse("(no name set)")).collect(Collectors.toList()));
+            }
+        });
+        res.add(new AbstractAction("Print board selected actions") {
+            @Override
+            public void perform() throws IllegalInputException {
+                System.out.println("Azioni elementi selezionati");
+                System.out.println(board.getSelectedActions(pManager.getPlayingPlayer().get(), pManager.getActivePlayers()).stream().map(Action::getLabel).collect(Collectors.toList()));
+            }
+        });
+        res.add(new AbstractAction("Print board selected actions first element") {
+            @Override
+            public void perform() throws IllegalInputException {
+                System.out.println("Azioni primo selezionato");
+                System.out.println(board.getSelected().get(0).getActions(pManager.getPlayingPlayer().get(), pManager.getActivePlayers()).stream().map(Action::getLabel).collect(Collectors.toList()));
+            }
+        });
+
         return res.stream().filter(Action::canBePerformed).collect(Collectors.toList());
     }
 

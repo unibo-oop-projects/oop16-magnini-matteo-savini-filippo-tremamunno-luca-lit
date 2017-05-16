@@ -97,11 +97,15 @@ public class TestGroups {
         assertEquals(Arrays.asList(e1), group.getSelected());
     }
     public static class SG<H extends GameElement> extends AbstractSelectableElementGroup<H> {
+        /**
+         * 
+         */
+        private static final long serialVersionUID = -983246134149623522L;
         public SG() {
             super(Optional.empty());
         }
         @Override
-        public List<Action> getSelectedActions(final Player playingPlayer, final List<Player> turnPlayers) {
+        public List<Action> getSelectedActions(final Player playingPlayer, final List<? extends Player> turnPlayers) {
             return null;
         }
     }

@@ -306,7 +306,7 @@ public class BasicSBEActionFactory extends SBEActionFactory {
 
         private Set<GroupSBE> getPossibleGroups() {
             final Optional<Set<GroupSBE>> groups = CollectionsUtils.intersection(
-                    this.elements.stream().map(e -> e.getPossibleGroups()).collect(Collectors.toList()));
+                    this.elements.stream().map(BasicSBE::getPossibleGroups).collect(Collectors.toList()));
             if (!groups.isPresent()) {
                 return Collections.emptySet();
             }
