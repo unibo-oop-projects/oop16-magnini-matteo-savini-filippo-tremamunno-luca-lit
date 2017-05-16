@@ -7,7 +7,7 @@ import java.util.Set;
 
 import javafx.scene.control.Tab;
 import javafx.scene.control.TabPane;
-import oop.lit.controller.base.AbstractSelection;
+import oop.lit.controller.old_base.AbstractSelection;
 import oop.lit.model.ElementGroupModel;
 import oop.lit.model.GroupViewerModel;
 import oop.lit.model.SelectableElementGroupModel;

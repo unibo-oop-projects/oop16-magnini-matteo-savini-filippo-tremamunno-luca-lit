@@ -2,7 +2,7 @@ package oop.lit.view;
 
 import javafx.scene.Node;
 import javafx.scene.control.Tab;
-import oop.lit.controller.base.AbstractSelection;
+import oop.lit.controller.old_base.AbstractSelection;
 import oop.lit.model.GameElementModel;
 import oop.lit.model.SelectableElementGroupModel;
 

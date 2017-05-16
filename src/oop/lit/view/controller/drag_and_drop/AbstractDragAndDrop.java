@@ -1,4 +1,4 @@
-package oop.lit.controller.geometry;
+package oop.lit.view.controller.drag_and_drop;
 
 import javafx.event.EventHandler;
 import javafx.scene.input.DragEvent;
@@ -7,9 +7,9 @@ import oop.lit.view.BoardElementView;
 import oop.lit.view.BoardView;
 
 /**
- * Definition of generic methods to generate EventHandler to allow drag and drop.
+ * Partial implementation of the logic behind drag and drop.
  */
-public abstract class DragAndDrop {
+public abstract class AbstractDragAndDrop {
 
     /**
      * @param bev

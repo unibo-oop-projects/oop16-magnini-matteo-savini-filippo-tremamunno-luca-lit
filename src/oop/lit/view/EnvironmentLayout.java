@@ -1,12 +1,9 @@
 package oop.lit.view;
 
-import java.util.stream.Collectors;
-
 import javafx.geometry.Insets;
 import javafx.geometry.Orientation;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
-import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.control.Separator;
@@ -23,8 +20,6 @@ import javafx.scene.text.Font;
 import oop.lit.controller.Controller;
 import oop.lit.main.MainApp;
 import oop.lit.model.GameModel;
-import oop.lit.model.Player;
-import oop.lit.util.IllegalInputException;
 
 /**
  * A controller class for the actions permitted in the simulator environment.
