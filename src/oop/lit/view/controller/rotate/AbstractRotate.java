@@ -1,14 +1,13 @@
-package oop.lit.controller.geometry;
+package oop.lit.view.controller.rotate;
 
 import javafx.event.EventHandler;
 import javafx.scene.input.MouseEvent;
 import oop.lit.view.BoardElementView;
 
 /**
- * Definition of generic methods to generate EventHandler to allow rotation.
+ * Partial implementation of the logic behind rotation.
  */
-public abstract class Rotation {
-
+public abstract class AbstractRotate {
     /**
      * @param bev
      *      the BoardElementView that you want to be rotatable.

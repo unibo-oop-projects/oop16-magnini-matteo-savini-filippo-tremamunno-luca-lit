@@ -1,13 +1,13 @@
-package oop.lit.controller.geometry;
+package oop.lit.view.controller.resize;
 
 import javafx.event.EventHandler;
 import javafx.scene.input.MouseEvent;
 import oop.lit.view.BoardElementView;
 
 /**
- * This class allows to resize a GameElement.
+ * Partial implementation of the logic behind resize.
  */
-public abstract class Resize {
+public abstract class AbstractResize {
 
     /**
      * @param bev

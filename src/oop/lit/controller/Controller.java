@@ -5,45 +5,45 @@
  */
 package oop.lit.controller;
 
-import oop.lit.controller.base.BaseCreator;
-import oop.lit.controller.geometry.GeometryCreator;
+import oop.lit.controller.base.SelectionAndActionImpl;
+import oop.lit.controller.geometry.TransformsImpl;
 import oop.lit.model.GameModel;
+import oop.lit.util.InputRequestsFactory;
 
 /**
  * The Controller receives from the View the user commands and it changes the Model.
  */
 public class Controller {
 
-    //private final GameModel gm;
-    private final GeometryCreator gc;
-    private final BaseCreator bc;
+    private final SelectionAndActionImpl selectionAndAction;
+    private final TransformsImpl transforms;
 
     /**
      * Constructor for Controller.
      * @param gm
      *      needed to initialize the relative field.
-     * It's necessary for the following methods.
+     * @param inputRequestFactory
+     *      the InputRequestFactory to perform actions.
      */
-    public Controller(final GameModel gm) {
+    public Controller(final GameModel gm, final InputRequestsFactory inputRequestFactory) {
         super();
-        //this.gm = gm;
-        this.gc = new GeometryCreator(gm);
-        this.bc = new BaseCreator(gm);
+        this.selectionAndAction = new SelectionAndActionImpl(gm, inputRequestFactory);
+        this.transforms = new TransformsImpl(gm);
     }
 
     /**
      * @return
      *      a GeometryCreator.
      */
-    public GeometryCreator getGeometry() {
-        return this.gc;
+    public SelectionAndActionImpl getSelectionAndAction() {
+        return this.selectionAndAction;
     }
 
     /**
      * @return
      *      a BaseCreator.
      */
-    public BaseCreator getBase() {
-        return this.bc;
+    public TransformsImpl getTransforms() {
+        return this.transforms;
     }
 }

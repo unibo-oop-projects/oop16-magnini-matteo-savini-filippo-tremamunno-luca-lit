@@ -4,9 +4,9 @@ import java.util.List;
 
 import javafx.scene.Node;
 import javafx.scene.control.Tab;
-import oop.lit.controller.base.AbstractSelection;
 import oop.lit.model.GameElementModel;
 import oop.lit.model.SelectableElementGroupModel;
+import oop.lit.view.controller.selection_and_actions.AbstractSelectionAndActions;
 
 /**
  * This class differs from ElementGroupView mostly because the objects of type GameElementView
@@ -14,7 +14,7 @@ import oop.lit.model.SelectableElementGroupModel;
  */
 public class SelectableElementGroupView extends ElementGroupView {
     private final SelectableElementGroupModel gm;
-    private final AbstractSelection select;
+    private final AbstractSelectionAndActions select;
 
     /**
      * The class constructor has to supply the parameter of type SelectableElementGroupModel (which extends
@@ -30,7 +30,7 @@ public class SelectableElementGroupView extends ElementGroupView {
      *         us to attach the relative EventHandler
      */
     public SelectableElementGroupView(final SelectableElementGroupModel group, 
-                                      final Tab tab, final AbstractSelection selection) {
+                                      final Tab tab, final AbstractSelectionAndActions selection) {
         super(group, tab);
         this.gm = group;
         this.select = selection;
@@ -54,7 +54,7 @@ public class SelectableElementGroupView extends ElementGroupView {
     @Override
     public GameElementView getGameElementView(final GameElementModel element, final Node parent) {
         final GameElementView selectableGEV = new GameElementView(element, this);
-        select.makeSourceSelectable(selectableGEV);
+        select.editSelectionAndActionOnSource(selectableGEV);
         return selectableGEV;
     }
 

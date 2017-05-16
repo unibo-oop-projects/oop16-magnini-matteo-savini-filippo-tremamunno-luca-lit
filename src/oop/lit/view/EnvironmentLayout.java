@@ -1,12 +1,9 @@
 package oop.lit.view;
 
-import java.util.stream.Collectors;
-
 import javafx.geometry.Insets;
 import javafx.geometry.Orientation;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
-import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.control.Separator;
@@ -23,8 +20,7 @@ import javafx.scene.text.Font;
 import oop.lit.controller.Controller;
 import oop.lit.main.MainApp;
 import oop.lit.model.GameModel;
-import oop.lit.model.Player;
-import oop.lit.util.IllegalInputException;
+import oop.lit.view.controller.ViewControllerManagerImpl;
 
 /**
  * A controller class for the actions permitted in the simulator environment.
@@ -61,7 +57,7 @@ public class EnvironmentLayout {
 
     private final Scene environmentScene;
     private final GameModel gm;
-    private final Controller controller;
+    private final ViewControllerManagerImpl vcm;
 
     private final GroupViewerView gvv;
     // Riferimento alla classe main dell'applicazione.
@@ -82,10 +78,10 @@ public class EnvironmentLayout {
                                        final Controller controller) {
         this.environmentScene = scene;
         this.gm = gameModel;
-        this.controller = controller;
+        this.vcm = new ViewControllerManagerImpl(controller, gameModel);
         this.gvv = new GroupViewerView(this.leftPane, this.gm.getGroupViewer(), 
-                this.controller.getBase().getSelection());
-        this.boardCanvas = new BoardView(gm.getBoard(), gvv.getBoardTab(), controller);
+                this.vcm.getSelectionAndAction());
+        this.boardCanvas = new BoardView(gm.getBoard(), gvv.getBoardTab(), controller, gameModel);
 
         this.leftVertical.setOrientation(Orientation.VERTICAL);
         this.leftVertical.setPrefSize(SEPARATOR_WIDTH, LAYOUT_HEIGHT);

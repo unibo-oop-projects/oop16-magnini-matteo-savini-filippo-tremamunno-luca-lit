@@ -17,7 +17,7 @@ public class BoardElementView extends GameElementView {
     private final Circle circle = new Circle();
     private boolean dragAndDrop = true;
     private boolean resize = true;
-    private final int initialHeight;
+    private final double initialHeight;
 
     /**
      * Public constructor for initializing the BoardElementModel field, attaching an observer (the class
@@ -33,7 +33,7 @@ public class BoardElementView extends GameElementView {
         super(bem, group);
         this.bem = bem;
         this.bem.attach(this);
-        this.initialHeight = bem.getImage().get().getHeight();
+        this.initialHeight = FXImageLoader.get().getFXImage(bem.getImage()).getHeight();
         this.refresh();
     }
 

@@ -7,11 +7,11 @@ import java.util.Set;
 
 import javafx.scene.control.Tab;
 import javafx.scene.control.TabPane;
-import oop.lit.controller.base.AbstractSelection;
 import oop.lit.model.ElementGroupModel;
 import oop.lit.model.GroupViewerModel;
 import oop.lit.model.SelectableElementGroupModel;
 import oop.lit.util.Observer;
+import oop.lit.view.controller.selection_and_actions.AbstractSelectionAndActions;
 
 /**
  * A class used to update, in accordance to the Observer pattern, changes with regards to the number of
@@ -25,7 +25,7 @@ public class GroupViewerView implements Observer {
     private final Map<SelectableElementGroupModel, SelectableElementGroupView> selectableMap = new HashMap<>();
     private final Map<ElementGroupModel, ElementGroupView> nonSelectableMap = new HashMap<>();
 
-    private final AbstractSelection select;
+    private final AbstractSelectionAndActions select;
 
     /**
      * Public constructor for initializing the TabPane graphical element and the GroupViewerModel
@@ -39,7 +39,7 @@ public class GroupViewerView implements Observer {
      *         the instance of Selection that gives the class access to the method that allows
      *         us to attach the relative EventHandler
      */
-    public GroupViewerView(final TabPane tabPane, final GroupViewerModel groupViewer, final AbstractSelection select) {
+    public GroupViewerView(final TabPane tabPane, final GroupViewerModel groupViewer, final AbstractSelectionAndActions select) {
         this.tabPane = tabPane;
         this.boardTab = this.addTab();
         this.boardTab.setClosable(false);

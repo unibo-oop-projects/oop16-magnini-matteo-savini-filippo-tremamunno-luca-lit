@@ -1,0 +1,66 @@
+package oop.lit.view.controller.selection_and_actions;
+
+import javafx.event.EventHandler;
+import javafx.scene.Scene;
+import javafx.scene.input.KeyEvent;
+import javafx.scene.input.MouseEvent;
+import oop.lit.view.BoardView;
+import oop.lit.view.GameElementView;
+
+/**
+ * Partial implementation of the logic behind selection and actions. Definition
+ * of abstract methods to generate EventHandler to allow selection and perform
+ * actions.
+ */
+public abstract class AbstractSelectionAndActions {
+
+    /**
+     * @param gev
+     *            the GameElementView that you want to be selectable and perform
+     *            actions..
+     */
+    public void editSelectionAndActionOnSource(final GameElementView gev) {
+        gev.setOnMouseClicked(getOnMouseClickedSource(gev));
+    }
+
+    /**
+     * @param bv
+     *            the BoardView that you want to be suitable for selection.
+     */
+    public void editSelectionOnBoard(final BoardView bv) {
+        bv.setOnMouseClicked(getOnMouseClickedBoard());
+    }
+
+    /**
+     * @param s
+     *            the Scene that you want to be suitable for multi-selection.
+     */
+    public void editMultiSelection(final Scene s) {
+        s.setOnKeyPressed(getOnKeyPressed());
+        s.setOnKeyReleased(getOnKeyReleased());
+    }
+
+    /**
+     * @param gev
+     *            GameElementView
+     * @return the specific EventHandler for the method setOnOnMouseClicked
+     *         called on source.
+     */
+    protected abstract EventHandler<MouseEvent> getOnMouseClickedSource(GameElementView gev);
+
+    /**
+     * @return the specific EventHandler for the method setOnOnMouseClicked
+     *         called on Board.
+     */
+    protected abstract EventHandler<MouseEvent> getOnMouseClickedBoard();
+
+    /**
+     * @return the specific EventHandler for the method setOnKeyPressed.
+     */
+    protected abstract EventHandler<KeyEvent> getOnKeyPressed();
+
+    /**
+     * @return the specific EventHandler for the method setOnKeyReleased.
+     */
+    protected abstract EventHandler<KeyEvent> getOnKeyReleased();
+}

@@ -2,6 +2,8 @@ package oop.lit.main;
 
 import java.io.IOException;
 
+
+
 import javafx.application.Application;
 import javafx.geometry.Pos;
 import javafx.geometry.Rectangle2D;
@@ -13,7 +15,9 @@ import javafx.stage.Screen;
 import javafx.stage.Stage;
 import oop.lit.controller.Controller;
 import oop.lit.model.GameModel;
+import oop.lit.util.InputRequestsFactory;
 import oop.lit.view.EnvironmentLayout;
+import oop.lit.view.InputRequestsFactoryFX;
 import oop.lit.view.LayoutMenu;
 
 /**
@@ -66,9 +70,10 @@ public class MainApp extends Application {
             primaryStage.setScene(scene);
 
             final GameModel gameModel = GameModel.DEFAULT_GAME_FACTORY.getGame();
-            final Controller controller = new Controller(gameModel);
+            final InputRequestsFactory inputRequestFactory = new InputRequestsFactoryFX();
+            final Controller controller = new Controller(gameModel, inputRequestFactory);
             final EnvironmentLayout environment = new EnvironmentLayout(scene, gameModel, controller);
-            controller.getBase().getSelection().makeSceneFitForMultiSelection(scene);
+            //controller.getBase().getSelection().makeSceneFitForMultiSelection(scene);
             final LayoutMenu menu = new LayoutMenu();
             this.seed.setCenter(environment.getEnvironment());
             this.seed.setTop(menu.getRootMenu());

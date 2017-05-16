@@ -1,31 +1,29 @@
-package oop.lit.controller.geometry;
+package oop.lit.view.controller.rotate;
 
-import oop.lit.model.GameModel;
-import oop.lit.util.Vector2D;
-import oop.lit.util.Vector2DImpl;
-import oop.lit.view.BoardElementView;
 import javafx.event.EventHandler;
 import javafx.scene.Cursor;
 import javafx.scene.input.MouseEvent;
+import oop.lit.controller.Controller;
+import oop.lit.util.Vector2D;
+import oop.lit.util.Vector2DImpl;
+import oop.lit.view.BoardElementView;
 
 /**
- * Rotation EventHandlers implementation.
+ * Completed implementation of all abstract methods.
  */
-public class RotationImpl extends Rotation {
+public class RotateImpl extends AbstractRotate {
 
-    private final GameModel gm;
+    private final Controller controller;
     private Vector2D origin = new Vector2DImpl();
     private Vector2D destination = new Vector2DImpl();
 
     /**
-     * Constructor of this class.
-     * 
-     * @param gm
-     *            needed to allow to operate on Model.
+     * @param controller
+     *            Controller.
      */
-    protected RotationImpl(final GameModel gm) {
+    public RotateImpl(final Controller controller) {
         super();
-        this.gm = gm;
+        this.controller = controller;
     }
 
     @Override
@@ -49,7 +47,6 @@ public class RotationImpl extends Rotation {
 
             @Override
             public void handle(final MouseEvent e) {
-
                 bev.getCircle().setCursor(Cursor.DEFAULT);
 
                 e.consume();
@@ -65,17 +62,12 @@ public class RotationImpl extends Rotation {
             public void handle(final MouseEvent e) {
 
                 destination = new Vector2DImpl(e.getX(), e.getY());
-                if (gm.getPlayingPlayer().isPresent()
-                        && gm.getBoard().canRotateSelected(gm.getPlayingPlayer().get(), gm.getActivePlayers())) {
-                    gm.getBoard().rotateSelected((bev.getPosition().getAngle(origin, destination)));
-                }
-                System.out.println("ORIGINE: " + origin);
-                System.out.println("DESTINAZIONE: " + destination);
-                System.out.println("POSIZIONE: " + bev.getPosition());
+                controller.getTransforms().rotateSelected((bev.getPosition().getAngle(origin, destination)));
                 origin = new Vector2DImpl(bev.getCircle().getCenterX(), bev.getCircle().getCenterY());
-                System.out.println("ROTAZIONE: " + (bev.getPosition().getAngle(origin, destination)));
+
                 e.consume();
             }
         };
     }
+
 }
