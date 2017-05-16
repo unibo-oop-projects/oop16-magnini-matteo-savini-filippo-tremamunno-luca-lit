@@ -1,9 +1,9 @@
 package oop.lit.view.controller;
 
-import oop.lit.view.controller.drag_and_drop.DragAndDropImpl;
-import oop.lit.view.controller.resize.ResizeImpl;
-import oop.lit.view.controller.rotate.RotateImpl;
-import oop.lit.view.controller.selection_and_actions.SelectionAndActionsImpl;
+import oop.lit.view.controller.drag_and_drop.AbstractDragAndDrop;
+import oop.lit.view.controller.resize.AbstractResize;
+import oop.lit.view.controller.rotate.AbstractRotate;
+import oop.lit.view.controller.selection_and_actions.AbstractSelectionAndActions;
 
 /**
  * ViewControllerManager is a bridge between View and Controller.
@@ -11,26 +11,26 @@ import oop.lit.view.controller.selection_and_actions.SelectionAndActionsImpl;
 public interface ViewControllerManager {
 
     /**
-     * Getter for SelectionAndActionsImpl.
-     * @return a SelectionAndActionsImpl.
+     * Getter for AbstractSelectionAndActions.
+     * @return a AbstractSelectionAndActions.
      */
-    SelectionAndActionsImpl getSelectionAndAction();
+    AbstractSelectionAndActions getSelectionAndAction();
 
     /**
-     * Getter for DragAndDropImpl.
-     * @return a DragAndDropImpl.
+     * Getter for AbstractDragAndDrop.
+     * @return a AbstractDragAndDrop.
      */
-    DragAndDropImpl getDragAndDrop();
+    AbstractDragAndDrop getDragAndDrop();
 
     /**
-     * Getter for RotateImpl.
-     * @return a RotateImpl.
+     * Getter for AbstractRotate.
+     * @return a AbstractRotate.
      */
-    RotateImpl getRotate();
+    AbstractRotate getRotate();
 
     /**
-     * Getter for ResizeImpl.
-     * @return a ResizeImpl.
+     * Getter for AbstractResize.
+     * @return a AbstractResize.
      */
-    ResizeImpl getResize();
+    AbstractResize getResize();
 }
