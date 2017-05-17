@@ -7,6 +7,7 @@ import oop.lit.controller.Controller;
 import oop.lit.util.Vector2D;
 import oop.lit.util.Vector2DImpl;
 import oop.lit.view.BoardElementView;
+import oop.lit.view.SelectableElementGroupView;
 
 /**
  * Completed implementation of all abstract methods.
@@ -46,7 +47,10 @@ public class ResizeImpl extends AbstractResize {
             @Override
             public void handle(final MouseEvent e) {
                 bevCopy = bev;
+
                 if (isInResizeZone(e)) {
+                    System.out.println("MOUSE PRESSED");
+                    setNewMyElement(e);
                     state = currentMouseState(e);
                     bevCopy.setDragAndDrop(false);
                 } else {
@@ -123,6 +127,7 @@ public class ResizeImpl extends AbstractResize {
                 if (!bevCopy.isDragAndDrop() && newW > MIN_W * getRatio() && newH > MIN_H) {
                     controller.getTransforms().resizeSelected(newW / bevCopy.getBoardElement().getScale().getX());
                 }
+                System.out.println("MOUSE DRAGGED");
             }
         };
     }
@@ -133,8 +138,12 @@ public class ResizeImpl extends AbstractResize {
 
             @Override
             public void handle(final MouseEvent e) {
-                state = currentMouseState(e);
-                bev.setCursor(getCursorForState(state));
+                bevCopy = bev;
+                //if (((SelectableElementGroupView) (bev.getGroup())).getGroupModel().getSelected().contains(bev)) {
+                    state = currentMouseState(e);
+                    bev.setCursor(getCursorForState(state));
+                    System.out.println("MOUSE MOVED");
+                //}
             }
         };
     }
@@ -148,8 +157,17 @@ public class ResizeImpl extends AbstractResize {
                 bevCopy.setCursor(Cursor.DEFAULT);
                 state = S.DEFAULT;
                 bevCopy.setDragAndDrop(true);
+                System.out.println("MOUSE RELEASED");
             }
         };
+    }
+
+    private void setNewMyElement(final MouseEvent e) {
+        if (e.getSource() instanceof BoardElementView) {
+            this.bevCopy = (BoardElementView) e.getSource();
+        } else {
+            this.bevCopy = null;
+        }
     }
 
     /*
@@ -157,11 +175,11 @@ public class ResizeImpl extends AbstractResize {
      */
 
     private double getHeight() {
-        return bevCopy.getBoardElement().getScale().getY();
+        return bevCopy.getHeight();
     }
 
     private double getWidth() {
-        return bevCopy.getBoardElement().getScale().getX();
+        return bevCopy.getWidth();
     }
 
     private double getRatio() {
@@ -197,23 +215,21 @@ public class ResizeImpl extends AbstractResize {
     }
 
     private Vector2D getPointA() {
-        return new Vector2DImpl(bevCopy.getBoardElement().getPosition().getX() - getWidthContributionA(), bevCopy
-                .getBoardElement().getPosition().getY()
-                - getHeightContributionA());
+        return new Vector2DImpl(bevCopy.getScreenPosition().getX() - getWidthContributionA(), bevCopy
+                .getScreenPosition().getY() - getHeightContributionA());
     }
 
     private Vector2D getPointB() {
-        return new Vector2DImpl(bevCopy.getBoardElement().getPosition().getX() + getWidthContributionB(), bevCopy
-                .getBoardElement().getPosition().getY()
-                - getHeightContributionB());
+        return new Vector2DImpl(bevCopy.getScreenPosition().getX() + getWidthContributionB(), bevCopy
+                .getScreenPosition().getY() - getHeightContributionB());
     }
 
     private Vector2D getPointC() {
-        return getPointA().invertWithDifferentOrigin(bevCopy.getBoardElement().getPosition());
+        return getPointA().invertWithDifferentOrigin(bevCopy.getPosition());
     }
 
     private Vector2D getPointD() {
-        return getPointB().invertWithDifferentOrigin(bevCopy.getBoardElement().getPosition());
+        return getPointB().invertWithDifferentOrigin(bevCopy.getPosition());
     }
 
     /*
@@ -252,22 +268,29 @@ public class ResizeImpl extends AbstractResize {
     }
 
     private boolean isInResizeZone(final MouseEvent e) {
+        System.out.println("POINT A: " + getPointA());
+        System.out.println("POINT B: " + getPointB());
+        System.out.println("POINT C: " + getPointC());
+        System.out.println("POINT D: " + getPointD());
+        System.out.println("CENTER: " + bevCopy.getPosition());
+        System.out.println("POINT MOUSE: " + (new Vector2DImpl(e.getSceneX(), e.getSceneY())).sub(new Vector2DImpl(260, 25)));
+
         return isNEResizeZone(e) || isNWResizeZone(e) || isSWResizeZone(e) || isSEResizeZone(e);
     }
 
     private boolean isNWResizeZone(final MouseEvent e) {
-        return getPointA().isNearby(new Vector2DImpl(e.getSceneX(), e.getSceneY()));
+        return getPointA().isNearby((new Vector2DImpl(e.getSceneX(), e.getSceneY()).sub(new Vector2DImpl(260, 25))));
     }
 
     private boolean isNEResizeZone(final MouseEvent e) {
-        return getPointB().isNearby(new Vector2DImpl(e.getSceneX(), e.getSceneY()));
+        return getPointB().isNearby((new Vector2DImpl(e.getSceneX(), e.getSceneY()).sub(new Vector2DImpl(260, 25))));
     }
 
     private boolean isSEResizeZone(final MouseEvent e) {
-        return getPointC().isNearby(new Vector2DImpl(e.getSceneX(), e.getSceneY()));
+        return getPointC().isNearby((new Vector2DImpl(e.getSceneX(), e.getSceneY()).sub(new Vector2DImpl(260, 25))));
     }
 
     private boolean isSWResizeZone(final MouseEvent e) {
-        return getPointD().isNearby(new Vector2DImpl(e.getSceneX(), e.getSceneY()));
+        return getPointD().isNearby((new Vector2DImpl(e.getSceneX(), e.getSceneY()).sub(new Vector2DImpl(260, 25))));
     }
 }

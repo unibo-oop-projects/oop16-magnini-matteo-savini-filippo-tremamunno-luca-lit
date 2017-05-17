@@ -11,7 +11,7 @@ public abstract class AbstractResize {
 
     /**
      * @param bev
-     *      the BoardElementView to be resized.
+     *            the BoardElementView to be resized.
      */
     public void makeSourceResizable(final BoardElementView bev) {
         bev.setOnMousePressed(getOnMousePressed(bev));
@@ -22,33 +22,33 @@ public abstract class AbstractResize {
 
     /**
      * Start.
+     * 
      * @param bev
-     *      the BoardElementView to be resized.
-     * @return
-     *      the specific EventHandler for the method setOnMousePressed.
+     *            the BoardElementView to be resized.
+     * @return the specific EventHandler for the method setOnMousePressed.
      */
     protected abstract EventHandler<MouseEvent> getOnMousePressed(BoardElementView bev);
 
     /**
      * Main method when resize operation is performed.
-     * @return
-     *      the specific EventHandler for the method setOnMouseDragged.
+     * 
+     * @return the specific EventHandler for the method setOnMouseDragged.
      */
     protected abstract EventHandler<MouseEvent> getOnMouseDragged();
 
     /**
      * Cursor setter.
+     * 
      * @param bev
-     *      the BoardElementView to be resized.
-     * @return
-     *      the specific EventHandler for the method setOnMouseMoved.
+     *            the BoardElementView to be resized.
+     * @return the specific EventHandler for the method setOnMouseMoved.
      */
     protected abstract EventHandler<MouseEvent> getOnMouseMoved(BoardElementView bev);
 
     /**
      * End.
-     * @return
-     *      the specific EventHandler for the method setOnMouseReleased.
+     * 
+     * @return the specific EventHandler for the method setOnMouseReleased.
      */
     protected abstract EventHandler<MouseEvent> getOnMouseReleased();
 }
