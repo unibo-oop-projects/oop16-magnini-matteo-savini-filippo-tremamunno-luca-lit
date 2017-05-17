@@ -47,8 +47,8 @@ public class GroupSBEImpl extends AbstractSBE implements GroupSBE {
      *      the name of this element.
      * @param initialPosition
      *      the initial position of this board element. If the optional is empty a default value will be used.
-     * @param initialSize
-     *      the initial size of this board element. If the optional is empty a default value will be used.
+     * @param initialScale
+     *      the initial scale of this board element. If the optional is empty a default value will be used.
      * @param initialRotation
      *      the initial rotation of this board element. If the optional is empty a default value will be used.
      * @param image
@@ -59,10 +59,10 @@ public class GroupSBEImpl extends AbstractSBE implements GroupSBE {
      *      the action factory for the inner group.
      */
     public GroupSBEImpl(final Optional<String> name, final Optional<Vector2D> initialPosition,
-            final Optional<Vector2D> initialSize, final Optional<Double> initialRotation,
+            final Optional<Double> initialScale, final Optional<Double> initialRotation,
             final Optional<WrappedImage> image, final GroupSBEActionFactory actionFactory,
             final GroupActionFactory groupActionFactory) {
-        super(name, initialPosition, initialSize, initialRotation, actionFactory, image);
+        super(name, initialPosition, initialScale, initialRotation, actionFactory, image);
         this.group = new InnerGroup(name, groupActionFactory);
         this.wrappedGroup = new SelectableElementGroupModel(group);
         this.actionFactory = actionFactory;

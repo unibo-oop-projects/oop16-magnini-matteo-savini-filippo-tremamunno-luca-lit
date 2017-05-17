@@ -63,8 +63,8 @@ public class ResizeImpl extends AbstractResize {
             @Override
             public void handle(final MouseEvent e) {
 
-                double newH = bevCopy.getBoardElement().getSize().getX();
-                double newW = bevCopy.getBoardElement().getSize().getY();
+                double newH = bevCopy.getBoardElement().getScale().getX();
+                double newW = bevCopy.getBoardElement().getScale().getY();
                 final Vector2D mousePosition = new Vector2DImpl(e.getSceneX(), e.getSceneY());
 
                 if (bevCopy.isResize()) {
@@ -121,7 +121,7 @@ public class ResizeImpl extends AbstractResize {
                     }
                 }
                 if (!bevCopy.isDragAndDrop() && newW > MIN_W * getRatio() && newH > MIN_H) {
-                    controller.getTransforms().resizeSelected(newW / bevCopy.getBoardElement().getSize().getX());
+                    controller.getTransforms().resizeSelected(newW / bevCopy.getBoardElement().getScale().getX());
                 }
             }
         };
@@ -157,11 +157,11 @@ public class ResizeImpl extends AbstractResize {
      */
 
     private double getHeight() {
-        return bevCopy.getBoardElement().getSize().getY();
+        return bevCopy.getBoardElement().getScale().getY();
     }
 
     private double getWidth() {
-        return bevCopy.getBoardElement().getSize().getX();
+        return bevCopy.getBoardElement().getScale().getX();
     }
 
     private double getRatio() {

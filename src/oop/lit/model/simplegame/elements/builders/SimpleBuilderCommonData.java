@@ -12,7 +12,7 @@ import oop.lit.util.Vector2D;
 public class SimpleBuilderCommonData {
     private Optional<String> name;
     private Optional<Vector2D> position;
-    private Optional<Vector2D> size;
+    private Optional<Double> scale;
     private Optional<Double> rotation;
     private Optional<WrappedImage> image;
 
@@ -22,7 +22,7 @@ public class SimpleBuilderCommonData {
     protected SimpleBuilderCommonData() {
         this.name = Optional.empty();
         this.position = Optional.empty();
-        this.size = Optional.empty();
+        this.scale = Optional.empty();
         this.rotation = Optional.empty();
         this.image = Optional.empty();
         //costruttore protected perché non voglio instanziare il SimpleBuilder di per sè e non ha metodi abstract.
@@ -49,15 +49,14 @@ public class SimpleBuilderCommonData {
         this.position = Optional.of(position);
     }
     /**
-     * Sets the initial size of the element that will be created;
-     * if this is not set, but an image was the element size will depend on the image size.
-     * If neither this nor the image are set the element will have a default size.
-     * @param size
-     *      the initial size of the element.
+     * Sets the initial scale of the element that will be created;
+     * if this is not set the element will have a default scale.
+     * @param scale
+     *      the initial scale of the element.
      */
-    public void setSize(final Vector2D size) {
-        Objects.requireNonNull(size);
-        this.size = Optional.of(size);
+    public void setScale(final double scale) {
+        Objects.requireNonNull(scale);
+        this.scale = Optional.of(scale);
     }
     /**
      * Sets the initial rotation of the element that will be created;
@@ -95,13 +94,8 @@ public class SimpleBuilderCommonData {
     /**
      * @return the size
      */
-    public Optional<Vector2D> getSize() {
-        /*
-        if (!this.size.isPresent() && this.image.isPresent()) {
-            final BufferedImage bImage =  this.image.get().get();
-            return Optional.of(new Vector2DImpl(bImage.getWidth(), bImage.getHeight()));
-        }*/
-        return this.size;
+    public Optional<Double> getScale() {
+        return this.scale;
     }
     /**
      * @return the rotation

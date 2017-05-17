@@ -15,9 +15,9 @@ public interface BoardElementModel extends GameElementModel {
     Vector2D getPosition();
 
     /**
-     * @return  the size of the element
+     * @return  the scale of the element
      */
-    Vector2D getSize();
+    double getScale();
 
     /**
      * @return  the (clockwise) rotation of the element in degrees

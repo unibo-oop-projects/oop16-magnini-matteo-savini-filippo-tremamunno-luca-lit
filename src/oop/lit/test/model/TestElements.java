@@ -87,9 +87,9 @@ public class TestElements {
          */
         private static final long serialVersionUID = 6255467631272735725L;
 
-        public BE(final Optional<String> name, final Optional<Vector2D> initialPosition, final Optional<Vector2D> initialSize,
+        public BE(final Optional<String> name, final Optional<Vector2D> initialPosition, final Optional<Double> initialScale,
                 final Optional<Double> initialRotation) {
-            super(name, initialPosition, initialSize, initialRotation);
+            super(name, initialPosition, initialScale, initialRotation);
         }
 
         @Override

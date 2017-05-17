@@ -30,14 +30,14 @@ public abstract class PermissionsBoardElement extends AbstractBoardElement {
      *      the name of this element.
      * @param initialPosition
      *      the initial position of this board element. If the optional is empty a default value will be used.
-     * @param initialSize
-     *      the initial size of this board element. If the optional is empty a default value will be used.
+     * @param initialScale
+     *      the initial scale of this board element. If the optional is empty a default value will be used.
      * @param initialRotation
      *      the initial rotation of this board element. If the optional is empty a default value will be used.
      */
     protected PermissionsBoardElement(final Optional<String> name, final Optional<Vector2D> initialPosition,
-            final Optional<Vector2D> initialSize, final Optional<Double> initialRotation) {
-        super(name, initialPosition, initialSize, initialRotation);
+            final Optional<Double> initialScale, final Optional<Double> initialRotation) {
+        super(name, initialPosition, initialScale, initialRotation);
         this.am.addPermission(movePermission);
         this.am.addPermission(scalePermission);
         this.am.addPermission(rotatePermission);

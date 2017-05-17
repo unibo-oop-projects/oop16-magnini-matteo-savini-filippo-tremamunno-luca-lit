@@ -13,13 +13,13 @@ public abstract class AbstractBoardElement extends AbstractGameElement implement
     /**
      * 
      */
-    private static final long serialVersionUID = 9134953918367122768L;
+    private static final long serialVersionUID = -6639132070988220860L;
     private static final Vector2D DEFAULT_POSITION = new Vector2DImpl(0, 0);
-    private static final Vector2D DEFAULT_SIZE = new Vector2DImpl(1, 1);
+    private static final double DEFAULT_SCALE = 1;
     private static final double DEFAULT_ROTATION = 0;
 
     private Vector2D position;
-    private Vector2D size;
+    private double currentScale;
     private double rotation;
 
     /**
@@ -27,16 +27,16 @@ public abstract class AbstractBoardElement extends AbstractGameElement implement
      *      the name of this element.
      * @param initialPosition
      *      the initial position of this board element. If the optional is empty a default value will be used.
-     * @param initialSize
-     *      the initial size of this board element. If the optional is empty a default value will be used.
+     * @param initialScale
+     *      the initial scale of this board element. If the optional is empty a default value will be used.
      * @param initialRotation
      *      the initial rotation of this board element. If the optional is empty a default value will be used.
      */
     protected AbstractBoardElement(final Optional<String> name, final Optional<Vector2D> initialPosition,
-            final Optional<Vector2D> initialSize, final Optional<Double> initialRotation) {
+            final Optional<Double> initialScale, final Optional<Double> initialRotation) {
         super(name);
         this.position = initialPosition.orElse(DEFAULT_POSITION);
-        this.size = initialSize.orElse(DEFAULT_SIZE);
+        this.currentScale = initialScale.orElse(DEFAULT_SCALE);
         this.rotation = initialRotation.orElse(DEFAULT_ROTATION);
     }
 
@@ -46,8 +46,8 @@ public abstract class AbstractBoardElement extends AbstractGameElement implement
     }
 
     @Override
-    public Vector2D getSize() {
-        return this.size;
+    public double getScale() {
+        return this.currentScale;
     }
 
     @Override
@@ -63,7 +63,10 @@ public abstract class AbstractBoardElement extends AbstractGameElement implement
 
     @Override
     public void scale(final double scalar) {
-        this.size = this.size.scale(scalar);
+        if (scalar <= 0) {
+            throw new IllegalArgumentException("Scalar must be more than 0");
+        }
+        this.currentScale *= scalar;
         this.notifyObservers();
     }
 

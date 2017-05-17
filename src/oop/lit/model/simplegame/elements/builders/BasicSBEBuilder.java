@@ -50,15 +50,14 @@ public class BasicSBEBuilder {
         return this;
     }
     /**
-     * Sets the initial size of the element that will be created;
-     * if this is not set, but an image was the element size will depend on the image size.
-     * If neither this nor the image are set the element will have a default size.
-     * @param size
-     *      the initial size of the element.
+     * Sets the initial scale of the element that will be created;
+     * if this is not set the element will have a default scale.
+     * @param scale
+     *      the initial scale of the element.
      * @return this
      */
-    public BasicSBEBuilder setSize(final Vector2D size) {
-        sb.setSize(size);
+    public BasicSBEBuilder setScale(final double scale) {
+        sb.setScale(scale);
         return this;
     }
     /**
@@ -96,7 +95,7 @@ public class BasicSBEBuilder {
             throw new IllegalStateException("Builder already used");
         }
         this.used = true;
-        return new BasicSBEImpl(sb.getName(), sb.getPosition(), sb.getSize(), sb.getRotation(), sb.getImage(), this.board,
+        return new BasicSBEImpl(sb.getName(), sb.getPosition(), sb.getScale(), sb.getRotation(), sb.getImage(), this.board,
                 this.actionFactory);
     }
 }

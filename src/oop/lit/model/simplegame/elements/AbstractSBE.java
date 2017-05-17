@@ -40,8 +40,8 @@ public abstract class AbstractSBE extends PermissionsBoardElement implements Sim
      *      the name of this element.
      * @param initialPosition
      *      the initial position of this board element. If the optional is empty a default value will be used.
-     * @param initialSize
-     *      the initial size of this board element. If the optional is empty a default value will be used.
+     * @param initialScale
+     *      the initial scale of this board element. If the optional is empty a default value will be used.
      * @param initialRotation
      *      the initial rotation of this board element. If the optional is empty a default value will be used.
      * @param actionFactory
@@ -50,9 +50,9 @@ public abstract class AbstractSBE extends PermissionsBoardElement implements Sim
      *      the image to be used to show this element. If the optional is empty a default image will be shown (chosen by the view).
      */
     protected AbstractSBE(final Optional<String> name, final Optional<Vector2D> initialPosition,
-            final Optional<Vector2D> initialSize, final Optional<Double> initialRotation,
+            final Optional<Double> initialScale, final Optional<Double> initialRotation,
             final SBEActionFactory actionFactory, final Optional<WrappedImage> image) {
-        super(name, initialPosition, initialSize, initialRotation);
+        super(name, initialPosition, initialScale, initialRotation);
         Objects.requireNonNull(image);
         Objects.requireNonNull(actionFactory);
         this.actionFactory = actionFactory;

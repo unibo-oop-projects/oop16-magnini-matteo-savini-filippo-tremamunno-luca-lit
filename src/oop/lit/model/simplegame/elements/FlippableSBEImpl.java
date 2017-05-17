@@ -42,8 +42,8 @@ public class FlippableSBEImpl extends BasicSBEImpl implements FlippableSBE {
      *      the name of this element.
      * @param initialPosition
      *      the initial position of this board element. If the optional is empty a default value will be used.
-     * @param initialSize
-     *      the initial size of this board element. If the optional is empty a default value will be used.
+     * @param initialScale
+     *      the initial scale of this board element. If the optional is empty a default value will be used.
      * @param initialRotation
      *      the initial rotation of this board element. If the optional is empty a default value will be used.
      * @param frontImage
@@ -56,10 +56,10 @@ public class FlippableSBEImpl extends BasicSBEImpl implements FlippableSBE {
      *      an action factory for this element.
      */
     public FlippableSBEImpl(final Optional<String> name, final Optional<Vector2D> initialPosition,
-            final Optional<Vector2D> initialSize, final Optional<Double> initialRotation,
+            final Optional<Double> initialScale, final Optional<Double> initialRotation,
             final Optional<WrappedImage> frontImage, final Optional<WrappedImage> backImage,
             final SimpleBoard board, final FlippableSBEActionFactory actionFactory) {
-        super(name, initialPosition, initialSize, initialRotation, frontImage, board, actionFactory);
+        super(name, initialPosition, initialScale, initialRotation, frontImage, board, actionFactory);
         Objects.requireNonNull(backImage);
         this.backImage = backImage.orElse(null);
         this.actionFactory = actionFactory;

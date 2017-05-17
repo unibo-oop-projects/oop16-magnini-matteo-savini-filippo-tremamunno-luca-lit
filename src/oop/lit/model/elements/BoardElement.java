@@ -29,7 +29,7 @@ public interface BoardElement extends GameElement, BoardElementModel {
     boolean canMove(PlayerModel playingPlayer, List<? extends PlayerModel> turnPlayers);
 
     /**
-     * Scales the element around its center.
+     * Scales the element.
      * Should notify Observers.
      *
      * @param scalar
