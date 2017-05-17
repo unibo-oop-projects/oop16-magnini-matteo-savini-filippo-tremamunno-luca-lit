@@ -17,7 +17,7 @@ public class BoardElementView extends GameElementView {
     private final Circle circle = new Circle();
     private boolean dragAndDrop = true;
     private boolean resize = true;
-    private final int initialHeight;
+    private final double initialHeight;
 
     /**
      * Public constructor for initializing the BoardElementModel field, attaching an observer (the class
@@ -33,7 +33,7 @@ public class BoardElementView extends GameElementView {
         super(bem, group);
         this.bem = bem;
         this.bem.attach(this);
-        this.initialHeight = bem.getImage().get().getHeight();
+        this.initialHeight = FXImageLoader.get().getFXImage(bem.getImage()).getHeight();
         this.refresh();
     }
 
@@ -62,6 +62,15 @@ public class BoardElementView extends GameElementView {
 
         this.setRotate(bem.getRotation());
         this.setCircle();
+    }
+
+    // L'override del metodo setSelectionBorder nella superclasse fa sì che nella board gli elementi
+    // selezionati non presentino solo il riquadro evidenziato, ma anche il cerchietto che permette
+    // all'utente di manipolarli.
+    @Override
+    public void setSelectionBorder(final boolean state) {
+        super.setSelectionBorder(state);
+        this.circle.setVisible(state);
     }
 
     /**

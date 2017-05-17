@@ -1,4 +1,4 @@
-package oop.lit.controller.geometry;
+package oop.lit.view.controller.drag_and_drop;
 
 import javafx.event.EventHandler;
 import javafx.scene.input.ClipboardContent;
@@ -6,44 +6,37 @@ import javafx.scene.input.DragEvent;
 import javafx.scene.input.Dragboard;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.input.TransferMode;
+import oop.lit.controller.Controller;
 import oop.lit.model.BoardModel;
 import oop.lit.model.GameModel;
-import oop.lit.model.SelectableElementGroupModel;
 import oop.lit.util.Vector2D;
 import oop.lit.util.Vector2DImpl;
 import oop.lit.view.BoardElementView;
 import oop.lit.view.SelectableElementGroupView;
 
 /**
- * Drag and drop EventHandlers implementation.
+ * Completed implementation of all abstract methods.
  */
-public class DragAndDropImpl extends DragAndDrop {
+public class DragAndDropImpl extends AbstractDragAndDrop {
 
+    private final Controller controller;
     private final GameModel gm;
     private Vector2D origin = new Vector2DImpl();
 
     /**
-     * Constructor of this class.
+     * @param controller
+     *            Controller.
      * @param gm
-     *      needed to allow to operate on Model.
+     *            GameModel.
      */
-    protected DragAndDropImpl(final GameModel gm) {
+    public DragAndDropImpl(final Controller controller, final GameModel gm) {
         super();
+        this.controller = controller;
         this.gm = gm;
     }
 
-    private Vector2D getOrigin() {
-        return this.origin;
-    }
-
-    private void setOrigin(final Vector2D origin) {
-        this.origin = origin;
-    }
-    /*=================================================================================*/
-
     @Override
     protected EventHandler<MouseEvent> getOnDragDetected(final BoardElementView bev) {
-
         return new EventHandler<MouseEvent>() {
 
             @Override
@@ -61,19 +54,15 @@ public class DragAndDropImpl extends DragAndDrop {
                     bev.setResize(false);
 
                     /* Keep trace of the origin */
-                    setOrigin(new Vector2DImpl(e.getSceneX(), e.getSceneY()));
+                    origin = new Vector2DImpl(e.getSceneX(), e.getSceneY());
                 }
                 e.consume();
             }
         };
     }
 
-    /*=================================================================================*/
-
     @Override
     protected EventHandler<DragEvent> getOnDragDone(final BoardElementView bev) {
-
-        /* Nothing in particular */
         return new EventHandler<DragEvent>() {
 
             @Override
@@ -85,11 +74,8 @@ public class DragAndDropImpl extends DragAndDrop {
         };
     }
 
-    /*=================================================================================*/
-
     @Override
     protected EventHandler<DragEvent> getOnDragOver() {
-
         return new EventHandler<DragEvent>() {
 
             @Override
@@ -103,40 +89,27 @@ public class DragAndDropImpl extends DragAndDrop {
         };
     }
 
-    /*=================================================================================*/
-
     @Override
     protected EventHandler<DragEvent> getOnDragDropped() {
-
         return new EventHandler<DragEvent>() {
 
             @Override
             public void handle(final DragEvent e) {
 
-                /* If there is an image data on dragboard, read it and use it */
-                final Dragboard db = e.getDragboard();
-                boolean success = false;
-                if (db.hasImage()) {
-                    success = true;
-                }
+                /*
+                 * Keep trace of the vector distance between origin and
+                 * destination
+                 */
+                controller.getTransforms().moveSelected(new Vector2DImpl(e.getSceneX(), e.getSceneY()).sub(origin));
 
-                /* Keep trace of the vector distance between origin and destination */
-                final Vector2D distance = new Vector2DImpl(e.getSceneX(), e.getSceneY()).sub(getOrigin());
-
-                /* All selected elements are moved */
-                if (gm.getPlayingPlayer().isPresent()
-                        /*&& gm.getBoard().canScaleSelected(gm.getPlayingPlayer().get(), gm.getActivePlayers())*/) {
-                    gm.getBoard().moveSelected(distance);
-                    System.out.println("ARRIVO: " + new Vector2DImpl(e.getSceneX(), e.getSceneY()));
-                    System.out.println("ORIGINE: " + getOrigin());
-                    System.out.println("SPOSTAMENTO: " + distance);
-                }
-
-                /* let the source know whether the image was successfully transferred and used */
-                e.setDropCompleted(success);
-
+                /*
+                 * let the source know whether the image was successfully
+                 * transferred and used
+                 */
+                e.setDropCompleted(true);
                 e.consume();
             }
         };
     }
+
 }
