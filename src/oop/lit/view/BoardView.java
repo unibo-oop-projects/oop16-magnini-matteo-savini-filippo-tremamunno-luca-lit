@@ -2,22 +2,16 @@ package oop.lit.view;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Optional;
 import java.util.stream.Collectors;
-
 import javafx.scene.control.Tab;
 import javafx.scene.layout.Pane;
 import oop.lit.controller.Controller;
 import oop.lit.model.BoardElementModel;
 import oop.lit.model.BoardModel;
-import oop.lit.model.ElementGroupModel;
 import oop.lit.model.GameElementModel;
 import oop.lit.model.GameModel;
-import oop.lit.test.view.TestElement;
-import oop.lit.test.view.TestGroup;
 import oop.lit.util.Observer;
 import oop.lit.view.controller.ViewControllerManagerImpl;
-import oop.lit.view.controller.selection_and_actions.AbstractSelectionAndActions;
 
 /**
  * Wrapper for Board Model. Un modo di vedere tutti gli elementi di una board, a
@@ -36,12 +30,12 @@ public class BoardView extends Pane implements Observer {
     private final SelectableElementGroupView boardGroup;
     private final List<BoardElementView> bevList = new ArrayList<>();
     private final ViewControllerManagerImpl vcm;
-    private final ElementGroupModel groupT = new ElementGroupModel(new TestGroup(Optional.of("Gruppo generico")));
+    /*private final ElementGroupModel groupT = new ElementGroupModel(new TestGroup(Optional.of("Gruppo generico")));
     private final ElementGroupView egv = new ElementGroupView(groupT, new Tab());
     private final TestElement test = new TestElement(Optional.of("Im256"), "256.png");
     private final TestElement test2 = new TestElement(Optional.of("Im256"), "256.png");
     private final BoardElementView gev = new BoardElementView(test, egv);
-    private final BoardElementView gev2 = new BoardElementView(test2, egv);
+    private final BoardElementView gev2 = new BoardElementView(test2, egv);*/
 
     /**
      * The class constructor.
@@ -60,12 +54,12 @@ public class BoardView extends Pane implements Observer {
         this.board = board;
         this.boardGroup = new SelectableElementGroupView(board, boardTab, vcm.getSelectionAndAction());
         this.board.attach(this);
-        vcm.getSelectionAndAction().editSelectionAndActionOnSource(gev);
+        /*vcm.getSelectionAndAction().editSelectionAndActionOnSource(gev);
         vcm.getSelectionAndAction().editSelectionAndActionOnSource(gev2);
         vcm.getDragAndDrop().makeSourceDraggableAndDroppable(gev);
         vcm.getDragAndDrop().makeSourceDraggableAndDroppable(gev2);
         vcm.getDragAndDrop().makeTargetFitDragAndDrop(this);
-        vcm.getSelectionAndAction().editMultiSelection(getScene());
+        vcm.getSelectionAndAction().editMultiSelection(getScene());*/
     }
 
     /**

@@ -1,8 +1,8 @@
 package oop.lit.view;
 
+import oop.lit.main.MainApp;
 import javafx.scene.control.Menu;
 import javafx.scene.control.MenuBar;
-import oop.lit.main.MainApp;
 
 /**
  * A controller for the actions enabled by the commands in the menu bar.
