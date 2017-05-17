@@ -52,6 +52,8 @@ public class BoardView extends Pane implements Observer {
      *         a tab keeping trace of all the game elements currently on the board
      * @param controller
      *         the controller behind this application's view
+     * @param gm
+     *         the model of the game that is being currently played
      */
     public BoardView(final BoardModel board, final Tab boardTab, final Controller controller, final GameModel gm) {
         vcm = new ViewControllerManagerImpl(controller, gm);
