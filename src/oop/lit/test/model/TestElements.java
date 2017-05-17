@@ -12,7 +12,7 @@ import java.util.Optional;
 import org.junit.Test;
 
 import oop.lit.model.Action;
-import oop.lit.model.Player;
+import oop.lit.model.PlayerModel;
 import oop.lit.model.elements.AbstractBoardElement;
 import oop.lit.model.elements.AbstractGameElement;
 import oop.lit.model.elements.BoardElement;
@@ -68,11 +68,11 @@ public class TestElements {
             super(name);
         }
         @Override
-        public List<Action> getActions(final Player playingPlayer, final List<? extends Player> turnPlayers) {
+        public List<Action> getActions(final PlayerModel playingPlayer, final List<? extends PlayerModel> turnPlayers) {
             return Collections.emptyList();
         }
         @Override
-        public Optional<Action> getMainAction(final Player playingPlayer, final List<? extends Player> turnPlayers) {
+        public Optional<Action> getMainAction(final PlayerModel playingPlayer, final List<? extends PlayerModel> turnPlayers) {
             return Optional.empty();
         }
         @Override
@@ -93,27 +93,27 @@ public class TestElements {
         }
 
         @Override
-        public boolean canMove(final Player playingPlayer, final List<? extends Player> turnPlayers) {
+        public boolean canMove(final PlayerModel playingPlayer, final List<? extends PlayerModel> turnPlayers) {
             return false;
         }
 
         @Override
-        public boolean canScale(final Player playingPlayer, final List<? extends Player> turnPlayers) {
+        public boolean canScale(final PlayerModel playingPlayer, final List<? extends PlayerModel> turnPlayers) {
             return false;
         }
 
         @Override
-        public boolean canRotate(final Player playingPlayer, final List<? extends Player> turnPlayers) {
+        public boolean canRotate(final PlayerModel playingPlayer, final List<? extends PlayerModel> turnPlayers) {
             return false;
         }
 
         @Override
-        public List<Action> getActions(final Player playingPlayer, final List<? extends Player> turnPlayers) {
+        public List<Action> getActions(final PlayerModel playingPlayer, final List<? extends PlayerModel> turnPlayers) {
             return Collections.emptyList();
         }
 
         @Override
-        public Optional<Action> getMainAction(final Player playingPlayer, final List<? extends Player> turnPlayers) {
+        public Optional<Action> getMainAction(final PlayerModel playingPlayer, final List<? extends PlayerModel> turnPlayers) {
             return Optional.empty();
         }
 

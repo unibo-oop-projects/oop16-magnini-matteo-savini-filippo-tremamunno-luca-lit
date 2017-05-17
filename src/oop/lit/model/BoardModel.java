@@ -28,9 +28,9 @@ public class BoardModel extends SelectableElementGroupModel {
      *      the players playing the current turn
      * @return
      *      if the player can move selected elements
-     * @see oop.lit.model.groups.Board#canMoveSelected(oop.lit.model.Player, java.util.List)
+     * @see oop.lit.model.groups.Board#canMoveSelected(oop.lit.model.game.Player, java.util.List)
      */
-    public boolean canMoveSelected(final Player playingPlayer, final List<Player> turnPlayers) {
+    public boolean canMoveSelected(final PlayerModel playingPlayer, final List<PlayerModel> turnPlayers) {
         return board.canMoveSelected(playingPlayer, turnPlayers);
     }
     /**
@@ -54,9 +54,9 @@ public class BoardModel extends SelectableElementGroupModel {
      *      the players playing the current turn
      * @return
      *      if the player can scale selected elements
-     * @see oop.lit.model.groups.Board#canScaleSelected(oop.lit.model.Player, java.util.List)
+     * @see oop.lit.model.groups.Board#canScaleSelected(oop.lit.model.game.Player, java.util.List)
      */
-    public boolean canScaleSelected(final Player playingPlayer, final List<Player> turnPlayers) {
+    public boolean canScaleSelected(final PlayerModel playingPlayer, final List<PlayerModel> turnPlayers) {
         return board.canScaleSelected(playingPlayer, turnPlayers);
     }
     /**
@@ -82,9 +82,9 @@ public class BoardModel extends SelectableElementGroupModel {
      *      the players playing the current turn
      * @return
      *      if the player can move selected elements
-     * @see oop.lit.model.groups.Board#canRotateSelected(oop.lit.model.Player, java.util.List)
+     * @see oop.lit.model.groups.Board#canRotateSelected(oop.lit.model.game.Player, java.util.List)
      */
-    public boolean canRotateSelected(final Player playingPlayer, final List<Player> turnPlayers) {
+    public boolean canRotateSelected(final PlayerModel playingPlayer, final List<PlayerModel> turnPlayers) {
         return board.canRotateSelected(playingPlayer, turnPlayers);
     }
     /**

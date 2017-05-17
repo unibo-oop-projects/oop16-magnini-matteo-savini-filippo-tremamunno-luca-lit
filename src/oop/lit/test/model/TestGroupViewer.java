@@ -15,7 +15,7 @@ import org.junit.Test;
 
 import oop.lit.model.Action;
 import oop.lit.model.ElementGroupModel;
-import oop.lit.model.Player;
+import oop.lit.model.PlayerModel;
 import oop.lit.model.SelectableElementGroupModel;
 import oop.lit.model.elements.BoardElement;
 import oop.lit.model.elements.GameElement;
@@ -155,7 +155,7 @@ public class TestGroupViewer {
             super(Optional.empty());
         }
         @Override
-        public List<Action> getSelectedActions(final Player playingPlayer, final List<? extends Player> turnPlayers) {
+        public List<Action> getSelectedActions(final PlayerModel playingPlayer, final List<? extends PlayerModel> turnPlayers) {
             return Collections.emptyList();
         }
         @Override

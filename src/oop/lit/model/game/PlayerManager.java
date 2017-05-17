@@ -5,7 +5,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
-import oop.lit.model.Player;
+import oop.lit.model.PlayerModel;
 import oop.lit.model.groups.SelectableElementGroup;
 
 /**
@@ -15,7 +15,7 @@ import oop.lit.model.groups.SelectableElementGroup;
  * @param <P> the type of Player stored
  * @param <H> the type of Group representing a player hand
  */
-public interface PlayerManager<P extends Player, H extends SelectableElementGroup<?>> extends Serializable {
+public interface PlayerManager<P extends PlayerModel, H extends SelectableElementGroup<?>> extends Serializable {
 
     /**
      * Adds a player, only if there is no player with the same name already present.
@@ -38,21 +38,13 @@ public interface PlayerManager<P extends Player, H extends SelectableElementGrou
      * @return
      *      if the player was removed (it was contained in this).
      */
-    boolean removePlayer(Player player);
+    boolean removePlayer(PlayerModel player);
 
     /**
      * @return
      *      all players contained.
      */
     List<P> getPlayers();
-
-    /**
-     * @param name
-     *      the name of the player you want to get. can't be null;
-     * @return
-     *      an optional containing a player matching the provided name, or an empty optional if there was no match.
-     */
-    Optional<P> getPlayerByName(String name);
 
     //turns
     /**
@@ -61,7 +53,7 @@ public interface PlayerManager<P extends Player, H extends SelectableElementGrou
      * @return
      *      if it is the given player turn.
      */
-    boolean isPlayerTurn(Player player);
+    boolean isPlayerTurn(PlayerModel player);
 
     /**
      * @return
@@ -79,7 +71,7 @@ public interface PlayerManager<P extends Player, H extends SelectableElementGrou
      * @throws IllegalArgumentException
      *      if one or more of the provided players weren't added before.
      */
-    void setActivePlayer(Player... players);
+    void setActivePlayer(PlayerModel... players);
 
     //playing (più giocatori su stesso computer)
     /**
@@ -94,7 +86,7 @@ public interface PlayerManager<P extends Player, H extends SelectableElementGrou
      * @throws IllegalArgumentException
      *      if the provided player was not added before.
      */
-    boolean setPlayingPlayer(Player player);
+    boolean setPlayingPlayer(PlayerModel player);
 
     /**
      * @return the playing player or an empty optional if it was not set yet.
@@ -113,7 +105,7 @@ public interface PlayerManager<P extends Player, H extends SelectableElementGrou
      * @throws IllegalArgumentException 
      *      if the provided player was not added or the and relative to that player was already added.
      */
-    void addPlayerHand(Player player, H playerHand);
+    void addPlayerHand(PlayerModel player, H playerHand);
 
     /**
      * @param player
@@ -121,7 +113,7 @@ public interface PlayerManager<P extends Player, H extends SelectableElementGrou
      * @return
      *      the hand of the provided player or an empty optional if there is no hand associated with the provided player.
      */
-    Optional<H> getPlayerHand(Player player);
+    Optional<H> getPlayerHand(PlayerModel player);
 
     /**
      * @return

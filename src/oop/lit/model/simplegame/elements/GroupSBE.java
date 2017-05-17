@@ -1,7 +1,7 @@
 package oop.lit.model.simplegame.elements;
 
 import oop.lit.model.GameElementModel;
-import oop.lit.model.Player;
+import oop.lit.model.PlayerModel;
 import oop.lit.model.SelectableElementGroupModel;
 
 /**
@@ -59,7 +59,7 @@ public interface GroupSBE extends SimpleBoardElement {
      * @return
      *      if the provided player can add elements now.
      */
-    boolean canPlayerAdd(Player player, boolean isPlayerTurn);
+    boolean canPlayerAdd(PlayerModel player, boolean isPlayerTurn);
 
     /**
      * @return

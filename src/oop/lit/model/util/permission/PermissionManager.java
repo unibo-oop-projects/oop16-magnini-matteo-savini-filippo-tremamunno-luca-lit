@@ -5,7 +5,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import oop.lit.model.Action;
-import oop.lit.model.Player;
+import oop.lit.model.PlayerModel;
 
 /**
  * A class used to keep track of various PermissionHolders and get a PermissionEdit action to modify them.
@@ -31,7 +31,7 @@ public class PermissionManager implements Serializable {
      * @return
      *      an action used to modify permission for the provided player.
      */
-    public Action getPermissionEditAction(final Player player) {
+    public Action getPermissionEditAction(final PlayerModel player) {
         return this.getPermissionEditActionBuilder(player).build();
     }
 
@@ -41,7 +41,7 @@ public class PermissionManager implements Serializable {
      * @return
      *      a PermissionEditActionBuilder for the provided player.
      */
-    protected PermissionEditActionBuilder getPermissionEditActionBuilder(final Player player) {
+    protected PermissionEditActionBuilder getPermissionEditActionBuilder(final PlayerModel player) {
         final PermissionEditActionBuilder builder = new PermissionEditActionBuilder(player);
         this.addedPermission.forEach(builder::addPermissionHolder);
         return builder;

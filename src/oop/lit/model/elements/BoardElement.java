@@ -3,7 +3,7 @@ package oop.lit.model.elements;
 import java.util.List;
 
 import oop.lit.model.BoardElementModel;
-import oop.lit.model.Player;
+import oop.lit.model.PlayerModel;
 import oop.lit.util.Vector2D;
 
 /**
@@ -26,7 +26,7 @@ public interface BoardElement extends GameElement, BoardElementModel {
      * @return
      *      if the player can move this element now.
      */
-    boolean canMove(Player playingPlayer, List<? extends Player> turnPlayers);
+    boolean canMove(PlayerModel playingPlayer, List<? extends PlayerModel> turnPlayers);
 
     /**
      * Scales the element around its center.
@@ -46,7 +46,7 @@ public interface BoardElement extends GameElement, BoardElementModel {
      * @return
      *      if the player can scale this element
      */
-    boolean canScale(Player playingPlayer, List<? extends Player> turnPlayers);
+    boolean canScale(PlayerModel playingPlayer, List<? extends PlayerModel> turnPlayers);
 
     /**
      * Rotates the element around its center.
@@ -64,5 +64,5 @@ public interface BoardElement extends GameElement, BoardElementModel {
      * @return
      *      if the player can rotate this element
      */
-    boolean canRotate(Player playingPlayer, List<? extends Player> turnPlayers);
+    boolean canRotate(PlayerModel playingPlayer, List<? extends PlayerModel> turnPlayers);
 }

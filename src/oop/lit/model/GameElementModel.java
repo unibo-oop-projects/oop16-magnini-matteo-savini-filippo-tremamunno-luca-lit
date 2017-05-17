@@ -29,7 +29,7 @@ public interface GameElementModel extends Observable {
      * @return
      *      an optional containing the main action or an empty optional if this element has no main action.
      */
-    Optional<Action> getMainAction(Player playingPlayer, List<? extends Player> turnPlayers);
+    Optional<Action> getMainAction(PlayerModel playingPlayer, List<? extends PlayerModel> turnPlayers);
 
     /**
      * @return

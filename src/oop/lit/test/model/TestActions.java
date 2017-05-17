@@ -10,8 +10,9 @@ import java.util.Arrays;
 
 import org.junit.Test;
 
-import oop.lit.model.Player;
+import oop.lit.model.PlayerModel;
 import oop.lit.model.actions.AbstractAction;
+import oop.lit.model.game.Player;
 import oop.lit.model.util.permission.ActionsManager;
 import oop.lit.model.util.permission.PermissionHolder.Permission;
 import oop.lit.util.IllegalInputException;
@@ -23,8 +24,8 @@ public class TestActions {
     @Test
     public void testActionsManager() {
         final ActionsManager am = new ActionsManager();
-        final Player p1 = new Player("p1");
-        final Player p2 = new Player("p2");
+        final PlayerModel p1 = new Player("p1");
+        final PlayerModel p2 = new Player("p2");
         final TestAction aa = new TestAction("a");
         final TestAction ab = new TestAction("b");
         final TestAction ac = new TestAction("c");

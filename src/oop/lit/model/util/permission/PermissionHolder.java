@@ -5,7 +5,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 
-import oop.lit.model.Player;
+import oop.lit.model.PlayerModel;
 
 /**
  * A class used to hold permissions informations about something only certain players can perform. 
@@ -16,7 +16,7 @@ public class PermissionHolder implements Serializable {
      */
     private static final long serialVersionUID = 882509198890285858L;
     private final String label;
-    private final Map<Player, Permission> permissionInfo = new HashMap<>();
+    private final Map<PlayerModel, Permission> permissionInfo = new HashMap<>();
     /**
      * Types of permissions.
      */
@@ -67,7 +67,7 @@ public class PermissionHolder implements Serializable {
      * @param permission
      *      new provided player's permission.
      */
-    public void setPlayerPermission(final Player player, final Permission permission) {
+    public void setPlayerPermission(final PlayerModel player, final Permission permission) {
         permissionInfo.put(player, permission);
     }
 
@@ -77,7 +77,7 @@ public class PermissionHolder implements Serializable {
      * @return
      *      provided player's permission. If the provided player permission is not set it will be NEVER.
      */
-    public Permission getPlayerPermission(final Player player) {
+    public Permission getPlayerPermission(final PlayerModel player) {
         return permissionInfo.getOrDefault(player, Permission.NEVER);
     }
 
@@ -89,7 +89,7 @@ public class PermissionHolder implements Serializable {
      * @return
      *      if the provided player can do this.
      */
-    public Boolean canPlayerDo(final Player player, final boolean isPlayerTurn) {
+    public Boolean canPlayerDo(final PlayerModel player, final boolean isPlayerTurn) {
         final Permission playerPermission = this.getPlayerPermission(player);
         return playerPermission.equals(Permission.ALWAYS) || (playerPermission.equals(Permission.TURN_ONLY) && isPlayerTurn);
     }

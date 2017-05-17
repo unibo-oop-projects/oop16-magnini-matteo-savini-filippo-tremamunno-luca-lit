@@ -9,7 +9,7 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
 
-import oop.lit.model.Player;
+import oop.lit.model.PlayerModel;
 import oop.lit.model.groups.SelectableElementGroup;
 import oop.lit.util.ObservableImpl;
 
@@ -19,7 +19,7 @@ import oop.lit.util.ObservableImpl;
  * @param <P> the type of Player stored
  * @param <H> the type of Group representing a player hand
  */
-public class PlayerManagerImpl<P extends Player, H extends SelectableElementGroup<?>> extends ObservableImpl implements PlayerManager<P, H> {
+public class PlayerManagerImpl<P extends PlayerModel, H extends SelectableElementGroup<?>> extends ObservableImpl implements PlayerManager<P, H> {
     /**
      * 
      */
@@ -64,7 +64,7 @@ public class PlayerManagerImpl<P extends Player, H extends SelectableElementGrou
      *      if the player was removed (it was contained in this).
      */
     @Override
-    public boolean removePlayer(final Player player) {
+    public boolean removePlayer(final PlayerModel player) {
         Objects.requireNonNull(player);
         final boolean res = this.players.remove(player);
         if (!res) {
@@ -92,16 +92,6 @@ public class PlayerManagerImpl<P extends Player, H extends SelectableElementGrou
     public List<P> getPlayers() {
         return new ArrayList<>(this.players);
     }
-    /**
-     * @param name
-     *      the name of the player you want to get. can't be null;
-     * @return
-     *      an optional containing a player matching the provided name, or an empty optional if there was no match.
-     */
-    @Override
-    public Optional<P> getPlayerByName(final String name) {
-        return getActualPlayer(new Player(name));
-    }
 
 //turns
     /**
@@ -111,7 +101,7 @@ public class PlayerManagerImpl<P extends Player, H extends SelectableElementGrou
      *      if it is the given player turn.
      */
     @Override
-    public boolean isPlayerTurn(final Player player) {
+    public boolean isPlayerTurn(final PlayerModel player) {
         return this.activePlayers.contains(player);
     }
     /**
@@ -133,10 +123,10 @@ public class PlayerManagerImpl<P extends Player, H extends SelectableElementGrou
      *      if one or more of the provided players weren't added before.
      */
     @Override
-    public void setActivePlayer(final Player... players) {
+    public void setActivePlayer(final PlayerModel... players) {
         final List<P> newActive = new ArrayList<>();
         //con il Set rimuovo in fretta i duplicati
-        for (final Player player : new HashSet<>(Arrays.asList(players))) {
+        for (final PlayerModel player : new HashSet<>(Arrays.asList(players))) {
             final Optional<P> actualPlayer = this.getActualPlayer(player);
             if (!actualPlayer.isPresent()) {
                 throw new IllegalArgumentException(NO_PLAYER_ERR);
@@ -161,7 +151,7 @@ public class PlayerManagerImpl<P extends Player, H extends SelectableElementGrou
      *      if the provided player was not added before.
      */
     @Override
-    public boolean setPlayingPlayer(final Player player) {
+    public boolean setPlayingPlayer(final PlayerModel player) {
         Objects.requireNonNull(player);
         if (player.equals(playingPlayer)) {
             return false;
@@ -197,7 +187,7 @@ public class PlayerManagerImpl<P extends Player, H extends SelectableElementGrou
      *      if the provided player was not added or the and relative to that player was already added.
      */
     @Override
-    public void addPlayerHand(final Player player, final H playerHand) {
+    public void addPlayerHand(final PlayerModel player, final H playerHand) {
         if (playerHands.containsKey(player)) {
             throw new IllegalArgumentException("provided player already has an hand associated.");
         }
@@ -215,7 +205,7 @@ public class PlayerManagerImpl<P extends Player, H extends SelectableElementGrou
      *      the hand of the provided player or an empty optional if there is no hand associated with the provided player.
      */
     @Override
-    public Optional<H> getPlayerHand(final Player player) {
+    public Optional<H> getPlayerHand(final PlayerModel player) {
         return Optional.ofNullable(playerHands.get(player));
     }
 
@@ -237,7 +227,7 @@ public class PlayerManagerImpl<P extends Player, H extends SelectableElementGrou
      * @return
      *      an optional containing the actual player, if present.
      */
-    protected Optional<P> getActualPlayer(final Player player) {
+    protected Optional<P> getActualPlayer(final PlayerModel player) {
         final int index = this.players.indexOf(player);
         if (index == -1) {
             return Optional.empty();

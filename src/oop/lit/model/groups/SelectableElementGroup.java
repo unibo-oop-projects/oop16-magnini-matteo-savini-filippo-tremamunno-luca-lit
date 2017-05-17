@@ -4,7 +4,7 @@ import java.util.List;
 
 import oop.lit.model.Action;
 import oop.lit.model.GameElementModel;
-import oop.lit.model.Player;
+import oop.lit.model.PlayerModel;
 import oop.lit.model.elements.GameElement;
 
 /**
@@ -54,5 +54,5 @@ public interface SelectableElementGroup<H extends GameElement> extends ElementGr
      *
      * @return a list of action that can be performed by the selected elements
      */
-    List<Action> getSelectedActions(Player playingPlayer, List<? extends Player> turnPlayers);
+    List<Action> getSelectedActions(PlayerModel playingPlayer, List<? extends PlayerModel> turnPlayers);
 }

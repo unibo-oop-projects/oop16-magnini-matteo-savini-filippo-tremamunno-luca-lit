@@ -2,7 +2,7 @@ package oop.lit.model.simplegame;
 
 import java.util.Optional;
 
-import oop.lit.model.Player;
+import oop.lit.model.PlayerModel;
 import oop.lit.model.simplegame.elements.BasicSBE;
 
 /**
@@ -20,7 +20,7 @@ public class SimplePlayerHand extends SimpleSelectableGroup<BasicSBE> {
      * @param actionFactory
      *      an actionFactory for BasicSBE.
      */
-    protected SimplePlayerHand(final Player player, final GroupActionFactory actionFactory) {
+    protected SimplePlayerHand(final PlayerModel player, final GroupActionFactory actionFactory) {
         super(Optional.of(player.getName() + "'s hand"), actionFactory);
     }
 }

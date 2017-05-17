@@ -48,14 +48,14 @@ public class GameModel implements Observable {
     /**
      * @return this game players.
      */
-    public List<Player> getPlayers() {
+    public List<PlayerModel> getPlayers() {
         return new ArrayList<>(this.game.getPlayerManager().getPlayers());
     }
 
     /**
      * @return the players playing this turn
      */
-    public List<Player> getActivePlayers() {
+    public List<PlayerModel> getActivePlayers() {
         return new ArrayList<>(this.game.getPlayerManager().getActivePlayers());
     }
     //In alcuni casi l'ordine della lista potrebbe avere un significato
@@ -63,7 +63,7 @@ public class GameModel implements Observable {
     /**
      * @return an optional containing the playing player, or an empty optional if it was not set
      */
-    public Optional<Player> getPlayingPlayer() {
+    public Optional<PlayerModel> getPlayingPlayer() {
         return Optional.ofNullable(this.game.getPlayerManager().getPlayingPlayer().orElse(null));
     }
 

@@ -5,7 +5,7 @@ import java.util.List;
 
 import oop.lit.model.Action;
 import oop.lit.model.GameElementModel;
-import oop.lit.model.Player;
+import oop.lit.model.PlayerModel;
 
 /**
  * A generic element of the game, which can perform some actions.
@@ -19,7 +19,7 @@ public interface GameElement extends GameElementModel, Serializable {
      *
      * @return the list of actions that can be performed by this element, by the given player, in this moment.
      */
-    List<Action> getActions(Player playingPlayer, List<? extends Player> turnPlayers);
+    List<Action> getActions(PlayerModel playingPlayer, List<? extends PlayerModel> turnPlayers);
 
     /**
      * A method to be called when the element needs to be removed.

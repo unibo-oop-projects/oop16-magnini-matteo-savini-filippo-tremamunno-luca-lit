@@ -9,7 +9,7 @@ import java.util.Set;
 import java.util.stream.Collectors;
 
 import oop.lit.model.Action;
-import oop.lit.model.Player;
+import oop.lit.model.PlayerModel;
 import oop.lit.model.actions.AbstractAction;
 import oop.lit.model.groups.SelectableElementGroup;
 import oop.lit.model.simplegame.elements.BasicSBE;
@@ -61,7 +61,7 @@ public class GroupActionFactory implements Serializable {
      * @return the actions list.
      */
     public List<Action> getGroupActions(final SelectableElementGroup<? extends SimpleElement> group,
-            final Player playingPlayer, final List<? extends Player> turnPlayers) {
+            final PlayerModel playingPlayer, final List<? extends PlayerModel> turnPlayers) {
         final List<? extends SimpleElement> selectedElements = group.getSelected();
         if (selectedElements.isEmpty()) {
             return Collections.emptyList();

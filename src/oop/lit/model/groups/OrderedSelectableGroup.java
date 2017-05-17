@@ -7,7 +7,7 @@ import java.util.Optional;
 import java.util.stream.Collectors;
 
 import oop.lit.model.Action;
-import oop.lit.model.Player;
+import oop.lit.model.PlayerModel;
 import oop.lit.model.actions.AbstractAction;
 import oop.lit.model.elements.GameElement;
 import oop.lit.util.IllegalInputException;
@@ -43,7 +43,7 @@ public class OrderedSelectableGroup<H extends GameElement> extends AbstractSelec
     }
 
     @Override
-    public List<Action> getSelectedActions(final Player playingPlayer, final List<? extends Player> turnPlayers) {
+    public List<Action> getSelectedActions(final PlayerModel playingPlayer, final List<? extends PlayerModel> turnPlayers) {
         if (this.getSelected().isEmpty()) {
             return Collections.emptyList();
         }

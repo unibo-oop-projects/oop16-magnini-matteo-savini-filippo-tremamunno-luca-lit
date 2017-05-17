@@ -4,7 +4,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.function.Predicate;
 
-import oop.lit.model.Player;
+import oop.lit.model.PlayerModel;
 import oop.lit.model.elements.BoardElement;
 import oop.lit.util.Vector2D;
 
@@ -29,7 +29,7 @@ public abstract class AbstractBoard<H extends BoardElement> extends AbstractSele
     }
 
     @Override
-    public boolean canMoveSelected(final Player playingPlayer, final List<? extends Player> turnPlayers) {
+    public boolean canMoveSelected(final PlayerModel playingPlayer, final List<? extends PlayerModel> turnPlayers) {
         return this.checkPredicate(el -> el.canMove(playingPlayer, turnPlayers));
     }
 
@@ -39,7 +39,7 @@ public abstract class AbstractBoard<H extends BoardElement> extends AbstractSele
     }
 
     @Override
-    public boolean canScaleSelected(final Player playingPlayer, final List<? extends Player> turnPlayers) {
+    public boolean canScaleSelected(final PlayerModel playingPlayer, final List<? extends PlayerModel> turnPlayers) {
         return this.checkPredicate(el -> el.canMove(playingPlayer, turnPlayers));
     }
 
@@ -49,7 +49,7 @@ public abstract class AbstractBoard<H extends BoardElement> extends AbstractSele
     }
 
     @Override
-    public boolean canRotateSelected(final Player playingPlayer, final List<? extends Player> turnPlayers) {
+    public boolean canRotateSelected(final PlayerModel playingPlayer, final List<? extends PlayerModel> turnPlayers) {
         return this.checkPredicate(el -> el.canMove(playingPlayer, turnPlayers));
     }
 

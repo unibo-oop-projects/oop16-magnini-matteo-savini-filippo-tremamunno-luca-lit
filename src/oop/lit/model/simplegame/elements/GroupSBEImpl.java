@@ -10,7 +10,7 @@ import java.util.Optional;
 
 import oop.lit.model.Action;
 import oop.lit.model.GameElementModel;
-import oop.lit.model.Player;
+import oop.lit.model.PlayerModel;
 import oop.lit.model.SelectableElementGroupModel;
 import oop.lit.model.simplegame.GroupActionFactory;
 import oop.lit.model.simplegame.SimplePlayer;
@@ -86,7 +86,7 @@ public class GroupSBEImpl extends AbstractSBE implements GroupSBE {
     }
 
     @Override
-    public Optional<Action> getMainAction(final Player playingPlayer, final List<? extends Player> turnPlayers) {
+    public Optional<Action> getMainAction(final PlayerModel playingPlayer, final List<? extends PlayerModel> turnPlayers) {
         final boolean isPlayerGM = SimplePlayer.isPlayerGM(playingPlayer);
         final boolean isPlayerTurn = turnPlayers.contains(playingPlayer);
         if (this.useGroupAction.canBePerformed()
@@ -113,7 +113,7 @@ public class GroupSBEImpl extends AbstractSBE implements GroupSBE {
         return group.removeElement(element);
     }
     @Override
-    public boolean canPlayerAdd(final Player player, final boolean isPlayerTurn) {
+    public boolean canPlayerAdd(final PlayerModel player, final boolean isPlayerTurn) {
         return SimplePlayer.isPlayerGM(player) || addToGroupPermission.canPlayerDo(player, isPlayerTurn);
     }
 

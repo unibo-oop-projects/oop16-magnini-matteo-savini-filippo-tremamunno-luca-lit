@@ -3,7 +3,7 @@ package oop.lit.model.simplegame.elements;
 import java.util.List;
 import java.util.Set;
 
-import oop.lit.model.Player;
+import oop.lit.model.PlayerModel;
 import oop.lit.model.elements.GameElement;
 
 /**
@@ -32,5 +32,5 @@ public interface SimpleElement extends GameElement {
      *
      * @return the list of group actions types that can be performed by this element, by the given player, in this moment.
      */
-    Set<GroupActionTypes> getPossibleGroupActionsTypes(Player playingPlayer, List<? extends Player> turnPlayers);
+    Set<GroupActionTypes> getPossibleGroupActionsTypes(PlayerModel playingPlayer, List<? extends PlayerModel> turnPlayers);
 }

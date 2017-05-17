@@ -2,7 +2,7 @@ package oop.lit.model.groups;
 
 import java.util.List;
 
-import oop.lit.model.Player;
+import oop.lit.model.PlayerModel;
 import oop.lit.model.elements.BoardElement;
 import oop.lit.util.Vector2D;
 
@@ -20,7 +20,7 @@ public interface Board<H extends BoardElement> extends SelectableElementGroup<H>
      * @return
      *      if the player can move selected elements
      */
-    boolean canMoveSelected(Player playingPlayer, List<? extends Player> turnPlayers);
+    boolean canMoveSelected(PlayerModel playingPlayer, List<? extends PlayerModel> turnPlayers);
     /**
      * Moves selected elements.
      *
@@ -40,7 +40,7 @@ public interface Board<H extends BoardElement> extends SelectableElementGroup<H>
      * @return
      *      if the player can scale selected elements
      */
-    boolean canScaleSelected(Player playingPlayer, List<? extends Player> turnPlayers);
+    boolean canScaleSelected(PlayerModel playingPlayer, List<? extends PlayerModel> turnPlayers);
     /**
      * Scales selected elements around their center.
      *
@@ -63,7 +63,7 @@ public interface Board<H extends BoardElement> extends SelectableElementGroup<H>
      * @return
      *      if the player can move selected elements
      */
-    boolean canRotateSelected(Player playingPlayer, List<? extends Player> turnPlayers);
+    boolean canRotateSelected(PlayerModel playingPlayer, List<? extends PlayerModel> turnPlayers);
     /**
      * Rotates selected elements around their center.
      *

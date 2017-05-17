@@ -13,7 +13,7 @@ import java.util.Set;
 import java.util.stream.Collectors;
 
 import oop.lit.model.Action;
-import oop.lit.model.Player;
+import oop.lit.model.PlayerModel;
 import oop.lit.model.elements.PermissionsBoardElement;
 import oop.lit.model.simplegame.SimplePlayer;
 import oop.lit.model.simplegame.elements.actions.SBEActionFactory;
@@ -61,15 +61,15 @@ public abstract class AbstractSBE extends PermissionsBoardElement implements Sim
     }
 
     @Override
-    public boolean canMove(final Player playingPlayer, final List<? extends Player> turnPlayers) {
+    public boolean canMove(final PlayerModel playingPlayer, final List<? extends PlayerModel> turnPlayers) {
         return SimplePlayer.isPlayerGM(playingPlayer) || super.canRotate(playingPlayer, turnPlayers);
     }
     @Override
-    public boolean canRotate(final Player playingPlayer, final List<? extends Player> turnPlayers) {
+    public boolean canRotate(final PlayerModel playingPlayer, final List<? extends PlayerModel> turnPlayers) {
         return SimplePlayer.isPlayerGM(playingPlayer) || super.canRotate(playingPlayer, turnPlayers);
     }
     @Override
-    public boolean canScale(final Player playingPlayer, final List<? extends Player> turnPlayers) {
+    public boolean canScale(final PlayerModel playingPlayer, final List<? extends PlayerModel> turnPlayers) {
         return SimplePlayer.isPlayerGM(playingPlayer) || super.canRotate(playingPlayer, turnPlayers);
     }
     @Override
@@ -81,7 +81,7 @@ public abstract class AbstractSBE extends PermissionsBoardElement implements Sim
     }
 
     @Override
-    public Set<GroupActionTypes> getPossibleGroupActionsTypes(final Player playingPlayer, final List<? extends Player> turnPlayers) {
+    public Set<GroupActionTypes> getPossibleGroupActionsTypes(final PlayerModel playingPlayer, final List<? extends PlayerModel> turnPlayers) {
         final Set<GroupActionTypes> res = this.getActions(playingPlayer, turnPlayers).stream()
                 .filter(this.actionTypes::containsKey).map(this.actionTypes::get).collect(Collectors.toSet());
         if ((this.removePermission.canPlayerDo(playingPlayer, turnPlayers.contains(playingPlayer)))
@@ -92,7 +92,7 @@ public abstract class AbstractSBE extends PermissionsBoardElement implements Sim
     }
 
     @Override
-    public List<Action> getActions(final Player playingPlayer, final List<? extends Player> turnPlayers) {
+    public List<Action> getActions(final PlayerModel playingPlayer, final List<? extends PlayerModel> turnPlayers) {
         final List<Action> res = this.noManagerActions.stream().filter(Action::canBePerformed).collect(Collectors.toList());
         if (SimplePlayer.isPlayerGM(playingPlayer)) {
             res.addAll(actionFactory.getPermissionEditActions(this.getActionsManager()));

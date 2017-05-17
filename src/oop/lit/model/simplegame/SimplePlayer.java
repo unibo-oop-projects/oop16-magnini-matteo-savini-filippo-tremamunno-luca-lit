@@ -1,6 +1,7 @@
 package oop.lit.model.simplegame;
 
-import oop.lit.model.Player;
+import oop.lit.model.PlayerModel;
+import oop.lit.model.game.Player;
 
 /**
  * A player with the concept of gm players; a gm player should be able to perform an action even if he has no permissions to perform it.
@@ -36,7 +37,7 @@ public class SimplePlayer extends Player {
      * @return
      *      if the player is a (SimplePlayer) gm.
      */
-    public static boolean isPlayerGM(final Player player) {
+    public static boolean isPlayerGM(final PlayerModel player) {
         return (player instanceof SimplePlayer) && ((SimplePlayer) player).isGM();
     }
 }

@@ -1,12 +1,14 @@
-package oop.lit.model;
+package oop.lit.model.game;
 
 import java.io.Serializable;
 import java.util.Objects;
 
+import oop.lit.model.PlayerModel;
+
 /**
- * A player.
+ * A player implementation.
  */
-public class Player implements Serializable {
+public class Player implements Serializable, PlayerModel {
     /**
      * 
      */
@@ -23,6 +25,7 @@ public class Player implements Serializable {
     /**
      * @return the name of the player.
      */
+    @Override
     public final String getName() {
         return this.name;
     }

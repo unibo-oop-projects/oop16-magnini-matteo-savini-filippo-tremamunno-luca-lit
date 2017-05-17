@@ -8,7 +8,7 @@ import java.util.function.Function;
 import java.util.stream.Collectors;
 
 import oop.lit.model.Action;
-import oop.lit.model.Player;
+import oop.lit.model.PlayerModel;
 import oop.lit.model.actions.AbstractAction;
 import oop.lit.model.util.permission.PermissionHolder.Permission;
 import oop.lit.util.IllegalInputException;
@@ -20,14 +20,14 @@ import oop.lit.util.InputRequestsFactory;
  */
 public class PermissionEditActionBuilder {
     private final List<PermissionHolder> holders = new ArrayList<>();
-    private final Player player;
+    private final PlayerModel player;
     private boolean used; //= false
 
     /**
      * @param player
      *      the player this permission edit builder is about.
      */
-    public PermissionEditActionBuilder(final Player player) {
+    public PermissionEditActionBuilder(final PlayerModel player) {
         this.player = player;
     }
     /**

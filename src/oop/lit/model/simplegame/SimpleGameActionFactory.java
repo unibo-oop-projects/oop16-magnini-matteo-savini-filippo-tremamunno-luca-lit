@@ -9,7 +9,7 @@ import java.util.List;
 import java.util.Optional;
 
 import oop.lit.model.Action;
-import oop.lit.model.Player;
+import oop.lit.model.PlayerModel;
 import oop.lit.model.actions.AbstractAction;
 import oop.lit.model.actions.Actions;
 import oop.lit.model.groups.GroupViewer;
@@ -121,7 +121,7 @@ public class SimpleGameActionFactory implements Serializable {
                 this.checkPerformable();
                 playerIR = Optional.of(irFactory.getChoiceInputRequest(
                         "Player",
-                        CollectionsUtils.mapWithDifferentStrings(pManager.getPlayers(), Player::getName),
+                        CollectionsUtils.mapWithDifferentStrings(pManager.getPlayers(), PlayerModel::getName),
                         Optional.empty()));
                 return Arrays.asList(playerIR.get());
             }
@@ -225,7 +225,7 @@ public class SimpleGameActionFactory implements Serializable {
                 this.checkPerformable();
                 this.playerIR = Optional.of(irFactory.getChoiceInputRequest(
                         "Player",
-                        CollectionsUtils.mapWithDifferentStrings(pManager.getPlayers(), Player::getName),
+                        CollectionsUtils.mapWithDifferentStrings(pManager.getPlayers(), PlayerModel::getName),
                         Optional.empty()));
                 return Arrays.asList(this.playerIR.get());
             }
@@ -368,7 +368,7 @@ public class SimpleGameActionFactory implements Serializable {
             @Override
             public List<InputRequest<?>> getRequests(final InputRequestsFactory irFactory) {
                 this.playerIR = Optional.of(irFactory.getChoiceInputRequest("Player",
-                        CollectionsUtils.mapWithDifferentStrings(pManager.getPlayers(), Player::getName),
+                        CollectionsUtils.mapWithDifferentStrings(pManager.getPlayers(), PlayerModel::getName),
                         Optional.empty()));
                 return Arrays.asList(playerIR.get());
             }

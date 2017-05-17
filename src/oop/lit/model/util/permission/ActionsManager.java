@@ -11,7 +11,7 @@ import java.util.Map.Entry;
 import java.util.stream.Collectors;
 
 import oop.lit.model.Action;
-import oop.lit.model.Player;
+import oop.lit.model.PlayerModel;
 import oop.lit.model.util.permission.PermissionHolder.Permission;
 import oop.lit.util.Pair;
 
@@ -68,7 +68,7 @@ public class ActionsManager extends PermissionManager {
      * @throws IllegalArgumentException
      *      if the action was not previously added to this
      */
-    public void setPermission(final Action action, final Player player, final Permission permission) {
+    public void setPermission(final Action action, final PlayerModel player, final Permission permission) {
         final Pair<PermissionHolder, Integer> value = this.permissionMap.get(action);
         if (value == null) {
             throw new IllegalArgumentException(NO_ACTION_ERR);
@@ -94,7 +94,7 @@ public class ActionsManager extends PermissionManager {
      * @return
      *      the actions the provided player can perform (according to set permission).
      */
-    public List<Action> getActions(final Player player, final boolean isPlayerTurn) {
+    public List<Action> getActions(final PlayerModel player, final boolean isPlayerTurn) {
         final List<Action> res = this.permissionMap.entrySet().stream()
                 .filter(entry -> entry.getValue().getFirst().canPlayerDo(player, isPlayerTurn))
                 .map(Entry::getKey)
@@ -113,7 +113,7 @@ public class ActionsManager extends PermissionManager {
      * @return
      *      if the provided player can perform the provided action (according to set permission).
      */
-    public boolean canPlayerPerform(final Action action, final Player player, final boolean isPlayerTurn) {
+    public boolean canPlayerPerform(final Action action, final PlayerModel player, final boolean isPlayerTurn) {
         final Pair<PermissionHolder, Integer> pair = permissionMap.get(action);
         if (pair != null) {
             return pair.getFirst().canPlayerDo(player, isPlayerTurn);
@@ -140,7 +140,7 @@ public class ActionsManager extends PermissionManager {
     }
 
     @Override
-    protected PermissionEditActionBuilder getPermissionEditActionBuilder(final Player player) {
+    protected PermissionEditActionBuilder getPermissionEditActionBuilder(final PlayerModel player) {
         final PermissionEditActionBuilder res = super.getPermissionEditActionBuilder(player);
         permissionMap.values().forEach(pair -> res.addPermissionHolder(pair.getFirst()));
         return res;

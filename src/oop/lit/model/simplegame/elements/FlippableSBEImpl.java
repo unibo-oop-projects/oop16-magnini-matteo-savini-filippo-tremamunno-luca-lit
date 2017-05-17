@@ -10,7 +10,7 @@ import java.util.Objects;
 import java.util.Optional;
 
 import oop.lit.model.Action;
-import oop.lit.model.Player;
+import oop.lit.model.PlayerModel;
 import oop.lit.model.simplegame.SimpleBoard;
 import oop.lit.model.simplegame.SimplePlayer;
 import oop.lit.model.simplegame.elements.actions.FlippableSBEActionFactory;
@@ -84,7 +84,7 @@ public class FlippableSBEImpl extends BasicSBEImpl implements FlippableSBE {
     }
 
     @Override
-    public Optional<Action> getMainAction(final Player playingPlayer, final List<? extends Player> turnPlayers) {
+    public Optional<Action> getMainAction(final PlayerModel playingPlayer, final List<? extends PlayerModel> turnPlayers) {
         final Optional<Action> superMain = super.getMainAction(playingPlayer, turnPlayers);
         if (superMain.isPresent()) {
             return superMain;

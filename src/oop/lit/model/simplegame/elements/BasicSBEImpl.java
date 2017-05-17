@@ -11,7 +11,7 @@ import java.util.Optional;
 import java.util.Set;
 
 import oop.lit.model.Action;
-import oop.lit.model.Player;
+import oop.lit.model.PlayerModel;
 import oop.lit.model.simplegame.SimpleBoard;
 import oop.lit.model.simplegame.SimplePlayerHand;
 import oop.lit.model.simplegame.elements.actions.BasicSBEActionFactory;
@@ -108,7 +108,7 @@ public class BasicSBEImpl extends AbstractSBE implements BasicSBE {
     }
 
     @Override
-    public Optional<Action> getMainAction(final Player playingPlayer, final List<? extends Player> turnPlayers) {
+    public Optional<Action> getMainAction(final PlayerModel playingPlayer, final List<? extends PlayerModel> turnPlayers) {
         if (this.sendToBoardAction.canBePerformed()) {
             return Optional.of(this.sendToBoardAction);
         }

@@ -5,7 +5,7 @@ import java.util.Optional;
 import java.util.stream.Collectors;
 
 import oop.lit.model.Action;
-import oop.lit.model.Player;
+import oop.lit.model.PlayerModel;
 import oop.lit.model.util.permission.ActionsManager;
 import oop.lit.model.util.permission.PermissionHolder;
 import oop.lit.util.Vector2D;
@@ -52,22 +52,22 @@ public abstract class PermissionsBoardElement extends AbstractBoardElement {
     }
 
     @Override
-    public boolean canMove(final Player playingPlayer, final List<? extends Player> turnPlayers) {
+    public boolean canMove(final PlayerModel playingPlayer, final List<? extends PlayerModel> turnPlayers) {
         return this.movePermission.canPlayerDo(playingPlayer, turnPlayers.contains(playingPlayer));
     }
 
     @Override
-    public boolean canScale(final Player playingPlayer, final List<? extends Player> turnPlayers) {
+    public boolean canScale(final PlayerModel playingPlayer, final List<? extends PlayerModel> turnPlayers) {
         return this.scalePermission.canPlayerDo(playingPlayer, turnPlayers.contains(playingPlayer));
     }
 
     @Override
-    public boolean canRotate(final Player playingPlayer, final List<? extends Player> turnPlayers) {
+    public boolean canRotate(final PlayerModel playingPlayer, final List<? extends PlayerModel> turnPlayers) {
         return this.rotatePermission.canPlayerDo(playingPlayer, turnPlayers.contains(playingPlayer));
     }
 
     @Override
-    public List<Action> getActions(final Player playingPlayer, final List<? extends Player> turnPlayers) {
+    public List<Action> getActions(final PlayerModel playingPlayer, final List<? extends PlayerModel> turnPlayers) {
         return this.am.getActions(playingPlayer, turnPlayers.contains(playingPlayer)).stream()
                 .filter(Action::canBePerformed).collect(Collectors.toList());
     }

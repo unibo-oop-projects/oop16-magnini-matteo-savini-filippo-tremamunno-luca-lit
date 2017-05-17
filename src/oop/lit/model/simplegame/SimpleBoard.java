@@ -5,7 +5,7 @@ import java.util.Set;
 import java.util.stream.Collectors;
 
 import oop.lit.model.Action;
-import oop.lit.model.Player;
+import oop.lit.model.PlayerModel;
 import oop.lit.model.groups.AbstractBoard;
 import oop.lit.model.simplegame.elements.GroupSBE;
 import oop.lit.model.simplegame.elements.SimpleBoardElement;
@@ -38,7 +38,7 @@ public class SimpleBoard extends AbstractBoard<SimpleBoardElement> {
     }
 
     @Override
-    public List<Action> getSelectedActions(final Player playingPlayer, final List<? extends Player> turnPlayers) {
+    public List<Action> getSelectedActions(final PlayerModel playingPlayer, final List<? extends PlayerModel> turnPlayers) {
         if (actionFactory == null) {
             throw new IllegalStateException("Action factory was not set");
         }

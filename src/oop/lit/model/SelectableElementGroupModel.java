@@ -78,7 +78,7 @@ public class SelectableElementGroupModel extends ElementGroupModel {
      * @return a list of action that can be performed by the selected elements
      * @see oop.lit.model.groups.SelectableElementGroup#getSelectedActions()
      */
-    public List<Action> getSelectedActions(final Player playingPlayer, final List<Player> turnPlayers) {
+    public List<Action> getSelectedActions(final PlayerModel playingPlayer, final List<PlayerModel> turnPlayers) {
         return group.getSelectedActions(playingPlayer, turnPlayers);
     }
 }

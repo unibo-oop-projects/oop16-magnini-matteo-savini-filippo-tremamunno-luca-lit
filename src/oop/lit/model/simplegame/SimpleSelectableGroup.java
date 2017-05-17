@@ -5,7 +5,7 @@ import java.util.List;
 import java.util.Optional;
 
 import oop.lit.model.Action;
-import oop.lit.model.Player;
+import oop.lit.model.PlayerModel;
 import oop.lit.model.groups.OrderedSelectableGroup;
 import oop.lit.model.simplegame.elements.SimpleElement;
 
@@ -34,7 +34,7 @@ public class SimpleSelectableGroup<H extends SimpleElement> extends OrderedSelec
     }
 
     @Override
-    public List<Action> getSelectedActions(final Player playingPlayer, final List<? extends Player> turnPlayers) {
+    public List<Action> getSelectedActions(final PlayerModel playingPlayer, final List<? extends PlayerModel> turnPlayers) {
         final List<Action> res = new ArrayList<>(super.getSelectedActions(playingPlayer, turnPlayers));
         res.addAll(actionFactory.getGroupActions(this, playingPlayer, turnPlayers));
         return res;
