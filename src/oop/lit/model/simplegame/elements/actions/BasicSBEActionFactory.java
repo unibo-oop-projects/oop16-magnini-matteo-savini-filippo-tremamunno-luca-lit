@@ -1,5 +1,6 @@
 package oop.lit.model.simplegame.elements.actions;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.Collections;
@@ -115,7 +116,7 @@ public class BasicSBEActionFactory extends SBEActionFactory {
             private final Random ran = new Random(System.nanoTime());
             @Override
             protected int getPosition(final GroupSBE chosenGroup) throws IllegalInputException {
-                return ran.nextInt(chosenGroup.getContainedElementsSize());
+                return ran.nextInt(chosenGroup.getContainedElementsSize() + 1);
             }
         };
     }
@@ -142,7 +143,7 @@ public class BasicSBEActionFactory extends SBEActionFactory {
             private Optional<InputRequest<Integer>> positionIR = Optional.empty();
             @Override
             public List<InputRequest<?>> getRequests(final InputRequestsFactory irFactory) {
-                final List<InputRequest<?>> requests = super.getRequests(irFactory);
+                final List<InputRequest<?>> requests = new ArrayList<>(super.getRequests(irFactory));
                 this.positionIR = Optional.of(irFactory.getIntInputRequest("position", Optional.empty()));
                 requests.add(this.positionIR.get());
                 return requests;

@@ -1,8 +1,10 @@
 package oop.lit.main;
 
+import java.io.BufferedInputStream;
+import java.io.File;
+import java.io.FileInputStream;
 import java.io.IOException;
-
-
+import java.io.ObjectInputStream;
 
 import javafx.application.Application;
 import javafx.geometry.Pos;
@@ -11,10 +13,12 @@ import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.BorderPane;
+import javafx.stage.FileChooser;
 import javafx.stage.Screen;
 import javafx.stage.Stage;
 import oop.lit.controller.Controller;
 import oop.lit.model.GameModel;
+import oop.lit.model.game.Game;
 import oop.lit.util.InputRequestsFactory;
 import oop.lit.view.EnvironmentLayout;
 import oop.lit.view.InputRequestsFactoryFX;
@@ -55,8 +59,10 @@ public class MainApp extends Application {
 
         final BorderPane firstScreen = new BorderPane();
         final Button clickHere = new Button("INIZIA");
+        final Button load = new Button("LOAD");
         firstScreen.setPrefSize(INTRO_WIDTH, INTRO_HEIGHT);
         firstScreen.setCenter(clickHere);
+        firstScreen.setRight(load);
 
         final Scene initialScene = new Scene(firstScreen, INTRO_WIDTH, INTRO_HEIGHT);
         this.primaryStage.setScene(initialScene);
@@ -65,23 +71,34 @@ public class MainApp extends Application {
         this.primaryStage.show();
 
         clickHere.setOnMouseClicked(e -> {
-            final Scene scene = new Scene(this.seed, ROOT_LAYOUT_WIDTH, ROOT_LAYOUT_HEIGHT);
-            //scene.getStylesheets().add(getClass().getResource("application.css").toExternalForm());
-            primaryStage.setScene(scene);
-
-            final GameModel gameModel = GameModel.DEFAULT_GAME_FACTORY.getGame();
-            final InputRequestsFactory inputRequestFactory = new InputRequestsFactoryFX();
-            final Controller controller = new Controller(gameModel, inputRequestFactory);
-            final EnvironmentLayout environment = new EnvironmentLayout(scene, gameModel, controller);
-            //controller.getBase().getSelection().makeSceneFitForMultiSelection(scene);
-            final LayoutMenu menu = new LayoutMenu();
-            this.seed.setCenter(environment.getEnvironment());
-            this.seed.setTop(menu.getRootMenu());
-
-            this.primaryStage.show();
+            this.initGame(GameModel.DEFAULT_GAME_FACTORY.getGame());
+        });
+        load.setOnMouseClicked(e -> {
+            final File file = new FileChooser().showOpenDialog(load.getScene().getWindow());
+            try (ObjectInputStream stream = new ObjectInputStream(new BufferedInputStream(new FileInputStream(file)))) {
+                this.initGame(new GameModel((Game<?, ?>) stream.readObject()));
+            } catch (Exception e1) {
+                e1.printStackTrace();
+            }
         });
     }
+ 
+    private void initGame(final GameModel gameModel) {
+        final Scene scene = new Scene(this.seed, ROOT_LAYOUT_WIDTH, ROOT_LAYOUT_HEIGHT);
+        //scene.getStylesheets().add(getClass().getResource("application.css").toExternalForm());
+        primaryStage.setScene(scene);
 
+        //final GameModel gameModel = GameModel.DEFAULT_GAME_FACTORY.getGame();
+        final InputRequestsFactory inputRequestFactory = new InputRequestsFactoryFX();
+        final Controller controller = new Controller(gameModel, inputRequestFactory);
+        final EnvironmentLayout environment = new EnvironmentLayout(scene, gameModel, controller);
+        //controller.getBase().getSelection().makeSceneFitForMultiSelection(scene);
+        final LayoutMenu menu = new LayoutMenu();
+        this.seed.setCenter(environment.getEnvironment());
+        this.seed.setTop(menu.getRootMenu());
+
+        this.primaryStage.show();
+    }
     /**
      * Returns the main stage.
      * @return the stage of the application

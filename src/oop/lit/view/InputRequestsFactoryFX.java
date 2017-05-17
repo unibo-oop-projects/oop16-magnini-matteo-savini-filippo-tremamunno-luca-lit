@@ -235,7 +235,7 @@ public class InputRequestsFactoryFX implements InputRequestsFactory {
         }.init();*/
     }
     @Override
-    public InputRequest<File> getFileInputRequest(final String label, final FileType fileType) {
+    public InputRequest<File> getFileInputRequest(final String label, final boolean save, final FileType fileType) {
         return new AbstractIR<File>(label) {
             private final Pane pane = new Pane();
             private final TextField pathBox = new TextField();
@@ -261,7 +261,12 @@ public class InputRequestsFactoryFX implements InputRequestsFactory {
                                 .map(ext -> "*." + ext).collect(Collectors.toList())),
                         new ExtensionFilter("Show all", "*"));
                 browseButton.setOnMouseClicked(e -> {
-                    final File chosenFile = chooser.showOpenDialog(this.pane.getScene().getWindow());
+                    File chosenFile;
+                    if (save) {
+                       chosenFile = chooser.showSaveDialog(this.pane.getScene().getWindow());
+                    } else {
+                       chosenFile = chooser.showOpenDialog(this.pane.getScene().getWindow());
+                    }
                     if (chosenFile != null) {
                         this.pathBox.setText(chosenFile.getAbsolutePath());
                     }
@@ -333,7 +338,6 @@ public class InputRequestsFactoryFX implements InputRequestsFactory {
                 cb.getSelectionModel().select(initialKey.get());
             }
             cb.setCellFactory(cellFactory);
-            //Porta a visualizzazione buggata cb.setButtonCell(cb.getCellFactory().call(null));
             final HBox box = new HBox(HBOX_SEPARATION);
             final Label fxLabel = new Label(label + ":");
             box.getChildren().addAll(fxLabel, cb);
