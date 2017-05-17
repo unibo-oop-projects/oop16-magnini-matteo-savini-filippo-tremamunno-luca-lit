@@ -17,6 +17,8 @@ public class BoardElementView extends GameElementView {
     private final Circle circle = new Circle();
     private boolean dragAndDrop = true;
     private boolean resize = true;
+    private double width = this.getBoundsInParent().getWidth();
+    private double height = this.getBoundsInParent().getHeight();
 
     /**
      * Public constructor for initializing the BoardElementModel field, attaching an observer (the class
@@ -33,6 +35,8 @@ public class BoardElementView extends GameElementView {
         this.bem = bem;
         this.bem.attach(this);
         this.circle.setRadius(CIRCLE_RADIUS);
+        System.out.println("WIDTH: " + width);
+        System.out.println("HEIGHT: " + height);
     }
 
     /**
@@ -53,10 +57,15 @@ public class BoardElementView extends GameElementView {
     private void refresh() {
         this.setTranslateX(bem.getPosition().getX());
         this.setTranslateY(bem.getPosition().getY());
+        this.width *= (bem.getScale() / getScaleX());
+        this.height *= (bem.getScale() / getScaleY());
         this.setScaleX(bem.getScale());
         this.setScaleY(bem.getScale());
         this.setRotate(bem.getRotation());
         this.setCircle();
+        System.out.println("WIDTH: " + width);
+        System.out.println("HEIGHT: " + height);
+        System.out.println("SCALE FACTOR: " + bem.getScale());
     }
 
     // L'override del metodo setSelectionBorder nella superclasse fa sì che nella board gli elementi
@@ -154,7 +163,7 @@ public class BoardElementView extends GameElementView {
      *      the actual height of the image.
      */
     public double getHeight() {
-        return getBoundsInLocal().getHeight();
+        return this.height;
     }
 
     /**
@@ -162,6 +171,6 @@ public class BoardElementView extends GameElementView {
      *      the actual width of the image.
      */
     public double getWidth() {
-        return getBoundsInLocal().getWidth();
+        return this.width;
     }
 }

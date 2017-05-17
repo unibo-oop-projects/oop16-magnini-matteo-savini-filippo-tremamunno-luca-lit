@@ -35,6 +35,7 @@ public class RotateImpl extends AbstractRotate {
                 origin = new Vector2DImpl(e.getX(), e.getY());
                 destination = origin; /* For security business */
                 bev.getCircle().setCursor(Cursor.CLOSED_HAND);
+                bev.setResize(false);
 
                 e.consume();
             }
@@ -48,6 +49,7 @@ public class RotateImpl extends AbstractRotate {
             @Override
             public void handle(final MouseEvent e) {
                 bev.getCircle().setCursor(Cursor.DEFAULT);
+                bev.setResize(true);
 
                 e.consume();
             }

@@ -20,7 +20,6 @@ import oop.lit.view.SelectableElementGroupView;
 public class DragAndDropImpl extends AbstractDragAndDrop {
 
     private final Controller controller;
-    private final GameModel gm;
     private Vector2D origin;
     private BoardElementView bevCopy;
 
@@ -33,7 +32,6 @@ public class DragAndDropImpl extends AbstractDragAndDrop {
     public DragAndDropImpl(final Controller controller, final GameModel gm) {
         super();
         this.controller = controller;
-        this.gm = gm;
     }
 
     @Override
@@ -47,8 +45,7 @@ public class DragAndDropImpl extends AbstractDragAndDrop {
                 bevCopy = bev;
                 final BoardModel sourceGroup = ((BoardModel) ((SelectableElementGroupView) bev.getGroup())
                         .getGroupModel());
-                if (sourceGroup.getSelected().contains(bev.getGameElementModel()) && gm.getPlayingPlayer().isPresent()
-                        && gm.getBoard().canMoveSelected(gm.getPlayingPlayer().get(), gm.getActivePlayers()) && isInDraggableZone(e)) {
+                if (sourceGroup.getSelected().contains(bev.getGameElementModel()) && bev.isDragAndDrop() && !isInDraggableZone(e)) {
                     final Dragboard db = bev.startDragAndDrop(TransferMode.ANY);
                     final ClipboardContent content = new ClipboardContent();
                     content.putString("");
@@ -168,8 +165,8 @@ public class DragAndDropImpl extends AbstractDragAndDrop {
     }
 
     private boolean isInDraggableZone(final MouseEvent e) {
-        return !(isNEResizeZone(e) || isNWResizeZone(e)
-                || isSWResizeZone(e) || isSEResizeZone(e));
+        return isNEResizeZone(e) || isNWResizeZone(e)
+                || isSWResizeZone(e) || isSEResizeZone(e);
     }
 
     private boolean isNWResizeZone(final MouseEvent e) {

@@ -7,7 +7,6 @@ import oop.lit.controller.Controller;
 import oop.lit.util.Vector2D;
 import oop.lit.util.Vector2DImpl;
 import oop.lit.view.BoardElementView;
-import oop.lit.view.SelectableElementGroupView;
 
 /**
  * Completed implementation of all abstract methods.
@@ -25,8 +24,8 @@ public class ResizeImpl extends AbstractResize {
         DEFAULT, NW, SW, NE, SE;
     }
 
-    private static final double MIN_W = 50;
-    private static final double MIN_H = 50;
+    private static final double MIN_D = 50;
+    private static final double MAX_D = 500;
     private S state = S.DEFAULT;
     private BoardElementView bevCopy;
     private final Controller controller;
@@ -49,7 +48,7 @@ public class ResizeImpl extends AbstractResize {
                 bevCopy = bev;
 
                 if (isInResizeZone(e)) {
-                    System.out.println("MOUSE PRESSED");
+                    // System.out.println("MOUSE PRESSED");
                     setNewMyElement(e);
                     state = currentMouseState(e);
                     bevCopy.setDragAndDrop(false);
@@ -67,19 +66,19 @@ public class ResizeImpl extends AbstractResize {
             @Override
             public void handle(final MouseEvent e) {
 
-                double newH = bevCopy.getBoardElement().getScale().getX();
-                double newW = bevCopy.getBoardElement().getScale().getY();
-                final Vector2D mousePosition = new Vector2DImpl(e.getSceneX(), e.getSceneY());
+                double newH = bevCopy.getHeight();
+                double newW = bevCopy.getWidth();
+                final Vector2D mousePosition = new Vector2DImpl(e.getSceneX(), e.getSceneY()).sub(new Vector2DImpl(260, 25));
 
                 if (bevCopy.isResize()) {
                     // Top-Right Resize
                     if (state == S.NE) {
-                        if (getPointB().isPositiveAngle(bevCopy.getBoardElement().getPosition(), mousePosition)) {
-                            newH = 2 * mousePosition.getPointRectDistance(bevCopy.getBoardElement().getPosition(),
+                        if (getPointB().isPositiveAngle(bevCopy.getPosition(), mousePosition)) {
+                            newH = 2 * mousePosition.getPointRectDistance(bevCopy.getPosition(),
                                     -getAlfa());
                             newW = newH * getRatio();
                         } else {
-                            newW = 2 * mousePosition.getPointRectDistance(bevCopy.getBoardElement().getPosition(),
+                            newW = 2 * mousePosition.getPointRectDistance(bevCopy.getPosition(),
                                     Math.PI / 2 - getAlfa());
                             newH = newW / getRatio();
                         }
@@ -87,12 +86,12 @@ public class ResizeImpl extends AbstractResize {
 
                     // Down-Right Resize
                     if (state == S.SE) {
-                        if (!getPointC().isPositiveAngle(bevCopy.getBoardElement().getPosition(), mousePosition)) {
-                            newH = 2 * mousePosition.getPointRectDistance(bevCopy.getBoardElement().getPosition(),
+                        if (!getPointC().isPositiveAngle(bevCopy.getPosition(), mousePosition)) {
+                            newH = 2 * mousePosition.getPointRectDistance(bevCopy.getPosition(),
                                     -getAlfa());
                             newW = newH * getRatio();
                         } else {
-                            newW = 2 * mousePosition.getPointRectDistance(bevCopy.getBoardElement().getPosition(),
+                            newW = 2 * mousePosition.getPointRectDistance(bevCopy.getPosition(),
                                     Math.PI / 2 - getAlfa());
                             newH = newW / getRatio();
                         }
@@ -100,12 +99,12 @@ public class ResizeImpl extends AbstractResize {
 
                     // Down-Left Resize
                     if (state == S.SW) {
-                        if (!getPointD().isPositiveAngle(bevCopy.getBoardElement().getPosition(), mousePosition)) {
-                            newW = 2 * mousePosition.getPointRectDistance(bevCopy.getBoardElement().getPosition(),
+                        if (!getPointD().isPositiveAngle(bevCopy.getPosition(), mousePosition)) {
+                            newW = 2 * mousePosition.getPointRectDistance(bevCopy.getPosition(),
                                     Math.PI / 2 - getAlfa());
                             newH = newW / getRatio();
                         } else {
-                            newH = 2 * mousePosition.getPointRectDistance(bevCopy.getBoardElement().getPosition(),
+                            newH = 2 * mousePosition.getPointRectDistance(bevCopy.getPosition(),
                                     -getAlfa());
                             newW = newH * getRatio();
                         }
@@ -113,21 +112,22 @@ public class ResizeImpl extends AbstractResize {
 
                     // Down-Left Resize
                     if (state == S.NW) {
-                        if (getPointA().isPositiveAngle(bevCopy.getBoardElement().getPosition(), mousePosition)) {
-                            newW = 2 * mousePosition.getPointRectDistance(bevCopy.getBoardElement().getPosition(),
+                        if (getPointA().isPositiveAngle(bevCopy.getPosition(), mousePosition)) {
+                            newW = 2 * mousePosition.getPointRectDistance(bevCopy.getPosition(),
                                     Math.PI / 2 - getAlfa());
                             newH = newW / getRatio();
                         } else {
-                            newH = 2 * mousePosition.getPointRectDistance(bevCopy.getBoardElement().getPosition(),
+                            newH = 2 * mousePosition.getPointRectDistance(bevCopy.getPosition(),
                                     -getAlfa());
                             newW = newH * getRatio();
                         }
                     }
                 }
-                if (!bevCopy.isDragAndDrop() && newW > MIN_W * getRatio() && newH > MIN_H) {
-                    controller.getTransforms().resizeSelected(newW / bevCopy.getBoardElement().getScale().getX());
+                if (!bevCopy.isDragAndDrop() && newW > MIN_D * getRatio() && newH > MIN_D && newW < MAX_D * getRatio()
+                        && newH < MAX_D) {
+                    controller.getTransforms().resizeSelected(newW / bevCopy.getWidth());
                 }
-                System.out.println("MOUSE DRAGGED");
+                //System.out.println("MOUSE DRAGGED");
             }
         };
     }
@@ -139,11 +139,13 @@ public class ResizeImpl extends AbstractResize {
             @Override
             public void handle(final MouseEvent e) {
                 bevCopy = bev;
-                //if (((SelectableElementGroupView) (bev.getGroup())).getGroupModel().getSelected().contains(bev)) {
-                    state = currentMouseState(e);
-                    bev.setCursor(getCursorForState(state));
-                    System.out.println("MOUSE MOVED");
-                //}
+                // if (((SelectableElementGroupView)
+                // (bev.getGroup())).getGroupModel().getSelected().contains(bev))
+                // {
+                state = currentMouseState(e);
+                bev.setCursor(getCursorForState(state));
+                // System.out.println("MOUSE MOVED");
+                // }
             }
         };
     }
@@ -157,7 +159,7 @@ public class ResizeImpl extends AbstractResize {
                 bevCopy.setCursor(Cursor.DEFAULT);
                 state = S.DEFAULT;
                 bevCopy.setDragAndDrop(true);
-                System.out.println("MOUSE RELEASED");
+                // System.out.println("MOUSE RELEASED");
             }
         };
     }
@@ -273,7 +275,8 @@ public class ResizeImpl extends AbstractResize {
         System.out.println("POINT C: " + getPointC());
         System.out.println("POINT D: " + getPointD());
         System.out.println("CENTER: " + bevCopy.getPosition());
-        System.out.println("POINT MOUSE: " + (new Vector2DImpl(e.getSceneX(), e.getSceneY())).sub(new Vector2DImpl(260, 25)));
+        System.out.println("POINT MOUSE: "
+                + (new Vector2DImpl(e.getSceneX(), e.getSceneY())).sub(new Vector2DImpl(260, 25)));
 
         return isNEResizeZone(e) || isNWResizeZone(e) || isSWResizeZone(e) || isSEResizeZone(e);
     }
