@@ -1,25 +1,31 @@
 package oop.lit.model.simplegame;
 
 import java.io.BufferedOutputStream;
+import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.io.Serializable;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
+import java.util.Optional;
 import java.util.stream.Collectors;
 
-import oop.lit.main.MainApp;
 import oop.lit.model.Action;
 import oop.lit.model.ElementGroupModel;
 import oop.lit.model.actions.AbstractAction;
+import oop.lit.model.actions.Actions;
 import oop.lit.model.game.Game;
 import oop.lit.model.groups.GroupViewer;
 import oop.lit.model.simplegame.elements.actions.FlippableSBEActionFactory;
 import oop.lit.model.simplegame.elements.actions.GroupSBEActionFactory;
 import oop.lit.model.util.images.ImageLoader;
+import oop.lit.util.FileType;
 import oop.lit.util.IllegalInputException;
+import oop.lit.util.InputRequest;
+import oop.lit.util.InputRequestsFactory;
 import oop.lit.util.ObservableImpl;
 import oop.lit.util.Observer;
 
@@ -106,19 +112,24 @@ public class SimpleGame extends ObservableImpl implements Serializable, Game<Sim
                 System.out.println(board.getSelected().get(0).getActions(pManager.getPlayingPlayer().get(), pManager.getActivePlayers()).stream().map(Action::getLabel).collect(Collectors.toList()));
             }
         });
-        /*
         res.add(new AbstractAction("Save") {
+            private Optional<InputRequest<File>> fileIR = Optional.empty();
+            public List<InputRequest<?>> getRequests(final InputRequestsFactory irFactory) {
+                this.fileIR = Optional.of(irFactory.getFileInputRequest("Save to", true, FileType.ANY));
+                return Arrays.asList(this.fileIR.get());
+            }
             @Override
             public void perform() throws IllegalInputException {
+                final File saveFile = Actions.checkPresentAndGet(this.fileIR);
                 try (ObjectOutputStream outputStream = new ObjectOutputStream(
-                        new BufferedOutputStream(new FileOutputStream(MainApp.LOAD_POS)));) {
+                        new BufferedOutputStream(new FileOutputStream(saveFile)));) {
                     outputStream.writeObject(SimpleGame.this);
                 } catch (Exception e) {
                     e.printStackTrace();
                 } 
             }
         });
-        */
+
         res.add(new AbstractAction("Print gViewer data") {
             @Override
             public void perform() throws IllegalInputException {

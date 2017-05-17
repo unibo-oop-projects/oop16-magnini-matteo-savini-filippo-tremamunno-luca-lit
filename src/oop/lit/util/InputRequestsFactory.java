@@ -95,10 +95,12 @@ public interface InputRequestsFactory {
      * Get an InputRequest used to ask user for a file.
      * @param label
      *      the label of the inputRequest
+     * @param save
+     *      true if the file will be used to save data (false if it will be used to load data).
      * @param fileType
      *      the type of file needed.
      * @return
      *      the input request.
      */
-    InputRequest<File> getFileInputRequest(String label, FileType fileType);
+    InputRequest<File> getFileInputRequest(String label, boolean save, FileType fileType);
 }

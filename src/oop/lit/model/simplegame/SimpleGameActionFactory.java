@@ -147,7 +147,7 @@ public class SimpleGameActionFactory implements Serializable {
             @Override
             public List<InputRequest<?>> getRequests(final InputRequestsFactory irFactory) {
                 this.checkPerformable();
-                this.fileIR = Optional.of(irFactory.getFileInputRequest("Image", FileType.IMAGE));
+                this.fileIR = Optional.of(irFactory.getFileInputRequest("Image", false, FileType.IMAGE));
                 this.nameIr = Optional.of(irFactory.getStringInputRequest("Image name", Optional.empty()));
                 return Arrays.asList(this.fileIR.get(), this.nameIr.get());
             }
