@@ -63,12 +63,13 @@ public class PermissionEditActionBuilder {
             @Override
             public List<InputRequest<?>> getRequests(final InputRequestsFactory irFactory) {
                 this.requests = Optional.of(
-                    holders.stream().map(holder ->
-                        irFactory.getChoiceInputRequest(
+                    holders.stream().map(holder -> {
+                        System.out.println(holder.getPlayerPermission(player).toString());
+                        return irFactory.getChoiceInputRequest(
                             holder.getLabel(),
                             Arrays.asList(Permission.values()).stream()
                                 .collect(Collectors.toMap(Permission::toString, Function.identity())),
-                            Optional.of(holder.getPlayerPermission(player).toString())))
+                            Optional.of(holder.getPlayerPermission(player).toString())); })
                     .collect(Collectors.toList()));
                 return new ArrayList<>(this.requests.get());
             }

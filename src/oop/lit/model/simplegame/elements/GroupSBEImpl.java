@@ -82,7 +82,7 @@ public class GroupSBEImpl extends AbstractSBE implements GroupSBE {
 
     @Override
     public void draw(final int position) {
-        this.group.getAndRemove(position).sendToBoard();
+        this.group.drawElement(position).sendToBoard();
     }
 
     @Override
@@ -171,9 +171,12 @@ public class GroupSBEImpl extends AbstractSBE implements GroupSBE {
             Collections.shuffle(this.getElementList()); //non serve settare il random.
         }
 
-        private BasicSBE getAndRemove(final int position) {
+        //rimuove elemento dal gruppo senza chiamarne il remove e lo restituisce.
+        private BasicSBE drawElement(final int position) {
             try {
-                return this.getElementList().remove(position);
+                final BasicSBE res = this.getElementList().remove(position);
+                this.notifyObservers();
+                return res;
             } catch (IndexOutOfBoundsException e) {
                 throw new IllegalArgumentException("No element matches the specified position");
             }
@@ -188,6 +191,7 @@ public class GroupSBEImpl extends AbstractSBE implements GroupSBE {
             } catch (IndexOutOfBoundsException e) {
                 throw new IllegalArgumentException("Element can't be added in the provided position");
             }
+            this.notifyObservers();
             return true;
         }
     }

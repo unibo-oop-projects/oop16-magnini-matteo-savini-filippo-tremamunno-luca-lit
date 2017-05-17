@@ -1,13 +1,18 @@
 package oop.lit.model.simplegame;
 
+import java.io.BufferedOutputStream;
+import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.ObjectInputStream;
+import java.io.ObjectOutputStream;
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
+import oop.lit.main.MainApp;
 import oop.lit.model.Action;
+import oop.lit.model.ElementGroupModel;
 import oop.lit.model.actions.AbstractAction;
 import oop.lit.model.game.Game;
 import oop.lit.model.groups.GroupViewer;
@@ -21,7 +26,7 @@ import oop.lit.util.Observer;
 /**
  * Main class for a simple game.
  */
-public class SimpleGame extends ObservableImpl implements Game<SimpleBoard, SimplePlayerManager>, Serializable {
+public class SimpleGame extends ObservableImpl implements Serializable, Game<SimpleBoard, SimplePlayerManager> {
     /**
      * 
      */
@@ -101,7 +106,29 @@ public class SimpleGame extends ObservableImpl implements Game<SimpleBoard, Simp
                 System.out.println(board.getSelected().get(0).getActions(pManager.getPlayingPlayer().get(), pManager.getActivePlayers()).stream().map(Action::getLabel).collect(Collectors.toList()));
             }
         });
-
+        /*
+        res.add(new AbstractAction("Save") {
+            @Override
+            public void perform() throws IllegalInputException {
+                try (ObjectOutputStream outputStream = new ObjectOutputStream(
+                        new BufferedOutputStream(new FileOutputStream(MainApp.LOAD_POS)));) {
+                    outputStream.writeObject(SimpleGame.this);
+                } catch (Exception e) {
+                    e.printStackTrace();
+                } 
+            }
+        });
+        */
+        res.add(new AbstractAction("Print gViewer data") {
+            @Override
+            public void perform() throws IllegalInputException {
+                System.out.println("Group viewer info");
+                System.out.println("Selectable");
+                System.out.println(gViewer.getSelectableGroups().stream().map(ElementGroupModel::getName).collect(Collectors.toList()));
+                System.out.println("Non selectable");
+                System.out.println(gViewer.getNonSelectableGroups().stream().map(ElementGroupModel::getName).collect(Collectors.toList()));
+            }
+        });
         return res.stream().filter(Action::canBePerformed).collect(Collectors.toList());
     }
 
