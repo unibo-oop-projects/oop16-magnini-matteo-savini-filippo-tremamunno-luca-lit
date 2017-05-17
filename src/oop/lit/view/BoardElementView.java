@@ -17,7 +17,6 @@ public class BoardElementView extends GameElementView {
     private final Circle circle = new Circle();
     private boolean dragAndDrop = true;
     private boolean resize = true;
-    private final double initialHeight;
 
     /**
      * Public constructor for initializing the BoardElementModel field, attaching an observer (the class
@@ -33,8 +32,7 @@ public class BoardElementView extends GameElementView {
         super(bem, group);
         this.bem = bem;
         this.bem.attach(this);
-        this.initialHeight = FXImageLoader.get().getFXImage(bem.getImage()).getHeight();
-        this.refresh();
+        this.circle.setRadius(CIRCLE_RADIUS);
     }
 
     /**
@@ -59,9 +57,6 @@ public class BoardElementView extends GameElementView {
         this.setScaleY(bem.getSize().getY());
         this.setRotate(bem.getRotation());
         this.setCircle();
-
-        this.setRotate(bem.getRotation());
-        this.setCircle();
     }
 
     // L'override del metodo setSelectionBorder nella superclasse fa sì che nella board gli elementi
@@ -69,9 +64,9 @@ public class BoardElementView extends GameElementView {
     // all'utente di manipolarli.
     @Override
     public void setSelectionBorder(final boolean state) {
-        super.setSelectionBorder(state);
-        this.circle.setVisible(state);
-    }
+        super.setSelectionBorder(!state);       // Ho dovuto negare state perchè ottengo il comportamento
+        this.circle.setVisible(!state);         // inverso a quello che mi aspetto. Controllare il punto
+    }                                           // in cui si chiama questo metodo !!!
 
     /**
      * @return 
@@ -90,25 +85,21 @@ public class BoardElementView extends GameElementView {
     }
 
     private void setCircle() {
-        this.circle.setRadius(CIRCLE_RADIUS);
         this.circle.setFill(Color.GREEN);
         this.circle.setCenterX(getPosition().getX()
-                + ((Math.sin(Math.toRadians(bem.getRotation()))) * ((initialHeight / 2) + CIRCLE_OFFSET)));
+                + ((Math.sin(Math.toRadians(bem.getRotation()))) * ((getHeight() / 2) + CIRCLE_OFFSET)));
         this.circle.setCenterY(getPosition().getY()
-                - ((Math.cos(Math.toRadians(bem.getRotation()))) * ((initialHeight / 2) + CIRCLE_OFFSET)));
-        /*if (!((SelectableElementGroupView) getGroup()).getGroupModel().getSelected().contains(bem)) {
-            this.circle.setRadius(0);
-        }*/
+                - ((Math.cos(Math.toRadians(bem.getRotation()))) * ((getHeight() / 2) + CIRCLE_OFFSET)));
     }
 
     /**
      * @return
      *      the distance between BoardElement center and the circle.
      */
-    public double getDistance() {
+    /*public double getDistance() {
         return new Vector2DImpl(circle.getCenterX(), circle.getCenterY())
             .getDistance(new Vector2DImpl(getBoardElement().getPosition().getX(), getBoardElement().getPosition().getY()));
-    }
+    }*/
 
     /**
      * @return 
@@ -147,5 +138,30 @@ public class BoardElementView extends GameElementView {
     public Vector2D getPosition() {
         return new Vector2DImpl(getBoundsInParent().getMinX() + getBoundsInParent().getWidth() / 2,
                 getBoundsInParent().getMinY() + getBoundsInParent().getHeight() / 2);
+    }
+
+    /**
+     * @return
+     *      the center position of this element.
+     */
+    public Vector2D getScreenPosition() {
+
+        return getPosition();
+    }
+
+    /**
+     * @return
+     *      the actual height of the image.
+     */
+    public double getHeight() {
+        return getBoundsInLocal().getHeight();
+    }
+
+    /**
+     * @return
+     *      the actual width of the image.
+     */
+    public double getWidth() {
+        return getBoundsInLocal().getWidth();
     }
 }

@@ -18,7 +18,6 @@ import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 import oop.lit.controller.Controller;
-import oop.lit.main.MainApp;
 import oop.lit.model.GameModel;
 import oop.lit.view.controller.ViewControllerManagerImpl;
 
@@ -56,7 +55,7 @@ public class EnvironmentLayout {
     private final Separator rightHorizontal = new Separator();
 
     // Riferimento alla classe main dell'applicazione.
-    private MainApp mainApp;
+    // private MainApp mainApp;
 
     /**
      * The class constructor. It initializes non-graphic elements and assembles the graphic elements
@@ -134,9 +133,9 @@ public class EnvironmentLayout {
      * 
      * @param mainApp reference to the main class itself
      */
-    public void setMainApp(final MainApp mainApp) {
+    /*public void setMainApp(final MainApp mainApp) {
         this.mainApp = mainApp;
-    }
+    }*/
 
     /**
      * A getter for the main container of this class.

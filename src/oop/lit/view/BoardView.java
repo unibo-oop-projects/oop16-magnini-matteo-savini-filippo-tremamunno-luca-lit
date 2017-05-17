@@ -3,6 +3,7 @@ package oop.lit.view;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
+
 import javafx.scene.control.Tab;
 import javafx.scene.layout.Pane;
 import oop.lit.model.BoardElementModel;
@@ -28,51 +29,59 @@ public class BoardView extends Pane implements Observer {
     private final SelectableElementGroupView boardGroup;
     private final List<BoardElementView> bevList = new ArrayList<>();
     private final ViewControllerManagerImpl vcm;
-    /*private final ElementGroupModel groupT = new ElementGroupModel(new TestGroup(Optional.of("Gruppo generico")));
-    private final ElementGroupView egv = new ElementGroupView(groupT, new Tab());
-    private final TestElement test = new TestElement(Optional.of("Im256"), "256.png");
-    private final TestElement test2 = new TestElement(Optional.of("Im256"), "256.png");
-    private final BoardElementView gev = new BoardElementView(test, egv);
-    private final BoardElementView gev2 = new BoardElementView(test2, egv);*/
+
+    /*
+     * private final ElementGroupModel groupT = new ElementGroupModel(new
+     * TestGroup(Optional.of("Gruppo generico"))); private final
+     * ElementGroupView egv = new ElementGroupView(groupT, new Tab()); private
+     * final TestElement test = new TestElement(Optional.of("Im256"),
+     * "256.png"); private final TestElement test2 = new
+     * TestElement(Optional.of("Im256"), "256.png"); private final
+     * BoardElementView gev = new BoardElementView(test, egv); private final
+     * BoardElementView gev2 = new BoardElementView(test2, egv);
+     */
 
     /**
      * The class constructor.
      * 
      * @param board
-     *         the game board, which notifies observers when contained or selected elements change
+     *            the game board, which notifies observers when contained or
+     *            selected elements change
      * @param boardTab
-     *         a tab keeping trace of all the game elements currently on the board
+     *            a tab keeping trace of all the game elements currently on the
+     *            board
      * @param vcm
-     *         the ViewControllerManagerImpl behind this application's view
+     *            the ViewControllerManagerImpl behind this application's view.
      */
     public BoardView(final BoardModel board, final Tab boardTab, final ViewControllerManagerImpl vcm) {
         this.vcm = vcm;
         this.board = board;
         this.boardGroup = new SelectableElementGroupView(board, boardTab, vcm.getSelectionAndAction());
         this.board.attach(this);
-        /*vcm.getSelectionAndAction().editSelectionAndActionOnSource(gev);
-        vcm.getSelectionAndAction().editSelectionAndActionOnSource(gev2);
-        vcm.getDragAndDrop().makeSourceDraggableAndDroppable(gev);
-        vcm.getDragAndDrop().makeSourceDraggableAndDroppable(gev2);
-        vcm.getDragAndDrop().makeTargetFitDragAndDrop(this);
-        vcm.getSelectionAndAction().editMultiSelection(getScene());*/
+        /*
+         * vcm.getSelectionAndAction().editSelectionAndActionOnSource(gev);
+         * vcm.getSelectionAndAction().editSelectionAndActionOnSource(gev2);
+         * vcm.getDragAndDrop().makeSourceDraggableAndDroppable(gev);
+         * vcm.getDragAndDrop().makeSourceDraggableAndDroppable(gev2);
+         * vcm.getDragAndDrop().makeTargetFitDragAndDrop(this);
+         * vcm.getSelectionAndAction().editMultiSelection(getScene());
+         */
     }
 
     /**
-     * This method receives in input a list of boardElementModel and finds the boardElementView items in bevList
-     * that have matching fields of type boardElementModel.
+     * This method receives in input a list of boardElementModel and finds the
+     * boardElementView items in bevList that have matching fields of type
+     * boardElementModel.
      * 
      * @param searched
-     *         the list of boardElementModel we need to find their respective boardElementView
-     * @return 
-     *         a copy of bevList cleansed of the items that don't match the boardElementModel passed to
-     *         this method
+     *            the list of boardElementModel we need to find their respective
+     *            boardElementView
+     * @return a copy of bevList cleansed of the items that don't match the
+     *         boardElementModel passed to this method
      */
     protected List<BoardElementView> retrieveBoardElementView(final List<BoardElementModel> searched) {
         final List<BoardElementView> bevCopy = new ArrayList<>(this.getBevList());
-        return bevCopy.stream()
-                      .filter(e -> !searched.contains(e.getBoardElement()))
-                      .collect(Collectors.toList());
+        return bevCopy.stream().filter(e -> !searched.contains(e.getBoardElement())).collect(Collectors.toList());
     }
 
     @Override
@@ -82,9 +91,8 @@ public class BoardView extends Pane implements Observer {
         }
 
         final List<BoardElementModel> boardElements = new ArrayList<>(this.board.getBoardElements());
-        final List<BoardElementModel> viewElements = this.bevList.stream()
-                                                                 .map(BoardElementView::getBoardElement)
-                                                                 .collect(Collectors.toList());
+        final List<BoardElementModel> viewElements = this.bevList.stream().map(BoardElementView::getBoardElement)
+                .collect(Collectors.toList());
 
         final List<BoardElementModel> added = new ArrayList<>(boardElements);
         added.removeAll(viewElements);
@@ -98,13 +106,9 @@ public class BoardView extends Pane implements Observer {
         final List<GameElementModel> removed = new ArrayList<>(viewElements);
         removed.removeAll(boardElements);
 
-        final List<BoardElementView> removedView = this.getChildren().stream()
-                                                                     .filter(e -> {
-                                                                         return e instanceof BoardElementView
-                                                                         && removed.contains(((BoardElementView) e)
-                                                                                   .getBoardElement());
-                                                                   }).map(e -> (BoardElementView) e)
-                                                                     .collect(Collectors.toList());
+        final List<BoardElementView> removedView = this.getChildren().stream().filter(e -> {
+            return e instanceof BoardElementView && removed.contains(((BoardElementView) e).getBoardElement());
+        }).map(e -> (BoardElementView) e).collect(Collectors.toList());
         this.getChildren().removeAll(removedView);
         this.bevList.removeAll(removedView);
 
@@ -119,7 +123,7 @@ public class BoardView extends Pane implements Observer {
         vcm.getSelectionAndAction().editSelectionAndActionOnSource(bev);
         vcm.getDragAndDrop().makeSourceDraggableAndDroppable(bev);
         vcm.getRotate().makeSourceRotatable(bev);
-        //controller.geometryCreator().getResize().makeSourceResizable(bev);
+        vcm.getResize().makeSourceResizable(bev);
         return bev;
     }
 
