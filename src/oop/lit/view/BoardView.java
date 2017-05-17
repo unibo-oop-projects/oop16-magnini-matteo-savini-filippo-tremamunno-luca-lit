@@ -5,11 +5,9 @@ import java.util.List;
 import java.util.stream.Collectors;
 import javafx.scene.control.Tab;
 import javafx.scene.layout.Pane;
-import oop.lit.controller.Controller;
 import oop.lit.model.BoardElementModel;
 import oop.lit.model.BoardModel;
 import oop.lit.model.GameElementModel;
-import oop.lit.model.GameModel;
 import oop.lit.util.Observer;
 import oop.lit.view.controller.ViewControllerManagerImpl;
 
@@ -44,13 +42,11 @@ public class BoardView extends Pane implements Observer {
      *         the game board, which notifies observers when contained or selected elements change
      * @param boardTab
      *         a tab keeping trace of all the game elements currently on the board
-     * @param controller
-     *         the controller behind this application's view
-     * @param gm
-     *         the model of the game that is being currently played
+     * @param vcm
+     *         the ViewControllerManagerImpl behind this application's view
      */
-    public BoardView(final BoardModel board, final Tab boardTab, final Controller controller, final GameModel gm) {
-        vcm = new ViewControllerManagerImpl(controller, gm);
+    public BoardView(final BoardModel board, final Tab boardTab, final ViewControllerManagerImpl vcm) {
+        this.vcm = vcm;
         this.board = board;
         this.boardGroup = new SelectableElementGroupView(board, boardTab, vcm.getSelectionAndAction());
         this.board.attach(this);

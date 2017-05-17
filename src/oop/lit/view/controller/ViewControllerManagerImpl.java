@@ -2,13 +2,9 @@ package oop.lit.view.controller;
 
 import oop.lit.controller.Controller;
 import oop.lit.model.GameModel;
-import oop.lit.view.controller.drag_and_drop.AbstractDragAndDrop;
 import oop.lit.view.controller.drag_and_drop.DragAndDropImpl;
-import oop.lit.view.controller.resize.AbstractResize;
 import oop.lit.view.controller.resize.ResizeImpl;
-import oop.lit.view.controller.rotate.AbstractRotate;
 import oop.lit.view.controller.rotate.RotateImpl;
-import oop.lit.view.controller.selection_and_actions.AbstractSelectionAndActions;
 import oop.lit.view.controller.selection_and_actions.SelectionAndActionsImpl;
 
 /**
@@ -38,22 +34,22 @@ public class ViewControllerManagerImpl implements ViewControllerManager {
     }
 
     @Override
-    public AbstractSelectionAndActions getSelectionAndAction() {
+    public SelectionAndActionsImpl getSelectionAndAction() {
         return this.selectionAndAction;
     }
 
     @Override
-    public AbstractDragAndDrop getDragAndDrop() {
+    public DragAndDropImpl getDragAndDrop() {
         return this.dragAndDrop;
     }
 
     @Override
-    public AbstractRotate getRotate() {
+    public RotateImpl getRotate() {
         return this.rotate;
     }
 
     @Override
-    public AbstractResize getResize() {
+    public ResizeImpl getResize() {
         return this.resize;
     }
 

@@ -21,7 +21,7 @@ public class DragAndDropImpl extends AbstractDragAndDrop {
 
     private final Controller controller;
     private final GameModel gm;
-    private Vector2D origin = new Vector2DImpl();
+    private Vector2D origin;
 
     /**
      * @param controller
@@ -83,7 +83,6 @@ public class DragAndDropImpl extends AbstractDragAndDrop {
 
                 /* Allow for both copying and moving, whatever user chooses */
                 e.acceptTransferModes(TransferMode.COPY_OR_MOVE);
-
                 e.consume();
             }
         };

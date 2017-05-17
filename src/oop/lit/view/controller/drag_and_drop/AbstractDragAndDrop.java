@@ -18,6 +18,8 @@ public abstract class AbstractDragAndDrop {
     public void makeSourceDraggableAndDroppable(final BoardElementView bev) {
         bev.setOnDragDetected(getOnDragDetected(bev));
         bev.setOnDragDone(getOnDragDone(bev));
+        bev.setOnDragOver(getOnDragOver());
+        bev.setOnDragDropped(getOnDragDropped());
     }
 
     /**

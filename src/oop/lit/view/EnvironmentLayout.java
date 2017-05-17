@@ -74,8 +74,9 @@ public class EnvironmentLayout {
         final ViewControllerManagerImpl vcm = new ViewControllerManagerImpl(controller, gameModel);
         final GroupViewerView gvv = new GroupViewerView(this.leftPane, gameModel.getGroupViewer(), 
                 vcm.getSelectionAndAction());
-        this.boardCanvas = new BoardView(gameModel.getBoard(), gvv.getBoardTab(), controller, gameModel);
+        this.boardCanvas = new BoardView(gameModel.getBoard(), gvv.getBoardTab(), vcm);
         vcm.getSelectionAndAction().editSelectionOnBoard(boardCanvas);
+        vcm.getDragAndDrop().makeTargetFitDragAndDrop(boardCanvas);
         vcm.getSelectionAndAction().editMultiSelection(scene);
 
         this.leftVertical.setOrientation(Orientation.VERTICAL);
