@@ -38,7 +38,7 @@ public class GameElementView extends ImageView implements Observer {
         this.egv = group;
 
         this.imageViewBorder = PseudoClass.getPseudoClass("border");
-        this.imageViewWrapper.getStyleClass().add("image-view-wrapper");
+        this.imageViewWrapper.getStyleClass().add("res/accessories/image-view-wrapper");
         this.imageViewBorderActive = new SimpleBooleanProperty() {
             @Override
             protected void invalidated() {

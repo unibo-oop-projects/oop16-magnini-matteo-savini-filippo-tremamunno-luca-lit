@@ -66,7 +66,7 @@ public class MainApp extends Application {
 
         clickHere.setOnMouseClicked(e -> {
             final Scene scene = new Scene(this.seed, ROOT_LAYOUT_WIDTH, ROOT_LAYOUT_HEIGHT);
-            scene.getStylesheets().add(getClass().getResource("application.css").toExternalForm());
+            //scene.getStylesheets().add(getClass().getResource("application.css").toExternalForm());
             primaryStage.setScene(scene);
 
             final GameModel gameModel = GameModel.DEFAULT_GAME_FACTORY.getGame();

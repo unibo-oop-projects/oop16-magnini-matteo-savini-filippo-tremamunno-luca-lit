@@ -96,9 +96,9 @@ public class BoardElementView extends GameElementView {
                 + ((Math.sin(Math.toRadians(bem.getRotation()))) * ((initialHeight / 2) + CIRCLE_OFFSET)));
         this.circle.setCenterY(getPosition().getY()
                 - ((Math.cos(Math.toRadians(bem.getRotation()))) * ((initialHeight / 2) + CIRCLE_OFFSET)));
-        if (!((SelectableElementGroupView) getGroup()).getGroupModel().getSelected().contains(bem)) {
+        /*if (!((SelectableElementGroupView) getGroup()).getGroupModel().getSelected().contains(bem)) {
             this.circle.setRadius(0);
-        }
+        }*/
     }
 
     /**

@@ -55,11 +55,6 @@ public class EnvironmentLayout {
     private final Separator leftHorizontal = new Separator();
     private final Separator rightHorizontal = new Separator();
 
-    private final Scene environmentScene;
-    private final GameModel gm;
-    private final ViewControllerManagerImpl vcm;
-
-    private final GroupViewerView gvv;
     // Riferimento alla classe main dell'applicazione.
     private MainApp mainApp;
 
@@ -76,12 +71,12 @@ public class EnvironmentLayout {
      */
     public EnvironmentLayout(final Scene scene, final GameModel gameModel, 
                                        final Controller controller) {
-        this.environmentScene = scene;
-        this.gm = gameModel;
-        this.vcm = new ViewControllerManagerImpl(controller, gameModel);
-        this.gvv = new GroupViewerView(this.leftPane, this.gm.getGroupViewer(), 
-                this.vcm.getSelectionAndAction());
-        this.boardCanvas = new BoardView(gm.getBoard(), gvv.getBoardTab(), controller, gameModel);
+        final ViewControllerManagerImpl vcm = new ViewControllerManagerImpl(controller, gameModel);
+        final GroupViewerView gvv = new GroupViewerView(this.leftPane, gameModel.getGroupViewer(), 
+                vcm.getSelectionAndAction());
+        this.boardCanvas = new BoardView(gameModel.getBoard(), gvv.getBoardTab(), controller, gameModel);
+        vcm.getSelectionAndAction().editSelectionOnBoard(boardCanvas);
+        vcm.getSelectionAndAction().editMultiSelection(scene);
 
         this.leftVertical.setOrientation(Orientation.VERTICAL);
         this.leftVertical.setPrefSize(SEPARATOR_WIDTH, LAYOUT_HEIGHT);
@@ -130,32 +125,7 @@ public class EnvironmentLayout {
         this.environment.setLeft(elementVBox);
         this.environment.setRight(optionVBox);
         this.environment.setCenter(boardHBox);
-/*
-        final Button b = new Button("Continua");
-        b.setOnMouseClicked(e -> {
-            try {
-                gm.getActions().get(0).perform();
-            } catch (IllegalInputException e1) {
-                e1.printStackTrace();
-            }
-        });
-        final Button b1 = new Button("Stampa selezionati");
-        b1.setOnMouseClicked(e -> {
-            try {
-                gm.getActions().get(1).perform();
-            } catch (IllegalInputException e1) {
-                e1.printStackTrace();
-            }
-        });
-
-        final Button b2 = new Button("Test con ir");
-        b2.setOnMouseClicked(e -> {
-            new ActionPerformer().performAction(gm.getActions().get(2));
-            System.out.println(gm.getPlayers().stream().map(Player::getName).collect(Collectors.toList()));
-        });
-        scrollVBox.getChildren().addAll(b, b1, b2);
-        */
-        new GameActionsView(gm, new ActionPerformer(), this.scrollVBox);
+        new GameActionsView(gameModel, new ActionPerformer(), this.scrollVBox);
     }
 
     /**
