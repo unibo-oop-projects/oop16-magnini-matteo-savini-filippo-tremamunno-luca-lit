@@ -28,14 +28,20 @@ public class SimpleSelectableGroup<H extends SimpleElement> extends OrderedSelec
      * @param actionFactory
      *      the actionFactory for the elements contained in the group.
      */
-    protected SimpleSelectableGroup(final Optional<String> name, final GroupActionFactory actionFactory) {
+    public SimpleSelectableGroup(final Optional<String> name, final GroupActionFactory actionFactory) {
         super(name);
         this.actionFactory = actionFactory;
     }
 
     @Override
     public List<Action> getSelectedActions(final PlayerModel playingPlayer, final List<? extends PlayerModel> turnPlayers) {
-        final List<Action> res = new ArrayList<>(super.getSelectedActions(playingPlayer, turnPlayers));
+        final List<Action> res = new ArrayList<>();
+        if (this.getMoveToHeadAction().canBePerformed()) {
+            res.add(this.getMoveToHeadAction());
+        }
+        if (this.getMoveToTailAction().canBePerformed()) {
+            res.add(this.getMoveToTailAction());
+        }
         res.addAll(actionFactory.getGroupActions(this, playingPlayer, turnPlayers));
         return res;
     }
