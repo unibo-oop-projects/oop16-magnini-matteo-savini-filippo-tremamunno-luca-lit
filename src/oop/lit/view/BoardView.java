@@ -6,6 +6,8 @@ import java.util.stream.Collectors;
 
 import javafx.scene.control.Tab;
 import javafx.scene.layout.Pane;
+import javafx.scene.layout.Region;
+import javafx.scene.shape.Rectangle;
 import oop.lit.model.BoardElementModel;
 import oop.lit.model.BoardModel;
 import oop.lit.model.GameElementModel;
@@ -58,6 +60,7 @@ public class BoardView extends Pane implements Observer {
         this.board = board;
         this.boardGroup = new SelectableElementGroupView(board, boardTab, vcm.getSelectionAndAction());
         this.board.attach(this);
+        clipChildren(this);
         /*
          * vcm.getSelectionAndAction().editSelectionAndActionOnSource(gev);
          * vcm.getSelectionAndAction().editSelectionAndActionOnSource(gev2);
@@ -66,6 +69,17 @@ public class BoardView extends Pane implements Observer {
          * vcm.getDragAndDrop().makeTargetFitDragAndDrop(this);
          * vcm.getSelectionAndAction().editMultiSelection(getScene());
          */
+    }
+
+    // Questo metodo fa sì che gli elementi di gioco siano visualizzabili solo ed esclusivamente all'interno
+    // della BoardView.
+    private static void clipChildren(final Region region) {
+        final Rectangle outputClip = new Rectangle();
+        region.setClip(outputClip);
+        region.layoutBoundsProperty().addListener((ov, oldValue, newValue) -> {
+            outputClip.setWidth(newValue.getWidth());
+            outputClip.setHeight(newValue.getHeight());
+        });
     }
 
     /**
@@ -86,9 +100,9 @@ public class BoardView extends Pane implements Observer {
 
     @Override
     public void notifyChange() {
-        for (final BoardElementView bev : this.bevList) {
+        /*for (final BoardElementView bev : this.bevList) {
             bev.setSelectionBorder(false);
-        }
+        }*/
 
         final List<BoardElementModel> boardElements = new ArrayList<>(this.board.getBoardElements());
         final List<BoardElementModel> viewElements = this.bevList.stream().map(BoardElementView::getBoardElement)
@@ -112,10 +126,10 @@ public class BoardView extends Pane implements Observer {
         this.getChildren().removeAll(removedView);
         this.bevList.removeAll(removedView);
 
-        final List<BoardElementView> toSelect = this.retrieveBoardElementView(this.board.getSelectedBoardElements());
+        /*final List<BoardElementView> toSelect = this.retrieveBoardElementView(this.board.getSelectedBoardElements());
         for (final BoardElementView bev : toSelect) {
             bev.setSelectionBorder(true);
-        }
+        }*/
     }
 
     private BoardElementView setBEV(final BoardElementModel bem) {

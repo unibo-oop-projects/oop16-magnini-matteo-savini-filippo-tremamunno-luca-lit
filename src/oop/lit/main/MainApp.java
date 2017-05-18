@@ -5,6 +5,7 @@ import java.io.File;
 import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.ObjectInputStream;
+import java.net.MalformedURLException;
 
 import javafx.application.Application;
 import javafx.geometry.Pos;
@@ -22,7 +23,6 @@ import oop.lit.model.game.Game;
 import oop.lit.util.InputRequestsFactory;
 import oop.lit.view.EnvironmentLayout;
 import oop.lit.view.InputRequestsFactoryFX;
-import oop.lit.view.LayoutMenu;
 
 /**
  * This class manages the correct initialization of all the graphic components (and relative controllers)
@@ -85,7 +85,11 @@ public class MainApp extends Application {
  
     private void initGame(final GameModel gameModel) {
         final Scene scene = new Scene(this.seed, ROOT_LAYOUT_WIDTH, ROOT_LAYOUT_HEIGHT);
-        //scene.getStylesheets().add(getClass().getResource("application.css").toExternalForm());
+        try {
+            scene.getStylesheets().add(new File("res/LitStyle.css").toURI().toURL().toExternalForm());
+        } catch (MalformedURLException e) {
+            e.printStackTrace();
+        }
         primaryStage.setScene(scene);
 
         //final GameModel gameModel = GameModel.DEFAULT_GAME_FACTORY.getGame();
@@ -93,12 +97,11 @@ public class MainApp extends Application {
         final Controller controller = new Controller(gameModel, inputRequestFactory);
         final EnvironmentLayout environment = new EnvironmentLayout(scene, gameModel, controller);
         //controller.getBase().getSelection().makeSceneFitForMultiSelection(scene);
-        final LayoutMenu menu = new LayoutMenu();
         this.seed.setCenter(environment.getEnvironment());
-        this.seed.setTop(menu.getRootMenu());
 
         this.primaryStage.show();
     }
+
     /**
      * Returns the main stage.
      * @return the stage of the application
