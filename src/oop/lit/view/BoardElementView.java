@@ -59,8 +59,8 @@ public class BoardElementView extends GameElementView {
     private void refresh() {
         this.setTranslateX(bem.getPosition().getX());
         this.setTranslateY(bem.getPosition().getY());
-        this.width *= (bem.getScale() / getScaleX());
-        this.height *= (bem.getScale() / getScaleY());
+        this.width = this.getImage().getWidth() * bem.getScale();
+        this.height = this.getImage().getHeight() * bem.getScale();
         this.setScaleX(bem.getScale());
         this.setScaleY(bem.getScale());
         this.setRotate(bem.getRotation());

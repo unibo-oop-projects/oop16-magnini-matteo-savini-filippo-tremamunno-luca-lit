@@ -58,7 +58,7 @@ public abstract class DefaultClicks extends AbstractSelectionAndActions {
                     if (e.getClickCount() == 1) {
                         singleClickPerformed(e, gev);
                     }
-                    if (e.getClickCount() > 2) {
+                    if (e.getClickCount() == 2) {
                         doubleClickPerformed(e, gev);
                     }
                 }
