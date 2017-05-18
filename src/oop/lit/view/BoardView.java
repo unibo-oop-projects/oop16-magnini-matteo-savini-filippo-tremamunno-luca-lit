@@ -100,9 +100,9 @@ public class BoardView extends Pane implements Observer {
 
     @Override
     public void notifyChange() {
-        /*for (final BoardElementView bev : this.bevList) {
+        for (final BoardElementView bev : this.bevList) {
             bev.setSelectionBorder(false);
-        }*/
+        } /**/
 
         final List<BoardElementModel> boardElements = new ArrayList<>(this.board.getBoardElements());
         final List<BoardElementModel> viewElements = this.bevList.stream().map(BoardElementView::getBoardElement)
@@ -126,10 +126,10 @@ public class BoardView extends Pane implements Observer {
         this.getChildren().removeAll(removedView);
         this.bevList.removeAll(removedView);
 
-        /*final List<BoardElementView> toSelect = this.retrieveBoardElementView(this.board.getSelectedBoardElements());
+        final List<BoardElementView> toSelect = this.retrieveBoardElementView(this.board.getSelectedBoardElements());
         for (final BoardElementView bev : toSelect) {
             bev.setSelectionBorder(true);
-        }*/
+        } /**/
     }
 
     private BoardElementView setBEV(final BoardElementModel bem) {

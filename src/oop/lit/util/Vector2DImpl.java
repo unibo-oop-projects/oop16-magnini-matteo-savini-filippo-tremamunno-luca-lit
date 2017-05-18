@@ -9,6 +9,7 @@ public class Vector2DImpl implements Vector2D {
      */
     private static final long serialVersionUID = 2393266850478847722L;
     private static final double MARGIN = 20.0;
+    private static final double CLOSE_MARGIN = 1.0;
     private final double x;
     private final double y;
 
@@ -122,8 +123,13 @@ public class Vector2DImpl implements Vector2D {
     }
 
     @Override
-    public Boolean isNearby(final Vector2D point) {
+    public boolean isNearby(final Vector2D point) {
         return getDistance(point) < MARGIN;
+    }
+
+    @Override
+    public boolean isVeryNearby(final Vector2D point) {
+        return getDistance(point) < CLOSE_MARGIN;
     }
 
     @Override
@@ -157,5 +163,4 @@ public class Vector2DImpl implements Vector2D {
     public String toString() {
         return "Vector2D [x=" + x + ", y=" + y + "]";
     }
-
 }

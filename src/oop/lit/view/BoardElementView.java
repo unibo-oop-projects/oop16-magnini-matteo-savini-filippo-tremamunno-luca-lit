@@ -35,6 +35,8 @@ public class BoardElementView extends GameElementView {
         this.bem = bem;
         this.bem.attach(this);
         this.circle.setRadius(CIRCLE_RADIUS);
+        this.circle.setFill(Color.GREEN);
+        this.setCircle();
         System.out.println("WIDTH: " + width);
         System.out.println("HEIGHT: " + height);
     }
@@ -94,11 +96,10 @@ public class BoardElementView extends GameElementView {
     }
 
     private void setCircle() {
-        this.circle.setFill(Color.GREEN);
         this.circle.setCenterX(getPosition().getX()
-                + ((Math.sin(Math.toRadians(bem.getRotation()))) * ((getHeight() / 2) + CIRCLE_OFFSET)));
+                + ((Math.sin(Math.toRadians(bem.getRotation()))) * ((height / 2) + CIRCLE_OFFSET)));
         this.circle.setCenterY(getPosition().getY()
-                - ((Math.cos(Math.toRadians(bem.getRotation()))) * ((getHeight() / 2) + CIRCLE_OFFSET)));
+                - ((Math.cos(Math.toRadians(bem.getRotation()))) * ((height / 2) + CIRCLE_OFFSET)));
     }
 
     /**

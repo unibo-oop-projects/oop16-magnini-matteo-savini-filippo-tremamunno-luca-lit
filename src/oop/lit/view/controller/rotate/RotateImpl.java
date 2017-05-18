@@ -64,7 +64,9 @@ public class RotateImpl extends AbstractRotate {
             public void handle(final MouseEvent e) {
 
                 destination = new Vector2DImpl(e.getX(), e.getY());
-                controller.getTransforms().rotateSelected((bev.getPosition().getAngle(origin, destination)));
+                if (!destination.isVeryNearby(bev.getPosition())) {
+                    controller.getTransforms().rotateSelected((bev.getPosition().getAngle(origin, destination)));
+                }
                 origin = new Vector2DImpl(bev.getCircle().getCenterX(), bev.getCircle().getCenterY());
 
                 e.consume();
