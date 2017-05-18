@@ -5,7 +5,9 @@
  */
 package oop.lit.controller;
 
+import oop.lit.controller.base.SelectionAndAction;
 import oop.lit.controller.base.SelectionAndActionImpl;
+import oop.lit.controller.geometry.Transforms;
 import oop.lit.controller.geometry.TransformsImpl;
 import oop.lit.model.GameModel;
 import oop.lit.util.InputRequestsFactory;
@@ -15,8 +17,8 @@ import oop.lit.util.InputRequestsFactory;
  */
 public class Controller {
 
-    private final SelectionAndActionImpl selectionAndAction;
-    private final TransformsImpl transforms;
+    private final SelectionAndAction selectionAndAction;
+    private final Transforms transforms;
 
     /**
      * Constructor for Controller.
@@ -35,7 +37,7 @@ public class Controller {
      * @return
      *      a GeometryCreator.
      */
-    public SelectionAndActionImpl getSelectionAndAction() {
+    public SelectionAndAction getSelectionAndAction() {
         return this.selectionAndAction;
     }
 
@@ -43,7 +45,7 @@ public class Controller {
      * @return
      *      a BaseCreator.
      */
-    public TransformsImpl getTransforms() {
+    public Transforms getTransforms() {
         return this.transforms;
     }
 }
