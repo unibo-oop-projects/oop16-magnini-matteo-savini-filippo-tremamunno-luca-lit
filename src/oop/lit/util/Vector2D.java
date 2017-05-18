@@ -104,5 +104,14 @@ public interface Vector2D extends Serializable {
      * @return
      *      if the point is near.
      */
-    Boolean isNearby(Vector2D point);
+    boolean isNearby(Vector2D point);
+
+    /**
+     * 
+     * @param point
+     *      the point witch I want to know if it's near to this.
+     * @return
+     *      if the point is near.
+     */
+    boolean isVeryNearby(Vector2D point);
 }

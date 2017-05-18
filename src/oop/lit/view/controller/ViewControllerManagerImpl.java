@@ -1,7 +1,6 @@
 package oop.lit.view.controller;
 
 import oop.lit.controller.Controller;
-import oop.lit.model.GameModel;
 import oop.lit.view.controller.drag_and_drop.DragAndDropImpl;
 import oop.lit.view.controller.resize.ResizeImpl;
 import oop.lit.view.controller.rotate.RotateImpl;
@@ -22,13 +21,11 @@ public class ViewControllerManagerImpl implements ViewControllerManager {
      * 
      * @param controller
      *            Controller.
-     * @param gm
-     *            GameModel.
      */
-    public ViewControllerManagerImpl(final Controller controller, final GameModel gm) {
+    public ViewControllerManagerImpl(final Controller controller) {
         super();
         this.selectionAndAction = new SelectionAndActionsImpl(controller);
-        this.dragAndDrop = new DragAndDropImpl(controller, gm);
+        this.dragAndDrop = new DragAndDropImpl(controller);
         this.rotate = new RotateImpl(controller);
         this.resize = new ResizeImpl(controller);
     }

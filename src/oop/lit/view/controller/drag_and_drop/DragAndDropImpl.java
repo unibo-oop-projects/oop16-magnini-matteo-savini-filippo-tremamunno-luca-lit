@@ -8,11 +8,11 @@ import javafx.scene.input.MouseEvent;
 import javafx.scene.input.TransferMode;
 import oop.lit.controller.Controller;
 import oop.lit.model.BoardModel;
-import oop.lit.model.GameModel;
 import oop.lit.util.Vector2D;
 import oop.lit.util.Vector2DImpl;
 import oop.lit.view.BoardElementView;
 import oop.lit.view.SelectableElementGroupView;
+import oop.lit.view.controller.Vertex;
 
 /**
  * Completed implementation of all abstract methods.
@@ -22,14 +22,13 @@ public class DragAndDropImpl extends AbstractDragAndDrop {
     private final Controller controller;
     private Vector2D origin;
     private BoardElementView bevCopy;
+    private final Vertex vertex = new Vertex();
 
     /**
      * @param controller
      *            Controller.
-     * @param gm
-     *            GameModel.
      */
-    public DragAndDropImpl(final Controller controller, final GameModel gm) {
+    public DragAndDropImpl(final Controller controller) {
         super();
         this.controller = controller;
     }
@@ -110,78 +109,24 @@ public class DragAndDropImpl extends AbstractDragAndDrop {
         };
     }
 
-    private double getHeight() {
-        return bevCopy.getHeight();
-    }
-
-    private double getWidth() {
-        return bevCopy.getWidth();
-    }
-
-    private double getSemiDiag() {
-        return Math.sqrt(Math.pow(getWidth(), 2) + Math.pow(getHeight(), 2)) / 2;
-    }
-
-    private double getAlfa() {
-        return Math.toRadians(bevCopy.getBoardElement().getRotation());
-    }
-
-    private double getTheta() {
-        return Math.asin(getHeight() / (2 * getSemiDiag()));
-    }
-
-    private double getHeightContributionA() {
-        return Math.sin(getTheta() + getAlfa()) * getSemiDiag();
-    }
-
-    private double getWidthContributionA() {
-        return Math.cos(getTheta() + getAlfa()) * getSemiDiag();
-    }
-
-    private double getHeightContributionB() {
-        return Math.sin(getTheta() - getAlfa()) * getSemiDiag();
-    }
-
-    private double getWidthContributionB() {
-        return Math.cos(getTheta() - getAlfa()) * getSemiDiag();
-    }
-
-    private Vector2D getPointA() {
-        return new Vector2DImpl(bevCopy.getPosition().getX() - getWidthContributionA(), bevCopy.getPosition().getY()
-                - getHeightContributionA());
-    }
-
-    private Vector2D getPointB() {
-        return new Vector2DImpl(bevCopy.getPosition().getX() + getWidthContributionB(), bevCopy.getPosition().getY()
-                - getHeightContributionB());
-    }
-
-    private Vector2D getPointC() {
-        return getPointA().invertWithDifferentOrigin(bevCopy.getBoardElement().getPosition());
-    }
-
-    private Vector2D getPointD() {
-        return getPointB().invertWithDifferentOrigin(bevCopy.getBoardElement().getPosition());
-    }
-
     private boolean isInDraggableZone(final MouseEvent e) {
         return isNEResizeZone(e) || isNWResizeZone(e)
                 || isSWResizeZone(e) || isSEResizeZone(e);
     }
 
     private boolean isNWResizeZone(final MouseEvent e) {
-        return getPointA().isNearby((new Vector2DImpl(e.getSceneX(), e.getSceneY()).sub(new Vector2DImpl(260, 25))));
+        return vertex.getPointA(bevCopy).isNearby((new Vector2DImpl(e.getSceneX(), e.getSceneY()).sub(new Vector2DImpl(260, 0))));
     }
 
     private boolean isNEResizeZone(final MouseEvent e) {
-        return getPointB().isNearby((new Vector2DImpl(e.getSceneX(), e.getSceneY()).sub(new Vector2DImpl(260, 25))));
+        return vertex.getPointB(bevCopy).isNearby((new Vector2DImpl(e.getSceneX(), e.getSceneY()).sub(new Vector2DImpl(260, 0))));
     }
 
     private boolean isSEResizeZone(final MouseEvent e) {
-        return getPointC().isNearby((new Vector2DImpl(e.getSceneX(), e.getSceneY()).sub(new Vector2DImpl(260, 25))));
+        return vertex.getPointC(bevCopy).isNearby((new Vector2DImpl(e.getSceneX(), e.getSceneY()).sub(new Vector2DImpl(260, 0))));
     }
 
     private boolean isSWResizeZone(final MouseEvent e) {
-        return getPointD().isNearby((new Vector2DImpl(e.getSceneX(), e.getSceneY()).sub(new Vector2DImpl(260, 25))));
+        return vertex.getPointD(bevCopy).isNearby((new Vector2DImpl(e.getSceneX(), e.getSceneY()).sub(new Vector2DImpl(260, 0))));
     }
 }
