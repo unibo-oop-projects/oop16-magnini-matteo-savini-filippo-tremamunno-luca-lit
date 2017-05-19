@@ -5,7 +5,6 @@ import java.io.File;
 import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.ObjectInputStream;
-import java.net.MalformedURLException;
 
 import javafx.application.Application;
 import javafx.geometry.Pos;
@@ -13,6 +12,7 @@ import javafx.geometry.Rectangle2D;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.image.Image;
 import javafx.scene.layout.BorderPane;
 import javafx.stage.FileChooser;
 import javafx.stage.Screen;
@@ -32,6 +32,7 @@ public class MainApp extends Application {
 
     private static final double JAVA_VERSION = getVersion();
     private static final double REQUIRED = 1.8;
+    private static final String MESSAGE = "La tua versione di Java non è compatibile con i requisiti minimi richiesti per una corretta esecuzione dell'applicazione.";
 
     private static final double INTRO_HEIGHT = 300.0;
     private static final double INTRO_WIDTH = 400.0;
@@ -45,6 +46,8 @@ public class MainApp extends Application {
     public void start(final Stage primaryStage) throws IOException {
         this.primaryStage = primaryStage;
         this.primaryStage.setTitle("LIT - Ludoteca In Tasca");
+        // Set the application icon.
+        this.primaryStage.getIcons().add(new Image("file:res/lit_icon.png"));
         this.loadInitialScreen();
     }
 
@@ -85,11 +88,7 @@ public class MainApp extends Application {
  
     private void initGame(final GameModel gameModel) {
         final Scene scene = new Scene(this.seed, ROOT_LAYOUT_WIDTH, ROOT_LAYOUT_HEIGHT);
-        try {
-            scene.getStylesheets().add(new File("res/LitStyle.css").toURI().toURL().toExternalForm());
-        } catch (MalformedURLException e) {
-            e.printStackTrace();
-        }
+
         primaryStage.setScene(scene);
 
         //final GameModel gameModel = GameModel.DEFAULT_GAME_FACTORY.getGame();
@@ -115,9 +114,7 @@ public class MainApp extends Application {
     private static void showDenialMessage() {
         final Stage denialStage = new Stage();
         final BorderPane denialScreen = new BorderPane();
-        final Label denialMessage = new Label("La tua versione di Java non è compatibile" + "\n"
-                                              + "con i requisiti minimi richiesti per una" + "\n"
-                                              + "corretta esecuzione dell'applicazione.");
+        final Label denialMessage = new Label(MESSAGE);
         denialScreen.setPrefSize(INTRO_WIDTH, INTRO_HEIGHT);
         denialMessage.setAlignment(Pos.CENTER);
         denialScreen.setCenter(denialMessage);
