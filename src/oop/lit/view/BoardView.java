@@ -113,6 +113,7 @@ public class BoardView extends Pane implements Observer {
 
         added.stream().map(this::setBEV).forEach(bev -> {
             this.bevList.add(bev);
+            this.getChildren().add(bev.getRectangle());
             this.getChildren().add(bev);
             this.getChildren().add(bev.getCircle());
         });
