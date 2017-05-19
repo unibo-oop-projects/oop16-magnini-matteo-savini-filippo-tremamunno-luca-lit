@@ -4,6 +4,7 @@ import java.util.stream.Collectors;
 
 import javafx.scene.control.Button;
 import javafx.scene.layout.VBox;
+import oop.lit.controller.Controller;
 import oop.lit.model.GameModel;
 import oop.lit.util.Observer;
 
@@ -12,20 +13,20 @@ import oop.lit.util.Observer;
  */
 public class GameActionsView implements Observer {
     private final GameModel game;
-    private final ActionPerformer performer;
+    private final Controller controller;
     private final VBox showBox;
 
     /**
      * @param game
      *      the game the view refers to.
-     * @param performer
-     *      the view ActionPerformer.
+     * @param controller
+     *      the game controller.
      * @param showBox
      *      where the possible actions are to be shown.
      */
-    public GameActionsView(final GameModel game, final ActionPerformer performer, final VBox showBox) {
+    public GameActionsView(final GameModel game, final Controller controller, final VBox showBox) {
         this.game = game;
-        this.performer = performer;
+        this.controller = controller;
         this.showBox = showBox;
         this.game.attach(this);
         this.updateActions();
@@ -44,7 +45,7 @@ public class GameActionsView implements Observer {
         this.showBox.getChildren().clear();
         this.showBox.getChildren().addAll(game.getActions().stream().map(action -> {
             final Button b = new Button(action.getLabel());
-            b.setOnMouseClicked(e -> this.performer.performAction(action));
+            b.setOnMouseClicked(e -> this.controller.getSelectionAndAction().performAction(action));
             return b;
         }).collect(Collectors.toList()));
     }

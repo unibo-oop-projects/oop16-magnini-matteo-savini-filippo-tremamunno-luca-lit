@@ -125,7 +125,7 @@ public class EnvironmentLayout {
         this.environment.setLeft(elementVBox);
         this.environment.setRight(optionVBox);
         this.environment.setCenter(boardHBox);
-        new GameActionsView(gameModel, new ActionPerformer(), this.scrollVBox);
+        new GameActionsView(gameModel, controller, this.scrollVBox);
     }
 
     /**
