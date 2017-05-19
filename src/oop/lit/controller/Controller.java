@@ -10,7 +10,7 @@ import oop.lit.controller.base.SelectionAndActionImpl;
 import oop.lit.controller.geometry.Transforms;
 import oop.lit.controller.geometry.TransformsImpl;
 import oop.lit.model.GameModel;
-import oop.lit.util.InputRequestsFactory;
+import oop.lit.view.View;
 
 /**
  * The Controller receives from the View the user commands and it changes the Model.
@@ -24,12 +24,12 @@ public class Controller {
      * Constructor for Controller.
      * @param gm
      *      needed to initialize the relative field.
-     * @param inputRequestFactory
-     *      the InputRequestFactory to perform actions.
+     * @param view
+     *      the view.
      */
-    public Controller(final GameModel gm, final InputRequestsFactory inputRequestFactory) {
+    public Controller(final GameModel gm, final View view) {
         super();
-        this.selectionAndAction = new SelectionAndActionImpl(gm, inputRequestFactory);
+        this.selectionAndAction = new SelectionAndActionImpl(gm, view);
         this.transforms = new TransformsImpl(gm);
     }
 

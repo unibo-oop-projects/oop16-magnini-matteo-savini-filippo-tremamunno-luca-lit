@@ -23,6 +23,7 @@ import oop.lit.model.game.Game;
 import oop.lit.util.InputRequestsFactory;
 import oop.lit.view.EnvironmentLayout;
 import oop.lit.view.InputRequestsFactoryFX;
+import oop.lit.view.ViewImpl;
 
 /**
  * This class manages the correct initialization of all the graphic components (and relative controllers)
@@ -93,7 +94,7 @@ public class MainApp extends Application {
 
         //final GameModel gameModel = GameModel.DEFAULT_GAME_FACTORY.getGame();
         final InputRequestsFactory inputRequestFactory = new InputRequestsFactoryFX();
-        final Controller controller = new Controller(gameModel, inputRequestFactory);
+        final Controller controller = new Controller(gameModel, new ViewImpl());
         final EnvironmentLayout environment = new EnvironmentLayout(scene, gameModel, controller);
         //controller.getBase().getSelection().makeSceneFitForMultiSelection(scene);
         this.seed.setCenter(environment.getEnvironment());

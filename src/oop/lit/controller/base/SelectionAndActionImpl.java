@@ -3,34 +3,37 @@ package oop.lit.controller.base;
 import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
+
 import oop.lit.model.Action;
 import oop.lit.model.GameElementModel;
 import oop.lit.model.GameModel;
 import oop.lit.model.SelectableElementGroupModel;
 import oop.lit.util.IllegalInputException;
 import oop.lit.util.InputRequest;
-import oop.lit.util.InputRequestsFactory;
+import oop.lit.view.View;
 
 /**
  * An implementation for SelectionAndAction.
  */
 public class SelectionAndActionImpl implements SelectionAndAction {
+    private static final String UNEXPECTED_ERROR = "An unexpected error has occured while trying to perform provided action";
+    private static final String ACTION_NOT_PERFORMABLE = "This action can't be performed right now";
 
     private final GameModel gm;
-    private final InputRequestsFactory inputRequestFactory;
+    private final View view;
 
     /**
      * Constructor.
      * 
      * @param gm
      *            GameModel.
-     * @param inputRequestFactory
-     *            InputRequestsFactory.
+     * @param view
+     *            the view.
      */
-    public SelectionAndActionImpl(final GameModel gm, final InputRequestsFactory inputRequestFactory) {
+    public SelectionAndActionImpl(final GameModel gm, final View view) {
         super();
         this.gm = gm;
-        this.inputRequestFactory = inputRequestFactory;
+        this.view = view;
     }
 
     @Override
@@ -87,31 +90,31 @@ public class SelectionAndActionImpl implements SelectionAndAction {
     @Override
     public void performAction(final Action action) {
         try {
-            final List<InputRequest<?>> actionRequests = action.getRequests(inputRequestFactory);
+            final List<InputRequest<?>> actionRequests = action.getRequests(this.view.getIRFactory());
             if (actionRequests.isEmpty()) {
                 // Azione che non ha bisogno di input
                 try {
                     action.perform();
                 } catch (IllegalInputException e) {
-                    System.out.println("this.displayError(UNEXPECTED_ERROR)");
+                    this.view.displayError(UNEXPECTED_ERROR);
                 }
             } else {
-                boolean repeatDueError = false;
-                boolean repeatDueExit = false;
+                boolean actionPerformed = false;
+                boolean playerConfirmed;
                 do {
-                    repeatDueExit = false;
-                    System.out.println("repeatDueExit = !showRequest(actionRequest)");
-                    try {
-                        action.perform();
-                        repeatDueError = false;
-                    } catch (IllegalInputException e) {
-                        System.out.println("displayError(e.getMessage())");
-                        repeatDueError = true;
+                    playerConfirmed = this.view.askInput(actionRequests);
+                    if (playerConfirmed) {
+                        try {
+                            action.perform();
+                            actionPerformed = true;
+                        } catch (IllegalInputException e) {
+                            this.view.displayError(e.getMessage());
+                        }
                     }
-                } while (repeatDueError || repeatDueExit);
+                } while (playerConfirmed && !actionPerformed);
             }
         } catch (IllegalStateException e) {
-            System.out.println("displayError(e.getMessage())");
+            this.view.displayError(ACTION_NOT_PERFORMABLE);
         }
     }
 
