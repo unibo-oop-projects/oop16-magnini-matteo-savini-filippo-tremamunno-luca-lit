@@ -3,6 +3,7 @@ package oop.lit.view.controller.selection_and_actions;
 import oop.lit.controller.Controller;
 import oop.lit.view.BoardView;
 import oop.lit.view.GameElementView;
+import oop.lit.view.controller.Status;
 import javafx.event.EventHandler;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
@@ -16,14 +17,18 @@ public abstract class DefaultClicks extends AbstractSelectionAndActions {
 
     private boolean keepOldSelection;
     private final Controller controller;
+    private final Status status;
 
     /**
      * @param controller
      *            Controller.
+     * @param status
+     *            Status.
      */
-    protected DefaultClicks(final Controller controller) {
+    protected DefaultClicks(final Controller controller, final Status status) {
         super();
         this.controller = controller;
+        this.status = status;
     }
 
     /**
@@ -71,13 +76,25 @@ public abstract class DefaultClicks extends AbstractSelectionAndActions {
     }
 
     @Override
-    protected EventHandler<MouseEvent> getOnMouseClickedBoard() {
+    protected EventHandler<MouseEvent> getOnMousePressedBoard() {
         return new EventHandler<MouseEvent>() {
 
             @Override
             public void handle(final MouseEvent e) {
-                if (e.getSource() instanceof BoardView) {
+                DefaultClicks.this.status.setSelectionStarted(true);
+            }
+        };
+    }
+
+    @Override
+    protected EventHandler<MouseEvent> getOnMouseReleasedBoard() {
+        return new EventHandler<MouseEvent>() {
+
+            @Override
+            public void handle(final MouseEvent e) {
+                if (e.getSource() instanceof BoardView && DefaultClicks.this.status.isSelectionStarted()) {
                     controller.getSelectionAndAction().forceClearSelection();
+                    DefaultClicks.this.status.setSelectionStarted(false);
                 }
                 e.consume();
             }

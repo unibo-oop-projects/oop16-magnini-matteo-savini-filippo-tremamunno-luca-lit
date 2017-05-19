@@ -7,6 +7,7 @@ import oop.lit.controller.Controller;
 import oop.lit.util.Vector2D;
 import oop.lit.util.Vector2DImpl;
 import oop.lit.view.BoardElementView;
+import oop.lit.view.controller.Status;
 
 /**
  * Completed implementation of all abstract methods.
@@ -14,16 +15,20 @@ import oop.lit.view.BoardElementView;
 public class RotateImpl extends AbstractRotate {
 
     private final Controller controller;
+    private final Status status;
     private Vector2D origin = new Vector2DImpl();
     private Vector2D destination = new Vector2DImpl();
 
     /**
      * @param controller
      *            Controller.
+     * @param status
+     *            Status.
      */
-    public RotateImpl(final Controller controller) {
+    public RotateImpl(final Controller controller, final Status status) {
         super();
         this.controller = controller;
+        this.status = status;
     }
 
     @Override
@@ -50,6 +55,7 @@ public class RotateImpl extends AbstractRotate {
             public void handle(final MouseEvent e) {
                 bev.getCircle().setCursor(Cursor.DEFAULT);
                 bev.setResize(true);
+                RotateImpl.this.status.setSelectionStarted(false);
 
                 e.consume();
             }

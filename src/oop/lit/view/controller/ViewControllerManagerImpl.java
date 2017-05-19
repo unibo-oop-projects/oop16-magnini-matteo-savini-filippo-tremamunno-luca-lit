@@ -24,10 +24,11 @@ public class ViewControllerManagerImpl implements ViewControllerManager {
      */
     public ViewControllerManagerImpl(final Controller controller) {
         super();
-        this.selectionAndAction = new SelectionAndActionsImpl(controller);
+        final Status status = new Status();
+        this.selectionAndAction = new SelectionAndActionsImpl(controller, status);
         this.dragAndDrop = new DragAndDropImpl(controller);
-        this.rotate = new RotateImpl(controller);
-        this.resize = new ResizeImpl(controller);
+        this.rotate = new RotateImpl(controller, status);
+        this.resize = new ResizeImpl(controller, status);
     }
 
     @Override

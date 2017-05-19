@@ -7,6 +7,7 @@ import oop.lit.controller.Controller;
 import oop.lit.util.Vector2D;
 import oop.lit.util.Vector2DImpl;
 import oop.lit.view.BoardElementView;
+import oop.lit.view.controller.Status;
 import oop.lit.view.controller.Vertex;
 
 /**
@@ -30,15 +31,19 @@ public class ResizeImpl extends AbstractResize {
     private S state = S.DEFAULT;
     private BoardElementView bevCopy;
     private final Controller controller;
+    private final Status status;
     private final Vertex vertex = new Vertex();
 
     /**
      * @param controller
      *            Controller.
+     * @param status
+     *            Status.
      */
-    public ResizeImpl(final Controller controller) {
+    public ResizeImpl(final Controller controller, final Status status) {
         super();
         this.controller = controller;
+        this.status = status;
     }
 
     @Override
@@ -49,7 +54,7 @@ public class ResizeImpl extends AbstractResize {
             public void handle(final MouseEvent e) {
                 bevCopy = bev;
 
-                if (isInResizeZone(e)) {
+                if (vertex.isInResizeZone(e, bevCopy)) {
                     // System.out.println("MOUSE PRESSED");
                     setNewMyElement(e);
                     state = currentMouseState(e);
@@ -137,12 +142,14 @@ public class ResizeImpl extends AbstractResize {
 
             @Override
             public void handle(final MouseEvent e) {
-                    bevCopy = bev;
-                //if (((SelectableElementGroupView) (bev.getGroup())).getGroupModel().getSelected().contains(bev)) {
-                    state = currentMouseState(e);
-                    bev.setCursor(getCursorForState(state));
-                    // System.out.println("MOUSE MOVED");
-                //}
+                bevCopy = bev;
+                // if (((SelectableElementGroupView)
+                // (bev.getGroup())).getGroupModel().getSelected().contains(bev))
+                // {
+                state = currentMouseState(e);
+                bev.setCursor(getCursorForState(state));
+                // System.out.println("MOUSE MOVED");
+                // }
             }
         };
     }
@@ -156,6 +163,7 @@ public class ResizeImpl extends AbstractResize {
                 bevCopy.setCursor(Cursor.DEFAULT);
                 state = S.DEFAULT;
                 bevCopy.setDragAndDrop(true);
+                ResizeImpl.this.status.setSelectionStarted(false);
                 // System.out.println("MOUSE RELEASED");
             }
         };
@@ -184,13 +192,13 @@ public class ResizeImpl extends AbstractResize {
     private S currentMouseState(final MouseEvent e) {
         state = S.DEFAULT;
 
-        if (isNWResizeZone(e)) {
+        if (vertex.isNWResizeZone(e, bevCopy)) {
             state = S.NW;
-        } else if (isSWResizeZone(e)) {
+        } else if (vertex.isSWResizeZone(e, bevCopy)) {
             state = S.SW;
-        } else if (isNEResizeZone(e)) {
+        } else if (vertex.isNEResizeZone(e, bevCopy)) {
             state = S.NE;
-        } else if (isSEResizeZone(e)) {
+        } else if (vertex.isSEResizeZone(e, bevCopy)) {
             state = S.SE;
         }
 
@@ -210,33 +218,5 @@ public class ResizeImpl extends AbstractResize {
         default:
             return Cursor.DEFAULT;
         }
-    }
-
-    private boolean isInResizeZone(final MouseEvent e) {
-        System.out.println("POINT A: " + vertex.getPointA(bevCopy));
-        System.out.println("POINT B: " + vertex.getPointB(bevCopy));
-        System.out.println("POINT C: " + vertex.getPointC(bevCopy));
-        System.out.println("POINT D: " + vertex.getPointD(bevCopy));
-        System.out.println("CENTER: " + bevCopy.getPosition());
-        System.out.println("POINT MOUSE: "
-                + (new Vector2DImpl(e.getSceneX(), e.getSceneY())).sub(new Vector2DImpl(260, 0)));
-
-        return isNEResizeZone(e) || isNWResizeZone(e) || isSWResizeZone(e) || isSEResizeZone(e);
-    }
-
-    private boolean isNWResizeZone(final MouseEvent e) {
-        return vertex.getPointA(bevCopy).isNearby((new Vector2DImpl(e.getSceneX(), e.getSceneY()).sub(new Vector2DImpl(260, 0))));
-    }
-
-    private boolean isNEResizeZone(final MouseEvent e) {
-        return vertex.getPointB(bevCopy).isNearby((new Vector2DImpl(e.getSceneX(), e.getSceneY()).sub(new Vector2DImpl(260, 0))));
-    }
-
-    private boolean isSEResizeZone(final MouseEvent e) {
-        return vertex.getPointC(bevCopy).isNearby((new Vector2DImpl(e.getSceneX(), e.getSceneY()).sub(new Vector2DImpl(260, 0))));
-    }
-
-    private boolean isSWResizeZone(final MouseEvent e) {
-        return vertex.getPointD(bevCopy).isNearby((new Vector2DImpl(e.getSceneX(), e.getSceneY()).sub(new Vector2DImpl(260, 0))));
     }
 }

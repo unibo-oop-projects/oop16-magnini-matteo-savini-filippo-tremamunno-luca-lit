@@ -28,7 +28,8 @@ public abstract class AbstractSelectionAndActions {
      *            the BoardView that you want to be suitable for selection.
      */
     public void editSelectionOnBoard(final BoardView bv) {
-        bv.setOnMouseClicked(getOnMouseClickedBoard());
+        bv.setOnMousePressed(getOnMousePressedBoard());
+        bv.setOnMouseReleased(getOnMouseReleasedBoard());
     }
 
     /**
@@ -49,10 +50,16 @@ public abstract class AbstractSelectionAndActions {
     protected abstract EventHandler<MouseEvent> getOnMouseClickedSource(GameElementView gev);
 
     /**
-     * @return the specific EventHandler for the method setOnOnMouseClicked
+     * @return the specific EventHandler for the method setOnOnMousePressed
      *         called on Board.
      */
-    protected abstract EventHandler<MouseEvent> getOnMouseClickedBoard();
+    protected abstract EventHandler<MouseEvent> getOnMousePressedBoard();
+
+    /**
+     * @return the specific EventHandler for the method setOnOnMouseReleased
+     *         called on Board.
+     */
+    protected abstract EventHandler<MouseEvent> getOnMouseReleasedBoard();
 
     /**
      * @return the specific EventHandler for the method setOnKeyPressed.

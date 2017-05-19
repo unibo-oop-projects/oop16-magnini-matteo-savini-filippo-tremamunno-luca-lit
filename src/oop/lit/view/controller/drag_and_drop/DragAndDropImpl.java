@@ -21,7 +21,6 @@ public class DragAndDropImpl extends AbstractDragAndDrop {
 
     private final Controller controller;
     private Vector2D origin;
-    private BoardElementView bevCopy;
     private final Vertex vertex = new Vertex();
 
     /**
@@ -41,10 +40,9 @@ public class DragAndDropImpl extends AbstractDragAndDrop {
             public void handle(final MouseEvent e) {
 
                 /* Allow any transfer mode */
-                bevCopy = bev;
                 final BoardModel sourceGroup = ((BoardModel) ((SelectableElementGroupView) bev.getGroup())
                         .getGroupModel());
-                if (sourceGroup.getSelected().contains(bev.getGameElementModel()) && bev.isDragAndDrop() && !isInDraggableZone(e)) {
+                if (sourceGroup.getSelected().contains(bev.getGameElementModel()) && bev.isDragAndDrop() && !vertex.isInResizeZone(e, bev)) {
                     final Dragboard db = bev.startDragAndDrop(TransferMode.ANY);
                     final ClipboardContent content = new ClipboardContent();
                     content.putString("");
@@ -107,26 +105,5 @@ public class DragAndDropImpl extends AbstractDragAndDrop {
                 e.consume();
             }
         };
-    }
-
-    private boolean isInDraggableZone(final MouseEvent e) {
-        return isNEResizeZone(e) || isNWResizeZone(e)
-                || isSWResizeZone(e) || isSEResizeZone(e);
-    }
-
-    private boolean isNWResizeZone(final MouseEvent e) {
-        return vertex.getPointA(bevCopy).isNearby((new Vector2DImpl(e.getSceneX(), e.getSceneY()).sub(new Vector2DImpl(260, 0))));
-    }
-
-    private boolean isNEResizeZone(final MouseEvent e) {
-        return vertex.getPointB(bevCopy).isNearby((new Vector2DImpl(e.getSceneX(), e.getSceneY()).sub(new Vector2DImpl(260, 0))));
-    }
-
-    private boolean isSEResizeZone(final MouseEvent e) {
-        return vertex.getPointC(bevCopy).isNearby((new Vector2DImpl(e.getSceneX(), e.getSceneY()).sub(new Vector2DImpl(260, 0))));
-    }
-
-    private boolean isSWResizeZone(final MouseEvent e) {
-        return vertex.getPointD(bevCopy).isNearby((new Vector2DImpl(e.getSceneX(), e.getSceneY()).sub(new Vector2DImpl(260, 0))));
     }
 }

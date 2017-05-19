@@ -5,6 +5,7 @@ import java.util.Optional;
 import oop.lit.controller.Controller;
 import oop.lit.view.GameElementView;
 import oop.lit.view.SelectableElementGroupView;
+import oop.lit.view.controller.Status;
 import javafx.scene.input.MouseEvent;
 
 /**
@@ -12,14 +13,12 @@ import javafx.scene.input.MouseEvent;
  */
 public class SelectionAndActionsImpl extends DefaultClicks {
 
-
     /**
      * @param controller
-     *            Controller.
+     *            Controller. * @param status Status.
      */
-    public SelectionAndActionsImpl(final Controller controller) {
-        super(controller);
-
+    public SelectionAndActionsImpl(final Controller controller, final Status status) {
+        super(controller, status);
     }
 
     @Override
