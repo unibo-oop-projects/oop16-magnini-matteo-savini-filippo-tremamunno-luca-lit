@@ -24,7 +24,6 @@ public class GroupViewerView implements Observer {
     private final GroupViewerModel groupViewer;
     private final Map<SelectableElementGroupModel, SelectableElementGroupView> selectableMap = new HashMap<>();
     private final Map<ElementGroupModel, ElementGroupView> nonSelectableMap = new HashMap<>();
-
     private final AbstractSelectionAndActions select;
 
     /**

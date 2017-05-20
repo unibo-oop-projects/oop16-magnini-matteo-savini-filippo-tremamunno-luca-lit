@@ -70,18 +70,17 @@ public class ResizeImpl extends AbstractResize {
 
                 double newH = bevCopy.getHeight();
                 double newW = bevCopy.getWidth();
-                final Vector2D mousePosition = new Vector2DImpl(e.getSceneX(), e.getSceneY()).sub(new Vector2DImpl(260,
-                        0));
+                final Vector2D mousePosition = new Vector2DImpl(e.getSceneX(), e.getSceneY());
 
-                if (!mousePosition.isVeryNearby(bevCopy.getPosition())) {
+                if (!mousePosition.isVeryNearby(bevCopy.getScenePosition())) {
                     if (bevCopy.isResize()) {
                         // Top-Right Resize
                         if (state == S.NE) {
-                            if (vertex.getPointB(bevCopy).isPositiveAngle(bevCopy.getPosition(), mousePosition)) {
-                                newH = 2 * mousePosition.getPointRectDistance(bevCopy.getPosition(), -getAlfa());
+                            if (vertex.getPointB(bevCopy).isPositiveAngle(bevCopy.getScenePosition(), mousePosition)) {
+                                newH = 2 * mousePosition.getPointRectDistance(bevCopy.getScenePosition(), -getAlfa());
                                 newW = newH * getRatio();
                             } else {
-                                newW = 2 * mousePosition.getPointRectDistance(bevCopy.getPosition(), Math.PI / 2
+                                newW = 2 * mousePosition.getPointRectDistance(bevCopy.getScenePosition(), Math.PI / 2
                                         - getAlfa());
                                 newH = newW / getRatio();
                             }
@@ -89,11 +88,11 @@ public class ResizeImpl extends AbstractResize {
 
                         // Down-Right Resize
                         if (state == S.SE) {
-                            if (!vertex.getPointC(bevCopy).isPositiveAngle(bevCopy.getPosition(), mousePosition)) {
-                                newH = 2 * mousePosition.getPointRectDistance(bevCopy.getPosition(), -getAlfa());
+                            if (!vertex.getPointC(bevCopy).isPositiveAngle(bevCopy.getScenePosition(), mousePosition)) {
+                                newH = 2 * mousePosition.getPointRectDistance(bevCopy.getScenePosition(), -getAlfa());
                                 newW = newH * getRatio();
                             } else {
-                                newW = 2 * mousePosition.getPointRectDistance(bevCopy.getPosition(), Math.PI / 2
+                                newW = 2 * mousePosition.getPointRectDistance(bevCopy.getScenePosition(), Math.PI / 2
                                         - getAlfa());
                                 newH = newW / getRatio();
                             }
@@ -101,28 +100,33 @@ public class ResizeImpl extends AbstractResize {
 
                         // Down-Left Resize
                         if (state == S.SW) {
-                            if (!vertex.getPointD(bevCopy).isPositiveAngle(bevCopy.getPosition(), mousePosition)) {
-                                newW = 2 * mousePosition.getPointRectDistance(bevCopy.getPosition(), Math.PI / 2
+                            if (!vertex.getPointD(bevCopy).isPositiveAngle(bevCopy.getScenePosition(), mousePosition)) {
+                                newW = 2 * mousePosition.getPointRectDistance(bevCopy.getScenePosition(), Math.PI / 2
                                         - getAlfa());
                                 newH = newW / getRatio();
                             } else {
-                                newH = 2 * mousePosition.getPointRectDistance(bevCopy.getPosition(), -getAlfa());
+                                newH = 2 * mousePosition.getPointRectDistance(bevCopy.getScenePosition(), -getAlfa());
                                 newW = newH * getRatio();
                             }
                         }
 
                         // Down-Left Resize
                         if (state == S.NW) {
-                            if (vertex.getPointA(bevCopy).isPositiveAngle(bevCopy.getPosition(), mousePosition)) {
-                                newW = 2 * mousePosition.getPointRectDistance(bevCopy.getPosition(), Math.PI / 2
+                            if (vertex.getPointA(bevCopy).isPositiveAngle(bevCopy.getScenePosition(), mousePosition)) {
+                                newW = 2 * mousePosition.getPointRectDistance(bevCopy.getScenePosition(), Math.PI / 2
                                         - getAlfa());
                                 newH = newW / getRatio();
                             } else {
-                                newH = 2 * mousePosition.getPointRectDistance(bevCopy.getPosition(), -getAlfa());
+                                newH = 2 * mousePosition.getPointRectDistance(bevCopy.getScenePosition(), -getAlfa());
                                 newW = newH * getRatio();
                             }
                         }
                     }
+                    System.out.println("POINT A: " + vertex.getPointA(bevCopy));
+                    System.out.println("POINT B: " + vertex.getPointB(bevCopy));
+                    System.out.println("POINT C: " + vertex.getPointC(bevCopy));
+                    System.out.println("POINT D: " + vertex.getPointD(bevCopy));
+                    System.out.println("MOUSE: " + mousePosition);
                     if (!bevCopy.isDragAndDrop()) {
                         controller.getTransforms().resizeSelected(newW / bevCopy.getWidth());
                     }

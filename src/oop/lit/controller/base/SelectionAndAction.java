@@ -43,7 +43,7 @@ public interface SelectionAndAction {
      * @return
      *      the actions list related to the element group.
      */
-    List<Action> editSelectionAndShowAction(Optional<GameElementModel> gem, SelectableElementGroupModel segm);
+    List<Action> editSelectionAndGetAction(Optional<GameElementModel> gem, SelectableElementGroupModel segm);
 
     /**
      * If possible perform the main action.

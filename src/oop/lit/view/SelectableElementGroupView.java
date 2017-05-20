@@ -9,28 +9,31 @@ import oop.lit.model.SelectableElementGroupModel;
 import oop.lit.view.controller.selection_and_actions.AbstractSelectionAndActions;
 
 /**
- * This class differs from ElementGroupView mostly because the objects of type GameElementView
- * which are going to be added must possess the EventHandler that makes selection possible.
+ * This class differs from ElementGroupView mostly because the objects of type
+ * GameElementView which are going to be added must possess the EventHandler
+ * that makes selection possible.
  */
 public class SelectableElementGroupView extends ElementGroupView {
     private final SelectableElementGroupModel gm;
     private final AbstractSelectionAndActions select;
 
     /**
-     * The class constructor has to supply the parameter of type SelectableElementGroupModel (which extends
-     * ElementGroupModel, so there are no compatibility problems) to its counterpart in the superclass and
+     * The class constructor has to supply the parameter of type
+     * SelectableElementGroupModel (which extends ElementGroupModel, so there
+     * are no compatibility problems) to its counterpart in the superclass and
      * initialize the field of type Selection.
      * 
      * @param group
-     *         the ElementGroupModel to be supplied to the constructor of the superclass
+     *            the ElementGroupModel to be supplied to the constructor of the
+     *            superclass
      * @param tab
-     *         the tab where the element group is going to be visualized
+     *            the tab where the element group is going to be visualized
      * @param selection
-     *         the instance of Selection that gives the class access to the method that allows
-     *         us to attach the relative EventHandler
+     *            the instance of Selection that gives the class access to the
+     *            method that allows us to attach the relative EventHandler
      */
-    public SelectableElementGroupView(final SelectableElementGroupModel group, 
-                                      final Tab tab, final AbstractSelectionAndActions selection) {
+    public SelectableElementGroupView(final SelectableElementGroupModel group, final Tab tab,
+            final AbstractSelectionAndActions selection) {
         super(group, tab);
         this.gm = group;
         this.select = selection;
@@ -49,7 +52,8 @@ public class SelectableElementGroupView extends ElementGroupView {
         }
     }
 
-    // The method in ElementGroupView must be overridden so that it doesn't just return a new, bare-bones
+    // The method in ElementGroupView must be overridden so that it doesn't just
+    // return a new, bare-bones
     // GameElementView, but rather one with the required eventHandlers attached.
     @Override
     public GameElementView getGameElementView(final GameElementModel element, final Node parent) {
@@ -61,8 +65,7 @@ public class SelectableElementGroupView extends ElementGroupView {
     /**
      * A getter for the model of this view.
      * 
-     * @return gm
-     *         the SelectableElementGroupModel
+     * @return gm the SelectableElementGroupModel
      */
     public SelectableElementGroupModel getGroupModel() {
         return this.gm;

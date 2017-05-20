@@ -5,7 +5,7 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 import javafx.scene.control.Tab;
-import javafx.scene.layout.Pane;
+import javafx.scene.control.TabPane;
 import javafx.scene.layout.Region;
 import javafx.scene.shape.Rectangle;
 import oop.lit.model.BoardElementModel;
@@ -25,7 +25,7 @@ import oop.lit.view.controller.ViewControllerManagerImpl;
  * view in base alla posizione e zoom di questa telecamera deve anche decidere
  * come visualizzare gli elementi.
  */
-public class BoardView extends Pane implements Observer {
+public class BoardView extends TabPane implements Observer {
 
     private final BoardModel board;
     private final SelectableElementGroupView boardGroup;
@@ -61,14 +61,6 @@ public class BoardView extends Pane implements Observer {
         this.boardGroup = new SelectableElementGroupView(board, boardTab, vcm.getSelectionAndAction());
         this.board.attach(this);
         clipChildren(this);
-        /*
-         * vcm.getSelectionAndAction().editSelectionAndActionOnSource(gev);
-         * vcm.getSelectionAndAction().editSelectionAndActionOnSource(gev2);
-         * vcm.getDragAndDrop().makeSourceDraggableAndDroppable(gev);
-         * vcm.getDragAndDrop().makeSourceDraggableAndDroppable(gev2);
-         * vcm.getDragAndDrop().makeTargetFitDragAndDrop(this);
-         * vcm.getSelectionAndAction().editMultiSelection(getScene());
-         */
     }
 
     // Questo metodo fa sì che gli elementi di gioco siano visualizzabili solo ed esclusivamente all'interno
@@ -130,7 +122,7 @@ public class BoardView extends Pane implements Observer {
         final List<BoardElementView> toSelect = this.retrieveBoardElementView(this.board.getSelectedBoardElements());
         for (final BoardElementView bev : toSelect) {
             bev.setSelectionBorder(true);
-        } /**/
+        }
     }
 
     private BoardElementView setBEV(final BoardElementModel bem) {

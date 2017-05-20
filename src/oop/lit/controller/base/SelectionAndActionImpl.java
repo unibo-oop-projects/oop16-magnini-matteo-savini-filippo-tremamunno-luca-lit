@@ -66,7 +66,7 @@ public class SelectionAndActionImpl implements SelectionAndAction {
     }
 
     @Override
-    public List<Action> editSelectionAndShowAction(final Optional<GameElementModel> gem,
+    public List<Action> editSelectionAndGetAction(final Optional<GameElementModel> gem,
             final SelectableElementGroupModel segm) {
         if (gm.getPlayingPlayer().isPresent()) {
             if (gem.isPresent() && !gm.getBoard().getSelected().contains(gem.get())) {

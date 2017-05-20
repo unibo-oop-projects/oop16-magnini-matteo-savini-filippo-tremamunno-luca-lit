@@ -14,6 +14,15 @@ import oop.lit.view.GameElementView;
  */
 public abstract class AbstractSelectionAndActions {
 
+    private BoardView boardView;
+
+    /**
+     * @return the boardView
+     */
+    protected BoardView getBoardView() {
+        return boardView;
+    }
+
     /**
      * @param gev
      *            the GameElementView that you want to be selectable and perform
@@ -25,12 +34,13 @@ public abstract class AbstractSelectionAndActions {
     }
 
     /**
-     * @param bv
+     * @param boardView
      *            the BoardView that you want to be suitable for selection.
      */
-    public void editSelectionOnBoard(final BoardView bv) {
-        bv.setOnMousePressed(getOnMousePressedBoard());
-        bv.setOnMouseReleased(getOnMouseReleasedBoard());
+    public void editSelectionOnBoard(final BoardView boardView) {
+        this.boardView = boardView;
+        boardView.setOnMousePressed(getOnMousePressedBoard());
+        boardView.setOnMouseReleased(getOnMouseReleasedBoard());
     }
 
     /**

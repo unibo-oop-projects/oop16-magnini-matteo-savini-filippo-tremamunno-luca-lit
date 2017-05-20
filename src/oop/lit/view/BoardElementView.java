@@ -1,5 +1,6 @@
 package oop.lit.view;
 
+import javafx.geometry.Bounds;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
 import javafx.scene.shape.Rectangle;
@@ -176,9 +177,10 @@ public class BoardElementView extends GameElementView {
     /**
      * @return the center position of this element.
      */
-    public Vector2D getScreenPosition() {
-
-        return getPosition();
+    public Vector2D getScenePosition() {
+        final Bounds boundsInScene = this.localToScene(this.getBoundsInLocal());
+        return new Vector2DImpl(boundsInScene.getMinX() + boundsInScene.getWidth() / 2, boundsInScene.getMinY()
+                + boundsInScene.getHeight() / 2);
     }
 
     /**

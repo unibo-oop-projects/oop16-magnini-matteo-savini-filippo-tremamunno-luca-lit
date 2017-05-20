@@ -10,7 +10,6 @@ import oop.lit.view.BoardElementView;
  */
 public class Vertex {
 
-    private static final Vector2D OFFSET = new Vector2DImpl(260, 0);
     private BoardElementView bev;
 
     /*
@@ -64,8 +63,8 @@ public class Vertex {
      */
     public Vector2D getPointA(final BoardElementView bev) {
         this.bev = bev;
-        return new Vector2DImpl(bev.getScreenPosition().getX() - getWidthContributionA(), bev.getScreenPosition()
-                .getY() - getHeightContributionA());
+        return new Vector2DImpl(bev.getScenePosition().getX() - getWidthContributionA(), bev.getScenePosition().getY()
+                - getHeightContributionA());
     }
 
     /**
@@ -75,8 +74,8 @@ public class Vertex {
      */
     public Vector2D getPointB(final BoardElementView bev) {
         this.bev = bev;
-        return new Vector2DImpl(bev.getScreenPosition().getX() + getWidthContributionB(), bev.getScreenPosition()
-                .getY() - getHeightContributionB());
+        return new Vector2DImpl(bev.getScenePosition().getX() + getWidthContributionB(), bev.getScenePosition().getY()
+                - getHeightContributionB());
     }
 
     /**
@@ -85,7 +84,7 @@ public class Vertex {
      * @return the south-east vertex.
      */
     public Vector2D getPointC(final BoardElementView bev) {
-        return getPointA(bev).invertWithDifferentOrigin(bev.getPosition());
+        return getPointA(bev).invertWithDifferentOrigin(bev.getScenePosition());
     }
 
     /**
@@ -94,75 +93,62 @@ public class Vertex {
      * @return the south-west vertex.
      */
     public Vector2D getPointD(final BoardElementView bev) {
-        return getPointB(bev).invertWithDifferentOrigin(bev.getPosition());
+        return getPointB(bev).invertWithDifferentOrigin(bev.getScenePosition());
     }
 
     /**
      * @param e
-     *      MouseEvent to calculate cursor position.
+     *            MouseEvent to calculate cursor position.
      * @param bev
-     *      BoardElementView.
-     * @return
-     *      true if cursor is near point A (north-west).
+     *            BoardElementView.
+     * @return true if cursor is near point A (north-west).
      */
     public boolean isNWResizeZone(final MouseEvent e, final BoardElementView bev) {
-        return getPointA(bev).isNearby((new Vector2DImpl(e.getSceneX(), e.getSceneY()).sub(OFFSET)));
+        return getPointA(bev).isNearby((new Vector2DImpl(e.getSceneX(), e.getSceneY())));
     }
 
     /**
      * @param e
-     *      MouseEvent to calculate cursor position.
+     *            MouseEvent to calculate cursor position.
      * @param bev
-     *      BoardElementView.
-     * @return
-     *      true if cursor is near point B (north-east).
+     *            BoardElementView.
+     * @return true if cursor is near point B (north-east).
      */
     public boolean isNEResizeZone(final MouseEvent e, final BoardElementView bev) {
-        return getPointB(bev).isNearby((new Vector2DImpl(e.getSceneX(), e.getSceneY()).sub(OFFSET)));
+        return getPointB(bev).isNearby((new Vector2DImpl(e.getSceneX(), e.getSceneY())));
     }
 
     /**
      * @param e
-     *      MouseEvent to calculate cursor position.
+     *            MouseEvent to calculate cursor position.
      * @param bev
-     *      BoardElementView.
-     * @return
-     *      true if cursor is near point C (south-east).
+     *            BoardElementView.
+     * @return true if cursor is near point C (south-east).
      */
     public boolean isSEResizeZone(final MouseEvent e, final BoardElementView bev) {
-        return getPointC(bev).isNearby((new Vector2DImpl(e.getSceneX(), e.getSceneY()).sub(OFFSET)));
+        return getPointC(bev).isNearby((new Vector2DImpl(e.getSceneX(), e.getSceneY())));
     }
 
     /**
      * @param e
-     *      MouseEvent to calculate cursor position.
+     *            MouseEvent to calculate cursor position.
      * @param bev
-     *      BoardElementView.
-     * @return
-     *      true if cursor is near point D (south-west).
+     *            BoardElementView.
+     * @return true if cursor is near point D (south-west).
      */
     public boolean isSWResizeZone(final MouseEvent e, final BoardElementView bev) {
-        return getPointD(bev).isNearby((new Vector2DImpl(e.getSceneX(), e.getSceneY()).sub(OFFSET)));
+        return getPointD(bev).isNearby((new Vector2DImpl(e.getSceneX(), e.getSceneY())));
     }
 
     /**
      * 
      * @param e
-     *      MouseEvent.
+     *            MouseEvent.
      * @param bev
-     *      BoardElementView.
-     * @return
-     *      true if cursor is near any vertex.
+     *            BoardElementView.
+     * @return true if cursor is near any vertex.
      */
     public boolean isInResizeZone(final MouseEvent e, final BoardElementView bev) {
-        /*System.out.println("POINT A: " + vertex.getPointA(bevCopy));
-        System.out.println("POINT B: " + vertex.getPointB(bevCopy));
-        System.out.println("POINT C: " + vertex.getPointC(bevCopy));
-        System.out.println("POINT D: " + vertex.getPointD(bevCopy));
-        System.out.println("CENTER: " + bevCopy.getPosition());
-        System.out.println("POINT MOUSE: "
-                + (new Vector2DImpl(e.getSceneX(), e.getSceneY())).sub(new Vector2DImpl(260, 0)));*/
-
         return isNEResizeZone(e, bev) || isNWResizeZone(e, bev) || isSWResizeZone(e, bev) || isSEResizeZone(e, bev);
     }
 }

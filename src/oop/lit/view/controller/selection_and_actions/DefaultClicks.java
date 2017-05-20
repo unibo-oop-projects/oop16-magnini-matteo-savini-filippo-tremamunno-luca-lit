@@ -168,7 +168,7 @@ public abstract class DefaultClicks extends AbstractSelectionAndActions {
      * @param e
      *            the relative MouseEvent.
      * @param gev
-     *            GameElementView
+     *            GameElementView.
      */
     protected abstract void rightClickPerformed(MouseEvent e, GameElementView gev);
 }
