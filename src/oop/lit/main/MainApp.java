@@ -12,6 +12,7 @@ import javafx.geometry.Rectangle2D;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.effect.DropShadow;
 import javafx.scene.image.Image;
 import javafx.scene.layout.Background;
 import javafx.scene.layout.BackgroundFill;
@@ -82,8 +83,10 @@ public class MainApp extends Application {
         firstScreen.setBackground(new Background(stageColor));
         clickHere.setBackground(new Background(new BackgroundFill(Color.WHEAT, null, null)));
         clickHere.setFont(new Font("Bauhaus 93", BUTTON_FONT_SIZE));
+        clickHere.setEffect(new DropShadow());
         load.setBackground(new Background(new BackgroundFill(Color.WHEAT, null, null)));
         load.setFont(new Font("Bauhaus 93", BUTTON_FONT_SIZE));
+        load.setEffect(new DropShadow());
         firstScreen.setPrefSize(INTRO_WIDTH, INTRO_HEIGHT);
         firstScreen.setCenter(buttonRow);
 
