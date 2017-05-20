@@ -14,7 +14,7 @@ public class BoardElementView extends GameElementView {
 
     private static final double CIRCLE_RADIUS = 8.0;
     private static final double CIRCLE_OFFSET = 30.0;
-    private static final double RECTANGLE_STROKE_WIDTH = 20;
+    private static final double RECTANGLE_STROKE_WIDTH = 10;
     private final BoardElementModel bem;
     private final Circle circle;
     private final Rectangle rectangle;
@@ -45,10 +45,10 @@ public class BoardElementView extends GameElementView {
         this.circle.setFill(Color.GREEN);
         this.setCircle();
         this.rectangle = new Rectangle();
-        this.rectangle.setFill(Color.AQUAMARINE);
+        this.rectangle.setFill(Color.TRANSPARENT);
+        this.rectangle.setStrokeWidth(RECTANGLE_STROKE_WIDTH);
+        this.rectangle.setStroke(Color.AQUAMARINE);
         this.setRectangle();
-        System.out.println("WIDTH: " + width);
-        System.out.println("HEIGHT: " + height);
     }
 
     /**
@@ -78,9 +78,6 @@ public class BoardElementView extends GameElementView {
         this.setRotate(bem.getRotation());
         this.setCircle();
         this.setRectangle();
-        System.out.println("WIDTH: " + width);
-        System.out.println("HEIGHT: " + height);
-        System.out.println("SCALE FACTOR: " + bem.getScale());
     }
 
     // L'override del metodo setSelectionBorder nella superclasse fa sì che
@@ -120,10 +117,12 @@ public class BoardElementView extends GameElementView {
 
     private void setCircle() {
         this.circle.setCenterX(getPosition().getX()
-                + ((Math.sin(Math.toRadians(bem.getRotation()))) * ((height / 2) + CIRCLE_OFFSET * bem.getScale())));
+                + ((Math.sin(Math.toRadians(bem.getRotation()))) * ((height / 2) + CIRCLE_OFFSET
+                        * this.scaleXProperty().getValue())));
         this.circle.setCenterY(getPosition().getY()
-                - ((Math.cos(Math.toRadians(bem.getRotation()))) * ((height / 2) + CIRCLE_OFFSET * bem.getScale())));
-        this.circle.setRadius(CIRCLE_RADIUS * Math.sqrt(bem.getScale()));
+                - ((Math.cos(Math.toRadians(bem.getRotation()))) * ((height / 2) + CIRCLE_OFFSET
+                        * this.scaleXProperty().getValue())));
+        this.circle.setRadius(CIRCLE_RADIUS * Math.sqrt(this.scaleXProperty().getValue()));
     }
 
     private void setRectangle() {
@@ -135,16 +134,6 @@ public class BoardElementView extends GameElementView {
         this.rectangle.setScaleX(this.scaleXProperty().getValue());
         this.rectangle.setScaleY(this.scaleYProperty().getValue());
     }
-
-    /**
-     * @return the distance between BoardElement center and the circle.
-     */
-    /*
-     * public double getDistance() { return new
-     * Vector2DImpl(circle.getCenterX(), circle.getCenterY()) .getDistance(new
-     * Vector2DImpl(getBoardElement().getPosition().getX(),
-     * getBoardElement().getPosition().getY())); }
-     */
 
     /**
      * @return the value of the DragAndDrop boolean

@@ -14,20 +14,17 @@ public abstract class AbstractResize {
      *            the BoardElementView to be resized.
      */
     public void makeSourceResizable(final BoardElementView bev) {
-        bev.setOnMousePressed(getOnMousePressed(bev));
-        bev.setOnMouseDragged(getOnMouseDragged());
-        bev.setOnMouseMoved(getOnMouseMoved(bev));
-        bev.setOnMouseReleased(getOnMouseReleased());
+        bev.getRectangle().setOnMousePressed(getOnMousePressed());
+        bev.getRectangle().setOnMouseDragged(getOnMouseDragged());
+        bev.getRectangle().setOnMouseMoved(getOnMouseMoved(bev));
+        bev.getRectangle().setOnMouseReleased(getOnMouseReleased());
     }
 
     /**
      * Start.
-     * 
-     * @param bev
-     *            the BoardElementView to be resized.
      * @return the specific EventHandler for the method setOnMousePressed.
      */
-    protected abstract EventHandler<MouseEvent> getOnMousePressed(BoardElementView bev);
+    protected abstract EventHandler<MouseEvent> getOnMousePressed();
 
     /**
      * Main method when resize operation is performed.

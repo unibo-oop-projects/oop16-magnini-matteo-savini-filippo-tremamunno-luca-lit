@@ -20,7 +20,8 @@ public abstract class AbstractSelectionAndActions {
      *            actions..
      */
     public void editSelectionAndActionOnSource(final GameElementView gev) {
-        gev.setOnMouseClicked(getOnMouseClickedSource(gev));
+        gev.setOnMousePressed(getOnMousePressedSource());
+        gev.setOnMouseReleased(getOnMouseReleasedSource(gev));
     }
 
     /**
@@ -42,12 +43,18 @@ public abstract class AbstractSelectionAndActions {
     }
 
     /**
-     * @param gev
-     *            GameElementView
-     * @return the specific EventHandler for the method setOnOnMouseClicked
+     * @return the specific EventHandler for the method setOnOnMousePressed
      *         called on source.
      */
-    protected abstract EventHandler<MouseEvent> getOnMouseClickedSource(GameElementView gev);
+    protected abstract EventHandler<MouseEvent> getOnMousePressedSource();
+
+    /**
+     * @param gev
+     *            GameElementView
+     * @return the specific EventHandler for the method setOnOnMouseReleased
+     *         called on source.
+     */
+    protected abstract EventHandler<MouseEvent> getOnMouseReleasedSource(GameElementView gev);
 
     /**
      * @return the specific EventHandler for the method setOnOnMousePressed

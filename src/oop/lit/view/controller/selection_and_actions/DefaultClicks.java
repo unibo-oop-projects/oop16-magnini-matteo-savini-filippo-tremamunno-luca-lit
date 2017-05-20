@@ -54,7 +54,19 @@ public abstract class DefaultClicks extends AbstractSelectionAndActions {
     }
 
     @Override
-    protected EventHandler<MouseEvent> getOnMouseClickedSource(final GameElementView gev) {
+    protected EventHandler<MouseEvent> getOnMousePressedSource() {
+        return new EventHandler<MouseEvent>() {
+
+            @Override
+            public void handle(final MouseEvent e) {
+                DefaultClicks.this.status.setSelectionStarted(false);
+                e.consume();
+            }
+        };
+    }
+
+    @Override
+    protected EventHandler<MouseEvent> getOnMouseReleasedSource(final GameElementView gev) {
         return new EventHandler<MouseEvent>() {
 
             @Override
@@ -82,6 +94,7 @@ public abstract class DefaultClicks extends AbstractSelectionAndActions {
             @Override
             public void handle(final MouseEvent e) {
                 DefaultClicks.this.status.setSelectionStarted(true);
+                e.consume();
             }
         };
     }
