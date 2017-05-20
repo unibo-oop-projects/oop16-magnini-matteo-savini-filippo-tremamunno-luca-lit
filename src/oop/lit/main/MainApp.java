@@ -13,7 +13,12 @@ import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
+import javafx.scene.layout.Background;
+import javafx.scene.layout.BackgroundFill;
 import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.HBox;
+import javafx.scene.paint.Color;
+import javafx.scene.text.Font;
 import javafx.stage.FileChooser;
 import javafx.stage.Screen;
 import javafx.stage.Stage;
@@ -35,10 +40,15 @@ public class MainApp extends Application {
     private static final double REQUIRED = 1.8;
     private static final String MESSAGE = "La tua versione di Java non è compatibile con i requisiti minimi richiesti per una corretta esecuzione dell'applicazione.";
 
+    private static final double PADDING = 20.0;
+    private static final int CARAMEL_R = 167;
+    private static final int CARAMEL_G = 107;
+    private static final int CARAMEL_B = 41;
     private static final double INTRO_HEIGHT = 300.0;
     private static final double INTRO_WIDTH = 400.0;
     private static final double ROOT_LAYOUT_HEIGHT = 625.0;
     private static final double ROOT_LAYOUT_WIDTH = 1100.0;
+    private static final double BUTTON_FONT_SIZE = 18.0;
 
     private Stage primaryStage;
     private final BorderPane seed = new BorderPane();
@@ -60,13 +70,22 @@ public class MainApp extends Application {
         final Rectangle2D screenBounds = Screen.getPrimary().getVisualBounds();
         this.primaryStage.setX((screenBounds.getWidth() - this.primaryStage.getWidth()) / 2.0);
         this.primaryStage.setY((screenBounds.getHeight() - this.primaryStage.getHeight()) / 2.0);
+        final BackgroundFill stageColor = new BackgroundFill(Color.rgb(CARAMEL_R, CARAMEL_G, CARAMEL_B), null, null);
 
         final BorderPane firstScreen = new BorderPane();
+        final HBox buttonRow = new HBox(PADDING);
         final Button clickHere = new Button("INIZIA");
         final Button load = new Button("LOAD");
+        buttonRow.getChildren().add(clickHere);
+        buttonRow.getChildren().add(load);
+        buttonRow.setAlignment(Pos.CENTER);
+        firstScreen.setBackground(new Background(stageColor));
+        clickHere.setBackground(new Background(new BackgroundFill(Color.WHEAT, null, null)));
+        clickHere.setFont(new Font("Bauhaus 93", BUTTON_FONT_SIZE));
+        load.setBackground(new Background(new BackgroundFill(Color.WHEAT, null, null)));
+        load.setFont(new Font("Bauhaus 93", BUTTON_FONT_SIZE));
         firstScreen.setPrefSize(INTRO_WIDTH, INTRO_HEIGHT);
-        firstScreen.setCenter(clickHere);
-        firstScreen.setRight(load);
+        firstScreen.setCenter(buttonRow);
 
         final Scene initialScene = new Scene(firstScreen, INTRO_WIDTH, INTRO_HEIGHT);
         this.primaryStage.setScene(initialScene);
