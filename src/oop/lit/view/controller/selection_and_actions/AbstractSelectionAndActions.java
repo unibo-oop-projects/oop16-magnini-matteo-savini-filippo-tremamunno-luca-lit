@@ -39,7 +39,7 @@ public abstract class AbstractSelectionAndActions {
      */
     public void editSelectionOnBoard(final BoardView boardView) {
         this.boardView = boardView;
-        boardView.setOnMousePressed(getOnMousePressedBoard());
+        boardView.setOnMousePressed(getOnMousePressedBoard(boardView));
         boardView.setOnMouseReleased(getOnMouseReleasedBoard());
     }
 
@@ -67,10 +67,12 @@ public abstract class AbstractSelectionAndActions {
     protected abstract EventHandler<MouseEvent> getOnMouseReleasedSource(GameElementView gev);
 
     /**
+     * @param boardView
+     *            BoardView.
      * @return the specific EventHandler for the method setOnOnMousePressed
      *         called on Board.
      */
-    protected abstract EventHandler<MouseEvent> getOnMousePressedBoard();
+    protected abstract EventHandler<MouseEvent> getOnMousePressedBoard(BoardView boardView);
 
     /**
      * @return the specific EventHandler for the method setOnOnMouseReleased

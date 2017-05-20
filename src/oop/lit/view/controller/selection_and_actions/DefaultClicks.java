@@ -88,12 +88,13 @@ public abstract class DefaultClicks extends AbstractSelectionAndActions {
     }
 
     @Override
-    protected EventHandler<MouseEvent> getOnMousePressedBoard() {
+    protected EventHandler<MouseEvent> getOnMousePressedBoard(final BoardView boardView) {
         return new EventHandler<MouseEvent>() {
 
             @Override
             public void handle(final MouseEvent e) {
                 DefaultClicks.this.status.setSelectionStarted(true);
+                boardView.setContextMenu(null);
                 e.consume();
             }
         };

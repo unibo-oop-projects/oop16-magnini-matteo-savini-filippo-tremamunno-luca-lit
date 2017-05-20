@@ -50,6 +50,7 @@ public class SelectionAndActionsImpl extends DefaultClicks {
                     @Override
                     public void handle(final ActionEvent e1) {
                         getController().getSelectionAndAction().performAction(action);
+                        getBoardView().setContextMenu(null);
                         System.out.println("COMANDO: " + action.getLabel());
                     }
                 });
