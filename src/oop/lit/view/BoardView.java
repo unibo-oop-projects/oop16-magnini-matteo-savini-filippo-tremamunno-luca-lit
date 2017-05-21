@@ -93,7 +93,9 @@ public class BoardView extends TabPane implements Observer {
     @Override
     public void notifyChange() {
         for (final BoardElementView bev : this.bevList) {
-            bev.setSelectionBorder(false);
+            bev.setSelectionItems(false);
+            this.board.getSelectedBoardElements().remove(bev.getCircle());
+            this.board.getSelectedBoardElements().remove(bev.getSelectionBorder());
         } /**/
 
         final List<BoardElementModel> boardElements = new ArrayList<>(this.board.getBoardElements());
@@ -121,7 +123,7 @@ public class BoardView extends TabPane implements Observer {
 
         final List<BoardElementView> toSelect = this.retrieveBoardElementView(this.board.getSelectedBoardElements());
         for (final BoardElementView bev : toSelect) {
-            bev.setSelectionBorder(true);
+            bev.setSelectionItems(true);
         }
     }
 

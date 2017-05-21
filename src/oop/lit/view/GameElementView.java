@@ -1,10 +1,8 @@
 package oop.lit.view;
 
-import javafx.beans.property.BooleanProperty;
-import javafx.beans.property.SimpleBooleanProperty;
-import javafx.css.PseudoClass;
 import javafx.scene.image.ImageView;
-import javafx.scene.layout.BorderPane;
+import javafx.scene.paint.Color;
+import javafx.scene.shape.Rectangle;
 import oop.lit.model.GameElementModel;
 import oop.lit.util.Observer;
 
@@ -14,12 +12,11 @@ import oop.lit.util.Observer;
 
 public class GameElementView extends ImageView implements Observer {
 
+    private static final double RECTANGLE_STROKE_WIDTH = 10.0;
+
     private final GameElementModel gem;
     private final ElementGroupView egv;
-
-    private final PseudoClass imageViewBorder;
-    private final BorderPane imageViewWrapper = new BorderPane(this);
-    private final BooleanProperty imageViewBorderActive;
+    private final Rectangle rectangle;
 
     /**
      * Public constructor for initializing the GameElementModel field, attaching an observer to it
@@ -36,22 +33,24 @@ public class GameElementView extends ImageView implements Observer {
         this.setImage(FXImageLoader.get().getFXImage(gem.getImage()));
         this.gem.attach(this);
         this.egv = group;
-
-        this.imageViewBorder = PseudoClass.getPseudoClass("border");
-        this.imageViewWrapper.getStyleClass().add("image-view-wrapper");
-        this.imageViewBorderActive = new SimpleBooleanProperty() {
-            @Override
-            protected void invalidated() {
-                imageViewWrapper.pseudoClassStateChanged(imageViewBorder, get());
-            }
-        };
-
-        this.setOnMouseClicked(ev -> imageViewBorderActive.set(!imageViewBorderActive.get()));
+        this.rectangle = new Rectangle();
+        this.rectangle.setFill(Color.TRANSPARENT);
+        this.rectangle.setStrokeWidth(RECTANGLE_STROKE_WIDTH);
+        this.rectangle.setStroke(Color.AQUAMARINE);
     }
 
     @Override
     public void notifyChange() {
         this.setImage(FXImageLoader.get().getFXImage(gem.getImage()));
+    }
+
+    /**
+     * The method adapts the rectangle containing the ImageView to the latter's size. Another method in a
+     * subclass will then enable resizing it, rotating it, etc.
+     */
+    protected void setRectangle() {
+        this.rectangle.setWidth(getImage().getWidth() + RECTANGLE_STROKE_WIDTH);
+        this.rectangle.setHeight(getImage().getHeight() + RECTANGLE_STROKE_WIDTH);
     }
 
     /**
@@ -61,8 +60,8 @@ public class GameElementView extends ImageView implements Observer {
      * @param state
      *         the selection state of the gameElementView
      */
-    public void setSelectionBorder(final boolean state) {
-        this.imageViewBorderActive.set(state);
+    public void setSelectionItems(final boolean state) {
+        this.rectangle.setVisible(state);
     }
 
     /**
@@ -81,5 +80,21 @@ public class GameElementView extends ImageView implements Observer {
      */
     public ElementGroupView getGroup() {
         return this.egv;
+    }
+
+    /**
+     * @return 
+     *         the object (in this case a Rectangle) used to see margin element.
+     */
+    public Rectangle getRectangle() {
+        return this.rectangle;
+    }
+
+    /**
+     * @return
+     *         the static field defining the width of the ImageView border rectangle.
+     */
+    public double getStrokeWidth() {
+        return RECTANGLE_STROKE_WIDTH;
     }
 }

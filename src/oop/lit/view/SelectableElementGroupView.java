@@ -44,11 +44,11 @@ public class SelectableElementGroupView extends ElementGroupView {
         super.notifyChange();
 
         for (final GameElementView gev : super.getGevList()) {
-            gev.setSelectionBorder(false);
+            gev.setSelectionItems(false);
         }
         final List<GameElementView> toSelect = super.retrieveGameElementView(this.gm.getSelected());
         for (final GameElementView gev : toSelect) {
-            gev.setSelectionBorder(true);
+            gev.setSelectionItems(true);
         }
     }
 

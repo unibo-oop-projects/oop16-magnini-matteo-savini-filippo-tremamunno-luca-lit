@@ -15,10 +15,8 @@ public class BoardElementView extends GameElementView {
 
     private static final double CIRCLE_RADIUS = 8.0;
     private static final double CIRCLE_OFFSET = 30.0;
-    private static final double RECTANGLE_STROKE_WIDTH = 10;
     private final BoardElementModel bem;
     private final Circle circle;
-    private final Rectangle rectangle;
     private boolean dragAndDrop = true;
     private boolean resize = true;
     private double width = this.getBoundsInParent().getWidth();
@@ -45,10 +43,6 @@ public class BoardElementView extends GameElementView {
         this.circle.setRadius(CIRCLE_RADIUS);
         this.circle.setFill(Color.GREEN);
         this.setCircle();
-        this.rectangle = new Rectangle();
-        this.rectangle.setFill(Color.TRANSPARENT);
-        this.rectangle.setStrokeWidth(RECTANGLE_STROKE_WIDTH);
-        this.rectangle.setStroke(Color.AQUAMARINE);
         this.setRectangle();
     }
 
@@ -78,7 +72,7 @@ public class BoardElementView extends GameElementView {
         this.setScaleY(bem.getScale());
         this.setRotate(bem.getRotation());
         this.setCircle();
-        this.setRectangle();
+        this.setSelectionBorder();
     }
 
     // L'override del metodo setSelectionBorder nella superclasse fa sì che
@@ -87,12 +81,10 @@ public class BoardElementView extends GameElementView {
     // cerchietto che permette
     // all'utente di manipolarli.
     @Override
-    public void setSelectionBorder(final boolean state) {
-        super.setSelectionBorder(!state); // Ho dovuto negare state perchè
-                                          // ottengo il comportamento
-        this.circle.setVisible(!state); // inverso a quello che mi aspetto.
-                                        // Controllare il punto
-        this.rectangle.setVisible(!state); // in cui si chiama questo metodo !!!
+    public void setSelectionItems(final boolean state) {
+        super.setSelectionItems(!state); // Ho dovuto negare state perchè
+                                         // ottengo il comportamento inverso a quello che mi aspetto.
+        this.circle.setVisible(!state);  // Controllare il punto in cui si chiama questo metodo !!!
     }
 
     /**
@@ -112,8 +104,8 @@ public class BoardElementView extends GameElementView {
     /**
      * @return the object (in this case a Rectangle) used to see margin element.
      */
-    public Rectangle getRectangle() {
-        return this.rectangle;
+    public Rectangle getSelectionBorder() {
+        return super.getRectangle();
     }
 
     private void setCircle() {
@@ -126,14 +118,17 @@ public class BoardElementView extends GameElementView {
         this.circle.setRadius(CIRCLE_RADIUS * Math.sqrt(this.scaleXProperty().getValue()));
     }
 
-    private void setRectangle() {
-        this.rectangle.setWidth(getImage().getWidth() + RECTANGLE_STROKE_WIDTH);
-        this.rectangle.setHeight(getImage().getHeight() + RECTANGLE_STROKE_WIDTH);
-        this.rectangle.setTranslateX(this.translateXProperty().getValue() - RECTANGLE_STROKE_WIDTH / 2);
-        this.rectangle.setTranslateY(this.translateYProperty().getValue() - RECTANGLE_STROKE_WIDTH / 2);
-        this.rectangle.setRotate(this.rotateProperty().getValue());
-        this.rectangle.setScaleX(this.scaleXProperty().getValue());
-        this.rectangle.setScaleY(this.scaleYProperty().getValue());
+    /**
+     * The rectangular selection border, after having been initialized in the superclass, is made translatable,
+     * rotatable and resizable.
+     */
+    private void setSelectionBorder() {
+        super.setRectangle();
+        super.getRectangle().setTranslateX(this.translateXProperty().getValue() - super.getStrokeWidth() / 2);
+        super.getRectangle().setTranslateY(this.translateYProperty().getValue() - super.getStrokeWidth() / 2);
+        super.getRectangle().setRotate(this.rotateProperty().getValue());
+        super.getRectangle().setScaleX(this.scaleXProperty().getValue());
+        super.getRectangle().setScaleY(this.scaleYProperty().getValue());
     }
 
     /**
