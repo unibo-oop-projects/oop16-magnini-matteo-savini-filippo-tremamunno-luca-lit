@@ -1,4 +1,4 @@
-package oop.lit.view.controller.selection_and_actions;
+package oop.lit.view.controller.selectionandaction;
 
 import javafx.event.EventHandler;
 import javafx.scene.Scene;

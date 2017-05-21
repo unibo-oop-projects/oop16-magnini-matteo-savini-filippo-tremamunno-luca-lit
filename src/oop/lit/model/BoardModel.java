@@ -31,7 +31,7 @@ public class BoardModel extends SelectableElementGroupModel {
      * @see oop.lit.model.groups.Board#canMoveSelected(oop.lit.model.game.Player, java.util.List)
      */
     public boolean canMoveSelected(final PlayerModel playingPlayer, final List<PlayerModel> turnPlayers) {
-        return board.canMoveSelected(playingPlayer, turnPlayers);
+        return this.board.canMoveSelected(playingPlayer, turnPlayers);
     }
     /**
      * Moves selected elements.
@@ -44,7 +44,7 @@ public class BoardModel extends SelectableElementGroupModel {
      * @see oop.lit.model.groups.Board#moveSelected(oop.lit.util.Vector2D)
      */
     public void moveSelected(final Vector2D delta) {
-        board.moveSelected(delta);
+        this.board.moveSelected(delta);
     }
 
     /**
@@ -57,10 +57,10 @@ public class BoardModel extends SelectableElementGroupModel {
      * @see oop.lit.model.groups.Board#canScaleSelected(oop.lit.model.game.Player, java.util.List)
      */
     public boolean canScaleSelected(final PlayerModel playingPlayer, final List<PlayerModel> turnPlayers) {
-        return board.canScaleSelected(playingPlayer, turnPlayers);
+        return this.board.canScaleSelected(playingPlayer, turnPlayers);
     }
     /**
-     * Scales selected elements around their center.
+     * Scales selected elements.
      *
      * @param scalar
      *      must be greater than 0; a value representing how the elements size will change.
@@ -72,7 +72,27 @@ public class BoardModel extends SelectableElementGroupModel {
      * @see oop.lit.model.groups.Board#scaleSelected(double)
      */
     public void scaleSelected(final double scalar) {
-        board.scaleSelected(scalar);
+        this.board.scaleSelected(scalar);
+    }
+    /**
+     * Scales selected elements.
+     * If an element, as a result of the scale operation, gets a scale outside of the provided range, its scale will be clamped to fit in the provided range.
+     *
+     * @param scalar
+     *      must be greater than 0; a value representing how the elements size will change.
+     * @param minScale
+     *      the minimum scale a selected element can have.
+     * @param maxScale
+     *      the maximum scale a selected element can have.
+     *
+     * @throws IllegalArgumentException
+     *      if the scalar isn't greater than 0.
+     * @throws IllegalStateException
+     *      if no elements are selected
+     * @see oop.lit.model.groups.Board#scaleSelected(double, double, double)
+     */
+    public void scaleSelected(final double scalar, final double minScale, final double maxScale) {
+        this.board.scaleSelected(scalar, minScale, maxScale);
     }
 
     /**
@@ -85,7 +105,7 @@ public class BoardModel extends SelectableElementGroupModel {
      * @see oop.lit.model.groups.Board#canRotateSelected(oop.lit.model.game.Player, java.util.List)
      */
     public boolean canRotateSelected(final PlayerModel playingPlayer, final List<PlayerModel> turnPlayers) {
-        return board.canRotateSelected(playingPlayer, turnPlayers);
+        return this.board.canRotateSelected(playingPlayer, turnPlayers);
     }
     /**
      * Rotates selected elements around their center.
@@ -98,7 +118,7 @@ public class BoardModel extends SelectableElementGroupModel {
      * @see oop.lit.model.groups.Board#rotateSelected(double)
      */
     public void rotateSelected(final double angle) {
-        board.rotateSelected(angle);
+        this.board.rotateSelected(angle);
     }
 
     /**

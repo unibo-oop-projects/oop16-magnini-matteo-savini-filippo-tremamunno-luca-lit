@@ -69,7 +69,7 @@ public class SelectionAndActionImpl implements SelectionAndAction {
     public List<Action> editSelectionAndGetAction(final Optional<GameElementModel> gem,
             final SelectableElementGroupModel segm) {
         if (gm.getPlayingPlayer().isPresent()) {
-            if (gem.isPresent() && !gm.getBoard().getSelected().contains(gem.get())) {
+            if (gem.isPresent() && !segm.getSelected().contains(gem.get())) {
                 clearSelection(segm);
                 segm.select(gem.get());
             }
@@ -109,6 +109,9 @@ public class SelectionAndActionImpl implements SelectionAndAction {
                             actionPerformed = true;
                         } catch (IllegalInputException e) {
                             this.view.displayError(e.getMessage());
+                        } catch (IllegalStateException e) {
+                            this.view.displayError("Selected action can't be performed");
+                            playerConfirmed = true;
                         }
                     }
                 } while (playerConfirmed && !actionPerformed);

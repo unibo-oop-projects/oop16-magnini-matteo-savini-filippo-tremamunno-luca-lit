@@ -1,4 +1,4 @@
-package oop.lit.view.controller.drag_and_drop;
+package oop.lit.view.controller.draganddrop;
 
 import javafx.event.EventHandler;
 import javafx.scene.input.DragEvent;

@@ -11,7 +11,7 @@ import oop.lit.model.ElementGroupModel;
 import oop.lit.model.GroupViewerModel;
 import oop.lit.model.SelectableElementGroupModel;
 import oop.lit.util.Observer;
-import oop.lit.view.controller.selection_and_actions.AbstractSelectionAndActions;
+import oop.lit.view.controller.selectionandaction.AbstractSelectionAndActions;
 
 /**
  * A class used to update, in accordance to the Observer pattern, changes with regards to the number of

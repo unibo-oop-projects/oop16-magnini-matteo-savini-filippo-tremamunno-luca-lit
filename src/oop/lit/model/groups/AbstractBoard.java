@@ -35,6 +35,7 @@ public abstract class AbstractBoard<H extends BoardElement> extends AbstractSele
 
     @Override
     public void moveSelected(final Vector2D delta) {
+        this.checkSelected();
         this.getSelected().forEach(el -> el.move(delta));
     }
 
@@ -45,7 +46,14 @@ public abstract class AbstractBoard<H extends BoardElement> extends AbstractSele
 
     @Override
     public void scaleSelected(final double scalar) {
+        this.checkSelected();
         this.getSelected().forEach(el -> el.scale(scalar));
+    }
+
+    @Override
+    public void scaleSelected(final double scalar, final double minScale, final double maxScale) {
+        this.scaleSelected(scalar);
+        this.getSelected().forEach(el -> el.clampScale(minScale, maxScale));
     }
 
     @Override
@@ -55,6 +63,7 @@ public abstract class AbstractBoard<H extends BoardElement> extends AbstractSele
 
     @Override
     public void rotateSelected(final double angle) {
+        this.checkSelected();
         this.getSelected().forEach(el -> el.rotate(angle));
     }
 
@@ -73,6 +82,12 @@ public abstract class AbstractBoard<H extends BoardElement> extends AbstractSele
         return selected.stream().allMatch(predicate);
     }
 
+    //throws an illegalStateException if no elements are selected.
+    private void checkSelected() {
+        if (this.getSelected().isEmpty()) {
+            throw new IllegalStateException("There are no element selected.");
+        }
+    }
     @Override
     public void removed() {
         throw new UnsupportedOperationException("The board can't be removed");

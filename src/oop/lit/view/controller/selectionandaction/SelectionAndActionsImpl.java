@@ -1,4 +1,4 @@
-package oop.lit.view.controller.selection_and_actions;
+package oop.lit.view.controller.selectionandaction;
 
 import java.util.List;
 import java.util.Optional;
@@ -49,12 +49,17 @@ public class SelectionAndActionsImpl extends DefaultClicks {
 
                     @Override
                     public void handle(final ActionEvent e1) {
-                        getController().getSelectionAndAction().performAction(action);
+                        if (action.canBePerformed()) {
+                            getController().getSelectionAndAction().performAction(action);
+                        }
                         getBoardView().setContextMenu(null);
                         System.out.println("COMANDO: " + action.getLabel());
                     }
                 });
                 contextMenu.getItems().add(item);
+                if (!action.canBePerformed()) {
+                    item.setDisable(true);
+                }
             }
             contextMenu.setX(e.getSceneX());
             contextMenu.setY(e.getSceneY());
