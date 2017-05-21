@@ -43,19 +43,23 @@ public class SelectionAndActionsImpl extends DefaultClicks {
                 Optional.of(gev.getGameElementModel()), ((SelectableElementGroupView) gev.getGroup()).getGroupModel());
         if (!actions.isEmpty()) {
             final ContextMenu contextMenu = new ContextMenu();
-            //TODO fare il controllo su action se canBePerformed.
             for (final Action action : actions) {
                 final MenuItem item = new MenuItem(action.getLabel());
                 item.setOnAction(new EventHandler<ActionEvent>() {
 
                     @Override
                     public void handle(final ActionEvent e1) {
-                        getController().getSelectionAndAction().performAction(action);
+                        if (action.canBePerformed()) {
+                            getController().getSelectionAndAction().performAction(action);
+                        }
                         getBoardView().setContextMenu(null);
                         System.out.println("COMANDO: " + action.getLabel());
                     }
                 });
                 contextMenu.getItems().add(item);
+                if (!action.canBePerformed()) {
+                    item.setDisable(true);
+                }
             }
             contextMenu.setX(e.getSceneX());
             contextMenu.setY(e.getSceneY());
