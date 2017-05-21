@@ -43,6 +43,7 @@ public class SelectionAndActionsImpl extends DefaultClicks {
                 Optional.of(gev.getGameElementModel()), ((SelectableElementGroupView) gev.getGroup()).getGroupModel());
         if (!actions.isEmpty()) {
             final ContextMenu contextMenu = new ContextMenu();
+            //TODO fare il controllo su action se canBePerformed.
             for (final Action action : actions) {
                 final MenuItem item = new MenuItem(action.getLabel());
                 item.setOnAction(new EventHandler<ActionEvent>() {

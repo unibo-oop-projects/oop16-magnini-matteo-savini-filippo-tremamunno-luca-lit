@@ -69,6 +69,8 @@ public class SelectionAndActionImpl implements SelectionAndAction {
     public List<Action> editSelectionAndGetAction(final Optional<GameElementModel> gem,
             final SelectableElementGroupModel segm) {
         if (gm.getPlayingPlayer().isPresent()) {
+            //TODO si stanno mischiando board e il SelectableElementGroup; ci sono segm che hanno azioni che non hanno board.
+            // forse il gm.getBoard dovrebbe essere semplicemente segm?
             if (gem.isPresent() && !gm.getBoard().getSelected().contains(gem.get())) {
                 clearSelection(segm);
                 segm.select(gem.get());

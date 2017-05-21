@@ -71,6 +71,21 @@ public abstract class AbstractBoardElement extends AbstractGameElement implement
     }
 
     @Override
+    public void clampScale(final double minScale, final double maxScale) {
+        if (minScale <= 0) {
+            throw new IllegalArgumentException("minScale must be more than 0");
+        }
+        if (maxScale < minScale) {
+            throw new IllegalArgumentException("maxScale can't be less than minScale");
+        }
+        if (this.currentScale < minScale) {
+            this.currentScale = minScale;
+        } else if (this.currentScale > maxScale) {
+            this.currentScale = maxScale;
+        }
+    }
+
+    @Override
     public void rotate(final double angle) {
         this.rotation += angle;
         this.rotation %= 360;

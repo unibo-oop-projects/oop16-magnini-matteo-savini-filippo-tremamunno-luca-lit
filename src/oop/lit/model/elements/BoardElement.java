@@ -38,6 +38,18 @@ public interface BoardElement extends GameElement, BoardElementModel {
      *      if the scalar isn't greater than 0.
      */
     void scale(double scalar);
+
+    /**
+     * If the element scale is not in the provided range, sets it to the closest value in the range.
+     * @param minScale
+     *      the minimum possible value for the scale.
+     * @param maxScale
+     *      the maximum possible value for the scale.
+     * @throws IllegalArgumentException
+     *      if minScale isn't more than 0, or maxScale is less than minScale 
+     */
+    void clampScale(double minScale, double maxScale);
+
     /**
      * @param playingPlayer
      *      the player asking to scale this element

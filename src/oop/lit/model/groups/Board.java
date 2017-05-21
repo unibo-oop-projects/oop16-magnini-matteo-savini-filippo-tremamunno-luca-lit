@@ -42,7 +42,7 @@ public interface Board<H extends BoardElement> extends SelectableElementGroup<H>
      */
     boolean canScaleSelected(PlayerModel playingPlayer, List<? extends PlayerModel> turnPlayers);
     /**
-     * Scales selected elements around their center.
+     * Scales selected elements.
      *
      * @param scalar
      *      must be greater than 0; a value representing how the elements size will change.
@@ -53,7 +53,23 @@ public interface Board<H extends BoardElement> extends SelectableElementGroup<H>
      *      if no elements are selected
      */
     void scaleSelected(double scalar);
-    //TODO fornire più opzioni per scale e rotate per scegliere il centro?
+    /**
+     * Scales selected elements.
+     * If an element, as a result of the scale operation, gets a scale outside of the provided range, its scale will be clamped to fit in the provided range.
+     *
+     * @param scalar
+     *      must be greater than 0; a value representing how the elements size will change.
+     * @param minScale
+     *      the minimum scale a selected element can have.
+     * @param maxScale
+     *      the maximum scale a selected element can have.
+     *
+     * @throws IllegalArgumentException
+     *      if the scalar isn't greater than 0.
+     * @throws IllegalStateException
+     *      if no elements are selected
+     */
+    void scaleSelected(double scalar, double minScale, double maxScale);
 
     /**
      * @param playingPlayer
