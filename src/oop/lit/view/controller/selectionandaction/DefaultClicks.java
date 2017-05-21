@@ -1,4 +1,4 @@
-package oop.lit.view.controller.selection_and_actions;
+package oop.lit.view.controller.selectionandaction;
 
 import oop.lit.controller.Controller;
 import oop.lit.view.BoardView;

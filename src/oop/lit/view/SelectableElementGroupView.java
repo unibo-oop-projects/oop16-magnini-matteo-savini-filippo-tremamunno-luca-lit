@@ -6,7 +6,7 @@ import javafx.scene.Node;
 import javafx.scene.control.Tab;
 import oop.lit.model.GameElementModel;
 import oop.lit.model.SelectableElementGroupModel;
-import oop.lit.view.controller.selection_and_actions.AbstractSelectionAndActions;
+import oop.lit.view.controller.selectionandaction.AbstractSelectionAndActions;
 
 /**
  * This class differs from ElementGroupView mostly because the objects of type

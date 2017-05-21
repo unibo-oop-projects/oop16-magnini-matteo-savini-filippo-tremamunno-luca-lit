@@ -1,9 +1,9 @@
 package oop.lit.view.controller;
 
-import oop.lit.view.controller.drag_and_drop.AbstractDragAndDrop;
+import oop.lit.view.controller.draganddrop.AbstractDragAndDrop;
 import oop.lit.view.controller.resize.AbstractResize;
 import oop.lit.view.controller.rotate.AbstractRotate;
-import oop.lit.view.controller.selection_and_actions.AbstractSelectionAndActions;
+import oop.lit.view.controller.selectionandaction.AbstractSelectionAndActions;
 
 /**
  * ViewControllerManager is a bridge between View and Controller.
