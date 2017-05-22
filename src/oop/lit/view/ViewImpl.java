@@ -51,12 +51,9 @@ public class ViewImpl implements View {
                         displayError(e.getMessage());
                     }
                 }
-                if (inputOk) {
-                    return true;
-                }
             } while (!inputOk && alertRes.isPresent() && alertRes.get().equals(ButtonType.OK));
 
-            return false;
+            return inputOk && alertRes.isPresent() && alertRes.get().equals(ButtonType.OK);
         }
         return true;
     }
