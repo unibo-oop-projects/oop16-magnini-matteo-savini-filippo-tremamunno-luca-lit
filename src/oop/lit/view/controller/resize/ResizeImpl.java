@@ -122,11 +122,6 @@ public class ResizeImpl extends AbstractResize {
                             }
                         }
                     }
-                    System.out.println("POINT A: " + vertex.getPointA(bevCopy));
-                    System.out.println("POINT B: " + vertex.getPointB(bevCopy));
-                    System.out.println("POINT C: " + vertex.getPointC(bevCopy));
-                    System.out.println("POINT D: " + vertex.getPointD(bevCopy));
-                    System.out.println("MOUSE: " + mousePosition);
                     if (!bevCopy.isDragAndDrop()) {
                         controller.getTransforms().resizeSelected(newW / bevCopy.getWidth());
                     }

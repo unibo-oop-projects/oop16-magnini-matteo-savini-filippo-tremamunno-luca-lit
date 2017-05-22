@@ -14,7 +14,7 @@ import oop.lit.view.controller.selectionandaction.AbstractSelectionAndActions;
  * that makes selection possible.
  */
 public class SelectableElementGroupView extends ElementGroupView {
-    private final SelectableElementGroupModel gm;
+    private final SelectableElementGroupModel segm;
     private final AbstractSelectionAndActions select;
 
     /**
@@ -35,7 +35,7 @@ public class SelectableElementGroupView extends ElementGroupView {
     public SelectableElementGroupView(final SelectableElementGroupModel group, final Tab tab,
             final AbstractSelectionAndActions selection) {
         super(group, tab);
-        this.gm = group;
+        this.segm = group;
         this.select = selection;
     }
 
@@ -46,7 +46,7 @@ public class SelectableElementGroupView extends ElementGroupView {
         for (final GameElementView gev : super.getGevList()) {
             gev.setSelectionItems(false);
         }
-        final List<GameElementView> toSelect = super.retrieveGameElementView(this.gm.getSelected());
+        final List<GameElementView> toSelect = super.retrieveGameElementView(this.segm.getSelected());
         for (final GameElementView gev : toSelect) {
             gev.setSelectionItems(true);
         }
@@ -58,7 +58,7 @@ public class SelectableElementGroupView extends ElementGroupView {
     @Override
     public GameElementView getGameElementView(final GameElementModel element, final Node parent) {
         final GameElementView selectableGEV = new GameElementView(element, this);
-        select.editSelectionAndActionOnSource(selectableGEV);
+        select.editSelectionAndActionOnSource(selectableGEV, segm);
         return selectableGEV;
     }
 
@@ -68,7 +68,7 @@ public class SelectableElementGroupView extends ElementGroupView {
      * @return gm the SelectableElementGroupModel
      */
     public SelectableElementGroupModel getGroupModel() {
-        return this.gm;
+        return this.segm;
     }
 
 }

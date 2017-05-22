@@ -1,6 +1,7 @@
 package oop.lit.view.controller.selectionandaction;
 
 import oop.lit.controller.Controller;
+import oop.lit.model.SelectableElementGroupModel;
 import oop.lit.view.BoardView;
 import oop.lit.view.GameElementView;
 import oop.lit.view.controller.Status;
@@ -66,21 +67,22 @@ public abstract class DefaultClicks extends AbstractSelectionAndActions {
     }
 
     @Override
-    protected EventHandler<MouseEvent> getOnMouseReleasedSource(final GameElementView gev) {
+    protected EventHandler<MouseEvent> getOnMouseReleasedSource(final GameElementView gev,
+            final SelectableElementGroupModel segm) {
         return new EventHandler<MouseEvent>() {
 
             @Override
             public void handle(final MouseEvent e) {
                 if (e.getButton().equals(MouseButton.PRIMARY)) {
                     if (e.getClickCount() == 1) {
-                        singleClickPerformed(e, gev);
+                        singleClickPerformed(e, gev, segm);
                     }
                     if (e.getClickCount() == 2) {
                         doubleClickPerformed(e, gev);
                     }
                 }
                 if (e.getButton().equals(MouseButton.SECONDARY)) {
-                    rightClickPerformed(e, gev);
+                    rightClickPerformed(e, gev, segm);
                 }
                 e.consume();
             }
@@ -150,8 +152,10 @@ public abstract class DefaultClicks extends AbstractSelectionAndActions {
      *            the relative MouseEvent.
      * @param gev
      *            GameElementView
+     * @param segm
+     *            SelectableElementGroupView.
      */
-    protected abstract void singleClickPerformed(MouseEvent e, GameElementView gev);
+    protected abstract void singleClickPerformed(MouseEvent e, GameElementView gev, SelectableElementGroupModel segm);
 
     /**
      * A specific Event Handler when a double click is performed.
@@ -170,6 +174,8 @@ public abstract class DefaultClicks extends AbstractSelectionAndActions {
      *            the relative MouseEvent.
      * @param gev
      *            GameElementView.
+     * @param segm
+     *            SelectableElementGroupView.
      */
-    protected abstract void rightClickPerformed(MouseEvent e, GameElementView gev);
+    protected abstract void rightClickPerformed(MouseEvent e, GameElementView gev, SelectableElementGroupModel segm);
 }
