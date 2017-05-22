@@ -37,6 +37,8 @@ public class GameElementView extends ImageView implements Observer {
         this.rectangle.setFill(Color.TRANSPARENT);
         this.rectangle.setStrokeWidth(RECTANGLE_STROKE_WIDTH);
         this.rectangle.setStroke(Color.AQUAMARINE);
+        this.rectangle.setTranslateX(this.translateXProperty().getValue() - RECTANGLE_STROKE_WIDTH / 2);
+        this.rectangle.setTranslateY(this.translateYProperty().getValue() - RECTANGLE_STROKE_WIDTH / 2);
     }
 
     @Override
@@ -49,6 +51,8 @@ public class GameElementView extends ImageView implements Observer {
      * subclass will then enable resizing it, rotating it, etc.
      */
     protected void setRectangle() {
+        this.rectangle.setTranslateX(this.translateXProperty().getValue() - RECTANGLE_STROKE_WIDTH / 2);
+        this.rectangle.setTranslateY(this.translateYProperty().getValue() - RECTANGLE_STROKE_WIDTH / 2);
         this.rectangle.setWidth(getImage().getWidth() + RECTANGLE_STROKE_WIDTH);
         this.rectangle.setHeight(getImage().getHeight() + RECTANGLE_STROKE_WIDTH);
     }

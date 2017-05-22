@@ -53,7 +53,6 @@ public class SelectionAndActionsImpl extends DefaultClicks {
                             getController().getSelectionAndAction().performAction(action);
                         }
                         getBoardView().setContextMenu(null);
-                        System.out.println("COMANDO: " + action.getLabel());
                     }
                 });
                 contextMenu.getItems().add(item);

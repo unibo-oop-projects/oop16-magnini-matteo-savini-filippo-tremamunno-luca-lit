@@ -42,8 +42,7 @@ public class BoardElementView extends GameElementView {
         this.circle = new Circle();
         this.circle.setRadius(CIRCLE_RADIUS);
         this.circle.setFill(Color.GREEN);
-        this.setCircle();
-        this.setRectangle();
+        this.refresh();
     }
 
     /**
