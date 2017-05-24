@@ -125,25 +125,13 @@ public class ElementGroupView implements Observer {
      * 
      * @param searched
      *         a list of objects of type GameElementModel
-     * @param contains
-     *         if true, the returned list contains all GameElementView corresponding to 
-     *         the provided GameElementModel
-     *         if false, the returned list contains all GameElementView not corresponding 
-     *         to any of the provided GameElementModel
+     *
      * @return 
      *         a sub-list of the field bevList
      */
-    protected List<GameElementView> retrieveGameElementView(final List<GameElementModel> searched, 
-                                                            final boolean contains) {
+    protected List<GameElementView> retrieveGameElementView(final List<GameElementModel> searched) {
         return this.gevMap.keySet().stream()
-                           .filter(e -> {
-                               final boolean res = searched.contains(e.getGameElementModel());
-                               if (contains) {
-                                   return res;
-                               } else {
-                                   return !res;
-                               }
-                         }).collect(Collectors.toList());
+                .filter(e -> searched.contains(e.getGameElementModel())).collect(Collectors.toList());
     }
 
     @Override
@@ -165,7 +153,7 @@ public class ElementGroupView implements Observer {
 
         final List<GameElementModel> removedElements = new ArrayList<>(viewElements);
         removedElements.removeAll(groupElements);
-        final List<GameElementView> removedGEV = this.retrieveGameElementView(removedElements, true);
+        final List<GameElementView> removedGEV = this.retrieveGameElementView(removedElements);
         for (final GameElementView gev : removedGEV) {
             final Pane tmp = this.gevMap.remove(gev);
             this.viewBox.getChildren().remove(tmp);

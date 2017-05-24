@@ -73,9 +73,9 @@ public class BoardElementView extends GameElementView {
     // all'utente di manipolarli.
     @Override
     public void setSelectionItems(final boolean state) {
-        super.setSelectionItems(!state); // Ho dovuto negare state perchè
+        super.setSelectionItems(state); // Ho dovuto negare state perchè
                                          // ottengo il comportamento inverso a quello che mi aspetto.
-        this.circle.setVisible(!state);  // Controllare il punto in cui si chiama questo metodo !!!
+        this.circle.setVisible(state);  // Controllare il punto in cui si chiama questo metodo !!!
     }
 
     // The rectangular selection border, after having been initialized in the superclass, is made translatable,

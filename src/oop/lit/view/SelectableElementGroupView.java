@@ -42,7 +42,7 @@ public class SelectableElementGroupView extends ElementGroupView {
         for (final GameElementView gev : super.getGevSet()) {
             gev.setSelectionItems(false);
         }
-        final List<GameElementView> toSelect = this.retrieveGameElementView(this.segm.getSelected(), false);
+        final List<GameElementView> toSelect = this.retrieveGameElementView(this.segm.getSelected());
         for (final GameElementView gev : toSelect) {
             gev.setSelectionItems(true);
         }

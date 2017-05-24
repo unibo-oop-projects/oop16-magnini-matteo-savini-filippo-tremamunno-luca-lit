@@ -17,6 +17,9 @@ import oop.lit.view.controller.ViewControllerManager;
  */
 public class BoardView implements Observer {
 
+    private static final String ALREADY_INITIALIZED = "The Pane element has already been initialized!";
+    private static final String NOT_INITIALIZED = "The Pane element has not been initialized!";
+
     private Pane boardPane;
     private final BoardModel board;
     private final List<BoardElementView> bevList = new ArrayList<>();
@@ -70,7 +73,7 @@ public class BoardView implements Observer {
             this.board.attach(this);
             this.notifyChange();
         } else {
-            throw new IllegalArgumentException("L'elemento di tipo Pane è già stato inizializzato!");
+            throw new IllegalArgumentException(ALREADY_INITIALIZED);
         }
     }
 
@@ -83,24 +86,16 @@ public class BoardView implements Observer {
      */
     public Pane getPane() throws IllegalStateException {
         if (this.boardPane == null) {
-            throw new IllegalStateException("L'elemento di tipo TabPane non è stato inizializzato!");
+            throw new IllegalStateException(NOT_INITIALIZED);
         }
         return this.boardPane;
     }
 
     // This method receives in input a list of boardElementModel and finds the boardElementView items
     // in bevList that have matching fields of type boardElementModel.
-    private List<BoardElementView> retrieveBoardElementView(final List<BoardElementModel> searched,
-                                                            final boolean contains) {
+    private List<BoardElementView> retrieveBoardElementView(final List<BoardElementModel> searched) {
         return this.bevList.stream()
-                .filter(e -> {
-                    final boolean res = searched.contains(e.getBoardElement());
-                    if (contains) {
-                        return res;
-                    } else {
-                        return !res;
-                    }
-              }).collect(Collectors.toList());
+                .filter(e -> searched.contains(e.getBoardElement())).collect(Collectors.toList());
     }
 
     @Override
@@ -128,7 +123,7 @@ public class BoardView implements Observer {
         final List<BoardElementModel> removedElements = new ArrayList<>(viewElements);
         removedElements.removeAll(boardElements);
 
-        final List<BoardElementView> removedBEV = retrieveBoardElementView(removedElements, true);
+        final List<BoardElementView> removedBEV = retrieveBoardElementView(removedElements);
         this.bevList.removeAll(removedBEV);
         for (final BoardElementView element : removedBEV) {
             this.boardPane.getChildren().remove(element.getImageView());
@@ -137,7 +132,7 @@ public class BoardView implements Observer {
         }
         removedBEV.forEach(GameElementView::removed);
 
-        final List<BoardElementView> toSelect = this.retrieveBoardElementView(this.board.getSelectedBoardElements(), false);
+        final List<BoardElementView> toSelect = this.retrieveBoardElementView(this.board.getSelectedBoardElements());
         for (final BoardElementView bev : toSelect) {
             bev.setSelectionItems(true);
         }
