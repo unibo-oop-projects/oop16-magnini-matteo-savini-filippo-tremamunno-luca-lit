@@ -1,10 +1,8 @@
 package oop.lit.view;
 
 import javafx.geometry.Bounds;
-import javafx.scene.image.ImageView;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
-import javafx.scene.shape.Rectangle;
 import oop.lit.model.BoardElementModel;
 import oop.lit.util.Vector2D;
 import oop.lit.util.Vector2DImpl;
@@ -20,8 +18,8 @@ public class BoardElementView extends GameElementView {
     private final Circle circle;
     private boolean dragAndDrop = true;
     private boolean resize = true;
-    private double width = this.getBoardElementImage().getBoundsInParent().getWidth();
-    private double height = this.getBoardElementImage().getBoundsInParent().getHeight();
+    private double width = this.getImageView().getBoundsInParent().getWidth();
+    private double height = this.getImageView().getBoundsInParent().getHeight();
 
     /**
      * Public constructor for initializing the BoardElementModel field,
@@ -32,12 +30,9 @@ public class BoardElementView extends GameElementView {
      * @param bem
      *            to create a field which has access to all the methods of the
      *            BoardElementModel interface
-     * @param group
-     *            the group the BoardElementModel is associated to (needed for
-     *            superclass constructor
      */
-    public BoardElementView(final BoardElementModel bem, final ElementGroupView group) {
-        super(bem, group);
+    public BoardElementView(final BoardElementModel bem) {
+        super(bem);
         this.bem = bem;
         this.bem.attach(this);
         this.circle = new Circle();
@@ -110,13 +105,6 @@ public class BoardElementView extends GameElementView {
         return this.circle;
     }
 
-    /**
-     * @return the object (in this case a Rectangle) used to see margin element.
-     */
-    public Rectangle getSelectionBorder() {
-        return super.getRectangle();
-    }
-
     private void setCircle() {
         this.circle.setCenterX(getPosition().getX()
                 + ((Math.sin(Math.toRadians(bem.getRotation()))) * ((height / 2) + CIRCLE_OFFSET
@@ -158,13 +146,6 @@ public class BoardElementView extends GameElementView {
     }
 
     /**
-     * @return the ImageView associated to this BoardElementView.
-     */
-    public ImageView getBoardElementImage() {
-        return super.getImageView();
-    }
-
-    /**
      * @return the center position of this element.
      */
     public Vector2D getPosition() {
@@ -184,14 +165,14 @@ public class BoardElementView extends GameElementView {
     /**
      * @return the actual height of the image.
      */
-    public double getHeight() {
+    public final double getHeight() {
         return this.height;
     }
 
     /**
      * @return the actual width of the image.
      */
-    public double getWidth() {
+    public final double getWidth() {
         return this.width;
     }
 }

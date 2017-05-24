@@ -88,7 +88,7 @@ public class ElementGroupView implements Observer {
      *         a new GameElementView created from the supplied parameter
      */
     protected GameElementView getGameElementView(final GameElementModel element) {
-        final GameElementView res = new GameElementView(element, this);
+        final GameElementView res = new GameElementView(element);
         res.getImageView().setPreserveRatio(true);
         res.getImageView().fitWidthProperty().bind(this.tabScroll.widthProperty());
         return res;

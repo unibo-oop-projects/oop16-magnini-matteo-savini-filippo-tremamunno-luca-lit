@@ -42,7 +42,7 @@ public class DragAndDropImpl extends AbstractDragAndDrop {
                 /* Allow any transfer mode */
                 if (boardModel.getSelected().contains(bev.getGameElementModel()) && bev.isDragAndDrop()
                         && !vertex.isInResizeZone(e, bev)) {
-                    final Dragboard db = bev.startDragAndDrop(TransferMode.ANY);
+                    final Dragboard db = bev.getImageView().startDragAndDrop(TransferMode.ANY);
                     final ClipboardContent content = new ClipboardContent();
                     content.putImage(new WritableImage((int) bev.getWidth(), (int) bev.getHeight()));
                     db.setContent(content);

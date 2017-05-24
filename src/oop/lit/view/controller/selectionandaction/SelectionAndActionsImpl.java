@@ -66,7 +66,7 @@ public class SelectionAndActionsImpl extends DefaultClicks {
                     item.setDisable(true);
                 }
             }
-            this.contextMenu.show(gev, e.getScreenX(), e.getScreenY());
+            this.contextMenu.show(gev.getImageView(), e.getScreenX(), e.getScreenY());
         }
     }
 

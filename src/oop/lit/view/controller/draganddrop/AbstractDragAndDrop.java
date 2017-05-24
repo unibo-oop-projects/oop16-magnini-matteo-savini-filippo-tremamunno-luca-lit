@@ -20,10 +20,10 @@ public abstract class AbstractDragAndDrop {
      *            BoardModel.
      */
     public void makeSourceDraggableAndDroppable(final BoardElementView bev, final BoardModel boardModel) {
-        bev.setOnDragDetected(getOnDragDetected(bev, boardModel));
-        bev.setOnDragDone(getOnDragDone(bev));
-        bev.setOnDragOver(getOnDragOver());
-        bev.setOnDragDropped(getOnDragDropped());
+        bev.getImageView().setOnDragDetected(getOnDragDetected(bev, boardModel));
+        bev.getImageView().setOnDragDone(getOnDragDone(bev));
+        bev.getImageView().setOnDragOver(getOnDragOver());
+        bev.getImageView().setOnDragDropped(getOnDragDropped());
     }
 
     /**
@@ -31,8 +31,8 @@ public abstract class AbstractDragAndDrop {
      *            the BoardView that you want to be suitable for drag and drop.
      */
     public void makeTargetFitDragAndDrop(final BoardView bv) {
-        bv.setOnDragOver(getOnDragOver());
-        bv.setOnDragDropped(getOnDragDropped());
+        bv.getPane().setOnDragOver(getOnDragOver());
+        bv.getPane().setOnDragDropped(getOnDragDropped());
     }
 
     /**

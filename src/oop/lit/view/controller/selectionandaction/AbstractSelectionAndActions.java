@@ -32,8 +32,8 @@ public abstract class AbstractSelectionAndActions {
      *            SelectableElementGroupModel.
      */
     public void editSelectionAndActionOnSource(final GameElementView gev, final SelectableElementGroupModel segm) {
-        gev.setOnMousePressed(getOnMousePressedSource());
-        gev.setOnMouseReleased(getOnMouseReleasedSource(gev, segm));
+        gev.getImageView().setOnMousePressed(getOnMousePressedSource());
+        gev.getImageView().setOnMouseReleased(getOnMouseReleasedSource(gev, segm));
     }
 
     /**
@@ -42,8 +42,8 @@ public abstract class AbstractSelectionAndActions {
      */
     public void editSelectionOnBoard(final BoardView boardView) {
         this.boardView = boardView;
-        boardView.setOnMousePressed(getOnMousePressedBoard(boardView));
-        boardView.setOnMouseReleased(getOnMouseReleasedBoard());
+        boardView.getPane().setOnMousePressed(getOnMousePressedBoard(boardView));
+        boardView.getPane().setOnMouseReleased(getOnMouseReleasedBoard());
     }
 
     /**

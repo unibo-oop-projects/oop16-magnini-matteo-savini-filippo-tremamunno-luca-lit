@@ -15,7 +15,7 @@ import oop.lit.view.controller.ViewControllerManager;
 /**
  * Wrapper for Board Model.
  */
-public class BoardView extends SelectableElementGroupView implements Observer {
+public class BoardView implements Observer {
 
     private Pane boardPane;
     private final BoardModel board;
@@ -43,7 +43,6 @@ public class BoardView extends SelectableElementGroupView implements Observer {
      *         the ViewControllerManagerImpl behind this application's view.
      */
     public BoardView(final BoardModel board, final ViewControllerManager vcm) {
-        super(board, vcm.getSelectionAndAction());
         this.vcm = vcm;
         this.board = board;
     }
@@ -100,9 +99,8 @@ public class BoardView extends SelectableElementGroupView implements Observer {
      * @return a copy of bevList cleansed of the items that don't match the
      *         boardElementModel passed to this method
      */
-    protected final List<BoardElementView> retrieveBoardElementView(final List<BoardElementModel> searched) {
-        final List<BoardElementView> bevCopy = new ArrayList<>(this.getBevList());
-        return bevCopy.stream().filter(e -> !searched.contains(e.getBoardElement())).collect(Collectors.toList());
+    private List<BoardElementView> retrieveBoardElementView(final List<BoardElementModel> searched) {
+        return this.bevList.stream().filter(e -> !searched.contains(e.getBoardElement())).collect(Collectors.toList());
     }
 
     @Override
@@ -110,7 +108,7 @@ public class BoardView extends SelectableElementGroupView implements Observer {
         for (final BoardElementView bev : this.bevList) {
             bev.setSelectionItems(false);
             this.board.getSelectedBoardElements().remove(bev.getCircle());
-            this.board.getSelectedBoardElements().remove(bev.getSelectionBorder());
+            this.board.getSelectedBoardElements().remove(bev.getRectangle());
         }
 
         final List<BoardElementModel> boardElements = new ArrayList<>(this.board.getBoardElements());
@@ -123,16 +121,19 @@ public class BoardView extends SelectableElementGroupView implements Observer {
         added.stream().map(this::setBEV).forEach(bev -> {
             this.bevList.add(bev);
             this.boardPane.getChildren().add(bev.getRectangle());
-            this.boardPane.getChildren().add(bev.getBoardElementImage());
+            this.boardPane.getChildren().add(bev.getImageView());
             this.boardPane.getChildren().add(bev.getCircle());
         });
 
         final List<BoardElementModel> removed = new ArrayList<>(viewElements);
         removed.removeAll(boardElements);
-        final List<BoardElementView> removedBEV = this.retrieveBoardElementView(removed);
+
+        final List<BoardElementView> removedBEV = bevList.stream()
+                                                         .filter(bev -> removed.contains(bev.getBoardElement()))
+                                                         .collect(Collectors.toList());
         this.bevList.removeAll(removedBEV);
         for (final BoardElementView element : removedBEV) {
-            this.boardPane.getChildren().remove(element.getBoardElementImage());
+            this.boardPane.getChildren().remove(element.getImageView());
         }
 
         final List<BoardElementView> toSelect = this.retrieveBoardElementView(this.board.getSelectedBoardElements());
@@ -142,7 +143,7 @@ public class BoardView extends SelectableElementGroupView implements Observer {
     }
 
     private BoardElementView setBEV(final BoardElementModel bem) {
-        final BoardElementView bev = new BoardElementView(bem, this);
+        final BoardElementView bev = new BoardElementView(bem);
         vcm.getSelectionAndAction().editSelectionAndActionOnSource(bev, this.board);
         vcm.getDragAndDrop().makeSourceDraggableAndDroppable(bev, this.board);
         vcm.getRotate().makeSourceRotatable(bev);
@@ -156,6 +157,6 @@ public class BoardView extends SelectableElementGroupView implements Observer {
      * @return the list of boardElementView items
      */
     public List<BoardElementView> getBevList() {
-        return this.bevList;
+        return new ArrayList<>(this.bevList);
     }
 }

@@ -20,7 +20,6 @@ public class GameElementView implements Observer {
 
     private final ImageView elementImage = new ImageView();
     private final GameElementModel gem;
-    private final ElementGroupView egv;
     private final Rectangle rectangle;
 
     /**
@@ -30,14 +29,11 @@ public class GameElementView implements Observer {
      * 
      * @param gem
      *          to initialize a field which has access to all the methods of the GameElementModel interface
-     * @param group
-     *         the group the GameElementModel is associated to
      */
-    public GameElementView(final GameElementModel gem, final ElementGroupView group) {
+    public GameElementView(final GameElementModel gem) {
         this.gem = gem;
         this.elementImage.setImage(FXImageLoader.get().getFXImage(gem.getImage()));
         this.gem.attach(this);
-        this.egv = group;
         this.rectangle = new Rectangle();
         this.rectangle.setFill(Color.TRANSPARENT);
         this.rectangle.setStrokeWidth(RECTANGLE_STROKE_WIDTH);
@@ -83,14 +79,6 @@ public class GameElementView implements Observer {
      */
     public GameElementModel getGameElementModel() {
         return this.gem;
-    }
-
-    //TODO MOLTO IMPORTANTE eliminare, quando faccio pull controller; sarà anche da eliminare nel boardView
-    /**
-     * @return the ElementGroupView to which GameElementView belongs.
-     */
-    public ElementGroupView getGroup() {
-        return this.egv;
     }
 
     /**

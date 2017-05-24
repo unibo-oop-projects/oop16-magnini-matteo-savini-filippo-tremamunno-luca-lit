@@ -96,7 +96,6 @@ public abstract class DefaultClicks extends AbstractSelectionAndActions {
             @Override
             public void handle(final MouseEvent e) {
                 DefaultClicks.this.status.setSelectionStarted(true);
-                boardView.setContextMenu(null);
                 e.consume();
             }
         };
