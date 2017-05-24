@@ -18,7 +18,7 @@ public class Camera {
      *      how much the camera will be moved. Positive value will move the camera upwards.
      */
     public void moveVertical(final double quantity) {
-        this.posY.add(-quantity);
+        this.posY.set(this.posY.get() - quantity);
     }
 
     /**
@@ -28,7 +28,7 @@ public class Camera {
      *      how much the camera will be moved. Positive value will move the camera to the right.
      */
     public void moveHorizontal(final double quantity) {
-        this.posX.add(-quantity);
+        this.posX.add(this.posX.get() - quantity);
     }
 
     /**
@@ -47,6 +47,14 @@ public class Camera {
      */
     public ReadOnlyDoubleProperty getNodeOffsetYproperty() {
         return this.posY;
+    }
+
+    /**
+     * Resets the camera position.
+     */
+    public void resetCamera() {
+        this.posX.set(0);
+        this.posY.set(0);
     }
 
     private class CameraDoubleProperty extends DoublePropertyBase {

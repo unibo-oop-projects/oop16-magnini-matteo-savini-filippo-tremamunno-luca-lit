@@ -1,5 +1,6 @@
 package oop.lit.view;
 
+import javafx.beans.value.ChangeListener;
 import javafx.geometry.Bounds;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
@@ -24,6 +25,7 @@ public class BoardElementView extends GameElementView {
     private final BoardElementModel bem;
     private final Circle circle;
     private final Rectangle rectangle;
+    private final Camera camera;
     private boolean dragAndDrop = true;
     private boolean resize = true;
     private double width = this.getImageView().getImage().getWidth();
@@ -36,11 +38,19 @@ public class BoardElementView extends GameElementView {
      * field of type Circle.
      * 
      * @param bem
-     *            to create a field which has access to all the methods of the
-     *            BoardElementModel interface
+     *         to create a field which has access to all the methods of the
+     *         BoardElementModel interface
+     * @param camera
      */
-    public BoardElementView(final BoardElementModel bem) {
+    public BoardElementView(final BoardElementModel bem, final Camera camera) {
         super(bem);
+        this.camera = camera;
+        this.camera.getNodeOffsetXproperty().addListener((ChangeListener<Number>) (observable, oldValue, newValue) -> {
+            this.refreshTranslate();
+        });
+        this.camera.getNodeOffsetYproperty().addListener((ChangeListener<Number>) (observable, oldValue, newValue) -> {
+            this.refreshTranslate();
+        });
         this.bem = bem;
         this.bem.attach(this);
         this.circle = new Circle();
@@ -71,15 +81,19 @@ public class BoardElementView extends GameElementView {
     // corrente, poi fa lo stesso per i campi oldPosition e oldRotation che serviranno alla prossima
     // trasformazione (di rotazione o traslazione).
     private void refresh() {
-        super.getImageView().setTranslateX(bem.getPosition().getX());
-        super.getImageView().setTranslateY(bem.getPosition().getY());
+        this.refreshTranslate();
         this.width = this.getImageView().getImage().getWidth() * bem.getScale();
         this.height = this.getImageView().getImage().getHeight() * bem.getScale();
-        super.getImageView().setScaleX(bem.getScale());
-        super.getImageView().setScaleY(bem.getScale());
-        super.getImageView().setRotate(bem.getRotation());
+        this.getImageView().setScaleX(bem.getScale());
+        this.getImageView().setScaleY(bem.getScale());
+        this.getImageView().setRotate(bem.getRotation());
         this.setCircle();
         this.setSelectionBorder();
+    }
+
+    private void refreshTranslate() {
+        this.getImageView().setTranslateX(bem.getPosition().getX() + camera.getNodeOffsetXproperty().doubleValue());
+        this.getImageView().setTranslateY(bem.getPosition().getY() + camera.getNodeOffsetYproperty().doubleValue());
     }
 
     // L'override del metodo setSelectionBorder nella superclasse fa sì che nella board gli elementi

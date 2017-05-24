@@ -7,6 +7,7 @@ import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.control.Separator;
 import javafx.scene.control.TabPane;
+import javafx.scene.input.KeyCode;
 import javafx.scene.layout.Background;
 import javafx.scene.layout.BackgroundFill;
 import javafx.scene.layout.BorderPane;
@@ -24,6 +25,7 @@ import oop.lit.view.controller.ViewControllerManagerImpl;
  */
 public class EnvironmentLayout {
 
+    private static final double CAMERA_TICK = 10;
     private static final String LEFT_TITLE = "GRUPPI";
     private static final String RIGHT_TITLE = "OPZIONI";
     private static final double LAYOUT_HEIGHT = 600.0;
@@ -71,7 +73,33 @@ public class EnvironmentLayout {
         final ViewControllerManagerImpl vcm = new ViewControllerManagerImpl(controller);
         final GroupViewerView gvv = new GroupViewerView(this.leftPane, gameModel.getGroupViewer(), 
                 vcm.getSelectionAndAction());
-        this.boardView = new BoardView(gameModel.getBoard(), vcm);
+
+        final Camera camera = new Camera();
+        scene.setOnKeyTyped(e -> {
+            System.out.println("Camera");
+            camera.moveVertical(CAMERA_TICK);
+            camera.moveHorizontal(CAMERA_TICK);
+            System.out.println(camera.getNodeOffsetYproperty().doubleValue());
+            if (e.getCode().equals(KeyCode.W)) {
+                camera.moveVertical(CAMERA_TICK);
+                System.out.println("Camera");
+            }
+            if (e.getCode().equals(KeyCode.A)) {
+                camera.moveHorizontal(-CAMERA_TICK);
+            }
+            if (e.getCode().equals(KeyCode.S)) {
+                camera.moveVertical(-CAMERA_TICK);
+            }
+            if (e.getCode().equals(KeyCode.D)) {
+                camera.moveHorizontal(CAMERA_TICK);
+            }
+            if (e.getCode().equals(KeyCode.C)) {
+                camera.resetCamera();
+            }
+            e.consume();
+        });
+
+        this.boardView = new BoardView(gameModel.getBoard(), vcm, camera);
         this.boardView.initPane();
         vcm.getSelectionAndAction().editSelectionOnBoard(boardView);
         vcm.getDragAndDrop().makeTargetFitDragAndDrop(boardView);

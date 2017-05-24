@@ -21,6 +21,7 @@ public class BoardView implements Observer {
     private static final String NOT_INITIALIZED = "The Pane element has not been initialized!";
 
     private Pane boardPane;
+    private final Camera camera;
     private final BoardModel board;
     private final List<BoardElementView> bevList = new ArrayList<>();
     private final ViewControllerManager vcm;
@@ -45,7 +46,8 @@ public class BoardView implements Observer {
      * @param vcm
      *         the ViewControllerManagerImpl behind this application's view.
      */
-    public BoardView(final BoardModel board, final ViewControllerManager vcm) {
+    public BoardView(final BoardModel board, final ViewControllerManager vcm, final Camera camera) {
+        this.camera = camera;
         this.vcm = vcm;
         this.board = board;
     }
@@ -139,7 +141,7 @@ public class BoardView implements Observer {
     }
 
     private BoardElementView setBEV(final BoardElementModel bem) {
-        final BoardElementView bev = new BoardElementView(bem);
+        final BoardElementView bev = new BoardElementView(bem, camera);
         vcm.getSelectionAndAction().editSelectionAndActionOnSource(bev, this.board);
         vcm.getDragAndDrop().makeSourceDraggableAndDroppable(bev, this.board);
         vcm.getRotate().makeSourceRotatable(bev);
