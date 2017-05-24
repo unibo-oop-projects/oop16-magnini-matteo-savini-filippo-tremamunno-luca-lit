@@ -19,6 +19,8 @@ import javafx.scene.input.MouseEvent;
  */
 public class SelectionAndActionsImpl extends DefaultClicks {
 
+    private ContextMenu contextMenu = new ContextMenu();
+
     /**
      * @param controller
      *            Controller. * @param status Status.
@@ -30,6 +32,8 @@ public class SelectionAndActionsImpl extends DefaultClicks {
     @Override
     protected void singleClickPerformed(final MouseEvent e, final GameElementView gev,
             final SelectableElementGroupModel segm) {
+        this.contextMenu.hide();
+        this.contextMenu = new ContextMenu();
         getController().getSelectionAndAction().editSelection(gev.getGameElementModel(), segm, isKeepOldSelection());
     }
 
@@ -39,11 +43,13 @@ public class SelectionAndActionsImpl extends DefaultClicks {
     }
 
     @Override
-    protected void rightClickPerformed(final MouseEvent e, final GameElementView gev, final SelectableElementGroupModel segm) {
+    protected void rightClickPerformed(final MouseEvent e, final GameElementView gev,
+            final SelectableElementGroupModel segm) {
         final List<Action> actions = getController().getSelectionAndAction().editSelectionAndGetAction(
                 Optional.of(gev.getGameElementModel()), segm);
+        this.contextMenu.hide();
+        this.contextMenu = new ContextMenu();
         if (!actions.isEmpty()) {
-            final ContextMenu contextMenu = new ContextMenu();
             for (final Action action : actions) {
                 final MenuItem item = new MenuItem(action.getLabel());
                 item.setOnAction(new EventHandler<ActionEvent>() {
@@ -53,17 +59,14 @@ public class SelectionAndActionsImpl extends DefaultClicks {
                         if (action.canBePerformed()) {
                             getController().getSelectionAndAction().performAction(action);
                         }
-                        getBoardView().setContextMenu(null);
                     }
                 });
-                contextMenu.getItems().add(item);
+                this.contextMenu.getItems().add(item);
                 if (!action.canBePerformed()) {
                     item.setDisable(true);
                 }
             }
-            contextMenu.setX(e.getSceneX());
-            contextMenu.setY(e.getSceneY());
-            getBoardView().setContextMenu(contextMenu);
+            this.contextMenu.show(gev, e.getScreenX(), e.getScreenY());
         }
     }
 
