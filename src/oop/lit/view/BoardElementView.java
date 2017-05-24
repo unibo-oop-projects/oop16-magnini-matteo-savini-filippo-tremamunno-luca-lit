@@ -18,8 +18,8 @@ public class BoardElementView extends GameElementView {
     private final Circle circle;
     private boolean dragAndDrop = true;
     private boolean resize = true;
-    private double width = this.getImageView().getBoundsInParent().getWidth();
-    private double height = this.getImageView().getBoundsInParent().getHeight();
+    private double width = this.getImageView().getImage().getWidth();
+    private double height = this.getImageView().getImage().getHeight();
 
     /**
      * Public constructor for initializing the BoardElementModel field,
@@ -82,12 +82,6 @@ public class BoardElementView extends GameElementView {
     // rotatable and resizable.
     private void setSelectionBorder() {
         this.setRectangle();
-        /*
-        this.getRectangle().setTranslateX(this.getImageView().translateXProperty().getValue() 
-                - GameElementView.RECTANGLE_STROKE_WIDTH / 2);
-        this.getRectangle().setTranslateY(this.getImageView().translateYProperty().getValue() 
-                - GameElementView.RECTANGLE_STROKE_WIDTH / 2);
-                */
         this.getRectangle().setRotate(this.getImageView().rotateProperty().getValue());
         this.getRectangle().setScaleX(this.getImageView().scaleXProperty().getValue());
         this.getRectangle().setScaleY(this.getImageView().scaleYProperty().getValue());
