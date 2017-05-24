@@ -5,8 +5,6 @@ import oop.lit.model.SelectableElementGroupModel;
 import oop.lit.view.GameElementView;
 import oop.lit.view.controller.Status;
 import javafx.event.EventHandler;
-import javafx.scene.input.KeyCode;
-import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseButton;
 import javafx.scene.input.MouseEvent;
 
@@ -15,7 +13,6 @@ import javafx.scene.input.MouseEvent;
  */
 public abstract class DefaultClicks extends AbstractSelectionAndActions {
 
-    private boolean keepOldSelection;
     private final Controller controller;
     private final Status status;
 
@@ -29,21 +26,6 @@ public abstract class DefaultClicks extends AbstractSelectionAndActions {
         super();
         this.controller = controller;
         this.status = status;
-    }
-
-    /**
-     * @return the keepOldSelection
-     */
-    protected final boolean isKeepOldSelection() {
-        return keepOldSelection;
-    }
-
-    /**
-     * @param keepOldSelection
-     *            the keepOldSelection to set
-     */
-    protected final void setKeepOldSelection(final boolean keepOldSelection) {
-        this.keepOldSelection = keepOldSelection;
     }
 
     /**
@@ -109,34 +91,6 @@ public abstract class DefaultClicks extends AbstractSelectionAndActions {
                 if (DefaultClicks.this.status.isSelectionStarted()) {
                     controller.getSelectionAndAction().forceClearSelection();
                     DefaultClicks.this.status.setSelectionStarted(false);
-                }
-                e.consume();
-            }
-        };
-    }
-
-    @Override
-    protected EventHandler<KeyEvent> getOnKeyPressed() {
-        return new EventHandler<KeyEvent>() {
-
-            @Override
-            public void handle(final KeyEvent e) {
-                if (e.getCode().equals(KeyCode.CONTROL)) {
-                    keepOldSelection = true;
-                }
-                e.consume();
-            }
-        };
-    }
-
-    @Override
-    protected EventHandler<KeyEvent> getOnKeyReleased() {
-        return new EventHandler<KeyEvent>() {
-
-            @Override
-            public void handle(final KeyEvent e) {
-                if (e.getCode().equals(KeyCode.CONTROL)) {
-                    keepOldSelection = false;
                 }
                 e.consume();
             }

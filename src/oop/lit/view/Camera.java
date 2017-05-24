@@ -28,7 +28,7 @@ public class Camera {
      *      how much the camera will be moved. Positive value will move the camera to the right.
      */
     public void moveHorizontal(final double quantity) {
-        this.posX.add(this.posX.get() - quantity);
+        this.posX.set(this.posX.get() - quantity);
     }
 
     /**

@@ -2,11 +2,12 @@ package oop.lit.view.controller.selectionandaction;
 
 import javafx.event.EventHandler;
 import javafx.scene.Scene;
-import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
 import oop.lit.model.SelectableElementGroupModel;
 import oop.lit.view.BoardView;
+import oop.lit.view.Camera;
 import oop.lit.view.GameElementView;
+import oop.lit.view.controller.Keyboard;
 
 /**
  * Partial implementation of the logic behind selection and actions. Definition
@@ -16,6 +17,7 @@ import oop.lit.view.GameElementView;
 public abstract class AbstractSelectionAndActions {
 
     private BoardView boardView;
+    private final Keyboard keyboard = new Keyboard();
 
     /**
      * @return the boardView
@@ -49,10 +51,11 @@ public abstract class AbstractSelectionAndActions {
     /**
      * @param s
      *            the Scene that you want to be suitable for multi-selection.
+     * @param camera
+     *            of the board.
      */
-    public void editMultiSelection(final Scene s) {
-        s.setOnKeyPressed(getOnKeyPressed());
-        s.setOnKeyReleased(getOnKeyReleased());
+    public void editKeyboard(final Scene s, final Camera camera) {
+        this.keyboard.editKeyboard(s, camera);
     }
 
     /**
@@ -85,12 +88,9 @@ public abstract class AbstractSelectionAndActions {
     protected abstract EventHandler<MouseEvent> getOnMouseReleasedBoard();
 
     /**
-     * @return the specific EventHandler for the method setOnKeyPressed.
+     * @return the keyboard
      */
-    protected abstract EventHandler<KeyEvent> getOnKeyPressed();
-
-    /**
-     * @return the specific EventHandler for the method setOnKeyReleased.
-     */
-    protected abstract EventHandler<KeyEvent> getOnKeyReleased();
+    protected Keyboard getKeyboard() {
+        return this.keyboard;
+    }
 }

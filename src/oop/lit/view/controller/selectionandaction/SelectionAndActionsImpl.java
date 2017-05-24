@@ -34,7 +34,7 @@ public class SelectionAndActionsImpl extends DefaultClicks {
             final SelectableElementGroupModel segm) {
         this.contextMenu.hide();
         this.contextMenu = new ContextMenu();
-        getController().getSelectionAndAction().editSelection(gev.getGameElementModel(), segm, isKeepOldSelection());
+        getController().getSelectionAndAction().editSelection(gev.getGameElementModel(), segm, getKeyboard().isKeepOldSelection());
     }
 
     @Override
