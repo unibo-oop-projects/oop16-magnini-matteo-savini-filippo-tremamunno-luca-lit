@@ -18,8 +18,8 @@ public class BoardElementView extends GameElementView {
     private final Circle circle;
     private boolean dragAndDrop = true;
     private boolean resize = true;
-    private double width = this.getImageView().getBoundsInParent().getWidth();
-    private double height = this.getImageView().getBoundsInParent().getHeight();
+    private double width = this.getImageView().getImage().getWidth();
+    private double height = this.getImageView().getImage().getHeight();
 
     /**
      * Public constructor for initializing the BoardElementModel field,
