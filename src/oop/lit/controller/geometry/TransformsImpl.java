@@ -8,8 +8,8 @@ import oop.lit.util.Vector2D;
  */
 public class TransformsImpl implements Transforms {
 
-    private static final double MIN_SCALE = 0.125;
-    private static final double MAX_SCALE = 5;
+    private static final double MIN_SCALE = 0.25;
+    private static final double MAX_SCALE = 4;
     private final GameModel gm;
 
     /**
@@ -43,7 +43,7 @@ public class TransformsImpl implements Transforms {
     public void resizeSelected(final double scalar) {
         if (gm.getPlayingPlayer().isPresent()
                 && gm.getBoard().canScaleSelected(gm.getPlayingPlayer().get(), gm.getActivePlayers())) {
-            gm.getBoard().scaleSelected(scalar, MIN_SCALE , MAX_SCALE);
+            gm.getBoard().scaleSelected(scalar, MIN_SCALE, MAX_SCALE);
         }
 
     }

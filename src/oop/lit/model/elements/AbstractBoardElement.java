@@ -83,6 +83,7 @@ public abstract class AbstractBoardElement extends AbstractGameElement implement
         } else if (this.currentScale > maxScale) {
             this.currentScale = maxScale;
         }
+        this.notifyObservers();
     }
 
     @Override
