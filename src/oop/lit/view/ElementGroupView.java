@@ -109,21 +109,31 @@ public class ElementGroupView implements Observer {
                       .collect(Collectors.toList());
     }
 
-    /**
+    /** 
      * This method receives in input a list of GameElementModel and finds the gameElementView items in gevList
      * that have matching fields of type gameElementModel.
      * 
      * @param searched
-     *         the list of gameElementModel we need to find their respective gameElementView
+     *         a list of objects of type GameElementModel
+     * @param contains
+     *         if true, the returned list contains all GameElementView corresponding to 
+     *         the provided GameElementModel
+     *         if false, the returned list contains all GameElementView not corresponding 
+     *         to any of the provided GameElementModel
      * @return 
-     *         a copy of gevList cleansed of the items that don't match the gameElementModel passed to
-     *         this method
+     *         a sub-list of the field bevList
      */
-    protected final List<GameElementView> retrieveGameElementView(final List<GameElementModel> searched) {
-        final List<GameElementView> gevCopy = new ArrayList<>(this.getGevList());
-        return gevCopy.stream()
-                      .filter(e -> !searched.contains(e.getGameElementModel()))
-                      .collect(Collectors.toList());
+    protected List<GameElementView> retrieveGameElementView(final List<GameElementModel> searched, 
+                                                            final boolean contains) {
+        return this.gevList.stream()
+                           .filter(e -> {
+                               final boolean res = searched.contains(e.getGameElementModel());
+                               if (contains) {
+                                   return res;
+                               } else {
+                                   return !res;
+                               }
+                         }).collect(Collectors.toList());
     }
 
     @Override
@@ -133,19 +143,20 @@ public class ElementGroupView implements Observer {
                                                                 .map(GameElementView::getGameElementModel)
                                                                 .collect(Collectors.toList());
 
-        final List<GameElementModel> added = new ArrayList<>(groupElements);
-        added.removeAll(viewElements);
-        final List<GameElementView> addedView = added.stream()
-                                                     .map(element -> getGameElementView(element))
-                                                     .collect(Collectors.toList());
+        final List<GameElementModel> addedElements = new ArrayList<>(groupElements);
+        addedElements.removeAll(viewElements);
+        final List<GameElementView> addedView = addedElements.stream()
+                                                             .map(element -> getGameElementView(element))
+                                                             .collect(Collectors.toList());
         this.gevList.addAll(addedView);
         this.viewBox.getChildren().addAll(this.retrieveImageView(addedView));
 
-        final List<GameElementModel> removed = new ArrayList<>(viewElements);
-        removed.removeAll(groupElements);
-        final List<GameElementView> removedGEV = this.retrieveGameElementView(removed);
+        final List<GameElementModel> removedElements = new ArrayList<>(viewElements);
+        removedElements.removeAll(groupElements);
+        final List<GameElementView> removedGEV = this.retrieveGameElementView(removedElements, true);
         this.gevList.removeAll(removedGEV);
         this.viewBox.getChildren().removeAll(this.retrieveImageView(removedGEV));
+        removedGEV.forEach(GameElementView::removed);
     }
 
     /**

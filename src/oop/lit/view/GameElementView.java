@@ -52,10 +52,10 @@ public class GameElementView implements Observer {
      * subclass will then enable resizing it, rotating it, etc.
      */
     protected void setRectangle() {
-        /* TODO se ci sono bug forse è questo, che adesso è nel BEV
+        /* TODO se ci sono bug forse è questo, che adesso è nel BEV */
         this.rectangle.setTranslateX(this.elementImage.translateXProperty().getValue() - RECTANGLE_STROKE_WIDTH / 2);
         this.rectangle.setTranslateY(this.elementImage.translateYProperty().getValue() - RECTANGLE_STROKE_WIDTH / 2);
-        */
+
         this.rectangle.setWidth(this.elementImage.getImage().getWidth() + RECTANGLE_STROKE_WIDTH);
         this.rectangle.setHeight(this.elementImage.getImage().getHeight() + RECTANGLE_STROKE_WIDTH);
     }
@@ -95,4 +95,10 @@ public class GameElementView implements Observer {
         return this.rectangle;
     }
 
+    /**
+     * 
+     */
+    public void removed() {
+        this.gem.detach(this);
+    }
 }

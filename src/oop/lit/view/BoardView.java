@@ -88,19 +88,19 @@ public class BoardView implements Observer {
         return this.boardPane;
     }
 
-    /**
-     * This method receives in input a list of boardElementModel and finds the
-     * boardElementView items in bevList that have matching fields of type
-     * boardElementModel.
-     * 
-     * @param searched
-     *            the list of boardElementModel we need to find their respective
-     *            boardElementView
-     * @return a copy of bevList cleansed of the items that don't match the
-     *         boardElementModel passed to this method
-     */
-    private List<BoardElementView> retrieveBoardElementView(final List<BoardElementModel> searched) {
-        return this.bevList.stream().filter(e -> !searched.contains(e.getBoardElement())).collect(Collectors.toList());
+    // This method receives in input a list of boardElementModel and finds the boardElementView items
+    // in bevList that have matching fields of type boardElementModel.
+    private List<BoardElementView> retrieveBoardElementView(final List<BoardElementModel> searched,
+                                                            final boolean contains) {
+        return this.bevList.stream()
+                .filter(e -> {
+                    final boolean res = searched.contains(e.getBoardElement());
+                    if (contains) {
+                        return res;
+                    } else {
+                        return !res;
+                    }
+              }).collect(Collectors.toList());
     }
 
     @Override
@@ -115,28 +115,29 @@ public class BoardView implements Observer {
         final List<BoardElementModel> viewElements = this.bevList.stream().map(BoardElementView::getBoardElement)
                 .collect(Collectors.toList());
 
-        final List<BoardElementModel> added = new ArrayList<>(boardElements);
-        added.removeAll(viewElements);
+        final List<BoardElementModel> addedElements = new ArrayList<>(boardElements);
+        addedElements.removeAll(viewElements);
 
-        added.stream().map(this::setBEV).forEach(bev -> {
+        addedElements.stream().map(this::setBEV).forEach(bev -> {
             this.bevList.add(bev);
             this.boardPane.getChildren().add(bev.getRectangle());
             this.boardPane.getChildren().add(bev.getImageView());
             this.boardPane.getChildren().add(bev.getCircle());
         });
 
-        final List<BoardElementModel> removed = new ArrayList<>(viewElements);
-        removed.removeAll(boardElements);
+        final List<BoardElementModel> removedElements = new ArrayList<>(viewElements);
+        removedElements.removeAll(boardElements);
 
-        final List<BoardElementView> removedBEV = bevList.stream()
-                                                         .filter(bev -> removed.contains(bev.getBoardElement()))
-                                                         .collect(Collectors.toList());
+        final List<BoardElementView> removedBEV = retrieveBoardElementView(removedElements, true);
         this.bevList.removeAll(removedBEV);
         for (final BoardElementView element : removedBEV) {
             this.boardPane.getChildren().remove(element.getImageView());
+            this.boardPane.getChildren().remove(element.getCircle());
+            this.boardPane.getChildren().remove(element.getRectangle());
         }
+        removedBEV.forEach(GameElementView::removed);
 
-        final List<BoardElementView> toSelect = this.retrieveBoardElementView(this.board.getSelectedBoardElements());
+        final List<BoardElementView> toSelect = this.retrieveBoardElementView(this.board.getSelectedBoardElements(), false);
         for (final BoardElementView bev : toSelect) {
             bev.setSelectionItems(true);
         }

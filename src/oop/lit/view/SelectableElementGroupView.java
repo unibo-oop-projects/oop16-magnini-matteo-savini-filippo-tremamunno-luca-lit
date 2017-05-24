@@ -13,7 +13,7 @@ import oop.lit.view.controller.selectionandaction.AbstractSelectionAndActions;
  */
 public class SelectableElementGroupView extends ElementGroupView {
     private final SelectableElementGroupModel segm;
-    private final AbstractSelectionAndActions select;
+    private final AbstractSelectionAndActions selectionController;
 
     /**
      * The class constructor has to supply the parameter of type
@@ -32,7 +32,7 @@ public class SelectableElementGroupView extends ElementGroupView {
                                       final AbstractSelectionAndActions selection) {
         super(group);
         this.segm = group;
-        this.select = selection;
+        this.selectionController = selection;
     }
 
     @Override
@@ -42,7 +42,7 @@ public class SelectableElementGroupView extends ElementGroupView {
         for (final GameElementView gev : super.getGevList()) {
             gev.setSelectionItems(false);
         }
-        final List<GameElementView> toSelect = super.retrieveGameElementView(this.segm.getSelected());
+        final List<GameElementView> toSelect = this.retrieveGameElementView(this.segm.getSelected(), false);
         for (final GameElementView gev : toSelect) {
             gev.setSelectionItems(true);
         }
@@ -54,17 +54,7 @@ public class SelectableElementGroupView extends ElementGroupView {
     @Override
     public GameElementView getGameElementView(final GameElementModel element) {
         final GameElementView selectableGEV = super.getGameElementView(element);
-        select.editSelectionAndActionOnSource(selectableGEV, this.segm);
+        selectionController.editSelectionAndActionOnSource(selectableGEV, this.segm);
         return selectableGEV;
     }
-
-    /**
-     * A getter for the model of this view.
-     * 
-     * @return gm the SelectableElementGroupModel
-     */
-    public SelectableElementGroupModel getGroupModel() {
-        return this.segm;
-    }
-
 }

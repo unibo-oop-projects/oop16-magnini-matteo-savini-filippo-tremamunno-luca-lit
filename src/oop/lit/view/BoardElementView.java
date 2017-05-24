@@ -59,8 +59,8 @@ public class BoardElementView extends GameElementView {
     private void refresh() {
         super.getImageView().setTranslateX(bem.getPosition().getX());
         super.getImageView().setTranslateY(bem.getPosition().getY());
-        this.width = this.getWidth() * bem.getScale();
-        this.height = this.getHeight() * bem.getScale();
+        this.width = this.getImageView().getImage().getWidth() * bem.getScale();
+        this.height = this.getImageView().getImage().getHeight() * bem.getScale();
         super.getImageView().setScaleX(bem.getScale());
         super.getImageView().setScaleY(bem.getScale());
         super.getImageView().setRotate(bem.getRotation());
@@ -81,14 +81,16 @@ public class BoardElementView extends GameElementView {
     // The rectangular selection border, after having been initialized in the superclass, is made translatable,
     // rotatable and resizable.
     private void setSelectionBorder() {
-        super.setRectangle();
-        super.getRectangle().setTranslateX(this.getImageView().translateXProperty().getValue() 
+        this.setRectangle();
+        /*
+        this.getRectangle().setTranslateX(this.getImageView().translateXProperty().getValue() 
                 - GameElementView.RECTANGLE_STROKE_WIDTH / 2);
-        super.getRectangle().setTranslateY(this.getImageView().translateYProperty().getValue() 
+        this.getRectangle().setTranslateY(this.getImageView().translateYProperty().getValue() 
                 - GameElementView.RECTANGLE_STROKE_WIDTH / 2);
-        super.getRectangle().setRotate(this.getImageView().rotateProperty().getValue());
-        super.getRectangle().setScaleX(this.getImageView().scaleXProperty().getValue());
-        super.getRectangle().setScaleY(this.getImageView().scaleYProperty().getValue());
+                */
+        this.getRectangle().setRotate(this.getImageView().rotateProperty().getValue());
+        this.getRectangle().setScaleX(this.getImageView().scaleXProperty().getValue());
+        this.getRectangle().setScaleY(this.getImageView().scaleYProperty().getValue());
     }
 
     /**
