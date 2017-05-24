@@ -1,6 +1,7 @@
 package oop.lit.view.controller.draganddrop;
 
 import javafx.event.EventHandler;
+import javafx.scene.image.WritableImage;
 import javafx.scene.input.ClipboardContent;
 import javafx.scene.input.DragEvent;
 import javafx.scene.input.Dragboard;
@@ -39,10 +40,11 @@ public class DragAndDropImpl extends AbstractDragAndDrop {
             public void handle(final MouseEvent e) {
 
                 /* Allow any transfer mode */
-                if (boardModel.getSelected().contains(bev.getGameElementModel()) && bev.isDragAndDrop() && !vertex.isInResizeZone(e, bev)) {
+                if (boardModel.getSelected().contains(bev.getGameElementModel()) && bev.isDragAndDrop()
+                        && !vertex.isInResizeZone(e, bev)) {
                     final Dragboard db = bev.startDragAndDrop(TransferMode.ANY);
                     final ClipboardContent content = new ClipboardContent();
-                    content.putString("");
+                    content.putImage(new WritableImage((int) bev.getWidth(), (int) bev.getHeight()));
                     db.setContent(content);
                     bev.setResize(false);
 
@@ -75,7 +77,12 @@ public class DragAndDropImpl extends AbstractDragAndDrop {
             public void handle(final DragEvent e) {
 
                 /* Allow for both copying and moving, whatever user chooses */
-                e.acceptTransferModes(TransferMode.COPY_OR_MOVE);
+                if (e.getDragboard().hasImage()) {
+                    e.acceptTransferModes(TransferMode.COPY_OR_MOVE);
+                    controller.getTransforms().moveSelected(new
+                    Vector2DImpl(e.getSceneX(), e.getSceneY()).sub(origin));
+                    origin = new Vector2DImpl(e.getSceneX(), e.getSceneY());
+                }
                 e.consume();
             }
         };
