@@ -11,7 +11,6 @@ import oop.lit.model.BoardModel;
 import oop.lit.util.Vector2D;
 import oop.lit.util.Vector2DImpl;
 import oop.lit.view.BoardElementView;
-import oop.lit.view.SelectableElementGroupView;
 import oop.lit.view.controller.Vertex;
 
 /**
@@ -33,16 +32,14 @@ public class DragAndDropImpl extends AbstractDragAndDrop {
     }
 
     @Override
-    protected EventHandler<MouseEvent> getOnDragDetected(final BoardElementView bev) {
+    protected EventHandler<MouseEvent> getOnDragDetected(final BoardElementView bev, final BoardModel boardModel) {
         return new EventHandler<MouseEvent>() {
 
             @Override
             public void handle(final MouseEvent e) {
 
                 /* Allow any transfer mode */
-                final BoardModel sourceGroup = ((BoardModel) ((SelectableElementGroupView) bev.getGroup())
-                        .getGroupModel());
-                if (sourceGroup.getSelected().contains(bev.getGameElementModel()) && bev.isDragAndDrop() && !vertex.isInResizeZone(e, bev)) {
+                if (boardModel.getSelected().contains(bev.getGameElementModel()) && bev.isDragAndDrop() && !vertex.isInResizeZone(e, bev)) {
                     final Dragboard db = bev.startDragAndDrop(TransferMode.ANY);
                     final ClipboardContent content = new ClipboardContent();
                     content.putString("");

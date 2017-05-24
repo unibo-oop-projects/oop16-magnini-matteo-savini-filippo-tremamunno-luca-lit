@@ -4,6 +4,7 @@ import javafx.event.EventHandler;
 import javafx.scene.Scene;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
+import oop.lit.model.SelectableElementGroupModel;
 import oop.lit.view.BoardView;
 import oop.lit.view.GameElementView;
 
@@ -27,10 +28,12 @@ public abstract class AbstractSelectionAndActions {
      * @param gev
      *            the GameElementView that you want to be selectable and perform
      *            actions..
+     * @param segm
+     *            SelectableElementGroupModel.
      */
-    public void editSelectionAndActionOnSource(final GameElementView gev) {
+    public void editSelectionAndActionOnSource(final GameElementView gev, final SelectableElementGroupModel segm) {
         gev.setOnMousePressed(getOnMousePressedSource());
-        gev.setOnMouseReleased(getOnMouseReleasedSource(gev));
+        gev.setOnMouseReleased(getOnMouseReleasedSource(gev, segm));
     }
 
     /**
@@ -60,11 +63,14 @@ public abstract class AbstractSelectionAndActions {
 
     /**
      * @param gev
-     *            GameElementView
+     *            GameElementView.
+     * @param segm
+     *            SelectableElementGroupModel.
      * @return the specific EventHandler for the method setOnOnMouseReleased
      *         called on source.
      */
-    protected abstract EventHandler<MouseEvent> getOnMouseReleasedSource(GameElementView gev);
+    protected abstract EventHandler<MouseEvent> getOnMouseReleasedSource(GameElementView gev,
+            SelectableElementGroupModel segm);
 
     /**
      * @param boardView

@@ -2,10 +2,11 @@ package oop.lit.view.controller.selectionandaction;
 
 import java.util.List;
 import java.util.Optional;
+
 import oop.lit.controller.Controller;
 import oop.lit.model.Action;
+import oop.lit.model.SelectableElementGroupModel;
 import oop.lit.view.GameElementView;
-import oop.lit.view.SelectableElementGroupView;
 import oop.lit.view.controller.Status;
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
@@ -27,9 +28,9 @@ public class SelectionAndActionsImpl extends DefaultClicks {
     }
 
     @Override
-    protected void singleClickPerformed(final MouseEvent e, final GameElementView gev) {
-        getController().getSelectionAndAction().editSelection(gev.getGameElementModel(),
-                ((SelectableElementGroupView) gev.getGroup()).getGroupModel(), isKeepOldSelection());
+    protected void singleClickPerformed(final MouseEvent e, final GameElementView gev,
+            final SelectableElementGroupModel segm) {
+        getController().getSelectionAndAction().editSelection(gev.getGameElementModel(), segm, isKeepOldSelection());
     }
 
     @Override
@@ -38,9 +39,9 @@ public class SelectionAndActionsImpl extends DefaultClicks {
     }
 
     @Override
-    protected void rightClickPerformed(final MouseEvent e, final GameElementView gev) {
+    protected void rightClickPerformed(final MouseEvent e, final GameElementView gev, final SelectableElementGroupModel segm) {
         final List<Action> actions = getController().getSelectionAndAction().editSelectionAndGetAction(
-                Optional.of(gev.getGameElementModel()), ((SelectableElementGroupView) gev.getGroup()).getGroupModel());
+                Optional.of(gev.getGameElementModel()), segm);
         if (!actions.isEmpty()) {
             final ContextMenu contextMenu = new ContextMenu();
             for (final Action action : actions) {
@@ -53,7 +54,6 @@ public class SelectionAndActionsImpl extends DefaultClicks {
                             getController().getSelectionAndAction().performAction(action);
                         }
                         getBoardView().setContextMenu(null);
-                        System.out.println("COMANDO: " + action.getLabel());
                     }
                 });
                 contextMenu.getItems().add(item);

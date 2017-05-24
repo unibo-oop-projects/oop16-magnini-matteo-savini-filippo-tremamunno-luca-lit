@@ -129,8 +129,8 @@ public class BoardView extends TabPane implements Observer {
 
     private BoardElementView setBEV(final BoardElementModel bem) {
         final BoardElementView bev = new BoardElementView(bem, this.boardGroup);
-        vcm.getSelectionAndAction().editSelectionAndActionOnSource(bev);
-        vcm.getDragAndDrop().makeSourceDraggableAndDroppable(bev);
+        vcm.getSelectionAndAction().editSelectionAndActionOnSource(bev, boardGroup.getGroupModel());
+        vcm.getDragAndDrop().makeSourceDraggableAndDroppable(bev, board);
         vcm.getRotate().makeSourceRotatable(bev);
         vcm.getResize().makeSourceResizable(bev);
         return bev;
