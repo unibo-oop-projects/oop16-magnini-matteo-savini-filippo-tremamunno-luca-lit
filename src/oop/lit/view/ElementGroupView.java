@@ -1,7 +1,12 @@
 package oop.lit.view;
 
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.function.Function;
 import java.util.stream.Collectors;
 
 import javafx.event.Event;
@@ -9,6 +14,7 @@ import javafx.event.EventHandler;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.control.Tab;
 import javafx.scene.image.ImageView;
+import javafx.scene.layout.Pane;
 import javafx.scene.layout.VBox;
 import oop.lit.model.ElementGroupModel;
 import oop.lit.model.GameElementModel;
@@ -20,6 +26,7 @@ import oop.lit.util.Observer;
  */
 public class ElementGroupView implements Observer {
 
+    private static final double SPACING = 20;
     private static final String ALREADY_INITIALIZED = "The Tab element has already been initialized!";
     private static final String NOT_INITIALIZED = "The Tab element has not been initialized!";
 
@@ -31,7 +38,7 @@ public class ElementGroupView implements Observer {
     private final VBox viewBox;
 
     private final ElementGroupModel egm;
-    private final List<GameElementView> gevList = new ArrayList<>();
+    private final Map<GameElementView, Pane> gevMap = new HashMap<>();
 
     /**
      * Public constructor to initialize the ElementGroupModel field, plus attaching the observer (the class
@@ -44,11 +51,11 @@ public class ElementGroupView implements Observer {
     public ElementGroupView(final ElementGroupModel group) {
         this.egm = group;
         this.egm.attach(this);
-        this.viewBox = new VBox(10);
+        this.viewBox = new VBox(SPACING);
         this.tabScroll.setContent(this.viewBox);
         this.tabScroll.setFitToHeight(true);
         this.tabScroll.setFitToWidth(true);
-        this.viewBox.getChildren().addAll(this.retrieveImageView(this.gevList));
+        this.viewBox.getChildren().addAll(this.retrieveImageView(this.gevMap.keySet()));
     }
 
     /**
@@ -106,7 +113,7 @@ public class ElementGroupView implements Observer {
      * @return 
      *         the list of ImageView we were looking for
      */
-    protected final List<ImageView> retrieveImageView(final List<GameElementView> wrappers) {
+    protected final List<ImageView> retrieveImageView(final Set<GameElementView> wrappers) {
         return wrappers.stream()
                       .map(e -> e.getImageView())
                       .collect(Collectors.toList());
@@ -128,7 +135,7 @@ public class ElementGroupView implements Observer {
      */
     protected List<GameElementView> retrieveGameElementView(final List<GameElementModel> searched, 
                                                             final boolean contains) {
-        return this.gevList.stream()
+        return this.gevMap.keySet().stream()
                            .filter(e -> {
                                final boolean res = searched.contains(e.getGameElementModel());
                                if (contains) {
@@ -142,7 +149,7 @@ public class ElementGroupView implements Observer {
     @Override
     public void notifyChange() {
         final List<GameElementModel> groupElements = new ArrayList<>(this.egm.getElements());
-        final List<GameElementModel> viewElements = this.gevList.stream()
+        final List<GameElementModel> viewElements = this.gevMap.keySet().stream()
                                                                 .map(GameElementView::getGameElementModel)
                                                                 .collect(Collectors.toList());
 
@@ -151,14 +158,18 @@ public class ElementGroupView implements Observer {
         final List<GameElementView> addedView = addedElements.stream()
                                                              .map(element -> getGameElementView(element))
                                                              .collect(Collectors.toList());
-        this.gevList.addAll(addedView);
-        this.viewBox.getChildren().addAll(this.retrieveImageView(addedView));
+        final Map<GameElementView, Pane> addedMap = addedView.stream()
+                .collect(Collectors.toMap(Function.identity(), e -> new Pane(e.getImageView(), e.getRectangle())));
+        this.viewBox.getChildren().addAll(addedMap.values());
+        this.gevMap.putAll(addedMap);
 
         final List<GameElementModel> removedElements = new ArrayList<>(viewElements);
         removedElements.removeAll(groupElements);
         final List<GameElementView> removedGEV = this.retrieveGameElementView(removedElements, true);
-        this.gevList.removeAll(removedGEV);
-        this.viewBox.getChildren().removeAll(this.retrieveImageView(removedGEV));
+        for (final GameElementView gev : removedGEV) {
+            final Pane tmp = this.gevMap.remove(gev);
+            this.viewBox.getChildren().remove(tmp);
+        }
         removedGEV.forEach(GameElementView::removed);
     }
 
@@ -187,8 +198,8 @@ public class ElementGroupView implements Observer {
      * 
      * @return the list of gameElementView items
      */
-    protected List<GameElementView> getGevList() {
-        return this.gevList;
+    protected Set<GameElementView> getGevSet() {
+        return new HashSet<>(this.gevMap.keySet());
     }
 
 }

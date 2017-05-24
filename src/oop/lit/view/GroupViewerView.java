@@ -70,7 +70,7 @@ public class GroupViewerView implements Observer {
         }
 
         Set<SelectableElementGroupModel> changedSelectable = new HashSet<>(selectFromViewer);
-        changedNonSelectable.removeAll(selectFromMap);
+        changedSelectable.removeAll(selectFromMap);
         for (final SelectableElementGroupModel egm : changedSelectable) {
             this.addSelectableEGM(egm);
         }
