@@ -2,7 +2,6 @@ package oop.lit.view.controller.selectionandaction;
 
 import oop.lit.controller.Controller;
 import oop.lit.model.SelectableElementGroupModel;
-import oop.lit.view.BoardView;
 import oop.lit.view.GameElementView;
 import oop.lit.view.controller.Status;
 import javafx.event.EventHandler;
@@ -90,7 +89,7 @@ public abstract class DefaultClicks extends AbstractSelectionAndActions {
     }
 
     @Override
-    protected EventHandler<MouseEvent> getOnMousePressedBoard(final BoardView boardView) {
+    protected EventHandler<MouseEvent> getOnMousePressedBoard() {
         return new EventHandler<MouseEvent>() {
 
             @Override
@@ -107,7 +106,7 @@ public abstract class DefaultClicks extends AbstractSelectionAndActions {
 
             @Override
             public void handle(final MouseEvent e) {
-                if (e.getSource() instanceof BoardView && DefaultClicks.this.status.isSelectionStarted()) {
+                if (DefaultClicks.this.status.isSelectionStarted()) {
                     controller.getSelectionAndAction().forceClearSelection();
                     DefaultClicks.this.status.setSelectionStarted(false);
                 }
