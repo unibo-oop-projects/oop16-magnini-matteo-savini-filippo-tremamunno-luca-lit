@@ -7,13 +7,18 @@ import oop.lit.model.GameElementModel;
 import oop.lit.util.Observer;
 
 /**
- * The class wraps a GameElementModel and also works as its observer.
+ * The class keeps together an ImageView and a GameElementModel as a wrapper and also works as its own observer.
  */
 
-public class GameElementView extends ImageView implements Observer {
+public class GameElementView implements Observer {
 
-    private static final double RECTANGLE_STROKE_WIDTH = 10.0;
+    /**
+     * Width of the ImageView border. It's a protected field so that it can be accessed in the subclasses
+     * of GameElementView too.
+     */
+    protected static final double RECTANGLE_STROKE_WIDTH = 10.0;
 
+    private final ImageView elementImage = new ImageView();
     private final GameElementModel gem;
     private final ElementGroupView egv;
     private final Rectangle rectangle;
@@ -30,20 +35,20 @@ public class GameElementView extends ImageView implements Observer {
      */
     public GameElementView(final GameElementModel gem, final ElementGroupView group) {
         this.gem = gem;
-        this.setImage(FXImageLoader.get().getFXImage(gem.getImage()));
+        this.elementImage.setImage(FXImageLoader.get().getFXImage(gem.getImage()));
         this.gem.attach(this);
         this.egv = group;
         this.rectangle = new Rectangle();
         this.rectangle.setFill(Color.TRANSPARENT);
         this.rectangle.setStrokeWidth(RECTANGLE_STROKE_WIDTH);
         this.rectangle.setStroke(Color.AQUAMARINE);
-        this.rectangle.setTranslateX(this.translateXProperty().getValue() - RECTANGLE_STROKE_WIDTH / 2);
-        this.rectangle.setTranslateY(this.translateYProperty().getValue() - RECTANGLE_STROKE_WIDTH / 2);
+        this.rectangle.setTranslateX(this.elementImage.translateXProperty().getValue() - RECTANGLE_STROKE_WIDTH / 2);
+        this.rectangle.setTranslateY(this.elementImage.translateYProperty().getValue() - RECTANGLE_STROKE_WIDTH / 2);
     }
 
     @Override
     public void notifyChange() {
-        this.setImage(FXImageLoader.get().getFXImage(gem.getImage()));
+        this.elementImage.setImage(FXImageLoader.get().getFXImage(gem.getImage()));
     }
 
     /**
@@ -51,10 +56,12 @@ public class GameElementView extends ImageView implements Observer {
      * subclass will then enable resizing it, rotating it, etc.
      */
     protected void setRectangle() {
-        this.rectangle.setTranslateX(this.translateXProperty().getValue() - RECTANGLE_STROKE_WIDTH / 2);
-        this.rectangle.setTranslateY(this.translateYProperty().getValue() - RECTANGLE_STROKE_WIDTH / 2);
-        this.rectangle.setWidth(getImage().getWidth() + RECTANGLE_STROKE_WIDTH);
-        this.rectangle.setHeight(getImage().getHeight() + RECTANGLE_STROKE_WIDTH);
+        /* TODO se ci sono bug forse è questo, che adesso è nel BEV
+        this.rectangle.setTranslateX(this.elementImage.translateXProperty().getValue() - RECTANGLE_STROKE_WIDTH / 2);
+        this.rectangle.setTranslateY(this.elementImage.translateYProperty().getValue() - RECTANGLE_STROKE_WIDTH / 2);
+        */
+        this.rectangle.setWidth(this.elementImage.getImage().getWidth() + RECTANGLE_STROKE_WIDTH);
+        this.rectangle.setHeight(this.elementImage.getImage().getHeight() + RECTANGLE_STROKE_WIDTH);
     }
 
     /**
@@ -78,27 +85,26 @@ public class GameElementView extends ImageView implements Observer {
         return this.gem;
     }
 
+    //TODO MOLTO IMPORTANTE eliminare, quando faccio pull controller; sarà anche da eliminare nel boardView
     /**
-     * @return
-     *         the ElementGroupView to which GameElementView belongs.
+     * @return the ElementGroupView to which GameElementView belongs.
      */
     public ElementGroupView getGroup() {
         return this.egv;
     }
 
     /**
-     * @return 
-     *         the object (in this case a Rectangle) used to see margin element.
+     * @return the image associated to the ImageView field.
+     */
+    public ImageView getImageView() {
+        return this.elementImage;
+    }
+
+    /**
+     * @return the object (in this case a Rectangle) used to see margin element.
      */
     public Rectangle getRectangle() {
         return this.rectangle;
     }
 
-    /**
-     * @return
-     *         the static field defining the width of the ImageView border rectangle.
-     */
-    public double getStrokeWidth() {
-        return RECTANGLE_STROKE_WIDTH;
-    }
 }

@@ -40,7 +40,7 @@ public class EnvironmentLayout {
     private final VBox scrollVBox = new VBox();
     private final HBox boardHBox = new HBox();
 
-    private final BoardView boardCanvas;
+    private final BoardView boardView;
     private final TabPane leftPane = new TabPane();
     private final ScrollPane rightScroll = new ScrollPane();
 
@@ -71,9 +71,10 @@ public class EnvironmentLayout {
         final ViewControllerManagerImpl vcm = new ViewControllerManagerImpl(controller);
         final GroupViewerView gvv = new GroupViewerView(this.leftPane, gameModel.getGroupViewer(), 
                 vcm.getSelectionAndAction());
-        this.boardCanvas = new BoardView(gameModel.getBoard(), gvv.getBoardTab(), vcm);
-        vcm.getSelectionAndAction().editSelectionOnBoard(boardCanvas);
-        vcm.getDragAndDrop().makeTargetFitDragAndDrop(boardCanvas);
+        this.boardView = new BoardView(gameModel.getBoard(), vcm);
+        this.boardView.initPane();
+        vcm.getSelectionAndAction().editSelectionOnBoard(boardView);
+        vcm.getDragAndDrop().makeTargetFitDragAndDrop(boardView);
         vcm.getSelectionAndAction().editMultiSelection(scene);
 
         this.leftVertical.setOrientation(Orientation.VERTICAL);
@@ -96,9 +97,9 @@ public class EnvironmentLayout {
         this.rightColumnTitle.setFont(new Font("Bauhaus 93", LABEL_FONT_SIZE));
         this.rightColumnTitle.setAlignment(Pos.CENTER);
 
-        this.boardCanvas.setPrefSize(LAYOUT_HEIGHT - this.leftVertical.getPrefWidth() 
+        this.boardView.getPane().setPrefSize(LAYOUT_HEIGHT - this.leftVertical.getPrefWidth() 
                                      - this.rightVertical.getPrefWidth(), LAYOUT_HEIGHT);
-        this.boardCanvas.setBackground(new Background(new BackgroundFill(Color.WHEAT, null, null)));
+        this.boardView.getPane().setBackground(new Background(new BackgroundFill(Color.WHEAT, null, null)));
 
         this.rightScroll.setPrefSize(SIDE_COLUMN_WIDTH, LAYOUT_HEIGHT - TITLE_HEIGHT - SEPARATOR_WIDTH);
         this.rightScroll.setContent(scrollVBox);
@@ -114,9 +115,9 @@ public class EnvironmentLayout {
         this.optionVBox.getChildren().addAll(this.rightColumnTitle, this.rightHorizontal, this.rightScroll);
         this.optionVBox.setMaxWidth(SIDE_COLUMN_WIDTH);
 
-        HBox.setHgrow(this.boardCanvas, Priority.ALWAYS);
+        HBox.setHgrow(this.boardView.getPane(), Priority.ALWAYS);
         this.boardHBox.setFillHeight(true);
-        this.boardHBox.getChildren().addAll(this.leftVertical, this.boardCanvas, this.rightVertical);
+        this.boardHBox.getChildren().addAll(this.leftVertical, this.boardView.getPane(), this.rightVertical);
 
         this.environment.setPrefSize(LAYOUT_WIDTH, LAYOUT_HEIGHT);
         this.environment.setLeft(elementVBox);
@@ -149,7 +150,7 @@ public class EnvironmentLayout {
      * @return the width of the main simulator environment.
      */
     protected double getBoardWidth() {
-        return this.boardCanvas.getWidth();
+        return this.boardView.getPane().getWidth();
     }
 
     /**
@@ -158,7 +159,7 @@ public class EnvironmentLayout {
      * @return the height of the main simulator environment.
      */
     protected double getBoardHeight() {
-        return this.boardCanvas.getHeight();
+        return this.boardView.getPane().getHeight();
     }
 
 }

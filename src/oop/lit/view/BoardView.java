@@ -4,33 +4,23 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
-import javafx.scene.control.Tab;
-import javafx.scene.control.TabPane;
+import javafx.scene.layout.Pane;
 import javafx.scene.layout.Region;
 import javafx.scene.shape.Rectangle;
 import oop.lit.model.BoardElementModel;
 import oop.lit.model.BoardModel;
-import oop.lit.model.GameElementModel;
 import oop.lit.util.Observer;
-import oop.lit.view.controller.ViewControllerManagerImpl;
+import oop.lit.view.controller.ViewControllerManager;
 
 /**
- * Wrapper for Board Model. Un modo di vedere tutti gli elementi di una board, a
- * cui si attacca come observer. Più o meno fa quello che fa il SEGView, quindi
- * potrebbe anche estenderlo. La differenza principale è che mentre il SEGView
- * visualizza solo gli elementi in lista, qui devi visualizzare gli elementi con
- * posizioni e dimensioni specifiche. Visto che non si può vedere tutta, la
- * board deve avere metodi per muovere una sorta di telecamera virtuale, magari
- * anche con zoom, che si occuperà il controller di chiamare. Quindi la board
- * view in base alla posizione e zoom di questa telecamera deve anche decidere
- * come visualizzare gli elementi.
+ * Wrapper for Board Model.
  */
-public class BoardView extends TabPane implements Observer {
+public class BoardView extends SelectableElementGroupView implements Observer {
 
+    private Pane boardPane;
     private final BoardModel board;
-    private final SelectableElementGroupView boardGroup;
     private final List<BoardElementView> bevList = new ArrayList<>();
-    private final ViewControllerManagerImpl vcm;
+    private final ViewControllerManager vcm;
 
     /*
      * private final ElementGroupModel groupT = new ElementGroupModel(new
@@ -45,22 +35,17 @@ public class BoardView extends TabPane implements Observer {
 
     /**
      * The class constructor.
-     * 
+     *
      * @param board
-     *            the game board, which notifies observers when contained or
-     *            selected elements change
-     * @param boardTab
-     *            a tab keeping trace of all the game elements currently on the
-     *            board
+     *         the game board, which notifies observers when contained or
+     *         selected elements change
      * @param vcm
-     *            the ViewControllerManagerImpl behind this application's view.
+     *         the ViewControllerManagerImpl behind this application's view.
      */
-    public BoardView(final BoardModel board, final Tab boardTab, final ViewControllerManagerImpl vcm) {
+    public BoardView(final BoardModel board, final ViewControllerManager vcm) {
+        super(board, vcm.getSelectionAndAction());
         this.vcm = vcm;
         this.board = board;
-        this.boardGroup = new SelectableElementGroupView(board, boardTab, vcm.getSelectionAndAction());
-        this.board.attach(this);
-        clipChildren(this);
     }
 
     // Questo metodo fa sì che gli elementi di gioco siano visualizzabili solo ed esclusivamente all'interno
@@ -75,6 +60,36 @@ public class BoardView extends TabPane implements Observer {
     }
 
     /**
+     * The Pane element representing the game board of this application is initialized here. 
+     * 
+     * @throws IllegalStateException if the Pane has already been initialized
+     */
+    public void initPane() throws IllegalStateException {
+        if (this.boardPane == null) {
+            this.boardPane = new Pane();
+            clipChildren(this.boardPane);
+            this.board.attach(this);
+            this.notifyChange();
+        } else {
+            throw new IllegalArgumentException("L'elemento di tipo Pane è già stato inizializzato!");
+        }
+    }
+
+    /**
+     * 
+     * 
+     * @return a new, correctly initialized TabPane
+     * 
+     * @throws IllegalStateException if the TabPane element was not initialized.
+     */
+    public Pane getPane() throws IllegalStateException {
+        if (this.boardPane == null) {
+            throw new IllegalStateException("L'elemento di tipo TabPane non è stato inizializzato!");
+        }
+        return this.boardPane;
+    }
+
+    /**
      * This method receives in input a list of boardElementModel and finds the
      * boardElementView items in bevList that have matching fields of type
      * boardElementModel.
@@ -85,7 +100,7 @@ public class BoardView extends TabPane implements Observer {
      * @return a copy of bevList cleansed of the items that don't match the
      *         boardElementModel passed to this method
      */
-    protected List<BoardElementView> retrieveBoardElementView(final List<BoardElementModel> searched) {
+    protected final List<BoardElementView> retrieveBoardElementView(final List<BoardElementModel> searched) {
         final List<BoardElementView> bevCopy = new ArrayList<>(this.getBevList());
         return bevCopy.stream().filter(e -> !searched.contains(e.getBoardElement())).collect(Collectors.toList());
     }
@@ -96,7 +111,7 @@ public class BoardView extends TabPane implements Observer {
             bev.setSelectionItems(false);
             this.board.getSelectedBoardElements().remove(bev.getCircle());
             this.board.getSelectedBoardElements().remove(bev.getSelectionBorder());
-        } /**/
+        }
 
         final List<BoardElementModel> boardElements = new ArrayList<>(this.board.getBoardElements());
         final List<BoardElementModel> viewElements = this.bevList.stream().map(BoardElementView::getBoardElement)
@@ -107,19 +122,18 @@ public class BoardView extends TabPane implements Observer {
 
         added.stream().map(this::setBEV).forEach(bev -> {
             this.bevList.add(bev);
-            this.getChildren().add(bev.getRectangle());
-            this.getChildren().add(bev);
-            this.getChildren().add(bev.getCircle());
+            this.boardPane.getChildren().add(bev.getRectangle());
+            this.boardPane.getChildren().add(bev.getBoardElementImage());
+            this.boardPane.getChildren().add(bev.getCircle());
         });
 
-        final List<GameElementModel> removed = new ArrayList<>(viewElements);
+        final List<BoardElementModel> removed = new ArrayList<>(viewElements);
         removed.removeAll(boardElements);
-
-        final List<BoardElementView> removedView = this.getChildren().stream().filter(e -> {
-            return e instanceof BoardElementView && removed.contains(((BoardElementView) e).getBoardElement());
-        }).map(e -> (BoardElementView) e).collect(Collectors.toList());
-        this.getChildren().removeAll(removedView);
-        this.bevList.removeAll(removedView);
+        final List<BoardElementView> removedBEV = this.retrieveBoardElementView(removed);
+        this.bevList.removeAll(removedBEV);
+        for (final BoardElementView element : removedBEV) {
+            this.boardPane.getChildren().remove(element.getBoardElementImage());
+        }
 
         final List<BoardElementView> toSelect = this.retrieveBoardElementView(this.board.getSelectedBoardElements());
         for (final BoardElementView bev : toSelect) {
@@ -128,9 +142,9 @@ public class BoardView extends TabPane implements Observer {
     }
 
     private BoardElementView setBEV(final BoardElementModel bem) {
-        final BoardElementView bev = new BoardElementView(bem, this.boardGroup);
-        vcm.getSelectionAndAction().editSelectionAndActionOnSource(bev, boardGroup.getGroupModel());
-        vcm.getDragAndDrop().makeSourceDraggableAndDroppable(bev, board);
+        final BoardElementView bev = new BoardElementView(bem, this);
+        vcm.getSelectionAndAction().editSelectionAndActionOnSource(bev, this.board);
+        vcm.getDragAndDrop().makeSourceDraggableAndDroppable(bev, this.board);
         vcm.getRotate().makeSourceRotatable(bev);
         vcm.getResize().makeSourceResizable(bev);
         return bev;

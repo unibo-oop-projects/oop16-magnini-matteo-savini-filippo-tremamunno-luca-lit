@@ -20,7 +20,6 @@ import oop.lit.view.controller.selectionandaction.AbstractSelectionAndActions;
 public class GroupViewerView implements Observer {
 
     private final TabPane tabPane;
-    private final Tab boardTab;
     private final GroupViewerModel groupViewer;
     private final Map<SelectableElementGroupModel, SelectableElementGroupView> selectableMap = new HashMap<>();
     private final Map<ElementGroupModel, ElementGroupView> nonSelectableMap = new HashMap<>();
@@ -40,8 +39,6 @@ public class GroupViewerView implements Observer {
      */
     public GroupViewerView(final TabPane tabPane, final GroupViewerModel groupViewer, final AbstractSelectionAndActions select) {
         this.tabPane = tabPane;
-        this.boardTab = this.addTab();
-        this.boardTab.setClosable(false);
         this.groupViewer = groupViewer;
         this.groupViewer.attach(this);
         this.select = select;
@@ -61,7 +58,6 @@ public class GroupViewerView implements Observer {
         final Set<ElementGroupModel> nonSelectFromMap = new HashSet<>(this.nonSelectableMap.keySet());
         final Set<SelectableElementGroupModel> selectFromMap = new HashSet<>(this.selectableMap.keySet());
 
-        //TODO ora è molto brutto ma funzia; aggiustarlo più bello
         Set<ElementGroupModel> changedNonSelectable = new HashSet<>(nonSelectFromViewer);
         changedNonSelectable.removeAll(nonSelectFromMap);
         for (final ElementGroupModel egm : changedNonSelectable) {
@@ -85,21 +81,13 @@ public class GroupViewerView implements Observer {
         }
     }
 
-    /**
-     * A getter for each group's container.
-     * 
-     * @return boardTab
-     *         the tab associated to each group of elements
-     */
-    public Tab getBoardTab() {
-        return this.boardTab;
-    }
-
     // Metodo privato per aggiungere un gruppo di elementi di gioco all'interfaccia grafica 
     // dell'applicazione ed il suo relativo Tab al Tab Panel degli elementi.
     private void addEGM(final ElementGroupModel element) {
-        final Tab tab = this.addTab(); 
-        final ElementGroupView egv = new ElementGroupView(element, tab);
+        final ElementGroupView egv = new ElementGroupView(element);
+        egv.initTab();
+        final Tab tab = egv.getTab(); 
+        this.tabPane.getTabs().add(tab);
         this.nonSelectableMap.put(element, egv);
         tab.setOnClosed(e -> {
             this.nonSelectableMap.remove(element);
@@ -118,8 +106,10 @@ public class GroupViewerView implements Observer {
     // Metodo privato per aggiungere un gruppo selezionabile all'interfaccia grafica dell'applicazione 
     // ed il suo relativo Tab al Tab Panel degli elementi.
     private void addSelectableEGM(final SelectableElementGroupModel element) {
-        final Tab tab = this.addTab();
-        final SelectableElementGroupView segv = new SelectableElementGroupView(element, tab, select);
+        final SelectableElementGroupView segv = new SelectableElementGroupView(element, select);
+        segv.initTab();
+        final Tab tab = segv.getTab();
+        this.tabPane.getTabs().add(tab);
         this.selectableMap.put(element, segv);
         tab.setOnClosed(e -> {
             this.nonSelectableMap.remove(element);
@@ -135,11 +125,4 @@ public class GroupViewerView implements Observer {
         temp.closeTab();
     }
 
-    // Metodo privato ad uso e consumo dei metodi di rimozione e aggiunta qui sopra. Inizializza un nuovo 
-    // Tab e lo inserisce nel Tab Panel, restituendolo poi al metodo che l'ha chiamato.
-    private Tab addTab() {
-        final Tab newTab = new Tab();
-        this.tabPane.getTabs().add(newTab);
-        return newTab;
-    }
 }
