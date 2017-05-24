@@ -3,6 +3,7 @@ package oop.lit.view;
 import javafx.geometry.Bounds;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
+import javafx.scene.shape.Rectangle;
 import oop.lit.model.BoardElementModel;
 import oop.lit.util.Vector2D;
 import oop.lit.util.Vector2DImpl;
@@ -12,10 +13,17 @@ import oop.lit.util.Vector2DImpl;
  */
 public class BoardElementView extends GameElementView {
 
+    /**
+     * Width of the ImageView border. It's a protected field so that it can be accessed in the subclasses
+     * of GameElementView too.
+     */
+    private static final double RECTANGLE_STROKE_WIDTH = 10.0;
     private static final double CIRCLE_RADIUS = 8.0;
     private static final double CIRCLE_OFFSET = 30.0;
+
     private final BoardElementModel bem;
     private final Circle circle;
+    private final Rectangle rectangle;
     private boolean dragAndDrop = true;
     private boolean resize = true;
     private double width = this.getImageView().getImage().getWidth();
@@ -36,8 +44,14 @@ public class BoardElementView extends GameElementView {
         this.bem = bem;
         this.bem.attach(this);
         this.circle = new Circle();
+        this.rectangle = new Rectangle();
+        this.rectangle.setFill(Color.TRANSPARENT);
+        this.rectangle.setStrokeWidth(RECTANGLE_STROKE_WIDTH);
+        this.rectangle.setStroke(Color.AQUAMARINE);
         this.circle.setRadius(CIRCLE_RADIUS);
         this.circle.setFill(Color.GREEN);
+        this.rectangle.setVisible(false);
+        this.circle.setVisible(false);
         this.refresh();
     }
 
@@ -73,18 +87,20 @@ public class BoardElementView extends GameElementView {
     // all'utente di manipolarli.
     @Override
     public void setSelectionItems(final boolean state) {
-        super.setSelectionItems(state); // Ho dovuto negare state perchè
-                                         // ottengo il comportamento inverso a quello che mi aspetto.
-        this.circle.setVisible(state);  // Controllare il punto in cui si chiama questo metodo !!!
+        this.rectangle.setVisible(state);
+        this.circle.setVisible(state);
     }
 
     // The rectangular selection border, after having been initialized in the superclass, is made translatable,
     // rotatable and resizable.
     private void setSelectionBorder() {
-        this.setRectangle();
-        this.getRectangle().setRotate(this.getImageView().rotateProperty().getValue());
-        this.getRectangle().setScaleX(this.getImageView().scaleXProperty().getValue());
-        this.getRectangle().setScaleY(this.getImageView().scaleYProperty().getValue());
+        this.rectangle.setTranslateX(this.getImageView().translateXProperty().getValue() - RECTANGLE_STROKE_WIDTH / 2);
+        this.rectangle.setTranslateY(this.getImageView().translateYProperty().getValue() - RECTANGLE_STROKE_WIDTH / 2);
+        this.rectangle.setWidth(this.getImageView().getImage().getWidth() + RECTANGLE_STROKE_WIDTH);
+        this.rectangle.setHeight(this.getImageView().getImage().getHeight() + RECTANGLE_STROKE_WIDTH);
+        this.rectangle.setRotate(this.getImageView().rotateProperty().getValue());
+        this.rectangle.setScaleX(this.getImageView().scaleXProperty().getValue());
+        this.rectangle.setScaleY(this.getImageView().scaleYProperty().getValue());
     }
 
     /**
@@ -170,5 +186,10 @@ public class BoardElementView extends GameElementView {
      */
     public final double getWidth() {
         return this.width;
+    }
+
+    @Override
+    public Rectangle getRectangle() {
+        return this.rectangle;
     }
 }

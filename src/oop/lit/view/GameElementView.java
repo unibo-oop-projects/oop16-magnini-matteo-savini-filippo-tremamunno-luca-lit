@@ -1,5 +1,6 @@
 package oop.lit.view;
 
+import javafx.beans.value.ChangeListener;
 import javafx.scene.image.ImageView;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
@@ -11,17 +12,11 @@ import oop.lit.util.Observer;
  */
 
 public class GameElementView implements Observer {
-
-    /**
-     * Width of the ImageView border. It's a protected field so that it can be accessed in the subclasses
-     * of GameElementView too.
-     */
-    protected static final double RECTANGLE_STROKE_WIDTH = 10.0;
+    private static final double RECTANGLE_STROKE_WIDTH = 10.0;
 
     private final ImageView elementImage = new ImageView();
     private final GameElementModel gem;
     private final Rectangle rectangle;
-
     /**
      * Public constructor for initializing the GameElementModel field, attaching an observer to it
      * (the class itself) and setting the image of this class (method inherited by ImageView) by
@@ -32,32 +27,24 @@ public class GameElementView implements Observer {
      */
     public GameElementView(final GameElementModel gem) {
         this.gem = gem;
-        this.elementImage.setImage(FXImageLoader.get().getFXImage(gem.getImage()));
-        this.gem.attach(this);
         this.rectangle = new Rectangle();
         this.rectangle.setFill(Color.TRANSPARENT);
         this.rectangle.setStrokeWidth(RECTANGLE_STROKE_WIDTH);
         this.rectangle.setStroke(Color.AQUAMARINE);
-        this.rectangle.setTranslateX(this.elementImage.translateXProperty().getValue() - RECTANGLE_STROKE_WIDTH / 2);
-        this.rectangle.setTranslateY(this.elementImage.translateYProperty().getValue() - RECTANGLE_STROKE_WIDTH / 2);
+        this.rectangle.setVisible(false);
+        this.rectangle.widthProperty().bind(this.elementImage.fitWidthProperty());
+        this.elementImage.fitWidthProperty().addListener((ChangeListener<Number>) (observable, oldValue, newValue) -> {
+            this.rectangle.setHeight(newValue.doubleValue() * this.elementImage.getImage().getHeight()
+                    / this.elementImage.getImage().getWidth());
+        });
+
+        this.elementImage.setImage(FXImageLoader.get().getFXImage(gem.getImage()));
+        this.gem.attach(this);
     }
 
     @Override
     public void notifyChange() {
         this.elementImage.setImage(FXImageLoader.get().getFXImage(gem.getImage()));
-    }
-
-    /**
-     * The method adapts the rectangle containing the ImageView to the latter's size. Another method in a
-     * subclass will then enable resizing it, rotating it, etc.
-     */
-    protected void setRectangle() {
-        /* TODO se ci sono bug forse è questo, che adesso è nel BEV */
-        this.rectangle.setTranslateX(this.elementImage.translateXProperty().getValue() - RECTANGLE_STROKE_WIDTH / 2);
-        this.rectangle.setTranslateY(this.elementImage.translateYProperty().getValue() - RECTANGLE_STROKE_WIDTH / 2);
-
-        this.rectangle.setWidth(this.elementImage.getImage().getWidth() + RECTANGLE_STROKE_WIDTH);
-        this.rectangle.setHeight(this.elementImage.getImage().getHeight() + RECTANGLE_STROKE_WIDTH);
     }
 
     /**

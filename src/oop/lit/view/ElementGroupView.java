@@ -15,6 +15,7 @@ import javafx.scene.control.ScrollPane;
 import javafx.scene.control.Tab;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.Pane;
+import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import oop.lit.model.ElementGroupModel;
 import oop.lit.model.GameElementModel;
@@ -147,7 +148,12 @@ public class ElementGroupView implements Observer {
                                                              .map(element -> getGameElementView(element))
                                                              .collect(Collectors.toList());
         final Map<GameElementView, Pane> addedMap = addedView.stream()
-                .collect(Collectors.toMap(Function.identity(), e -> new Pane(e.getImageView(), e.getRectangle())));
+                .collect(Collectors.toMap(Function.identity(), e -> {
+                    final Pane res = new StackPane();
+                    res.getChildren().add(e.getRectangle());
+                    res.getChildren().add(e.getImageView());
+                    return res;
+                }));
         this.viewBox.getChildren().addAll(addedMap.values());
         this.gevMap.putAll(addedMap);
 
