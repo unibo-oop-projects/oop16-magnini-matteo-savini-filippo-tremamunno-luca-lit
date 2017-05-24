@@ -29,7 +29,23 @@ public class Controller {
      */
     public Controller(final GameModel gm, final View view) {
         super();
-        this.selectionAndAction = new SelectionAndActionImpl(gm, view);
+        this.selectionAndAction = new SelectionAndActionImpl(gm, view, (gem, segm, keepOldSelection) -> {
+            if (!segm.getSelected().contains(gem)) {
+                if (keepOldSelection) {
+                    segm.select(gem);
+                } else {
+                    segm.clearSelection();
+                    segm.select(gem);
+                }
+            } else {
+                if (keepOldSelection) {
+                    segm.deselect(gem);
+                }
+            }
+        }, (gem, segm, keepOldSelection) -> {
+                segm.clearSelection();
+                segm.select(gem);
+        });
         this.transforms = new TransformsImpl(gm);
     }
 

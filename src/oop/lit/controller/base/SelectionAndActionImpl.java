@@ -21,6 +21,8 @@ public class SelectionAndActionImpl implements SelectionAndAction {
 
     private final GameModel gm;
     private final View view;
+    private final EditSelectionStrategy primaryESS;
+    private final EditSelectionStrategy secondaryESS;
 
     /**
      * Constructor.
@@ -29,11 +31,17 @@ public class SelectionAndActionImpl implements SelectionAndAction {
      *            GameModel.
      * @param view
      *            the view.
+     * @param primaryESS
+     *            a EditSelectionStrategy.
+     * @param secondaryESS
+     *            a EditSelectionStrategy.
      */
-    public SelectionAndActionImpl(final GameModel gm, final View view) {
-        super();
+    public SelectionAndActionImpl(final GameModel gm, final View view, final EditSelectionStrategy primaryESS,
+            final EditSelectionStrategy secondaryESS) {
         this.gm = gm;
         this.view = view;
+        this.primaryESS = primaryESS;
+        this.secondaryESS = secondaryESS;
     }
 
     @Override
@@ -50,18 +58,7 @@ public class SelectionAndActionImpl implements SelectionAndAction {
     public void editSelection(final GameElementModel gem, final SelectableElementGroupModel segm,
             final boolean keepOldSelection) {
         if (gm.getPlayingPlayer().isPresent()) {
-            if (!segm.getSelected().contains(gem)) {
-                if (keepOldSelection) {
-                    segm.select(gem);
-                } else {
-                    clearSelection(segm);
-                    segm.select(gem);
-                }
-            } else {
-                if (keepOldSelection) {
-                    segm.deselect(gem);
-                }
-            }
+            this.primaryESS.editSelection(gem, segm, keepOldSelection);
         }
     }
 
@@ -70,8 +67,7 @@ public class SelectionAndActionImpl implements SelectionAndAction {
             final SelectableElementGroupModel segm) {
         if (gm.getPlayingPlayer().isPresent()) {
             if (gem.isPresent() && !segm.getSelected().contains(gem.get())) {
-                clearSelection(segm);
-                segm.select(gem.get());
+                this.secondaryESS.editSelection(gem.get(), segm, false);
             }
             return segm.getSelectedActions(gm.getPlayingPlayer().get(), gm.getActivePlayers());
         }

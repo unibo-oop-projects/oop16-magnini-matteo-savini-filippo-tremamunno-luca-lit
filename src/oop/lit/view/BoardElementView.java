@@ -82,12 +82,6 @@ public class BoardElementView extends GameElementView {
     // rotatable and resizable.
     private void setSelectionBorder() {
         this.setRectangle();
-        /*
-        this.getRectangle().setTranslateX(this.getImageView().translateXProperty().getValue() 
-                - GameElementView.RECTANGLE_STROKE_WIDTH / 2);
-        this.getRectangle().setTranslateY(this.getImageView().translateYProperty().getValue() 
-                - GameElementView.RECTANGLE_STROKE_WIDTH / 2);
-                */
         this.getRectangle().setRotate(this.getImageView().rotateProperty().getValue());
         this.getRectangle().setScaleX(this.getImageView().scaleXProperty().getValue());
         this.getRectangle().setScaleY(this.getImageView().scaleYProperty().getValue());
