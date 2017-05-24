@@ -20,6 +20,9 @@ import oop.lit.util.Observer;
  */
 public class ElementGroupView implements Observer {
 
+    private static final String ALREADY_INITIALIZED = "The Tab element has already been initialized!";
+    private static final String NOT_INITIALIZED = "The Tab element has not been initialized!";
+
     private Tab tab;
     // Per maggiore chiarezza, il tab contiene al suo interno uno scrollPane che gli permette di allungarsi
     // in profondità a piacimento, mentre lo scrollPane contiene a sua volta una vertical box la quale fa in
@@ -55,11 +58,11 @@ public class ElementGroupView implements Observer {
      */
     public void initTab() throws IllegalStateException {
         if (this.tab == null) {
-            this.tab = new Tab();
+            this.tab = new Tab(this.egm.getName().orElse("(no name)"));
             this.tab.setContent(tabScroll);
             this.notifyChange();
         } else {
-            throw new IllegalStateException("L'elemento di tipo Tab è già stato inizializzato!");
+            throw new IllegalStateException(ALREADY_INITIALIZED);
         }
     }
 
@@ -73,7 +76,7 @@ public class ElementGroupView implements Observer {
      */
     public Tab getTab() throws IllegalStateException {
         if (this.tab == null) {
-            throw new IllegalStateException("L'elemento di tipo Tab non è stato inizializzato!");
+            throw new IllegalStateException(NOT_INITIALIZED);
         }
         return this.tab;
     }

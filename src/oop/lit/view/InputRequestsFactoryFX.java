@@ -39,7 +39,10 @@ public class InputRequestsFactoryFX implements InputRequestsFactory {
         return new ParseableIR<String>(label, initialValue) {
             @Override
             protected String parse(final String value) throws IllegalInputException {
-                return value;
+                if (!value.equals("")) {
+                    return value;
+                }
+                return null;
             }
         };
     }
