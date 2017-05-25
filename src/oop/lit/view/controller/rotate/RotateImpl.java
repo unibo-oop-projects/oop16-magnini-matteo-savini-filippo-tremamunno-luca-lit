@@ -1,7 +1,6 @@
 package oop.lit.view.controller.rotate;
 
 import javafx.event.EventHandler;
-import javafx.geometry.Bounds;
 import javafx.scene.Cursor;
 import javafx.scene.input.MouseEvent;
 import oop.lit.controller.Controller;
@@ -65,8 +64,6 @@ public class RotateImpl extends AbstractRotate {
 
     @Override
     protected EventHandler<MouseEvent> getOnMouseDragged(final BoardElementView bev) {
-        final Bounds bounds = bev.getRotateVisualization().getBoundsInLocal();
-        final Bounds screenBounds = bev.getRotateVisualization().localToScene(bounds);
         return new EventHandler<MouseEvent>() {
 
             @Override
@@ -76,8 +73,7 @@ public class RotateImpl extends AbstractRotate {
                 if (!destination.isVeryNearby(bev.getPosition())) {
                     controller.getTransforms().rotateSelected((bev.getPosition().getAngle(origin, destination)));
                 }
-                origin = new Vector2DImpl((screenBounds.getMinX() + screenBounds.getMaxX()) / 2,
-                                          (screenBounds.getMinY() + screenBounds.getMaxY()) / 2);
+                origin = new Vector2DImpl(e.getX(), e.getY());
 
                 e.consume();
             }
