@@ -12,6 +12,10 @@ public enum FileType {
      */
     IMAGE("Images", "png", "jpg", "gif"),
     /**
+     * A LIT save file.
+     */
+    LITSAV("LIT save file", "litsav"),
+    /**
      * Any type of file.
      */
     ANY("All files", "*");

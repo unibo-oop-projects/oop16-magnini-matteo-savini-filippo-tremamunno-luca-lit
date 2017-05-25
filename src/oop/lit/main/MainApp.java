@@ -3,13 +3,17 @@ package oop.lit.main;
 import java.io.BufferedInputStream;
 import java.io.File;
 import java.io.FileInputStream;
+import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.io.ObjectInputStream;
+import java.util.stream.Collectors;
 
 import javafx.application.Application;
 import javafx.geometry.Pos;
 import javafx.geometry.Rectangle2D;
 import javafx.scene.Scene;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.effect.DropShadow;
@@ -23,9 +27,11 @@ import javafx.scene.text.Font;
 import javafx.stage.FileChooser;
 import javafx.stage.Screen;
 import javafx.stage.Stage;
+import javafx.stage.FileChooser.ExtensionFilter;
 import oop.lit.controller.Controller;
 import oop.lit.model.GameModel;
 import oop.lit.model.game.Game;
+import oop.lit.util.FileType;
 import oop.lit.view.EnvironmentLayout;
 import oop.lit.view.ViewImpl;
 
@@ -34,6 +40,9 @@ import oop.lit.view.ViewImpl;
  * of the LIT application when it starts being used.
  */
 public class MainApp extends Application {
+    private static final String FILE_ERR_FNF_MSG = "Can't read provided file.";
+    private static final String FILE_ERR_IO_MSG = "Error while reading provided file.";
+    private static final String FILE_ERR_WRONG_MSG = "Provided file doesn't contain a lit simple game save.";
 
     private static final double JAVA_VERSION = getVersion();
     private static final double REQUIRED = 1.8;
@@ -98,13 +107,36 @@ public class MainApp extends Application {
             this.initGame(GameModel.DEFAULT_GAME_FACTORY.getGame());
         });
         load.setOnMouseClicked(e -> {
-            final File file = new FileChooser().showOpenDialog(load.getScene().getWindow());
-            try (ObjectInputStream stream = new ObjectInputStream(new BufferedInputStream(new FileInputStream(file)))) {
-                this.initGame(new GameModel((Game<?, ?>) stream.readObject()));
-            } catch (Exception e1) {
-                e1.printStackTrace();
+            final FileChooser chooser = new FileChooser();
+            chooser.getExtensionFilters().addAll(
+                    new ExtensionFilter(FileType.LITSAV.getTypeName(), FileType.LITSAV.getNameExtensions().stream()
+                            .map(ext -> "*." + ext).collect(Collectors.toList())),
+                    new ExtensionFilter("Show all", "*"));
+            final File file = chooser.showOpenDialog(load.getScene().getWindow());
+            if (file != null) {
+                try (ObjectInputStream stream = new ObjectInputStream(
+                        new BufferedInputStream(new FileInputStream(file)))) {
+                    final Object readObject = stream.readObject();
+
+                    if (readObject instanceof Game<?, ?>) {
+                        this.initGame(new GameModel((Game<?, ?>) readObject));
+                    }
+                    this.showErrorMessage(FILE_ERR_WRONG_MSG);
+                } catch (FileNotFoundException e1) {
+                    this.showErrorMessage(FILE_ERR_FNF_MSG);
+                } catch (IOException e1) {
+                    this.showErrorMessage(FILE_ERR_IO_MSG);
+                } catch (ClassNotFoundException e1) {
+                    this.showErrorMessage(FILE_ERR_WRONG_MSG);
+                }
             }
         });
+    }
+
+    private void showErrorMessage(final String message) {
+        final Alert alert = new Alert(AlertType.ERROR);
+        alert.setContentText(message);
+        alert.showAndWait();
     }
  
     private void initGame(final GameModel gameModel) {

@@ -400,7 +400,7 @@ public class SimpleGameActionFactory implements Serializable {
         return new AbstractAction("Save") {
             private Optional<InputRequest<File>> fileIR = Optional.empty();
             public List<InputRequest<?>> getRequests(final InputRequestsFactory irFactory) {
-                this.fileIR = Optional.of(irFactory.getFileInputRequest("Save to", true, FileType.ANY));
+                this.fileIR = Optional.of(irFactory.getFileInputRequest("Save to", true, FileType.LITSAV));
                 return Arrays.asList(this.fileIR.get());
             }
             @Override
@@ -426,7 +426,7 @@ public class SimpleGameActionFactory implements Serializable {
         return new AbstractAction("Import") {
             private Optional<InputRequest<File>> fileIR = Optional.empty();
             public List<InputRequest<?>> getRequests(final InputRequestsFactory irFactory) {
-                this.fileIR = Optional.of(irFactory.getFileInputRequest("Import from", false, FileType.ANY));
+                this.fileIR = Optional.of(irFactory.getFileInputRequest("Import from", false, FileType.LITSAV));
                 return Arrays.asList(this.fileIR.get());
             }
             @Override
