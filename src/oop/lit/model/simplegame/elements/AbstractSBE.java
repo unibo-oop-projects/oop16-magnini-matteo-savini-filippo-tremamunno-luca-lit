@@ -17,6 +17,7 @@ import oop.lit.model.PlayerModel;
 import oop.lit.model.elements.PermissionsBoardElement;
 import oop.lit.model.simplegame.SimplePlayer;
 import oop.lit.model.simplegame.elements.actions.SBEActionFactory;
+import oop.lit.model.util.images.ImageLoader;
 import oop.lit.model.util.images.WrappedImage;
 import oop.lit.model.util.permission.PermissionHolder;
 import oop.lit.util.Vector2D;
@@ -28,7 +29,7 @@ public abstract class AbstractSBE extends PermissionsBoardElement implements Sim
     /**
      * 
      */
-    private static final long serialVersionUID = 5947088387805916879L; 
+    private static final long serialVersionUID = 5947088387805916879L;
     private final SBEActionFactory actionFactory;
     private final WrappedImage image;
     private final PermissionHolder removePermission = new PermissionHolder("Remove");
@@ -58,6 +59,24 @@ public abstract class AbstractSBE extends PermissionsBoardElement implements Sim
         this.actionFactory = actionFactory;
         this.image = image.orElse(null);
         this.getActionsManager().addPermission(this.removePermission);
+    }
+
+    /**
+     * Creates a new AbstractSBE based on the provided one.
+     * @param element
+     *      an AbstractSBE to be used as base for the new one.
+     * @param actionFactory
+     *      the action factory for the new element.
+     * @param imageLoader
+     *      the game imageLoader.
+     *      If the image used by the provided element is not contained in the provided image loader it will also be added to it. 
+     */
+    protected AbstractSBE(final AbstractSBE element, final SBEActionFactory actionFactory, final ImageLoader imageLoader) {
+        this(element.getName(), Optional.of(element.getPosition()), Optional.of(element.getScale()),
+                Optional.of(element.getRotation()), actionFactory, Optional.ofNullable(element.image));
+        if (element.image != null) {
+            imageLoader.addImage(image, Optional.empty());
+        }
     }
 
     @Override

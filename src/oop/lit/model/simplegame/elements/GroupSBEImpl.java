@@ -15,6 +15,7 @@ import oop.lit.model.simplegame.GroupActionFactory;
 import oop.lit.model.simplegame.SimplePlayer;
 import oop.lit.model.simplegame.SimpleSelectableGroup;
 import oop.lit.model.simplegame.elements.actions.GroupSBEActionFactory;
+import oop.lit.model.util.images.ImageLoader;
 import oop.lit.model.util.images.WrappedImage;
 import oop.lit.model.util.permission.PermissionHolder;
 import oop.lit.util.Vector2D;
@@ -63,8 +64,31 @@ public class GroupSBEImpl extends AbstractSBE implements GroupSBE {
             final GroupActionFactory groupActionFactory) {
         super(name, initialPosition, initialScale, initialRotation, actionFactory, image);
         this.group = new SimpleSelectableGroup<BasicSBE>(name, groupActionFactory);
-        this.wrappedGroup = new SelectableElementGroupModel(group);
         this.actionFactory = actionFactory;
+        this.initNonFinal();
+    }
+
+    /**
+     * Creates a new GroupSBE based on the provided one. The inner group of the new element will be empty.
+     * @param element
+     *      a GroupSBE to be used as base for the new one.
+     * @param actionFactory
+     *      the action factory for the new element.
+     * @param groupActionFactory
+     *      the action factory for the inner group.
+     * @param imageLoader
+     *      the game imageLoader.
+     *      If the image used by the provided element is not contained in the provided image loader it will also be added to it. 
+     */
+    public GroupSBEImpl(final GroupSBEImpl element, final GroupSBEActionFactory actionFactory,
+            final GroupActionFactory groupActionFactory, final ImageLoader imageLoader) {
+        super(element, actionFactory, imageLoader);
+        this.group = new SimpleSelectableGroup<BasicSBE>(element.getName(), groupActionFactory);
+        this.actionFactory = actionFactory;
+        this.initNonFinal();
+    }
+
+    private void initNonFinal() {
         this.getActionsManager().addPermission(addToGroupPermission);
         this.initActions();
     }

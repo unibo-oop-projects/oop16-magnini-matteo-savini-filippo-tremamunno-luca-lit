@@ -15,6 +15,7 @@ import oop.lit.model.PlayerModel;
 import oop.lit.model.simplegame.SimpleBoard;
 import oop.lit.model.simplegame.SimplePlayerHand;
 import oop.lit.model.simplegame.elements.actions.BasicSBEActionFactory;
+import oop.lit.model.util.images.ImageLoader;
 import oop.lit.model.util.images.WrappedImage;
 import oop.lit.model.util.permission.PermissionHolder;
 import oop.lit.util.Vector2D;
@@ -61,6 +62,26 @@ public class BasicSBEImpl extends AbstractSBE implements BasicSBE {
             final BasicSBEActionFactory actionFactory) {
         super(name, initialPosition, initialScale, initialRotation, actionFactory, image);
         Objects.requireNonNull(board);
+        this.board = board;
+        this.actionFactory = actionFactory;
+
+        this.initActions();
+    }
+
+    /**
+     * Creates a new BasicSBE based on the provided one. The inner group of the new element will be empty.
+     * @param element
+     *      a BasicSBE to be used as base for the new one.
+     * @param board
+     *      the board this element belongs to.
+     * @param actionFactory
+     *      the action factory for this element..
+     * @param imageLoader
+     *      the game imageLoader.
+     *      If the image used by the provided element is not contained in the provided image loader it will also be added to it. 
+     */
+    public BasicSBEImpl(final BasicSBEImpl element, final SimpleBoard board, final BasicSBEActionFactory actionFactory, final ImageLoader imageLoader) {
+        super(element, actionFactory, imageLoader);
         this.board = board;
         this.actionFactory = actionFactory;
 

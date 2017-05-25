@@ -1,18 +1,31 @@
 package oop.lit.model.simplegame;
 
+import java.io.BufferedInputStream;
+import java.io.BufferedOutputStream;
 import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileNotFoundException;
+import java.io.FileOutputStream;
 import java.io.IOException;
+import java.io.ObjectInputStream;
+import java.io.ObjectOutputStream;
 import java.io.Serializable;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 import oop.lit.model.Action;
 import oop.lit.model.PlayerModel;
 import oop.lit.model.actions.AbstractAction;
 import oop.lit.model.actions.Actions;
 import oop.lit.model.groups.GroupViewer;
+import oop.lit.model.simplegame.elements.BasicSBEImpl;
+import oop.lit.model.simplegame.elements.FlippableSBEImpl;
+import oop.lit.model.simplegame.elements.GroupSBEImpl;
+import oop.lit.model.simplegame.elements.SimpleBoardElement;
 import oop.lit.model.simplegame.elements.actions.FlippableSBEActionFactory;
 import oop.lit.model.simplegame.elements.actions.GroupSBEActionFactory;
 import oop.lit.model.simplegame.elements.builders.BasicSBEBuilder;
@@ -35,6 +48,10 @@ public class SimpleGameActionFactory implements Serializable {
      * 
      */
     private static final long serialVersionUID = 2707527727675709457L;
+    private static final String ERR_FILE_FNF_MSG = "Can't use provided file";
+    private static final String ERR_FILE_IO_MSG = "Error while using provided file";
+    private static final String ERR_FILE_WRONG_MSG = "The provided file can't be used for this action.";
+    private final SimpleGame game;
     private final SimpleBoard board;
     private final SimplePlayerManager pManager;
     private final GroupViewer gViewer;
@@ -44,12 +61,8 @@ public class SimpleGameActionFactory implements Serializable {
     private final ImageLoader imageLoader;
 
     /**
-     * @param board
-     *      the game board.
-     * @param pManager
-     *      the game player manager.
-     * @param gViewer
-     *      the game group viewer.
+     * @param game
+     *      the SimpleGame whici will ask actions from this factory
      * @param flippableActionFactory
      *      the game flippable element action factory.
      * @param groupElementActionFactory
@@ -59,14 +72,14 @@ public class SimpleGameActionFactory implements Serializable {
      * @param imageLoader
      *      the game image loader.
      */
-    public SimpleGameActionFactory(final SimpleBoard board, final SimplePlayerManager pManager,
-            final GroupViewer gViewer, final FlippableSBEActionFactory flippableActionFactory,
+    public SimpleGameActionFactory(final SimpleGame game, final FlippableSBEActionFactory flippableActionFactory,
             final GroupSBEActionFactory groupElementActionFactory, final GroupActionFactory groupActionFactory,
             final ImageLoader imageLoader) {
         super();
-        this.board = board;
-        this.pManager = pManager;
-        this.gViewer = gViewer;
+        this.game = game;
+        this.board = this.game.getBoard();
+        this.pManager = this.game.getPlayerManager();
+        this.gViewer = this.game.getGroupViewer();
         this.flippableActionFactory = flippableActionFactory;
         this.groupElementActionFactory = groupElementActionFactory;
         this.groupActionFactory = groupActionFactory;
@@ -155,11 +168,11 @@ public class SimpleGameActionFactory implements Serializable {
             public void perform() throws IllegalInputException {
                 this.checkPerformable();
                 try {
-                    imageLoader.loadImage(Actions.checkPresentAndGet(this.fileIR), Actions.checkPresentAndGet(this.nameIr));
+                    imageLoader.loadImage(Actions.checkPresentAndGet(this.fileIR), Actions.checkAndGet(this.nameIr));
                 } catch (IllegalArgumentException e) {
                     throw new IllegalInputException(e.getMessage());
                 } catch (IOException e)  {
-                    throw new IllegalInputException(e.getMessage());
+                    throw new IllegalInputException(ERR_FILE_IO_MSG);
                 }
                 fileIR = Optional.empty();
                 nameIr = Optional.empty();
@@ -375,6 +388,87 @@ public class SimpleGameActionFactory implements Serializable {
             @Override
             public void perform() throws IllegalInputException {
                 pManager.setPlayingPlayer(Actions.checkPresentAndGet(this.playerIR));
+            }
+        };
+    }
+
+    /**
+     * @return
+     *      an action used to save the game status
+     */
+    public Action getSaveAction() {
+        return new AbstractAction("Save") {
+            private Optional<InputRequest<File>> fileIR = Optional.empty();
+            public List<InputRequest<?>> getRequests(final InputRequestsFactory irFactory) {
+                this.fileIR = Optional.of(irFactory.getFileInputRequest("Save to", true, FileType.ANY));
+                return Arrays.asList(this.fileIR.get());
+            }
+            @Override
+            public void perform() throws IllegalInputException {
+                final File saveFile = Actions.checkPresentAndGet(this.fileIR);
+                try (ObjectOutputStream outputStream = new ObjectOutputStream(
+                        new BufferedOutputStream(new FileOutputStream(saveFile)));) {
+                    outputStream.writeObject(game);
+                } catch (FileNotFoundException e) {
+                    throw new IllegalInputException(ERR_FILE_FNF_MSG);
+                } catch (IOException e) {
+                    throw new IllegalInputException(ERR_FILE_IO_MSG);
+                }
+            }
+        };
+    }
+
+    /**
+     * @return
+     *      an action used to import elements from another simple game.
+     */
+    public Action getImportAction() {
+        return new AbstractAction("Import") {
+            private Optional<InputRequest<File>> fileIR = Optional.empty();
+            public List<InputRequest<?>> getRequests(final InputRequestsFactory irFactory) {
+                this.fileIR = Optional.of(irFactory.getFileInputRequest("Import from", false, FileType.ANY));
+                return Arrays.asList(this.fileIR.get());
+            }
+            @Override
+            public void perform() throws IllegalInputException {
+                final File file = Actions.checkPresentAndGet(this.fileIR);
+
+                try (ObjectInputStream inputStream = new ObjectInputStream(
+                        new BufferedInputStream(new FileInputStream(file)))) {
+                    final Object readObj = inputStream.readObject();
+                    if (readObj instanceof SimpleGame) {
+                        final SimpleGame importedGame = (SimpleGame) readObj;
+                        final List<SimpleBoardElement> importedElements = new ArrayList<>();
+                        try {
+                            importedElements.addAll(importedGame.getBoard().getElements().stream()
+                                    .map(this::importElement).collect(Collectors.toList()));
+                        } catch (IllegalArgumentException e) {
+                            throw new IllegalInputException(ERR_FILE_WRONG_MSG);
+                        }
+                        importedElements.forEach(game.getBoard()::addElement);
+                    } else {
+                        throw new IllegalInputException(ERR_FILE_WRONG_MSG);
+                    }
+                } catch (FileNotFoundException e) {
+                    throw new IllegalInputException(ERR_FILE_FNF_MSG);
+                } catch (IOException e) {
+                    throw new IllegalInputException(ERR_FILE_IO_MSG);
+                } catch (ClassNotFoundException e) {
+                    throw new IllegalInputException(ERR_FILE_WRONG_MSG);
+                }
+            }
+
+            private SimpleBoardElement importElement(final SimpleBoardElement element) {
+                if (element instanceof GroupSBEImpl) {
+                    return new GroupSBEImpl((GroupSBEImpl) element, groupElementActionFactory, groupActionFactory, imageLoader);
+                }
+                if (element instanceof FlippableSBEImpl) {
+                    return new FlippableSBEImpl((FlippableSBEImpl) element, board, flippableActionFactory, imageLoader);
+                }
+                if (element instanceof BasicSBEImpl) {
+                    return new BasicSBEImpl((BasicSBEImpl) element, board, flippableActionFactory, imageLoader);
+                }
+                throw new IllegalArgumentException();
             }
         };
     }

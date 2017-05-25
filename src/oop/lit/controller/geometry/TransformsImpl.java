@@ -42,7 +42,8 @@ public class TransformsImpl implements Transforms {
     @Override
     public void resizeSelected(final double scalar) {
         if (gm.getPlayingPlayer().isPresent()
-                && gm.getBoard().canScaleSelected(gm.getPlayingPlayer().get(), gm.getActivePlayers())) {
+                && gm.getBoard().canScaleSelected(gm.getPlayingPlayer().get(), gm.getActivePlayers())
+                && scalar > 0) {
             gm.getBoard().scaleSelected(scalar, MIN_SCALE, MAX_SCALE);
         }
 

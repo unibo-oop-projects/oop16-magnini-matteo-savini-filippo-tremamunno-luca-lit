@@ -9,6 +9,7 @@ import java.util.HashSet;
 import java.util.Map;
 import java.util.Map.Entry;
 import java.util.Objects;
+import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Collectors;
 
@@ -24,6 +25,7 @@ public final class ImageLoader implements Serializable {
      * 
      */
     private static final long serialVersionUID = -6771803771120324062L;
+    private static final String DEFAULT_NAME = "Image";
     private final Map<String, WrappedImage> loadedImages = new HashMap<>();
     /**
      * @return
@@ -49,7 +51,7 @@ public final class ImageLoader implements Serializable {
      * @param name
      *      a name for the image.
      */
-    public void addImage(final WrappedImage image, final String name) {
+    public void addImage(final WrappedImage image, final Optional<String> name) {
         Objects.requireNonNull(image);
         if (!this.loadedImages.values().contains(image)) {
             this.loadedImages.put(this.getUniqueName(name), image);
@@ -68,7 +70,7 @@ public final class ImageLoader implements Serializable {
      * @throws IOException
      *      if an error occurs during reading.
      */
-    public void loadImage(final File file, final String name) throws IOException {
+    public void loadImage(final File file, final Optional<String> name) throws IOException {
         final BufferedImage image = ImageIO.read(file);
         if (image == null) {
             throw new IllegalArgumentException("Provided file is not an image");
@@ -76,14 +78,15 @@ public final class ImageLoader implements Serializable {
         this.loadedImages.put(this.getUniqueName(name), new WrappedImage(image));
     }
 
-    private String getUniqueName(final String name) {
-        if (this.loadedImages.containsKey(name)) {
+    private String getUniqueName(final Optional<String> name) {
+        final String resName = name.orElse(DEFAULT_NAME);
+        if (this.loadedImages.containsKey(resName)) {
             int i = 1;
-            while (this.loadedImages.containsKey(name + " (" + i + ")")) {
+            while (this.loadedImages.containsKey(resName + " (" + i + ")")) {
                 i++;
             }
-            return name + " (" + i + ")";
+            return resName + " (" + i + ")";
         }
-        return name;
+        return resName;
     }
 }

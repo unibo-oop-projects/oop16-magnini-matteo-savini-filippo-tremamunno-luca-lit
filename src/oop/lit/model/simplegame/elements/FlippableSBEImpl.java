@@ -14,6 +14,7 @@ import oop.lit.model.PlayerModel;
 import oop.lit.model.simplegame.SimpleBoard;
 import oop.lit.model.simplegame.SimplePlayer;
 import oop.lit.model.simplegame.elements.actions.FlippableSBEActionFactory;
+import oop.lit.model.util.images.ImageLoader;
 import oop.lit.model.util.images.WrappedImage;
 import oop.lit.model.util.permission.PermissionHolder;
 import oop.lit.util.Vector2D;
@@ -66,6 +67,27 @@ public class FlippableSBEImpl extends BasicSBEImpl implements FlippableSBE {
         this.initActions();
     }
 
+    /**
+     * Creates a new FlippableSBE based on the provided one. The inner group of the new element will be empty.
+     * @param element
+     *      an FlippableSBE to be used as base for the new one.
+     * @param board
+     *      the board this element belongs to.
+     * @param actionFactory
+     *      the action factory for this element..
+     * @param imageLoader
+     *      the game imageLoader.
+     *      If the images used by the provided element are not contained in the provided image loader they will also be added to it. 
+     */
+    public FlippableSBEImpl(final FlippableSBEImpl element, final SimpleBoard board, final FlippableSBEActionFactory actionFactory, final ImageLoader imageLoader) {
+        super(element, board, actionFactory, imageLoader);
+        this.backImage = element.backImage;
+        if (this.backImage != null) {
+            imageLoader.addImage(this.backImage, Optional.empty());
+        }
+        this.actionFactory = actionFactory;
+        this.initActions();
+    }
     @Override
     public void flip() {
         this.faceUp = !this.faceUp;
