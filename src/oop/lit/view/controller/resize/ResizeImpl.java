@@ -138,7 +138,7 @@ public class ResizeImpl extends AbstractResize {
             public void handle(final MouseEvent e) {
                 bevCopy = bev;
                 state = currentMouseState(e);
-                bev.getRectangle().setCursor(getCursorForState(state));
+                bev.getSelectionVisualization().setCursor(getCursorForState(state));
             }
         };
     }
@@ -149,7 +149,7 @@ public class ResizeImpl extends AbstractResize {
 
             @Override
             public void handle(final MouseEvent e) {
-                bevCopy.getRectangle().setCursor(Cursor.DEFAULT);
+                bevCopy.getSelectionVisualization().setCursor(Cursor.DEFAULT);
                 state = S.DEFAULT;
                 bevCopy.setDragAndDrop(true);
                 ResizeImpl.this.status.setSelectionStarted(false);

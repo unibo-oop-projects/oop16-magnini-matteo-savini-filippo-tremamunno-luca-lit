@@ -1,6 +1,7 @@
 package oop.lit.view;
 
 import javafx.beans.value.ChangeListener;
+import javafx.scene.Node;
 import javafx.scene.image.ImageView;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
@@ -76,10 +77,10 @@ public class GameElementView implements Observer {
     }
 
     /**
-     * @return the object (in this case a Rectangle) used to see margin element.
+     * @return the object used to see margin element as a Node.
      */
-    public Rectangle getRectangle() {
-        return this.rectangle;
+    public Node getSelectionVisualization() {
+        return (Node) rectangle;
     }
 
     /**

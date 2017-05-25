@@ -13,9 +13,9 @@ public abstract class AbstractRotate {
      *      the BoardElementView that you want to be rotatable.
      */
     public void makeSourceRotatable(final BoardElementView bev) {
-        bev.getCircle().setOnMousePressed(getOnMousePressed(bev));
-        bev.getCircle().setOnMouseReleased(getOnMouseReleased(bev));
-        bev.getCircle().setOnMouseDragged(getOnMouseDragged(bev));
+        bev.getRotateVisualization().setOnMousePressed(getOnMousePressed(bev));
+        bev.getRotateVisualization().setOnMouseReleased(getOnMouseReleased(bev));
+        bev.getRotateVisualization().setOnMouseDragged(getOnMouseDragged(bev));
     }
 
     /**
