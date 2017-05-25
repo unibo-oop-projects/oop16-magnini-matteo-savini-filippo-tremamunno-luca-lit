@@ -120,8 +120,9 @@ public class MainApp extends Application {
 
                     if (readObject instanceof Game<?, ?>) {
                         this.initGame(new GameModel((Game<?, ?>) readObject));
+                    } else {
+                        this.showErrorMessage(FILE_ERR_WRONG_MSG);
                     }
-                    this.showErrorMessage(FILE_ERR_WRONG_MSG);
                 } catch (FileNotFoundException e1) {
                     this.showErrorMessage(FILE_ERR_FNF_MSG);
                 } catch (IOException e1) {
