@@ -1,6 +1,7 @@
 package oop.lit.view.controller.rotate;
 
 import javafx.event.EventHandler;
+import javafx.geometry.Bounds;
 import javafx.scene.Cursor;
 import javafx.scene.input.MouseEvent;
 import oop.lit.controller.Controller;
@@ -39,7 +40,7 @@ public class RotateImpl extends AbstractRotate {
             public void handle(final MouseEvent e) {
                 origin = new Vector2DImpl(e.getX(), e.getY());
                 destination = origin; /* For security business */
-                bev.getCircle().setCursor(Cursor.CLOSED_HAND);
+                bev.getRotateVisualization().setCursor(Cursor.CLOSED_HAND);
                 bev.setResize(false);
 
                 e.consume();
@@ -53,7 +54,7 @@ public class RotateImpl extends AbstractRotate {
 
             @Override
             public void handle(final MouseEvent e) {
-                bev.getCircle().setCursor(Cursor.DEFAULT);
+                bev.getRotateVisualization().setCursor(Cursor.DEFAULT);
                 bev.setResize(true);
                 RotateImpl.this.status.setSelectionStarted(false);
 
@@ -64,6 +65,8 @@ public class RotateImpl extends AbstractRotate {
 
     @Override
     protected EventHandler<MouseEvent> getOnMouseDragged(final BoardElementView bev) {
+        final Bounds bounds = bev.getRotateVisualization().getBoundsInLocal();
+        final Bounds screenBounds = bev.getRotateVisualization().localToScene(bounds);
         return new EventHandler<MouseEvent>() {
 
             @Override
@@ -73,7 +76,8 @@ public class RotateImpl extends AbstractRotate {
                 if (!destination.isVeryNearby(bev.getPosition())) {
                     controller.getTransforms().rotateSelected((bev.getPosition().getAngle(origin, destination)));
                 }
-                origin = new Vector2DImpl(bev.getCircle().getCenterX(), bev.getCircle().getCenterY());
+                origin = new Vector2DImpl((screenBounds.getMinX() + screenBounds.getMaxX()) / 2,
+                                          (screenBounds.getMinY() + screenBounds.getMaxY()) / 2);
 
                 e.consume();
             }

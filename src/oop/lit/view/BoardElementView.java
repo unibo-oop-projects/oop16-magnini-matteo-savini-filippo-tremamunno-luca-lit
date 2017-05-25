@@ -2,6 +2,7 @@ package oop.lit.view;
 
 import javafx.beans.value.ChangeListener;
 import javafx.geometry.Bounds;
+import javafx.scene.Node;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
 import javafx.scene.shape.Rectangle;
@@ -41,6 +42,7 @@ public class BoardElementView extends GameElementView {
      *         to create a field which has access to all the methods of the
      *         BoardElementModel interface
      * @param camera
+     *         the camera associated with the view of the board elements
      */
     public BoardElementView(final BoardElementModel bem, final Camera camera) {
         super(bem);
@@ -124,12 +126,6 @@ public class BoardElementView extends GameElementView {
         return this.bem;
     }
 
-    /**
-     * @return the object (in this case a Circle) used to allow rotation.
-     */
-    public Circle getCircle() {
-        return this.circle;
-    }
 
     private void setCircle() {
         this.circle.setCenterX(getPosition().getX()
@@ -202,8 +198,15 @@ public class BoardElementView extends GameElementView {
         return this.width;
     }
 
+    /**
+     * @return the object (in this case a Circle) used to allow rotation as a Node.
+     */
+    public Node getRotateVisualization() {
+        return this.circle;
+    }
+
     @Override
-    public Rectangle getRectangle() {
-        return this.rectangle;
+    public Node getSelectionVisualization() {
+        return (Node) rectangle;
     }
 }

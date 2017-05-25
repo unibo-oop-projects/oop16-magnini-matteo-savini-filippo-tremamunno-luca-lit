@@ -45,6 +45,9 @@ public class BoardView implements Observer {
      *         selected elements change
      * @param vcm
      *         the ViewControllerManagerImpl behind this application's view.
+     * @param camera
+     *         the camera associated with this board, to reach any element in its
+     *         theoretically infinite surface
      */
     public BoardView(final BoardModel board, final ViewControllerManager vcm, final Camera camera) {
         this.camera = camera;
@@ -104,8 +107,8 @@ public class BoardView implements Observer {
     public void notifyChange() {
         for (final BoardElementView bev : this.bevList) {
             bev.setSelectionItems(false);
-            this.board.getSelectedBoardElements().remove(bev.getCircle());
-            this.board.getSelectedBoardElements().remove(bev.getRectangle());
+            this.board.getSelectedBoardElements().remove(bev.getRotateVisualization());
+            this.board.getSelectedBoardElements().remove(bev.getSelectionVisualization());
         }
 
         final List<BoardElementModel> boardElements = new ArrayList<>(this.board.getBoardElements());
@@ -117,9 +120,9 @@ public class BoardView implements Observer {
 
         addedElements.stream().map(this::setBEV).forEach(bev -> {
             this.bevList.add(bev);
-            this.boardPane.getChildren().add(bev.getRectangle());
+            this.boardPane.getChildren().add(bev.getSelectionVisualization());
             this.boardPane.getChildren().add(bev.getImageView());
-            this.boardPane.getChildren().add(bev.getCircle());
+            this.boardPane.getChildren().add(bev.getRotateVisualization());
         });
 
         final List<BoardElementModel> removedElements = new ArrayList<>(viewElements);
@@ -129,8 +132,8 @@ public class BoardView implements Observer {
         this.bevList.removeAll(removedBEV);
         for (final BoardElementView element : removedBEV) {
             this.boardPane.getChildren().remove(element.getImageView());
-            this.boardPane.getChildren().remove(element.getCircle());
-            this.boardPane.getChildren().remove(element.getRectangle());
+            this.boardPane.getChildren().remove(element.getRotateVisualization());
+            this.boardPane.getChildren().remove(element.getSelectionVisualization());
         }
         removedBEV.forEach(GameElementView::removed);
 

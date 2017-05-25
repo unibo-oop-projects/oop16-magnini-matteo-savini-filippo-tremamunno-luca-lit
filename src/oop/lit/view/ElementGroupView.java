@@ -150,7 +150,7 @@ public class ElementGroupView implements Observer {
         final Map<GameElementView, Pane> addedMap = addedView.stream()
                 .collect(Collectors.toMap(Function.identity(), e -> {
                     final Pane res = new StackPane();
-                    res.getChildren().add(e.getRectangle());
+                    res.getChildren().add(e.getSelectionVisualization());
                     res.getChildren().add(e.getImageView());
                     return res;
                 }));
