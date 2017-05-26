@@ -6,7 +6,6 @@ import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.io.ObjectInputStream;
-import java.util.stream.Collectors;
 
 import javafx.application.Application;
 import javafx.geometry.Pos;
@@ -24,14 +23,13 @@ import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
-import javafx.stage.FileChooser;
 import javafx.stage.Screen;
 import javafx.stage.Stage;
-import javafx.stage.FileChooser.ExtensionFilter;
 import oop.lit.controller.Controller;
 import oop.lit.model.GameModel;
 import oop.lit.model.game.Game;
 import oop.lit.util.FileType;
+import oop.lit.view.CustomViewComponents;
 import oop.lit.view.EnvironmentLayout;
 import oop.lit.view.ViewImpl;
 
@@ -107,12 +105,8 @@ public class MainApp extends Application {
             this.initGame(GameModel.DEFAULT_GAME_FACTORY.getGame());
         });
         load.setOnMouseClicked(e -> {
-            final FileChooser chooser = new FileChooser();
-            chooser.getExtensionFilters().addAll(
-                    new ExtensionFilter(FileType.LITSAV.getTypeName(), FileType.LITSAV.getNameExtensions().stream()
-                            .map(ext -> "*." + ext).collect(Collectors.toList())),
-                    new ExtensionFilter("Show all", "*"));
-            final File file = chooser.showOpenDialog(load.getScene().getWindow());
+            final File file = CustomViewComponents.getFileChooser(FileType.LITSAV, "Open lit save")
+                    .showOpenDialog(load.getScene().getWindow());
             if (file != null) {
                 try (ObjectInputStream stream = new ObjectInputStream(
                         new BufferedInputStream(new FileInputStream(file)))) {

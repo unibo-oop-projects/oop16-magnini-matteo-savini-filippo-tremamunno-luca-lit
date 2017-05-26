@@ -11,16 +11,12 @@ import java.util.stream.Collectors;
 import javafx.scene.control.Button;
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.ComboBox;
-import javafx.scene.control.Label;
 import javafx.scene.control.ListCell;
 import javafx.scene.control.ListView;
 import javafx.scene.control.TextField;
 import javafx.scene.image.ImageView;
-import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
-import javafx.scene.layout.Priority;
 import javafx.stage.FileChooser;
-import javafx.stage.FileChooser.ExtensionFilter;
 import javafx.util.Callback;
 import oop.lit.util.FileType;
 import oop.lit.util.IllegalInputException;
@@ -33,7 +29,6 @@ import oop.lit.util.Pair;
  */
 public class InputRequestsFactoryFX implements InputRequestsFactory {
     private static final double COMBO_BOX_ICON_SIZE = 80;
-    private static final double HBOX_SEPARATION = 5;
     @Override
     public InputRequest<String> getStringInputRequest(final String label, final Optional<String> initialValue) {
         return new ParseableIR<String>(label, initialValue) {
@@ -176,13 +171,8 @@ public class InputRequestsFactoryFX implements InputRequestsFactory {
                 return Optional.ofNullable(res);
             }
             private InputRequest<File> init() {
-                final FileChooser chooser = new FileChooser();
+                final FileChooser chooser = CustomViewComponents.getFileChooser(fileType, "Open file for \"" + label + "\"");
                 final Button browseButton = new Button("Browse...");
-                chooser.setTitle("Open file for \"" + label + "\"");
-                chooser.getExtensionFilters().addAll(
-                        new ExtensionFilter(fileType.getTypeName(), fileType.getNameExtensions().stream()
-                                .map(ext -> "*." + ext).collect(Collectors.toList())),
-                        new ExtensionFilter("Show all", "*"));
                 browseButton.setOnMouseClicked(e -> {
                     File chosenFile;
                     if (save) {
@@ -194,10 +184,7 @@ public class InputRequestsFactoryFX implements InputRequestsFactory {
                         this.pathBox.setText(chosenFile.getAbsolutePath());
                     }
                 });
-                final HBox box = new HBox(HBOX_SEPARATION);
-                final Label fxLabel = new Label(label + ":");
-                box.getChildren().addAll(fxLabel, this.pathBox, browseButton);
-                this.pane.getChildren().add(box);
+                this.pane.getChildren().add(CustomViewComponents.labelNode(label, this.pathBox, browseButton));
                 return this;
             }
         }.init();
@@ -221,12 +208,7 @@ public class InputRequestsFactoryFX implements InputRequestsFactory {
         protected ParseableIR(final String label, final Optional<String> initialValue) {
             super(label);
             this.textField = initialValue.isPresent() ? new TextField(initialValue.get()) : new TextField();
-            final HBox box = new HBox(HBOX_SEPARATION);
-            final Label fxLabel = new Label(label + ":");
-            HBox.setHgrow(textField, Priority.ALWAYS);
-            HBox.setHgrow(fxLabel, Priority.ALWAYS);
-            this.pane.getChildren().add(box);
-            box.getChildren().addAll(fxLabel, this.textField);
+            this.pane.getChildren().add(CustomViewComponents.labelNode(label, this.textField));
         }
         @Override
         public void storeValue() throws IllegalInputException {
@@ -261,10 +243,7 @@ public class InputRequestsFactoryFX implements InputRequestsFactory {
                 cb.getSelectionModel().select(initialKey.get());
             }
             cb.setCellFactory(cellFactory);
-            final HBox box = new HBox(HBOX_SEPARATION);
-            final Label fxLabel = new Label(label + ":");
-            box.getChildren().addAll(fxLabel, cb);
-            this.pane.getChildren().add(box);
+            this.pane.getChildren().add(CustomViewComponents.labelNode(label, cb));
         }
 
         @Override
