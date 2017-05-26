@@ -6,7 +6,7 @@ import oop.lit.util.InputRequest;
 import oop.lit.util.InputRequestsFactory;
 
 /**
- * Main view class.
+ * A class used to ask the user for something, or to display something to him.
  */
 public interface View {
 
@@ -34,4 +34,10 @@ public interface View {
      */
     void displayError(String message);
 
+    /**
+     * Displays a message.
+     * @param message
+     *      the message to be displayed.
+     */
+    void displayMessage(String message);
 }

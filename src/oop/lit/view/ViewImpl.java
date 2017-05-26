@@ -60,7 +60,15 @@ public class ViewImpl implements View {
 
     @Override
     public void displayError(final String message) {
-        final Alert alert = new Alert(AlertType.ERROR, message, ButtonType.OK);
-        alert.showAndWait();
+        displayMessageAlert(message, AlertType.ERROR);
+    }
+
+    @Override
+    public void displayMessage(final String message) {
+        displayMessageAlert(message, AlertType.NONE);
+    }
+
+    private void displayMessageAlert(final String message, final AlertType type) {
+        new Alert(type, message, ButtonType.OK).showAndWait();
     }
 }
