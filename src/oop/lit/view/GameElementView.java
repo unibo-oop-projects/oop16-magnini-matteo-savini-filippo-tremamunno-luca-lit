@@ -80,7 +80,7 @@ public class GameElementView implements Observer {
      * @return the object used to see margin element as a Node.
      */
     public Node getSelectionVisualization() {
-        return (Node) rectangle;
+        return rectangle;
     }
 
     /**
