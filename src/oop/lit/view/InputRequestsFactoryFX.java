@@ -146,7 +146,7 @@ public class InputRequestsFactoryFX implements InputRequestsFactory {
                             ImageView res = this.graphicMap.get(item);
                             if (res == null) {
                                 res = new ImageView(
-                                        FXImageLoader.get().getFXImage(Optional.of(choices.get(item).getFirst())));
+                                        FXImageConverter.get().convert(Optional.of(choices.get(item).getFirst())));
                                 res.setPreserveRatio(true);
                                 res.setFitHeight(COMBO_BOX_ICON_SIZE);
                                 res.setFitWidth(COMBO_BOX_ICON_SIZE);

@@ -62,7 +62,7 @@ public class MainApp extends Application {
     private final BorderPane seed = new BorderPane();
 
     @Override
-    public void start(final Stage primaryStage) throws IOException {
+    public void start(final Stage primaryStage) {
         this.primaryStage = primaryStage;
         this.primaryStage.setTitle("LIT - Ludoteca In Tasca");
         // Set the application icon.
