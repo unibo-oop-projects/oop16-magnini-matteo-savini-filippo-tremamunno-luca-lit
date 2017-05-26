@@ -214,6 +214,6 @@ public class BoardElementView extends GameElementView {
 
     @Override
     public Node getSelectionVisualization() {
-        return (Node) rectangle;
+        return rectangle;
     }
 }
