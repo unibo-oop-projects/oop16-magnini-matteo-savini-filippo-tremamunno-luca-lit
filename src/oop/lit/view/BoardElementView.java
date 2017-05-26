@@ -27,6 +27,9 @@ public class BoardElementView extends GameElementView {
     private final Circle circle;
     private final Rectangle rectangle;
     private final Camera camera;
+    private final ChangeListener<Number> cameraObserver = (observable, oldValue, newValue) -> {
+        this.refresh();
+    };
     private boolean dragAndDrop = true;
     private boolean resize = true;
     private double width = this.getImageView().getImage().getWidth();
@@ -47,12 +50,8 @@ public class BoardElementView extends GameElementView {
     public BoardElementView(final BoardElementModel bem, final Camera camera) {
         super(bem);
         this.camera = camera;
-        this.camera.getNodeOffsetXproperty().addListener((ChangeListener<Number>) (observable, oldValue, newValue) -> {
-            this.refreshTranslate();
-        });
-        this.camera.getNodeOffsetYproperty().addListener((ChangeListener<Number>) (observable, oldValue, newValue) -> {
-            this.refreshTranslate();
-        });
+        this.camera.getNodeOffsetXproperty().addListener(cameraObserver);
+        this.camera.getNodeOffsetYproperty().addListener(cameraObserver);
         this.bem = bem;
         this.bem.attach(this);
         this.circle = new Circle();
@@ -85,7 +84,8 @@ public class BoardElementView extends GameElementView {
     // serviranno alla prossima
     // trasformazione (di rotazione o traslazione).
     private void refresh() {
-        this.refreshTranslate();
+        this.getImageView().setTranslateX(bem.getPosition().getX() + camera.getNodeOffsetXproperty().doubleValue());
+        this.getImageView().setTranslateY(bem.getPosition().getY() + camera.getNodeOffsetYproperty().doubleValue());
         this.getImageView().setRotate(bem.getRotation());
         this.setSelectionBorder();
         this.width = this.getImageView().getImage().getWidth() * bem.getScale();
@@ -94,11 +94,6 @@ public class BoardElementView extends GameElementView {
         this.getImageView().setScaleY(bem.getScale());
         this.setCircle();
 
-    }
-
-    private void refreshTranslate() {
-        this.getImageView().setTranslateX(bem.getPosition().getX() + camera.getNodeOffsetXproperty().doubleValue());
-        this.getImageView().setTranslateY(bem.getPosition().getY() + camera.getNodeOffsetYproperty().doubleValue());
     }
 
     // L'override del metodo setSelectionBorder nella superclasse fa sì che
@@ -215,5 +210,12 @@ public class BoardElementView extends GameElementView {
     @Override
     public Node getSelectionVisualization() {
         return rectangle;
+    }
+
+    @Override
+    public void removed() {
+        super.removed();
+        this.camera.getNodeOffsetXproperty().removeListener(cameraObserver);
+        this.camera.getNodeOffsetYproperty().removeListener(cameraObserver);
     }
 }
