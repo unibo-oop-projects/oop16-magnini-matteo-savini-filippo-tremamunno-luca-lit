@@ -3,8 +3,14 @@ package oop.lit.view;
 import java.util.stream.Collectors;
 
 import javafx.scene.Node;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.effect.DropShadow;
+import javafx.scene.layout.Background;
+import javafx.scene.layout.BackgroundFill;
 import javafx.scene.layout.HBox;
+import javafx.scene.paint.Color;
+import javafx.scene.text.Font;
 import javafx.stage.FileChooser;
 import javafx.stage.FileChooser.ExtensionFilter;
 import oop.lit.util.FileType;
@@ -13,6 +19,7 @@ import oop.lit.util.FileType;
  * A factory for view components.
  */
 public final class CustomViewComponents {
+    private static final double BUTTON_FONT_SIZE = 18.0;
     private static final double HBOX_SEPARATION = 5;
 
     private CustomViewComponents() {
@@ -51,5 +58,19 @@ public final class CustomViewComponents {
         box.getChildren().addAll(fxLabel);
         box.getChildren().addAll(nodes);
         return box;
+    }
+
+    /**
+     * @param text
+     *      the button text.
+     * @return
+     *      a button with custom graphic.
+     */
+    public static Button mainButton(final String text) {
+        final Button b = new Button(text);
+        b.setBackground(new Background(new BackgroundFill(Color.WHEAT, null, null)));
+        b.setFont(new Font("Bauhaus 93", BUTTON_FONT_SIZE));
+        b.setEffect(new DropShadow());
+        return b;
     }
 }

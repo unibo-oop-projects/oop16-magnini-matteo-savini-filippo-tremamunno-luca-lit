@@ -14,5 +14,16 @@
 			<attribute name="javadoc_location" value="jar:platform:/resource/OOP16-Magnini_Savini_Tremamunno-lit/lib/doc/log4j-core-2.8.2-javadoc.jar!/"/>
 		</attributes>
 	</classpathentry>
+	<classpathentry kind="lib" path="lib/reflectionsLibs/dom4j-1.6.1.jar"/>
+	<classpathentry kind="lib" path="lib/reflectionsLibs/gson-2.8.0.jar"/>
+	<classpathentry kind="lib" path="lib/reflectionsLibs/guava-20.0.jar"/>
+	<classpathentry kind="lib" path="lib/reflectionsLibs/javassist-3.21.0-GA.jar"/>
+	<classpathentry kind="lib" path="lib/reflectionsLibs/slf4j-api-1.7.24.jar"/>
+	<classpathentry kind="lib" path="lib/reflectionsLibs/slf4j-simple-1.7.24.jar"/>
+	<classpathentry kind="lib" path="lib/reflections-0.9.10.jar">
+		<attributes>
+			<attribute name="javadoc_location" value="jar:platform:/resource/OOP16-Magnini_Savini_Tremamunno-lit/lib/doc/reflections-0.9.10-javadoc.jar!/"/>
+		</attributes>
+	</classpathentry>
 	<classpathentry kind="output" path="bin"/>
 </classpath>

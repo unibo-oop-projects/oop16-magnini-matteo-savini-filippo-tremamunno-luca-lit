@@ -10,4 +10,10 @@ public interface GameFactory {
      *      the GameModel.
      */
     GameModel getGame();
+
+    /**
+     * @return
+     *      the game name.
+     */
+    String getName();
 }

@@ -17,9 +17,16 @@ public class GameModel implements Observable {
     /**
      * The GameFactory for the default game.
      */
-    public static final GameFactory DEFAULT_GAME_FACTORY = () -> {
-        return new GameModel(new SimpleGame());
-    }; //TODO mettere SimpleGameFactory.
+    public static final GameFactory DEFAULT_GAME_FACTORY = new GameFactory() {
+        @Override
+        public String getName() {
+            return "Simple game.";
+        }
+        @Override
+        public GameModel getGame() {
+            return new GameModel(new SimpleGame());
+        }
+    };
     private final Game<?, ?> game;
     private final BoardModel board;
 
