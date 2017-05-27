@@ -28,7 +28,7 @@ import oop.lit.model.GameModel;
 import oop.lit.util.FileType;
 import oop.lit.view.CustomViewComponents;
 import oop.lit.view.EnvironmentLayout;
-import oop.lit.view.ViewImpl;
+import oop.lit.view.ViewRequestsImpl;
 
 /**
  * This class manages the correct initialization of all the graphic components (and relative controllers)
@@ -145,7 +145,7 @@ public class MainApp extends Application {
 
         primaryStage.setScene(scene);
 
-        final Controller controller = new Controller(gameModel, new ViewImpl());
+        final Controller controller = new Controller(gameModel, new ViewRequestsImpl());
         final EnvironmentLayout environment = new EnvironmentLayout(scene, gameModel, controller);
         this.seed.setCenter(environment.getEnvironment());
 

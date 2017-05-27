@@ -10,7 +10,7 @@ import oop.lit.controller.base.SelectionAndActionImpl;
 import oop.lit.controller.geometry.Transforms;
 import oop.lit.controller.geometry.TransformsImpl;
 import oop.lit.model.GameModel;
-import oop.lit.view.View;
+import oop.lit.view.ViewRequests;
 
 /**
  * The Controller receives from the View the user commands and it changes the Model.
@@ -27,7 +27,7 @@ public class Controller {
      * @param view
      *      the view.
      */
-    public Controller(final GameModel gm, final View view) {
+    public Controller(final GameModel gm, final ViewRequests view) {
         this.selectionAndAction = new SelectionAndActionImpl(gm, view, (gem, segm, keepOldSelection) -> {
             if (!segm.getSelected().contains(gem)) {
                 if (keepOldSelection) {

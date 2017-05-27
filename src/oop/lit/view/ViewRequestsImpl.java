@@ -15,7 +15,7 @@ import oop.lit.util.InputRequestsFactory;
 /**
  * Main view class implementation.
  */
-public class ViewImpl implements View {
+public class ViewRequestsImpl implements ViewRequests {
     //NOTA: la alert, di cui si fa ampio uso, probabilmente funziona solo se utilizzata nel thread principale di javafx (non ho testato). Nel caso si vogliano usare più thread bisogna sistemare.
     private final InputRequestsFactory irFactory = new InputRequestsFactoryFX();
 

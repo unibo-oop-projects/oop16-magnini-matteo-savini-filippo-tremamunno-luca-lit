@@ -8,6 +8,7 @@ import oop.lit.model.game.Game;
 import oop.lit.model.simplegame.SimpleGame;
 import oop.lit.util.Observable;
 import oop.lit.util.Observer;
+import oop.lit.view.ViewRequests;
 
 /**
  * A wrapper class for a Game, for better encapsulation.
@@ -23,7 +24,7 @@ public class GameModel implements Observable {
             return "Simple game.";
         }
         @Override
-        public GameModel getGame() {
+        public GameModel getGame(final ViewRequests view) {
             return new GameModel(new SimpleGame());
         }
     };

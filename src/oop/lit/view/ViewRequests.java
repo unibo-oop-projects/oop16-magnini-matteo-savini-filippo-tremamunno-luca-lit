@@ -8,7 +8,7 @@ import oop.lit.util.InputRequestsFactory;
 /**
  * A class used to ask the user for something, or to display something to him.
  */
-public interface View {
+public interface ViewRequests {
 
     /**
      * @return

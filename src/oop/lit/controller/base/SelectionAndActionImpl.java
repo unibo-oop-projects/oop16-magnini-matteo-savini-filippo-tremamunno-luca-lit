@@ -13,7 +13,7 @@ import oop.lit.model.GameModel;
 import oop.lit.model.SelectableElementGroupModel;
 import oop.lit.util.IllegalInputException;
 import oop.lit.util.InputRequest;
-import oop.lit.view.View;
+import oop.lit.view.ViewRequests;
 
 /**
  * An implementation for SelectionAndAction.
@@ -23,7 +23,7 @@ public class SelectionAndActionImpl implements SelectionAndAction {
     private static final String ACTION_NOT_PERFORMABLE = "This action can't be performed right now";
     private static final String LOGGER_TYPE = "Controller";
     private final GameModel gm;
-    private final View view;
+    private final ViewRequests view;
     private final EditSelectionStrategy primaryESS;
     private final EditSelectionStrategy secondaryESS;
 
@@ -39,7 +39,7 @@ public class SelectionAndActionImpl implements SelectionAndAction {
      * @param secondaryESS
      *            a EditSelectionStrategy.
      */
-    public SelectionAndActionImpl(final GameModel gm, final View view, final EditSelectionStrategy primaryESS,
+    public SelectionAndActionImpl(final GameModel gm, final ViewRequests view, final EditSelectionStrategy primaryESS,
             final EditSelectionStrategy secondaryESS) {
         this.gm = gm;
         this.view = view;
