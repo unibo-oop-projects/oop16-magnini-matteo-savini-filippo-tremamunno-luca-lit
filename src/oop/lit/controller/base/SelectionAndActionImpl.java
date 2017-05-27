@@ -4,6 +4,9 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
 
+import org.apache.logging.log4j.Level;
+import org.apache.logging.log4j.LogManager;
+
 import oop.lit.model.Action;
 import oop.lit.model.GameElementModel;
 import oop.lit.model.GameModel;
@@ -18,7 +21,7 @@ import oop.lit.view.View;
 public class SelectionAndActionImpl implements SelectionAndAction {
     private static final String UNEXPECTED_ERROR = "An unexpected error has occured while trying to perform provided action";
     private static final String ACTION_NOT_PERFORMABLE = "This action can't be performed right now";
-
+    private static final String LOGGER_TYPE = "Controller";
     private final GameModel gm;
     private final View view;
     private final EditSelectionStrategy primaryESS;
@@ -47,11 +50,13 @@ public class SelectionAndActionImpl implements SelectionAndAction {
     @Override
     public void clearSelection(final SelectableElementGroupModel segm) {
         segm.clearSelection();
+        LogManager.getLogger(LOGGER_TYPE).log(Level.INFO, "Selection cleared");
     }
 
     @Override
     public void forceClearSelection() {
         gm.getBoard().clearSelection();
+        LogManager.getLogger(LOGGER_TYPE).log(Level.INFO, "Selection cleared");
     }
 
     @Override
@@ -59,6 +64,7 @@ public class SelectionAndActionImpl implements SelectionAndAction {
             final boolean keepOldSelection) {
         if (gm.getPlayingPlayer().isPresent()) {
             this.primaryESS.editSelection(gem, segm, keepOldSelection);
+            LogManager.getLogger(LOGGER_TYPE).log(Level.INFO, "Selection edited");
         }
     }
 
@@ -68,7 +74,9 @@ public class SelectionAndActionImpl implements SelectionAndAction {
         if (gm.getPlayingPlayer().isPresent()) {
             if (gem.isPresent() && !segm.getSelected().contains(gem.get())) {
                 this.secondaryESS.editSelection(gem.get(), segm, false);
+                LogManager.getLogger(LOGGER_TYPE).log(Level.INFO, "Selection edited");
             }
+            LogManager.getLogger(LOGGER_TYPE).log(Level.INFO, "Actions showed");
             return segm.getSelectedActions(gm.getPlayingPlayer().get(), gm.getActivePlayers());
         }
         return Collections.emptyList();
@@ -90,6 +98,8 @@ public class SelectionAndActionImpl implements SelectionAndAction {
             if (actionRequests.isEmpty()) {
                 // Azione che non ha bisogno di input
                 try {
+                    LogManager.getLogger(LOGGER_TYPE).log(Level.INFO,
+                            "Action " + action.getLabel() + " performed");
                     action.perform();
                 } catch (IllegalInputException e) {
                     this.view.displayError(UNEXPECTED_ERROR);
@@ -101,6 +111,8 @@ public class SelectionAndActionImpl implements SelectionAndAction {
                     playerConfirmed = this.view.askInput(actionRequests);
                     if (playerConfirmed) {
                         try {
+                            LogManager.getLogger(LOGGER_TYPE).log(Level.INFO,
+                                    "Action " + action.getLabel() + " performed");
                             action.perform();
                             actionPerformed = true;
                         } catch (IllegalInputException e) {
