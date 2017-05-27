@@ -81,6 +81,16 @@ public class GameModel implements Observable {
     public List<Action> getActions() {
         return this.game.getActions();
     }
+
+    /**
+     * Sets the game View.
+     * @param view
+     *      the used view.
+     */
+    public void setView(final ViewRequests view) {
+        this.game.setView(view);
+    }
+
     @Override
     public void attach(final Observer o) {
         game.attach(o);

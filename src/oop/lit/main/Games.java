@@ -21,6 +21,7 @@ import org.reflections.util.ConfigurationBuilder;
 import oop.lit.model.GameFactory;
 import oop.lit.model.GameModel;
 import oop.lit.model.game.Game;
+import oop.lit.view.ViewRequests;
 
 /**
  * Utility class for getting GameModels or GameFactories.
@@ -38,15 +39,19 @@ public final class Games {
     }
 
     /**
+     * @param view
+     *      the used view viewRequests class.
      * @return
      *      the default game.
      */
-    public static GameModel getDefaultGame() {
-        return GameModel.DEFAULT_GAME_FACTORY.getGame();
+    public static GameModel getDefaultGame(final ViewRequests view) {
+        return GameModel.DEFAULT_GAME_FACTORY.getGame(view);
     }
 
     /**
      * Load a game save from the provided file.
+     * @param view
+     *      the used view viewRequests class.
      * @param file
      *      a file containing a game save.
      * @return
@@ -55,7 +60,7 @@ public final class Games {
      * @throws IllegalArgumentException
      *      if something goes wrong while reading the file, or the file content is not a recognised save.
      */
-    public static GameModel loadGameSave(final File file) {
+    public static GameModel loadGameSave(final ViewRequests view, final File file) {
         try (ObjectInputStream stream = new ObjectInputStream(
                 new BufferedInputStream(new FileInputStream(file)))) {
             final Object readObject = stream.readObject();

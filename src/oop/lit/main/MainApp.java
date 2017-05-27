@@ -28,6 +28,7 @@ import oop.lit.model.GameModel;
 import oop.lit.util.FileType;
 import oop.lit.view.CustomViewComponents;
 import oop.lit.view.EnvironmentLayout;
+import oop.lit.view.ViewRequests;
 import oop.lit.view.ViewRequestsImpl;
 
 /**
@@ -87,15 +88,16 @@ public class MainApp extends Application {
 
         this.primaryStage.show();
 
+        final ViewRequests view = new ViewRequestsImpl();
         clickHere.setOnMouseClicked(e -> {
-            this.initGame(Games.getDefaultGame());
+            this.initGame(Games.getDefaultGame(view), view);
         });
         load.setOnMouseClicked(e -> {
             final File file = CustomViewComponents.getFileChooser(FileType.LITSAV, "Open lit save")
                     .showOpenDialog(load.getScene().getWindow());
             if (file != null) {
                 try {
-                    this.initGame(Games.loadGameSave(file));
+                    this.initGame(Games.loadGameSave(view, file), view);
                 } catch (IllegalArgumentException ex) {
                     this.showErrorMessage(ex.getMessage());
                 }
@@ -124,7 +126,7 @@ public class MainApp extends Application {
                     alert.getDialogPane().setContent(new HBox(new Label("Choose game: "), cb));
                     alert.showAndWait().ifPresent(result -> {
                         if (result.equals(ButtonType.OK)) {
-                            this.initGame(cb.getValue().getGame());
+                            this.initGame(cb.getValue().getGame(view), view);
                         }
                     });
                 } catch (IllegalArgumentException ex) {
@@ -140,12 +142,12 @@ public class MainApp extends Application {
         alert.showAndWait();
     }
  
-    private void initGame(final GameModel gameModel) {
+    private void initGame(final GameModel gameModel, final ViewRequests view) {
         final Scene scene = new Scene(this.seed, ROOT_LAYOUT_WIDTH, ROOT_LAYOUT_HEIGHT);
 
         primaryStage.setScene(scene);
 
-        final Controller controller = new Controller(gameModel, new ViewRequestsImpl());
+        final Controller controller = new Controller(gameModel, view);
         final EnvironmentLayout environment = new EnvironmentLayout(scene, gameModel, controller);
         this.seed.setCenter(environment.getEnvironment());
 
