@@ -28,7 +28,6 @@ public class Controller {
      *      the view.
      */
     public Controller(final GameModel gm, final View view) {
-        super();
         this.selectionAndAction = new SelectionAndActionImpl(gm, view, (gem, segm, keepOldSelection) -> {
             if (!segm.getSelected().contains(gem)) {
                 if (keepOldSelection) {
