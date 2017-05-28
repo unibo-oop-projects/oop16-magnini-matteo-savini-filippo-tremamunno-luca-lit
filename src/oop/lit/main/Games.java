@@ -92,7 +92,7 @@ public final class Games {
     public static Set<GameFactory> getGameFactories(final File file) {
         URLClassLoader urlCL;
         try {
-            urlCL = new URLClassLoader(new URL[]{file.toURI().toURL()});
+            urlCL = new URLClassLoader(new URL[]{file.toURI().toURL()}, GameFactory.class.getClassLoader());
         } catch (MalformedURLException e) {
             e.printStackTrace();
             throw new IllegalArgumentException(UNEXPECTED_ERR_MSG);
