@@ -23,6 +23,7 @@ import javafx.stage.Screen;
 import javafx.stage.Stage;
 import javafx.util.StringConverter;
 import oop.lit.controller.Controller;
+import oop.lit.controller.ControllerImpl;
 import oop.lit.model.GameFactory;
 import oop.lit.model.GameModel;
 import oop.lit.util.FileType;
@@ -147,7 +148,7 @@ public class MainApp extends Application {
 
         primaryStage.setScene(scene);
 
-        final Controller controller = new Controller(gameModel, view);
+        final Controller controller = new ControllerImpl(gameModel, view);
         final EnvironmentLayout environment = new EnvironmentLayout(scene, gameModel, controller);
         this.seed.setCenter(environment.getEnvironment());
 
