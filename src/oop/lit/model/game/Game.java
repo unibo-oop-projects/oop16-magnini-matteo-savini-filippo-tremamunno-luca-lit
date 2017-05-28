@@ -42,6 +42,7 @@ public interface Game<B extends Board<?>, P extends PlayerManager<?, ?>> extends
 
     /**
      * Sets the game View.
+     * To be used after deserialization.
      * @param view
      *      the used view.
      */

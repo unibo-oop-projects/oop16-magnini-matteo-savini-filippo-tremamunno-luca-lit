@@ -45,6 +45,7 @@ public class GameActionsView implements Observer {
         this.showBox.getChildren().clear();
         this.showBox.getChildren().addAll(game.getActions().stream().map(action -> {
             final Button b = new Button(action.getLabel());
+            b.setDisable(!action.canBePerformed());
             b.setOnMouseClicked(e -> this.controller.getSelectionAndAction().performAction(action));
             return b;
         }).collect(Collectors.toList()));

@@ -130,6 +130,14 @@ public class GroupViewer extends ObservableImpl implements GroupViewerModel, Ser
         return this.stopShowing(new ElementGroupModel(group));
     }
 
+    /**
+     * Stops all groups from being shown.
+     */
+    public void stopShowingAll() {
+        groups.clear();
+        selectableGroups.clear();
+        this.notifyObservers();
+    }
     //adds a group observer.
     private void addGroupObserver(final ElementGroupModel group) {
         this.observers.add(this.new GroupObserver(group));

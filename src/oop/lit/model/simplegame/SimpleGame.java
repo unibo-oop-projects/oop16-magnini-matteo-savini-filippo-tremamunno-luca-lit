@@ -97,6 +97,8 @@ public class SimpleGame extends ObservableImpl implements Serializable, Game<Sim
 
         this.pManager.attach(() -> {
             this.notifyObservers();
+            this.gViewer.stopShowingAll();
+            this.board.clearSelection();
         });
     }
 
