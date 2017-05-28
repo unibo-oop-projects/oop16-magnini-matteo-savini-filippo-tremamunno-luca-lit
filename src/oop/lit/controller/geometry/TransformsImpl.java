@@ -1,8 +1,5 @@
 package oop.lit.controller.geometry;
 
-import org.apache.logging.log4j.Level;
-import org.apache.logging.log4j.LogManager;
-
 import oop.lit.model.GameModel;
 import oop.lit.util.Vector2D;
 
@@ -11,7 +8,6 @@ import oop.lit.util.Vector2D;
  */
 public class TransformsImpl implements Transforms {
 
-    private static final String LOGGER_TYPE = "Controller";
     private static final double MIN_SCALE = 0.25;
     private static final double MAX_SCALE = 4;
     private final GameModel gm;
@@ -32,7 +28,6 @@ public class TransformsImpl implements Transforms {
         if (gm.getPlayingPlayer().isPresent()
                 && gm.getBoard().canScaleSelected(gm.getPlayingPlayer().get(), gm.getActivePlayers())) {
             gm.getBoard().moveSelected(distance);
-            LogManager.getLogger(LOGGER_TYPE).log(Level.INFO, "Selected elements moved");
         }
     }
 
@@ -41,7 +36,6 @@ public class TransformsImpl implements Transforms {
         if (gm.getPlayingPlayer().isPresent()
                 && gm.getBoard().canRotateSelected(gm.getPlayingPlayer().get(), gm.getActivePlayers())) {
             gm.getBoard().rotateSelected(angle);
-            LogManager.getLogger(LOGGER_TYPE).log(Level.INFO, "Selected elements rotated");
         }
     }
 
@@ -51,7 +45,6 @@ public class TransformsImpl implements Transforms {
                 && gm.getBoard().canScaleSelected(gm.getPlayingPlayer().get(), gm.getActivePlayers())
                 && scalar > 0) {
             gm.getBoard().scaleSelected(scalar, MIN_SCALE, MAX_SCALE);
-            LogManager.getLogger(LOGGER_TYPE).log(Level.INFO, "Selected elements scaled");
         }
 
     }
