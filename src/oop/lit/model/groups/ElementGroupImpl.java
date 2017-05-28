@@ -82,6 +82,11 @@ public class ElementGroupImpl<H extends GameElement> extends ObservableImpl impl
     }
 
     @Override
+    public void clear() {
+        this.getElements().forEach(this::removeElement);
+    }
+
+    @Override
     public boolean isVisualizable() {
         return this.visualizable;
     }

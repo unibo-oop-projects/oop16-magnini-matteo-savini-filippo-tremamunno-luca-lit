@@ -46,7 +46,11 @@ public interface ElementGroup<H extends GameElement> extends Observable, Seriali
      *      true if the element was removed (it was contained in this).
      */
     boolean removeElement(GameElementModel element);
-    //Usando GameElementModel ho un migliore incapsulamento.
+
+    /**
+     * Removes all elements from this group. 
+     */
+    void clear();
 
     /**
      * @return
