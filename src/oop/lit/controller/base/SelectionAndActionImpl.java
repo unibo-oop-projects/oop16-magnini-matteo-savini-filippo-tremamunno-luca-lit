@@ -50,13 +50,11 @@ public class SelectionAndActionImpl implements SelectionAndAction {
     @Override
     public void clearSelection(final SelectableElementGroupModel segm) {
         segm.clearSelection();
-        LogManager.getLogger(LOGGER_TYPE).log(Level.INFO, "Selection cleared");
     }
 
     @Override
     public void forceClearSelection() {
         gm.getBoard().clearSelection();
-        LogManager.getLogger(LOGGER_TYPE).log(Level.INFO, "Selection cleared");
     }
 
     @Override
@@ -64,7 +62,6 @@ public class SelectionAndActionImpl implements SelectionAndAction {
             final boolean keepOldSelection) {
         if (gm.getPlayingPlayer().isPresent()) {
             this.primaryESS.editSelection(gem, segm, keepOldSelection);
-            LogManager.getLogger(LOGGER_TYPE).log(Level.INFO, "Selection edited");
         }
     }
 
@@ -74,7 +71,6 @@ public class SelectionAndActionImpl implements SelectionAndAction {
         if (gm.getPlayingPlayer().isPresent()) {
             if (gem.isPresent() && !segm.getSelected().contains(gem.get())) {
                 this.secondaryESS.editSelection(gem.get(), segm, false);
-                LogManager.getLogger(LOGGER_TYPE).log(Level.INFO, "Selection edited");
             }
             LogManager.getLogger(LOGGER_TYPE).log(Level.INFO, "Actions showed");
             return segm.getSelectedActions(gm.getPlayingPlayer().get(), gm.getActivePlayers());
@@ -98,8 +94,10 @@ public class SelectionAndActionImpl implements SelectionAndAction {
             if (actionRequests.isEmpty()) {
                 // Azione che non ha bisogno di input
                 try {
-                    LogManager.getLogger(LOGGER_TYPE).log(Level.INFO,
-                            "Action " + action.getLabel() + " performed");
+                    LogManager.getLogger(LOGGER_TYPE)
+                            .log(Level.INFO,
+                                    "Player " + gm.getPlayingPlayer().get().getName() + "performed action "
+                                            + action.getLabel());
                     action.perform();
                 } catch (IllegalInputException e) {
                     this.view.displayError(UNEXPECTED_ERROR);
@@ -111,8 +109,10 @@ public class SelectionAndActionImpl implements SelectionAndAction {
                     playerConfirmed = this.view.askInput(actionRequests);
                     if (playerConfirmed) {
                         try {
-                            LogManager.getLogger(LOGGER_TYPE).log(Level.INFO,
-                                    "Action " + action.getLabel() + " performed");
+                            LogManager.getLogger(LOGGER_TYPE).log(
+                                    Level.INFO,
+                                    "Player " + gm.getPlayingPlayer().get().getName() + "performed action "
+                                            + action.getLabel());
                             action.perform();
                             actionPerformed = true;
                         } catch (IllegalInputException e) {
