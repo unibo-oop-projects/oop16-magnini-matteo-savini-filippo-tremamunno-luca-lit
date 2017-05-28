@@ -33,6 +33,6 @@ public class ObservableImpl implements Observable {
         // non posso lavorare con il foreach direttamente su il set, altrimenti
         // se un elemento vuole fare il detach durante la notify change ho
         // errore
-        observers.stream().forEach(Observer::notifyChange);
+        new HashSet<>(observers).forEach(Observer::notifyChange);
     }
 }

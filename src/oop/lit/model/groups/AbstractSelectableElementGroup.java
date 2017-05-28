@@ -1,10 +1,13 @@
 package oop.lit.model.groups;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
 
+import oop.lit.model.Action;
 import oop.lit.model.GameElementModel;
+import oop.lit.model.PlayerModel;
 import oop.lit.model.elements.GameElement;
 
 /**
@@ -96,5 +99,21 @@ public abstract class AbstractSelectableElementGroup<H extends GameElement>
         super.removed();
         this.selectedElements.clear();
         this.notifyObservers();
+    }
+
+    /**
+     * If there is only one element selected returns the actions from that element getActions method, else this will return an empty list. 
+     * @param playingPlayer
+     *      the player asking the actions
+     * @param turnPlayers
+     *      the players playing the current turn
+     * @return
+     *      a list of actions.
+     */
+    protected List<Action> getSingleSelectionActions(final PlayerModel playingPlayer, final List<? extends PlayerModel> turnPlayers) {
+        if (this.selectedElements.size() != 1) {
+            return Collections.emptyList();
+        }
+        return this.selectedElements.get(0).getActions(playingPlayer, turnPlayers);
     }
 }

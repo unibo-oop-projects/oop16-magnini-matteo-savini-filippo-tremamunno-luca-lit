@@ -2,3 +2,5 @@ bin/
 doc/
 .settings/
 *.mdj
+*.litsav
+*.log

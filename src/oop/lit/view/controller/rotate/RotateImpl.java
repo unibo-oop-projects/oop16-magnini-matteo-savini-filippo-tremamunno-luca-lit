@@ -14,6 +14,7 @@ import oop.lit.view.controller.Status;
  */
 public class RotateImpl extends AbstractRotate {
 
+    private static final double ROUND_ANGLE = 360;
     private final Controller controller;
     private final Status status;
     private Vector2D origin = new Vector2DImpl();
@@ -70,14 +71,15 @@ public class RotateImpl extends AbstractRotate {
             public void handle(final MouseEvent e) {
 
                 destination = new Vector2DImpl(e.getX(), e.getY());
-                if (!destination.isVeryNearby(bev.getPosition())) {
+                if (!destination.isVeryNearby(bev.getPosition())
+                        && (bev.getPosition().getAngle(origin, destination)) < ROUND_ANGLE
+                        && (bev.getPosition().getAngle(origin, destination)) > -ROUND_ANGLE) {
                     controller.getTransforms().rotateSelected((bev.getPosition().getAngle(origin, destination)));
                 }
-                origin = new Vector2DImpl(e.getX(), e.getY());
+                origin = bev.getRotatePosition();
 
                 e.consume();
             }
         };
     }
-
 }

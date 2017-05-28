@@ -41,13 +41,13 @@ public class GameElementView implements Observer {
                     / this.elementImage.getImage().getWidth());
         });
 
-        this.elementImage.setImage(FXImageLoader.get().getFXImage(gem.getImage()));
+        this.elementImage.setImage(FXImageConverter.get().convert(gem.getImage()));
         this.gem.attach(this);
     }
 
     @Override
     public void notifyChange() {
-        this.elementImage.setImage(FXImageLoader.get().getFXImage(gem.getImage()));
+        this.elementImage.setImage(FXImageConverter.get().convert(gem.getImage()));
     }
 
     /**

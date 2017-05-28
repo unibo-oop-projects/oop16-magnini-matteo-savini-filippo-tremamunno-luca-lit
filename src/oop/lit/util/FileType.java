@@ -16,6 +16,10 @@ public enum FileType {
      */
     LITSAV("LIT save file", "litsav"),
     /**
+     * A jar file.
+     */
+    JAR("JAR", "jar"),
+    /**
      * Any type of file.
      */
     ANY("All files", "*");

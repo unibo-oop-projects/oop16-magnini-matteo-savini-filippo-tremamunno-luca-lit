@@ -27,6 +27,9 @@ public class BoardElementView extends GameElementView {
     private final Circle circle;
     private final Rectangle rectangle;
     private final Camera camera;
+    private final ChangeListener<Number> cameraObserver = (observable, oldValue, newValue) -> {
+        this.refresh();
+    };
     private boolean dragAndDrop = true;
     private boolean resize = true;
     private double width = this.getImageView().getImage().getWidth();
@@ -47,12 +50,8 @@ public class BoardElementView extends GameElementView {
     public BoardElementView(final BoardElementModel bem, final Camera camera) {
         super(bem);
         this.camera = camera;
-        this.camera.getNodeOffsetXproperty().addListener((ChangeListener<Number>) (observable, oldValue, newValue) -> {
-            this.refreshTranslate();
-        });
-        this.camera.getNodeOffsetYproperty().addListener((ChangeListener<Number>) (observable, oldValue, newValue) -> {
-            this.refreshTranslate();
-        });
+        this.camera.getNodeOffsetXproperty().addListener(cameraObserver);
+        this.camera.getNodeOffsetYproperty().addListener(cameraObserver);
         this.bem = bem;
         this.bem.attach(this);
         this.circle = new Circle();
@@ -189,6 +188,13 @@ public class BoardElementView extends GameElementView {
     }
 
     /**
+     * @return the center position of the node used to visualize rotation.
+     */
+    public Vector2D getRotatePosition() {
+        return new Vector2DImpl(circle.getCenterX(), circle.getCenterY());
+    }
+
+    /**
      * @return the actual height of the image.
      */
     public final double getHeight() {
@@ -212,5 +218,12 @@ public class BoardElementView extends GameElementView {
     @Override
     public Node getSelectionVisualization() {
         return rectangle;
+    }
+
+    @Override
+    public void removed() {
+        super.removed();
+        this.camera.getNodeOffsetXproperty().removeListener(cameraObserver);
+        this.camera.getNodeOffsetYproperty().removeListener(cameraObserver);
     }
 }

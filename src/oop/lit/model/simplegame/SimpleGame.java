@@ -14,6 +14,7 @@ import oop.lit.model.simplegame.elements.actions.FlippableSBEActionFactory;
 import oop.lit.model.simplegame.elements.actions.GroupSBEActionFactory;
 import oop.lit.model.util.images.ImageLoader;
 import oop.lit.util.ObservableImpl;
+import oop.lit.view.ViewRequests;
 
 /**
  * Main class for a simple game.
@@ -96,11 +97,16 @@ public class SimpleGame extends ObservableImpl implements Serializable, Game<Sim
 
         this.pManager.attach(() -> {
             this.notifyObservers();
+            this.gViewer.stopShowingAll();
+            this.board.clearSelection();
         });
     }
 
     private void readObject(final ObjectInputStream in) throws ClassNotFoundException, IOException {
         in.defaultReadObject();
         this.initTransient();
+    }
+    @Override
+    public void setView(final ViewRequests view) {
     }
 }
