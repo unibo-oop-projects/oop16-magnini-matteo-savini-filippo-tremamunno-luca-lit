@@ -14,13 +14,6 @@ public interface InputRequest<T> {
     String getLabel();
 
     /**
-     * stores the value inserted by the user.
-     *
-     * @throws IllegalInputException if the player input is invalid.
-     */
-    void storeValue() throws IllegalInputException;
-
-    /**
      * Get the stored value; this method should only be used by the object needing the input.
      * @return the stored value.
      */
