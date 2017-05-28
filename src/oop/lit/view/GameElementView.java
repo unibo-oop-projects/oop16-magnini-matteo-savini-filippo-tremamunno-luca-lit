@@ -13,11 +13,13 @@ import oop.lit.util.Observer;
  */
 
 public class GameElementView implements Observer {
+
     private static final double RECTANGLE_STROKE_WIDTH = 10.0;
 
     private final ImageView elementImage = new ImageView();
     private final GameElementModel gem;
     private final Rectangle rectangle;
+
     /**
      * Public constructor for initializing the GameElementModel field, attaching an observer to it
      * (the class itself) and setting the image of this class (method inherited by ImageView) by
