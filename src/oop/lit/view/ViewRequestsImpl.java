@@ -27,15 +27,14 @@ public class ViewRequestsImpl implements ViewRequests {
     @Override
     public boolean askInput(final List<InputRequest<?>> requests) {
         if (!requests.isEmpty()) {
-            if (!requests.stream().allMatch(request -> request instanceof InputRequestFX<?>)) {
+            if (!requests.stream().allMatch(request -> request instanceof InputRequestFX)) {
                 throw new IllegalArgumentException("Provided requests are not valid");
             }
-            final List<InputRequestFX<?>> requestsFX = requests.stream().map(r -> (InputRequestFX<?>) r).collect(Collectors.toList());
             final Alert alert = new Alert(AlertType.NONE, "Perform action", ButtonType.OK, ButtonType.CANCEL);
 
             final VBox box = new VBox();
             alert.getDialogPane().setContent(box);
-            box.getChildren().addAll(requestsFX.stream().map(r -> ((InputRequestFX<?>) r).getFXPane())
+            box.getChildren().addAll(requests.stream().map(r -> ((InputRequestFX<?>) r).getFXPane())
                     .collect(Collectors.toList()));
 
             Optional<ButtonType> alertRes;
@@ -44,7 +43,7 @@ public class ViewRequestsImpl implements ViewRequests {
             do {
                 alertRes = alert.showAndWait();
                 inputOk = true;
-                for (final InputRequestFX<?> request : requestsFX) {
+                for (final InputRequest<?> request : requests) {
                     try {
                         request.storeValue();
                     } catch (IllegalInputException e) {

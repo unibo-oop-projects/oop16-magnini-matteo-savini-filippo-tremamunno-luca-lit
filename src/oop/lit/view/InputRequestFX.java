@@ -1,7 +1,6 @@
 package oop.lit.view;
 
 import javafx.scene.layout.Pane;
-import oop.lit.util.IllegalInputException;
 import oop.lit.util.InputRequest;
 
 /**
@@ -17,11 +16,4 @@ public interface InputRequestFX<T> extends InputRequest<T> {
      *      the pane. 
      */
     Pane getFXPane();
-
-    /**
-     * stores the value inserted by the user.
-     *
-     * @throws IllegalInputException if the player input is invalid.
-     */
-    void storeValue() throws IllegalInputException;
 }
