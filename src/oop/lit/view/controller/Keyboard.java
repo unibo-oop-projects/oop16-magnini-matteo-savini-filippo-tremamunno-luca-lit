@@ -51,23 +51,18 @@ public class Keyboard {
                 }
                 if (e.getCode().equals(KeyCode.W)) {
                     camera.moveVertical(CAMERA_TICK);
-                    System.out.println("W");
                 }
                 if (e.getCode().equals(KeyCode.A)) {
                     camera.moveHorizontal(CAMERA_TICK);
-                    System.out.println("A");
                 }
                 if (e.getCode().equals(KeyCode.S)) {
                     camera.moveVertical(-CAMERA_TICK);
-                    System.out.println("S");
                 }
                 if (e.getCode().equals(KeyCode.D)) {
                     camera.moveHorizontal(-CAMERA_TICK);
-                    System.out.println("D");
                 }
                 if (e.getCode().equals(KeyCode.C)) {
                     camera.resetCamera();
-                    System.out.println("C");
                 }
                 e.consume();
             }

@@ -9,7 +9,7 @@ public class Vector2DImpl implements Vector2D {
      */
     private static final long serialVersionUID = 2393266850478847722L;
     private static final double MARGIN = 10.0;
-    private static final double CLOSE_MARGIN = 3.0;
+    private static final double CLOSE_MARGIN = 5.0;
     private final double x;
     private final double y;
 

@@ -187,6 +187,13 @@ public class BoardElementView extends GameElementView {
     }
 
     /**
+     * @return the center position of the node used to visualize rotation.
+     */
+    public Vector2D getRotatePosition() {
+        return new Vector2DImpl(circle.getCenterX(), circle.getCenterY());
+    }
+
+    /**
      * @return the actual height of the image.
      */
     public final double getHeight() {
