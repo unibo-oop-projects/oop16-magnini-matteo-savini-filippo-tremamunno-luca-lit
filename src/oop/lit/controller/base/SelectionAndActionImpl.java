@@ -10,6 +10,7 @@ import org.apache.logging.log4j.LogManager;
 import oop.lit.model.Action;
 import oop.lit.model.GameElementModel;
 import oop.lit.model.GameModel;
+import oop.lit.model.PlayerModel;
 import oop.lit.model.SelectableElementGroupModel;
 import oop.lit.util.IllegalInputException;
 import oop.lit.util.InputRequest;
@@ -94,11 +95,9 @@ public class SelectionAndActionImpl implements SelectionAndAction {
             if (actionRequests.isEmpty()) {
                 // Azione che non ha bisogno di input
                 try {
-                    LogManager.getLogger(LOGGER_TYPE)
-                            .log(Level.INFO,
-                                    "Player " + gm.getPlayingPlayer().get().getName() + "performed action "
-                                            + action.getLabel());
+                    final Optional<PlayerModel> playingPlayer = gm.getPlayingPlayer();
                     action.perform();
+                    this.logAction(playingPlayer, action);
                 } catch (IllegalInputException e) {
                     this.view.displayError(UNEXPECTED_ERROR);
                 }
@@ -109,11 +108,9 @@ public class SelectionAndActionImpl implements SelectionAndAction {
                     playerConfirmed = this.view.askInput(actionRequests);
                     if (playerConfirmed) {
                         try {
-                            LogManager.getLogger(LOGGER_TYPE).log(
-                                    Level.INFO,
-                                    "Player " + gm.getPlayingPlayer().get().getName() + "performed action "
-                                            + action.getLabel());
+                            final Optional<PlayerModel> playingPlayer = gm.getPlayingPlayer();
                             action.perform();
+                            this.logAction(playingPlayer, action);
                             actionPerformed = true;
                         } catch (IllegalInputException e) {
                             this.view.displayError(e.getMessage());
@@ -129,4 +126,14 @@ public class SelectionAndActionImpl implements SelectionAndAction {
         }
     }
 
+    private void logAction(final Optional<PlayerModel> playingPlayer, final Action action) {
+        if (playingPlayer.isPresent()) {
+            LogManager.getLogger(LOGGER_TYPE).log(Level.INFO,
+                    "Player " + playingPlayer.get().getName() + " performed action "
+                            + action.getLabel());
+        } else {
+            LogManager.getLogger(LOGGER_TYPE).log(Level.INFO,
+                    "Action " + action.getLabel() + " performed.");
+        }
+    }
 }
