@@ -1,31 +1,13 @@
 package oop.lit.model.simplegame.elements.builders;
 
-import oop.lit.model.simplegame.GroupActionFactory;
 import oop.lit.model.simplegame.elements.GroupSBE;
-import oop.lit.model.simplegame.elements.GroupSBEImpl;
-import oop.lit.model.simplegame.elements.actions.GroupSBEActionFactory;
 import oop.lit.model.util.images.WrappedImage;
 import oop.lit.util.Vector2D;
 
 /**
  * A GroupSBE builder.
  */
-public class GroupSBEBuilder {
-    private final SimpleBuilderCommonData sb = new SimpleBuilderCommonData();
-    private boolean used; //= false;
-    private final GroupSBEActionFactory actionFactory;
-    private final GroupActionFactory groupActionFactory;
-
-    /**
-     * @param actionFactory
-     *      the action factory for the built element.
-     * @param groupActionFactory
-     *      the action factory for the inner group of the built element.
-     */
-    public GroupSBEBuilder(final GroupSBEActionFactory actionFactory, final GroupActionFactory groupActionFactory) {
-        this.actionFactory = actionFactory;
-        this.groupActionFactory = groupActionFactory;
-    }
+public interface GroupSBEBuilder {
 
     /**
      * Sets the name of the element that will be created;
@@ -34,10 +16,8 @@ public class GroupSBEBuilder {
      *      the name of the element.
      * @return this
      */
-    public GroupSBEBuilder setName(final String name) {
-        sb.setName(name);
-        return this;
-    }
+    GroupSBEBuilder setName(String name);
+
     /**
      * Sets the initial position of the element that will be created;
      * if this is not set the element will have a default position.
@@ -45,10 +25,8 @@ public class GroupSBEBuilder {
      *      the initial position of the element.
      * @return this
      */
-    public GroupSBEBuilder setPosition(final Vector2D position) {
-        sb.setPosition(position);
-        return this;
-    }
+    GroupSBEBuilder setPosition(Vector2D position);
+
     /**
      * Sets the initial scale of the element that will be created;
      * if this is not set the element will have a default scale.
@@ -56,10 +34,8 @@ public class GroupSBEBuilder {
      *      the initial scale of the element.
      * @return this
      */
-    public GroupSBEBuilder setScale(final double scale) {
-        sb.setScale(scale);
-        return this;
-    }
+    GroupSBEBuilder setScale(double scale);
+
     /**
      * Sets the initial rotation of the element that will be created;
      * if this is not set the element will have a default rotation.
@@ -67,10 +43,8 @@ public class GroupSBEBuilder {
      *      the initial rotation of the element.
      * @return this
      */
-    public GroupSBEBuilder setRotation(final Double rotation) {
-        sb.setRotation(rotation);
-        return this;
-    }
+    GroupSBEBuilder setRotation(Double rotation);
+
     /**
      * Sets the image of the element that will be created;
      * if this is not set the element will have a default image, chosen by the view.
@@ -78,10 +52,7 @@ public class GroupSBEBuilder {
      *      the image of the element.
      * @return this
      */
-    public GroupSBEBuilder setImage(final WrappedImage image) {
-        sb.setImage(image);
-        return this;
-    }
+    GroupSBEBuilder setImage(WrappedImage image);
 
     /**
      * Builds the element using the specified parameters.
@@ -90,12 +61,6 @@ public class GroupSBEBuilder {
      * @throws IllegalStateException
      *      if the builder has been already used.
      */
-    public GroupSBE build() {
-        if (this.used) {
-            throw new IllegalStateException("Builder already used");
-        }
-        this.used = true;
-        return new GroupSBEImpl(sb.getName(), sb.getPosition(), sb.getScale(), sb.getRotation(), sb.getImage(),
-                this.actionFactory, this.groupActionFactory);
-    }
+    GroupSBE build();
+
 }

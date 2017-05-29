@@ -1,31 +1,13 @@
 package oop.lit.model.simplegame.elements.builders;
 
-import oop.lit.model.simplegame.SimpleBoard;
 import oop.lit.model.simplegame.elements.BasicSBE;
-import oop.lit.model.simplegame.elements.BasicSBEImpl;
-import oop.lit.model.simplegame.elements.actions.BasicSBEActionFactory;
 import oop.lit.model.util.images.WrappedImage;
 import oop.lit.util.Vector2D;
 
 /**
  * A BasicSBE builder.
  */
-public class BasicSBEBuilder {
-    private final SimpleBuilderCommonData sb = new SimpleBuilderCommonData();
-    private boolean used; //= false;
-    private final SimpleBoard board;
-    private final BasicSBEActionFactory actionFactory;
-
-    /**
-     * @param board
-     *      the board the built element belongs to.
-     * @param actionFactory
-     *      the action factory for the built element.
-     */
-    public BasicSBEBuilder(final SimpleBoard board, final BasicSBEActionFactory actionFactory) {
-        this.board = board;
-        this.actionFactory = actionFactory;
-    }
+public interface BasicSBEBuilder {
 
     /**
      * Sets the name of the element that will be created;
@@ -34,10 +16,8 @@ public class BasicSBEBuilder {
      *      the name of the element.
      * @return this
      */
-    public BasicSBEBuilder setName(final String name) {
-        sb.setName(name);
-        return this;
-    }
+    BasicSBEBuilder setName(String name);
+
     /**
      * Sets the initial position of the element that will be created;
      * if this is not set the element will have a default position.
@@ -45,10 +25,8 @@ public class BasicSBEBuilder {
      *      the initial position of the element.
      * @return this
      */
-    public BasicSBEBuilder setPosition(final Vector2D position) {
-        sb.setPosition(position);
-        return this;
-    }
+    BasicSBEBuilder setPosition(Vector2D position);
+
     /**
      * Sets the initial scale of the element that will be created;
      * if this is not set the element will have a default scale.
@@ -56,10 +34,8 @@ public class BasicSBEBuilder {
      *      the initial scale of the element.
      * @return this
      */
-    public BasicSBEBuilder setScale(final double scale) {
-        sb.setScale(scale);
-        return this;
-    }
+    BasicSBEBuilder setScale(double scale);
+
     /**
      * Sets the initial rotation of the element that will be created;
      * if this is not set the element will have a default rotation.
@@ -67,10 +43,8 @@ public class BasicSBEBuilder {
      *      the initial rotation of the element.
      * @return this
      */
-    public BasicSBEBuilder setRotation(final Double rotation) {
-        sb.setRotation(rotation);
-        return this;
-    }
+    BasicSBEBuilder setRotation(Double rotation);
+
     /**
      * Sets the image of the element that will be created;
      * if this is not set the element will have a default image, chosen by the view.
@@ -78,10 +52,7 @@ public class BasicSBEBuilder {
      *      the image of the element.
      * @return this
      */
-    public BasicSBEBuilder setImage(final WrappedImage image) {
-        sb.setImage(image);
-        return this;
-    }
+    BasicSBEBuilder setImage(WrappedImage image);
 
     /**
      * Builds the element using the specified parameters.
@@ -90,12 +61,6 @@ public class BasicSBEBuilder {
      * @throws IllegalStateException
      *      if the builder has been already used.
      */
-    public BasicSBE build() {
-        if (this.used) {
-            throw new IllegalStateException("Builder already used");
-        }
-        this.used = true;
-        return new BasicSBEImpl(sb.getName(), sb.getPosition(), sb.getScale(), sb.getRotation(), sb.getImage(), this.board,
-                this.actionFactory);
-    }
+    BasicSBE build();
+
 }

@@ -1,35 +1,13 @@
 package oop.lit.model.simplegame.elements.builders;
 
-import java.util.Objects;
-import java.util.Optional;
-
-import oop.lit.model.simplegame.SimpleBoard;
 import oop.lit.model.simplegame.elements.FlippableSBE;
-import oop.lit.model.simplegame.elements.FlippableSBEImpl;
-import oop.lit.model.simplegame.elements.actions.FlippableSBEActionFactory;
 import oop.lit.model.util.images.WrappedImage;
 import oop.lit.util.Vector2D;
 
 /**
  * A FlippableSBE builder.
  */
-public class FlippableSBEBuilder {
-    private final SimpleBuilderCommonData sb = new SimpleBuilderCommonData();
-    private boolean used; //= false;
-    private final SimpleBoard board;
-    private final FlippableSBEActionFactory actionFactory;
-    private Optional<WrappedImage> backFace = Optional.empty();
-
-    /**
-     * @param board
-     *      the board the built element belongs to.
-     * @param actionFactory
-     *      the action factory for the built element.
-     */
-    public FlippableSBEBuilder(final SimpleBoard board, final FlippableSBEActionFactory actionFactory) {
-        this.board = board;
-        this.actionFactory = actionFactory;
-    }
+public interface FlippableSBEBuilder {
 
     /**
      * Sets the name of the element that will be created;
@@ -38,10 +16,8 @@ public class FlippableSBEBuilder {
      *      the name of the element.
      * @return this
      */
-    public FlippableSBEBuilder setName(final String name) {
-        sb.setName(name);
-        return this;
-    }
+    FlippableSBEBuilder setName(String name);
+
     /**
      * Sets the initial position of the element that will be created;
      * if this is not set the element will have a default position.
@@ -49,10 +25,8 @@ public class FlippableSBEBuilder {
      *      the initial position of the element.
      * @return this
      */
-    public FlippableSBEBuilder setPosition(final Vector2D position) {
-        sb.setPosition(position);
-        return this;
-    }
+    FlippableSBEBuilder setPosition(Vector2D position);
+
     /**
      * Sets the initial scale of the element that will be created;
      * if this is not set the element will have a default scale.
@@ -60,10 +34,8 @@ public class FlippableSBEBuilder {
      *      the initial scale of the element.
      * @return this
      */
-    public FlippableSBEBuilder setSize(final double scale) {
-        sb.setScale(scale);
-        return this;
-    }
+    FlippableSBEBuilder setSize(double scale);
+
     /**
      * Sets the initial rotation of the element that will be created;
      * if this is not set the element will have a default rotation.
@@ -71,10 +43,8 @@ public class FlippableSBEBuilder {
      *      the initial rotation of the element.
      * @return this
      */
-    public FlippableSBEBuilder setRotation(final Double rotation) {
-        sb.setRotation(rotation);
-        return this;
-    }
+    FlippableSBEBuilder setRotation(Double rotation);
+
     /**
      * Sets the image of the front face of the element that will be created;
      * if this is not set the element will have a default image, chosen by the view.
@@ -82,10 +52,8 @@ public class FlippableSBEBuilder {
      *      the image of the element's front face.
      * @return this
      */
-    public FlippableSBEBuilder setFrontImage(final WrappedImage image) {
-        sb.setImage(image);
-        return this;
-    }
+    FlippableSBEBuilder setFrontImage(WrappedImage image);
+
     /**
      * Sets the image of the back face of the element that will be created;
      * if this is not set the element will have a default image, chosen by the view.
@@ -93,11 +61,7 @@ public class FlippableSBEBuilder {
      *      the image of the element's back face.
      * @return this
      */
-    public FlippableSBEBuilder setBackImage(final WrappedImage image) {
-        Objects.requireNonNull(image);
-        this.backFace = Optional.of(image);
-        return this;
-    }
+    FlippableSBEBuilder setBackImage(WrappedImage image);
 
     /**
      * Builds the element using the specified parameters.
@@ -106,12 +70,6 @@ public class FlippableSBEBuilder {
      * @throws IllegalStateException
      *      if the builder has been already used.
      */
-    public FlippableSBE build() {
-        if (this.used) {
-            throw new IllegalStateException("Builder already used");
-        }
-        this.used = true;
-        return new FlippableSBEImpl(sb.getName(), sb.getPosition(), sb.getScale(), sb.getRotation(), sb.getImage(),
-                this.backFace, this.board, this.actionFactory);
-    }
+    FlippableSBE build();
+
 }

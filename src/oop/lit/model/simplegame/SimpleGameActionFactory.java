@@ -29,8 +29,11 @@ import oop.lit.model.simplegame.elements.SimpleBoardElement;
 import oop.lit.model.simplegame.elements.actions.FlippableSBEActionFactory;
 import oop.lit.model.simplegame.elements.actions.GroupSBEActionFactory;
 import oop.lit.model.simplegame.elements.builders.BasicSBEBuilder;
+import oop.lit.model.simplegame.elements.builders.BasicSBEBuilderImpl;
 import oop.lit.model.simplegame.elements.builders.FlippableSBEBuilder;
+import oop.lit.model.simplegame.elements.builders.FlippableSBEBuilderImpl;
 import oop.lit.model.simplegame.elements.builders.GroupSBEBuilder;
+import oop.lit.model.simplegame.elements.builders.GroupSBEBuilderImpl;
 import oop.lit.model.util.images.ImageLoader;
 import oop.lit.model.util.images.WrappedImage;
 import oop.lit.util.CollectionsUtils;
@@ -273,7 +276,7 @@ public class SimpleGameActionFactory implements Serializable {
                 this.checkPerformable();
                 final Optional<String> name = Actions.checkAndGet(this.nameIR);
                 final Optional<WrappedImage> image = Actions.checkAndGet(this.imageIR);
-                final BasicSBEBuilder builder = new BasicSBEBuilder(board, flippableActionFactory);
+                final BasicSBEBuilder builder = new BasicSBEBuilderImpl(board, flippableActionFactory);
                 if (name.isPresent()) {
                     builder.setName(name.get());
                 }
@@ -309,7 +312,7 @@ public class SimpleGameActionFactory implements Serializable {
                 this.checkPerformable();
                 final Optional<String> name = Actions.checkAndGet(this.nameIR);
                 final Optional<WrappedImage> image = Actions.checkAndGet(this.imageIR);
-                final GroupSBEBuilder builder = new GroupSBEBuilder(groupElementActionFactory, groupActionFactory);
+                final GroupSBEBuilder builder = new GroupSBEBuilderImpl(groupElementActionFactory, groupActionFactory);
                 if (name.isPresent()) {
                     builder.setName(name.get());
                 }
@@ -349,7 +352,7 @@ public class SimpleGameActionFactory implements Serializable {
                 final Optional<String> name = Actions.checkAndGet(this.nameIR);
                 final Optional<WrappedImage> frontImage = Actions.checkAndGet(this.imageIR);
                 final Optional<WrappedImage> backImage = Actions.checkAndGet(this.backImageIR);
-                final FlippableSBEBuilder builder = new FlippableSBEBuilder(board, flippableActionFactory);
+                final FlippableSBEBuilder builder = new FlippableSBEBuilderImpl(board, flippableActionFactory);
                 if (name.isPresent()) {
                     builder.setName(name.get());
                 }
