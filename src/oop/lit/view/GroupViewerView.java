@@ -46,13 +46,13 @@ public class GroupViewerView implements Observer {
         this.groupViewer.getSelectableGroups().forEach(this::addSelectableEGM);
     }
 
+    // Il metodo si comporta in modo molto simile al notifyChange della classe ElementGroupView. Anche qui
+    // comincio il lavoro su copie di collezioni, in questo caso gli entry set di GroupViewer e delle mappe
+    // di gruppi di elementi, selezionabili e non. Tramite istruzioni condizionali cerco discrepanze nella
+    // corrispondenza biunivoca che dovrebbe sempre essere presente tra GroupViewer e mappe e se ne trovo
+    // aggiorno l'uno o le altre tramite metodi privati appositi.
     @Override
     public void notifyChange() {
-        // Il metodo si comporta in modo molto simile al notifyChange della classe ElementGroupView. Anche qui
-        // comincio il lavoro su copie di collezioni, in questo caso gli entry set di GroupViewer e delle mappe
-        // di gruppi di elementi, selezionabili e non. Tramite istruzioni condizionali cerco discrepanze nella
-        // corrispondenza biunivoca che dovrebbe sempre essere presente tra GroupViewer e mappe e se ne trovo
-        // aggiorno l'uno o le altre tramite metodi privati appositi.
         final Set<ElementGroupModel> nonSelectFromViewer = this.groupViewer.getNonSelectableGroups();
         final Set<SelectableElementGroupModel> selectFromViewer = this.groupViewer.getSelectableGroups();
         final Set<ElementGroupModel> nonSelectFromMap = new HashSet<>(this.nonSelectableMap.keySet());
