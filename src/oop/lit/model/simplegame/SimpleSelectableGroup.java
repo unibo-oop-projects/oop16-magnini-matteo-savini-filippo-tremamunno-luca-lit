@@ -7,6 +7,7 @@ import java.util.Optional;
 import oop.lit.model.Action;
 import oop.lit.model.PlayerModel;
 import oop.lit.model.groups.OrderedSelectableGroup;
+import oop.lit.model.simplegame.actions.GroupActionFactory;
 import oop.lit.model.simplegame.elements.SimpleElement;
 
 /**

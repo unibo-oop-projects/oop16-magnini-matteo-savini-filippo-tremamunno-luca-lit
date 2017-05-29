@@ -1,6 +1,5 @@
-package oop.lit.model.simplegame;
+package oop.lit.model.simplegame.actions;
 
-import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -23,9 +22,9 @@ import oop.lit.util.CollectionsUtils;
 import oop.lit.util.IllegalInputException;
 
 /**
- * An action factory for groups of elements.
+ * A GroupActionFactory implementation.
  */
-public class GroupActionFactory implements Serializable {
+public class GroupActionFactoryImpl implements GroupActionFactory {
     /**
      * 
      */
@@ -39,27 +38,13 @@ public class GroupActionFactory implements Serializable {
      * @param groupFactory
      *      a GroupSBEActionFactory.
      */
-    public GroupActionFactory(final FlippableSBEActionFactory flippableFactory, final GroupSBEActionFactory groupFactory) {
+    public GroupActionFactoryImpl(final FlippableSBEActionFactory flippableFactory, final GroupSBEActionFactory groupFactory) {
         super();
         this.flippableFactory = flippableFactory;
         this.groupFactory = groupFactory;
     }
 
-
-    /**
-     * Get a list of actions based on the provided group selected elements list:
-     * -If it is empty returns an empty list.
-     * -If it contains exactly one element returns the actions that can be performed by the provided player on that element (or more).
-     * -If it contains more elements the returned actions list depends on the elements getPossibleGroupActionsTypes method.
-     * 
-     * @param group
-     *            a group.
-     * @param playingPlayer
-     *            the player asking the actions
-     * @param turnPlayers
-     *            the players playing the current turn
-     * @return the actions list.
-     */
+    @Override
     public List<Action> getGroupActions(final SelectableElementGroup<? extends SimpleElement> group,
             final PlayerModel playingPlayer, final List<? extends PlayerModel> turnPlayers) {
         final List<? extends SimpleElement> selectedElements = group.getSelected();

@@ -10,8 +10,14 @@ import java.util.stream.Collectors;
 import oop.lit.model.Action;
 import oop.lit.model.game.Game;
 import oop.lit.model.groups.GroupViewer;
+import oop.lit.model.simplegame.actions.GroupActionFactory;
+import oop.lit.model.simplegame.actions.GroupActionFactoryImpl;
+import oop.lit.model.simplegame.actions.SimpleGameActionFactory;
+import oop.lit.model.simplegame.actions.SimpleGameActionFactoryImpl;
 import oop.lit.model.simplegame.elements.actions.FlippableSBEActionFactory;
+import oop.lit.model.simplegame.elements.actions.FlippableSBEActionFactoryImpl;
 import oop.lit.model.simplegame.elements.actions.GroupSBEActionFactory;
+import oop.lit.model.simplegame.elements.actions.GroupSBEActionFactoryImpl;
 import oop.lit.model.util.images.ImageLoader;
 import oop.lit.util.ObservableImpl;
 import oop.lit.view.ViewRequests;
@@ -39,11 +45,11 @@ public class SimpleGame extends ObservableImpl implements Serializable, Game<Sim
     public SimpleGame() {
         this.pManager = new SimplePlayerManager();
         this.gViewer = new GroupViewer();
-        final FlippableSBEActionFactory flippableActionFactory = new FlippableSBEActionFactory(this.pManager);
-        final GroupSBEActionFactory groupElementActionFactory = new GroupSBEActionFactory(this.pManager, this.gViewer);
-        final GroupActionFactory groupActionFactory = new GroupActionFactory(flippableActionFactory, groupElementActionFactory);
+        final FlippableSBEActionFactory flippableActionFactory = new FlippableSBEActionFactoryImpl(this.pManager);
+        final GroupSBEActionFactory groupElementActionFactory = new GroupSBEActionFactoryImpl(this.pManager, this.gViewer);
+        final GroupActionFactory groupActionFactory = new GroupActionFactoryImpl(flippableActionFactory, groupElementActionFactory);
         this.board = new SimpleBoard(groupActionFactory);
-        this.actionFactory = new SimpleGameActionFactory(this, flippableActionFactory, groupElementActionFactory,
+        this.actionFactory = new SimpleGameActionFactoryImpl(this, flippableActionFactory, groupElementActionFactory,
                 groupActionFactory, new ImageLoader());
 
         this.initTransient();
