@@ -2,6 +2,7 @@ package oop.lit.view;
 
 import javafx.beans.value.ChangeListener;
 import javafx.scene.Node;
+import javafx.scene.control.Tooltip;
 import javafx.scene.image.ImageView;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
@@ -40,6 +41,7 @@ public class GameElementView implements Observer {
         });
 
         this.elementImage.setImage(FXImageConverter.get().convert(gem.getImage()));
+        Tooltip.install(this.elementImage, new Tooltip(this.gem.getName().orElse("(no name)")));
         this.gem.attach(this);
     }
 
