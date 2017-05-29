@@ -129,15 +129,6 @@ public class EnvironmentLayout {
     }
 
     /**
-     * It is called by the main application to give a reference back to itself.
-     * 
-     * @param mainApp reference to the main class itself
-     */
-    /*public void setMainApp(final MainApp mainApp) {
-        this.mainApp = mainApp;
-    }*/
-
-    /**
      * A getter for the main container of this class.
      * 
      * @return the border pane that is the main working environment of the LIT application.

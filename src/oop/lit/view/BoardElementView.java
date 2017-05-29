@@ -69,8 +69,8 @@ public class BoardElementView extends GameElementView {
     /**
      * The main method for the correct implementation of the Observer pattern.
      * First, it calls the method of the same name in the superclass to update
-     * the GameElementModel, then the setCharacteristics() method to notify the
-     * changes in size, location and rotation of the BoardElementModel.
+     * the GameElementModel, then the refresh() method to notify the changes
+     * in size, location and rotation of the BoardElementModel.
      */
     @Override
     public void notifyChange() {
@@ -84,8 +84,7 @@ public class BoardElementView extends GameElementView {
     // serviranno alla prossima
     // trasformazione (di rotazione o traslazione).
     private void refresh() {
-        this.getImageView().setTranslateX(bem.getPosition().getX() + camera.getNodeOffsetXproperty().doubleValue());
-        this.getImageView().setTranslateY(bem.getPosition().getY() + camera.getNodeOffsetYproperty().doubleValue());
+        this.refreshTranslate();
         this.getImageView().setRotate(bem.getRotation());
         this.setSelectionBorder();
         this.width = this.getImageView().getImage().getWidth() * bem.getScale();
@@ -96,10 +95,13 @@ public class BoardElementView extends GameElementView {
 
     }
 
-    // L'override del metodo setSelectionBorder nella superclasse fa sì che
-    // nella board gli elementi
-    // selezionati non presentino solo il riquadro evidenziato, ma anche il
-    // cerchietto che permette
+    private void refreshTranslate() {
+        this.getImageView().setTranslateX(bem.getPosition().getX() + camera.getNodeOffsetXproperty().doubleValue());
+        this.getImageView().setTranslateY(bem.getPosition().getY() + camera.getNodeOffsetYproperty().doubleValue());
+    }
+
+    // L'override del metodo setSelectionBorder nella superclasse fa sì che nella board gli elementi
+    // selezionati non presentino solo il riquadro evidenziato, ma anche il cerchietto che permette
     // all'utente di manipolarli.
     @Override
     public void setSelectionItems(final boolean state) {
@@ -107,8 +109,7 @@ public class BoardElementView extends GameElementView {
         this.circle.setVisible(state);
     }
 
-    // The rectangular selection border, after having been initialized in the
-    // superclass, is made translatable,
+    // The rectangular selection border, after having been initialized in the superclass, is made translatable,
     // rotatable and resizable.
     private void setSelectionBorder() {
         this.rectangle.setTranslateX((this.getImageView().translateXProperty().getValue() - RECTANGLE_STROKE_WIDTH / 2)
