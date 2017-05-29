@@ -1,7 +1,6 @@
 package oop.lit.view.controller.draganddrop;
 
 import javafx.event.EventHandler;
-import javafx.scene.image.WritableImage;
 import javafx.scene.input.ClipboardContent;
 import javafx.scene.input.DragEvent;
 import javafx.scene.input.Dragboard;
@@ -44,7 +43,7 @@ public class DragAndDropImpl extends AbstractDragAndDrop {
                         && !vertex.isInResizeZone(e, bev)) {
                     final Dragboard db = bev.getImageView().startDragAndDrop(TransferMode.ANY);
                     final ClipboardContent content = new ClipboardContent();
-                    content.putImage(new WritableImage((int) bev.getWidth(), (int) bev.getHeight()));
+                    content.putString("");
                     db.setContent(content);
                     bev.setResize(false);
 
@@ -77,7 +76,7 @@ public class DragAndDropImpl extends AbstractDragAndDrop {
             public void handle(final DragEvent e) {
 
                 /* Allow for both copying and moving, whatever user chooses */
-                if (e.getDragboard().hasImage()) {
+                if (e.getDragboard().hasImage() || e.getDragboard().hasString()) {
                     e.acceptTransferModes(TransferMode.COPY_OR_MOVE);
                     controller.getTransforms().moveSelected(new
                     Vector2DImpl(e.getSceneX(), e.getSceneY()).sub(origin));
