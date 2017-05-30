@@ -1,4 +1,4 @@
-package oop.lit.model.simplegame;
+package oop.lit.model.simplegame.actions;
 
 import java.io.BufferedInputStream;
 import java.io.BufferedOutputStream;
@@ -9,7 +9,6 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
-import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
@@ -22,6 +21,11 @@ import oop.lit.model.PlayerModel;
 import oop.lit.model.actions.AbstractAction;
 import oop.lit.model.actions.Actions;
 import oop.lit.model.groups.GroupViewer;
+import oop.lit.model.simplegame.SimpleBoard;
+import oop.lit.model.simplegame.SimpleGame;
+import oop.lit.model.simplegame.SimplePlayer;
+import oop.lit.model.simplegame.SimplePlayerHand;
+import oop.lit.model.simplegame.SimplePlayerManager;
 import oop.lit.model.simplegame.elements.BasicSBEImpl;
 import oop.lit.model.simplegame.elements.FlippableSBEImpl;
 import oop.lit.model.simplegame.elements.GroupSBEImpl;
@@ -29,8 +33,11 @@ import oop.lit.model.simplegame.elements.SimpleBoardElement;
 import oop.lit.model.simplegame.elements.actions.FlippableSBEActionFactory;
 import oop.lit.model.simplegame.elements.actions.GroupSBEActionFactory;
 import oop.lit.model.simplegame.elements.builders.BasicSBEBuilder;
+import oop.lit.model.simplegame.elements.builders.BasicSBEBuilderImpl;
 import oop.lit.model.simplegame.elements.builders.FlippableSBEBuilder;
+import oop.lit.model.simplegame.elements.builders.FlippableSBEBuilderImpl;
 import oop.lit.model.simplegame.elements.builders.GroupSBEBuilder;
+import oop.lit.model.simplegame.elements.builders.GroupSBEBuilderImpl;
 import oop.lit.model.util.images.ImageLoader;
 import oop.lit.model.util.images.WrappedImage;
 import oop.lit.util.CollectionsUtils;
@@ -40,10 +47,9 @@ import oop.lit.util.InputRequest;
 import oop.lit.util.InputRequestsFactory;
 
 /**
- * An action factory for a simple game.
- * The canBePerformed method result of the actions provided by this factory depends only on the provided playerManager state.
+ * A simpleGameActionFactory implementation.
  */
-public class SimpleGameActionFactory implements Serializable {
+public class SimpleGameActionFactoryImpl implements SimpleGameActionFactory {
     /**
      * 
      */
@@ -72,7 +78,7 @@ public class SimpleGameActionFactory implements Serializable {
      * @param imageLoader
      *      the game image loader.
      */
-    public SimpleGameActionFactory(final SimpleGame game, final FlippableSBEActionFactory flippableActionFactory,
+    public SimpleGameActionFactoryImpl(final SimpleGame game, final FlippableSBEActionFactory flippableActionFactory,
             final GroupSBEActionFactory groupElementActionFactory, final GroupActionFactory groupActionFactory,
             final ImageLoader imageLoader) {
         super();
@@ -86,10 +92,7 @@ public class SimpleGameActionFactory implements Serializable {
         this.imageLoader = imageLoader;
     }
 
-    /**
-     * @return
-     *      an action used to add a player to the player manager; automatically adds an hand to the player.
-     */
+    @Override
     public Action getAddPlayerAction() {
         return new AbstractAction("Add player") {
             private Optional<InputRequest<String>> nameIR = Optional.empty();
@@ -117,11 +120,7 @@ public class SimpleGameActionFactory implements Serializable {
             }
         };
     }
-
-    /**
-     * @return
-     *      an action used to remove a player from the player manager.
-     */
+    @Override
     public Action getRemovePlayerAction() {
         return new AbstractAction("Remove player") {
             private Optional<InputRequest<SimplePlayer>> playerIR = Optional.empty();
@@ -148,11 +147,7 @@ public class SimpleGameActionFactory implements Serializable {
             }
         };
     }
-
-    /**
-     * @return
-     *      an action used to load an image in the ImageLoader.
-     */
+    @Override
     public Action getLoadImageAction() {
         return new AbstractAction("Load image") {
             private Optional<InputRequest<File>> fileIR = Optional.empty();
@@ -179,12 +174,7 @@ public class SimpleGameActionFactory implements Serializable {
             }
         };
     }
-
-    /**
-     * @return
-     *      a show hand action; if the playingPlayer is not a gm shows is hand (adds it to the group viewer).
-     *      if the playingPlayer is a gm, asks which player hand is to be shown, then shows it.
-     */
+    @Override
     public Action getShowHandAction() {
         return new AbstractAction("Show player hand") {
             private Optional<InputRequest<SimplePlayerHand>> handRequest = Optional.empty();
@@ -221,11 +211,7 @@ public class SimpleGameActionFactory implements Serializable {
             }
         };
     }
-
-    /**
-     * @return
-     *      an action used to set which player turn it is.
-     */
+    @Override
     public Action getSetTurnAction() {
         return new AbstractAction("Set turn") {
             private Optional<InputRequest<SimplePlayer>> playerIR = Optional.empty();
@@ -250,11 +236,7 @@ public class SimpleGameActionFactory implements Serializable {
             }
         };
     }
-
-    /**
-     * @return
-     *      an action used to add a BasicSBE to the board.
-     */
+    @Override
     public Action getAddBasicElementAction() {
         return new AbstractAction("Add element") {
             private Optional<InputRequest<String>> nameIR = Optional.empty();
@@ -273,7 +255,7 @@ public class SimpleGameActionFactory implements Serializable {
                 this.checkPerformable();
                 final Optional<String> name = Actions.checkAndGet(this.nameIR);
                 final Optional<WrappedImage> image = Actions.checkAndGet(this.imageIR);
-                final BasicSBEBuilder builder = new BasicSBEBuilder(board, flippableActionFactory);
+                final BasicSBEBuilder builder = new BasicSBEBuilderImpl(board, flippableActionFactory);
                 if (name.isPresent()) {
                     builder.setName(name.get());
                 }
@@ -286,11 +268,7 @@ public class SimpleGameActionFactory implements Serializable {
             }
         };
     }
-
-    /**
-     * @return
-     *      an action used to add a GroupSBE to the board.
-     */
+    @Override
     public Action getAddGroupElementAction() {
         return new AbstractAction("Add group element") {
             private Optional<InputRequest<String>> nameIR = Optional.empty();
@@ -309,7 +287,7 @@ public class SimpleGameActionFactory implements Serializable {
                 this.checkPerformable();
                 final Optional<String> name = Actions.checkAndGet(this.nameIR);
                 final Optional<WrappedImage> image = Actions.checkAndGet(this.imageIR);
-                final GroupSBEBuilder builder = new GroupSBEBuilder(groupElementActionFactory, groupActionFactory);
+                final GroupSBEBuilder builder = new GroupSBEBuilderImpl(groupElementActionFactory, groupActionFactory);
                 if (name.isPresent()) {
                     builder.setName(name.get());
                 }
@@ -322,11 +300,7 @@ public class SimpleGameActionFactory implements Serializable {
             }
         };
     }
-
-    /**
-     * @return
-     *      an action used to add a FlippableSBE to the board.
-     */
+    @Override
     public Action getAddFlippableElementAction() {
         return new AbstractAction("Add flippable element") {
             private Optional<InputRequest<String>> nameIR = Optional.empty();
@@ -349,7 +323,7 @@ public class SimpleGameActionFactory implements Serializable {
                 final Optional<String> name = Actions.checkAndGet(this.nameIR);
                 final Optional<WrappedImage> frontImage = Actions.checkAndGet(this.imageIR);
                 final Optional<WrappedImage> backImage = Actions.checkAndGet(this.backImageIR);
-                final FlippableSBEBuilder builder = new FlippableSBEBuilder(board, flippableActionFactory);
+                final FlippableSBEBuilder builder = new FlippableSBEBuilderImpl(board, flippableActionFactory);
                 if (name.isPresent()) {
                     builder.setName(name.get());
                 }
@@ -366,11 +340,7 @@ public class SimpleGameActionFactory implements Serializable {
             }
         };
     }
-
-    /**
-     * @return
-     *      an action used to change the playingPlayer.
-     */
+    @Override
     public Action getChangePlayerAction() {
         return new AbstractAction("Change player") {
             private Optional<InputRequest<SimplePlayer>> playerIR = Optional.empty();
@@ -391,11 +361,7 @@ public class SimpleGameActionFactory implements Serializable {
             }
         };
     }
-
-    /**
-     * @return
-     *      an action used to save the game status
-     */
+    @Override
     public Action getSaveAction() {
         return new AbstractAction("Save") {
             private Optional<InputRequest<File>> fileIR = Optional.empty();
@@ -417,11 +383,7 @@ public class SimpleGameActionFactory implements Serializable {
             }
         };
     }
-
-    /**
-     * @return
-     *      an action used to import elements from another simple game.
-     */
+    @Override
     public Action getImportAction() {
         return new AbstractAction("Import") {
             private Optional<InputRequest<File>> fileIR = Optional.empty();

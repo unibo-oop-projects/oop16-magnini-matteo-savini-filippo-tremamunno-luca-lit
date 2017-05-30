@@ -152,6 +152,7 @@ public class MainApp extends Application {
         final EnvironmentLayout environment = new EnvironmentLayout(scene, gameModel, controller);
         this.seed.setCenter(environment.getEnvironment());
 
+        this.primaryStage.setMaximized(true);
         this.primaryStage.show();
     }
 

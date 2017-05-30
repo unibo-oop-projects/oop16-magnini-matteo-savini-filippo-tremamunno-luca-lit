@@ -64,7 +64,6 @@ public class PermissionEditActionBuilder {
             public List<InputRequest<?>> getRequests(final InputRequestsFactory irFactory) {
                 this.requests = Optional.of(
                     holders.stream().map(holder -> {
-                        System.out.println(holder.getPlayerPermission(player).toString());
                         return irFactory.getChoiceInputRequest(
                             holder.getLabel(),
                             Arrays.asList(Permission.values()).stream()

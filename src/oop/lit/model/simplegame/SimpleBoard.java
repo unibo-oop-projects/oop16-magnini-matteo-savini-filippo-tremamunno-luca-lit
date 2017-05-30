@@ -7,6 +7,7 @@ import java.util.stream.Collectors;
 import oop.lit.model.Action;
 import oop.lit.model.PlayerModel;
 import oop.lit.model.groups.AbstractBoard;
+import oop.lit.model.simplegame.actions.GroupActionFactory;
 import oop.lit.model.simplegame.elements.GroupSBE;
 import oop.lit.model.simplegame.elements.SimpleBoardElement;
 

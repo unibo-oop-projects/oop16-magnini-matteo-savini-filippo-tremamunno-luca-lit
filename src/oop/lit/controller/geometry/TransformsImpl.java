@@ -26,7 +26,7 @@ public class TransformsImpl implements Transforms {
     @Override
     public void moveSelected(final Vector2D distance) {
         if (gm.getPlayingPlayer().isPresent()
-                && gm.getBoard().canScaleSelected(gm.getPlayingPlayer().get(), gm.getActivePlayers())) {
+                && gm.getBoard().canMoveSelected(gm.getPlayingPlayer().get(), gm.getActivePlayers())) {
             gm.getBoard().moveSelected(distance);
         }
     }
