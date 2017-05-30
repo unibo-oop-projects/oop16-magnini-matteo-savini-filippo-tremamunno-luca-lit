@@ -73,8 +73,8 @@ public class ElementGroupImpl<H extends GameElement> extends ObservableImpl impl
     }
 
     @Override
-    public boolean removeElement(final GameElementModel element) {
-        if (this.elements.remove(element)) {
+    public final boolean removeElement(final GameElementModel element) {
+        if (this.removeNoNotify(element)) {
             this.notifyObservers();
             return true;
         }
@@ -82,8 +82,24 @@ public class ElementGroupImpl<H extends GameElement> extends ObservableImpl impl
     }
 
     @Override
-    public void clear() {
-        this.getElements().forEach(this::removeElement);
+    public final void clear() {
+        if (!this.elements.isEmpty()) {
+            this.getElements().forEach(this::removeNoNotify);
+            this.notifyObservers();
+        }
+    }
+
+    /**
+     * Removes an element from the group without notifying observers.
+     *
+     * @param element
+     *      the element to be removed.
+     *
+     * @return
+     *      true if the element was removed (it was contained in this).
+     */
+    protected boolean removeNoNotify(final GameElementModel element) {
+        return this.elements.remove(element);
     }
 
     @Override
