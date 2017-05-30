@@ -6,6 +6,7 @@ import oop.lit.model.SelectableElementGroupModel;
 
 /**
  * A BoardElement holding BasicSBE.
+ * This element provides Actions to get, see and use the contained elements.
  */
 public interface GroupSBE extends SimpleBoardElement {
 

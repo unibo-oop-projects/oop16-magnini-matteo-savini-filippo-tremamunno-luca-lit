@@ -6,7 +6,7 @@ import oop.lit.model.simplegame.SimplePlayerHand;
 
 /**
  * A basic board element for a simple game.
- * TODO javadoc su azioni
+ * This type of element provides basic actions to move it to different types of group.
  */
 public interface BasicSBE extends SimpleBoardElement {
 

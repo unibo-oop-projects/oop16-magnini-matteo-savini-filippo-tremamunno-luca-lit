@@ -125,8 +125,6 @@ public class GroupSBEImpl extends AbstractSBE implements GroupSBE {
         return Optional.empty();
     }
 
-    //TODO override di getImage per mostrare quella del primo elemento?
-
     @Override
     public boolean addElement(final BasicSBE element, final int position) {
         return group.addInPosition(element, position);

@@ -14,14 +14,12 @@ public interface Action {
      * @return if the action can be performed.
      */
     boolean canBePerformed();
-    //TODO gestire con strategy?
 
     /**
      * @return a brief description of the action.
      */
     String getLabel();
 
-    //TODO potrebbe essere un problema.
     /**
      * Get the input needed by this action to be performed.
      * Different calls of this method may provide different InputRequests. Only the latest InputRequests should be used.
