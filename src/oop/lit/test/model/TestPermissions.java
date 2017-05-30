@@ -20,7 +20,7 @@ import oop.lit.util.IllegalInputException;
 /**
  * A class for testing ActionsManager.
  */
-public class TestActions {
+public class TestPermissions {
     @Test
     public void testActionsManager() {
         final ActionsManager am = new ActionsManager();

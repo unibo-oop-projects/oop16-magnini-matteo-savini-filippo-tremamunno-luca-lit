@@ -58,6 +58,10 @@ public class TestGroups {
         assertTrue(group.addElement(e3));
         assertEquals(6, counter.getCount());
         assertEquals(Arrays.asList(e1, e3), group.getElements());
+
+        group.clear();
+        assertEquals(7, counter.getCount());
+        assertEquals(Collections.emptyList(), group.getElements());
     }
 
     @Test

@@ -3,7 +3,6 @@ package oop.lit.model.game;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
-import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
@@ -35,15 +34,6 @@ public class PlayerManagerImpl<P extends PlayerModel, H extends SelectableElemen
     private P playingPlayer; //= null
     private final Map<P, H> playerHands = new HashMap<>();
 
-    /**
-     * Adds a player, only if there is no player with the same name already present.
-     * Notifyes observers.
-     *
-     * @param player
-     *      the player to be added.
-     * @return
-     *      if the player was added.
-     */
     @Override
     public boolean addPlayer(final P player) {
         if (this.players.contains(player)) {
@@ -53,16 +43,6 @@ public class PlayerManagerImpl<P extends PlayerModel, H extends SelectableElemen
         this.notifyObservers();
         return true;
     }
-    /**
-     * Removes a player.
-     * Notifyes observers.
-     * If the player was the playingPlayer or was an activePlayer these will change.
-     * If the player was associated with a PlayerHand this will also be removed.
-     * @param player
-     *      the player to be removed.
-     * @return
-     *      if the player was removed (it was contained in this).
-     */
     @Override
     public boolean removePlayer(final PlayerModel player) {
         Objects.requireNonNull(player);
@@ -84,49 +64,24 @@ public class PlayerManagerImpl<P extends PlayerModel, H extends SelectableElemen
         this.notifyObservers();
         return true;
     }
-    /**
-     * @return
-     *      all players contained.
-     */
     @Override
     public List<P> getPlayers() {
         return new ArrayList<>(this.players);
     }
 
 //turns
-    /**
-     * @param player
-     *      a player.
-     * @return
-     *      if it is the given player turn.
-     */
     @Override
     public boolean isPlayerTurn(final PlayerModel player) {
         return this.activePlayers.contains(player);
     }
-    /**
-     * @return
-     *      the players playing the current turn.
-     */
     @Override
     public List<P> getActivePlayers() {
         return new ArrayList<>(this.activePlayers);
     }
-    /**
-     * Sets the active player.
-     * Notifyes observers.
-     *
-     * @param players
-     *      the players that will be active.
-     *
-     * @throws IllegalArgumentException
-     *      if one or more of the provided players weren't added before.
-     */
     @Override
     public void setActivePlayer(final PlayerModel... players) {
         final List<P> newActive = new ArrayList<>();
-        //con il Set rimuovo in fretta i duplicati
-        for (final PlayerModel player : new HashSet<>(Arrays.asList(players))) {
+        for (final PlayerModel player : Arrays.asList(players)) {
             final Optional<P> actualPlayer = this.getActualPlayer(player);
             if (!actualPlayer.isPresent()) {
                 throw new IllegalArgumentException(NO_PLAYER_ERR);
@@ -138,18 +93,6 @@ public class PlayerManagerImpl<P extends PlayerModel, H extends SelectableElemen
     }
 
 //playing (più giocatori su stesso computer)
-    /**
-     * Sets the playing player (used for multiplayer).
-     * Notifyes observers.
-     *
-     * @param player
-     *      the player that will be playing.
-     * @return
-     *      if the active player was changed (the given player wasn't the playing player).
-     *
-     * @throws IllegalArgumentException
-     *      if the provided player was not added before.
-     */
     @Override
     public boolean setPlayingPlayer(final PlayerModel player) {
         Objects.requireNonNull(player);
@@ -165,27 +108,12 @@ public class PlayerManagerImpl<P extends PlayerModel, H extends SelectableElemen
         this.notifyObservers();
         return true;
     }
-    /**
-     * @return the playing player or an empty optional if it was not set yet.
-     */
     @Override
     public Optional<P> getPlayingPlayer() {
         return Optional.ofNullable(this.playingPlayer);
     }
 
 //PlayerHand
-    /**
-     * Adds a PlayerHand relative to a player.
-     * Notifyes observers.
-     *
-     * @param player
-     *      the player whose hand is to be added
-     * @param playerHand
-     *      the provided player hand
-     *
-     * @throws IllegalArgumentException 
-     *      if the provided player was not added or the and relative to that player was already added.
-     */
     @Override
     public void addPlayerHand(final PlayerModel player, final H playerHand) {
         if (playerHands.containsKey(player)) {
@@ -198,22 +126,10 @@ public class PlayerManagerImpl<P extends PlayerModel, H extends SelectableElemen
         playerHands.put(actualPlayer.get(), playerHand);
         this.notifyObservers();
     }
-    /**
-     * @param player
-     *      a player
-     * @return
-     *      the hand of the provided player or an empty optional if there is no hand associated with the provided player.
-     */
     @Override
     public Optional<H> getPlayerHand(final PlayerModel player) {
         return Optional.ofNullable(playerHands.get(player));
     }
-
-    /**
-     * @return
-     *      a map in which entry keys are players and values are their corresponding hand.
-     *      If a player has no hand associated he will not be present as key.
-     */
     @Override
     public Map<P, H> getAllPlayersHand() {
         return new HashMap<>(this.playerHands);

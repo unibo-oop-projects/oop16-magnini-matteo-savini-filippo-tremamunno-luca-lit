@@ -3,6 +3,7 @@ package oop.lit.test.model;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
+import static org.junit.Assert.fail;
 
 import java.awt.image.BufferedImage;
 import java.util.Collections;
@@ -49,7 +50,6 @@ public class TestElements {
         be.move(new Vector2DImpl(2,-5));
         assertEquals(2, counter.getCount());
         assertEquals(new Vector2DImpl(3,-2), be.getPosition());
-        //TODO test su scale.
         assertEquals(0, be.getRotation(), 0.001);
         be.rotate(-360*5 + 23.2);
         assertEquals(3, counter.getCount());
@@ -57,6 +57,41 @@ public class TestElements {
         be.rotate(-25);
         assertEquals(4, counter.getCount());
         assertEquals(358.2, be.getRotation(), 0.001);
+        be.scale(2);
+        assertEquals(5, counter.getCount());
+        assertEquals(2, be.getScale(), 0.001);
+        try {
+            be.scale(0);
+            fail("Scalar can't be <= 0");
+        } catch (Exception e) {
+            if (!e.getClass().equals(IllegalArgumentException.class)) {
+                fail("Wrong exception thrown");
+            }
+        }
+        be.scale(0.1);
+        assertEquals(0.2, be.getScale(), 0.001);
+        be.clampScale(0.5, 2);
+        assertEquals(0.5, be.getScale(), 0.001);
+        be.clampScale(0.1, 0.4);
+        assertEquals(0.4, be.getScale(), 0.001);
+        try {
+            be.clampScale(0, 1);
+            fail("minScale can't be <= 0");
+        } catch (Exception e) {
+            if (!e.getClass().equals(IllegalArgumentException.class)) {
+                fail("Wrong exception thrown");
+            }
+        }
+        try {
+            be.clampScale(1, 0.2);
+            fail("maxScale can't be more than minScale");
+        } catch (Exception e) {
+            if (!e.getClass().equals(IllegalArgumentException.class)) {
+                fail("Wrong exception thrown");
+            }
+        }
+        assertEquals(0.4, be.getScale(), 0.001);
+        assertEquals(8, counter.getCount());
     }
 
     public static class GE extends AbstractGameElement {

@@ -7,6 +7,7 @@ import java.util.Optional;
 
 import oop.lit.model.PlayerModel;
 import oop.lit.model.groups.SelectableElementGroup;
+import oop.lit.util.Observable;
 
 /**
  * Used to manage players and their turn.
@@ -15,7 +16,7 @@ import oop.lit.model.groups.SelectableElementGroup;
  * @param <P> the type of Player stored
  * @param <H> the type of Group representing a player hand
  */
-public interface PlayerManager<P extends PlayerModel, H extends SelectableElementGroup<?>> extends Serializable {
+public interface PlayerManager<P extends PlayerModel, H extends SelectableElementGroup<?>> extends Serializable, Observable {
 
     /**
      * Adds a player, only if there is no player with the same name already present.
@@ -93,6 +94,7 @@ public interface PlayerManager<P extends PlayerModel, H extends SelectableElemen
      */
     Optional<P> getPlayingPlayer();
 
+//HANDS
     /**
      * Adds a PlayerHand relative to a player.
      * Notifyes observers.

@@ -48,9 +48,8 @@ public abstract class AbstractSelectableElementGroup<H extends GameElement>
     }
 
     @Override
-    public boolean removeElement(final GameElementModel element) {
-        //se ho chiesto di rimuovere un elemento selezionato lo cavo anche dalla selezione.
-        if (super.removeElement(element)) {
+    protected boolean removeNoNotify(final GameElementModel element) {
+        if (super.removeNoNotify(element)) {
             this.selectedElements.remove(element);
             return true;
         }
