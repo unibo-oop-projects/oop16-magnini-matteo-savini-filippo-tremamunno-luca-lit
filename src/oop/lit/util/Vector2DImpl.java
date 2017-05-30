@@ -117,9 +117,8 @@ public class Vector2DImpl implements Vector2D {
     public double getPointRectDistance(final Vector2D r, final double theta) {
         Vector2D p = this.sub(r);
         p = new Vector2DImpl(p.getX(), -p.getY());
-        final double distance = (Math.abs(Math.tan(theta) * p.getX() - p.getY()))
+        return Math.abs(Math.tan(theta) * p.getX() - p.getY())
                 / Math.sqrt(Math.pow(Math.tan(theta), 2) + 1);
-        return distance;
     }
 
     @Override

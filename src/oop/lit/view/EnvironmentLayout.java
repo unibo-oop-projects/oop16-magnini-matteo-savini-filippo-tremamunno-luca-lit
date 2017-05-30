@@ -47,8 +47,8 @@ public class EnvironmentLayout {
     private final Label leftColumnTitle = new Label(LEFT_TITLE);
     private final Label rightColumnTitle = new Label(RIGHT_TITLE);
 
-    private final Separator leftVertical = new Separator();
-    private final Separator rightVertical = new Separator();
+    private final Separator leftVertical = new Separator(Orientation.VERTICAL);
+    private final Separator rightVertical = new Separator(Orientation.VERTICAL);
     private final Separator leftHorizontal = new Separator();
     private final Separator rightHorizontal = new Separator();
 
@@ -79,12 +79,11 @@ public class EnvironmentLayout {
         vcm.getDragAndDrop().makeTargetFitDragAndDrop(boardView);
         vcm.getSelectionAndAction().editKeyboard(scene, camera);
 
-        this.leftVertical.setOrientation(Orientation.VERTICAL);
+        this.leftVertical.setMouseTransparent(true);
         this.leftVertical.setPrefSize(SEPARATOR_WIDTH, LAYOUT_HEIGHT);
         this.leftVertical.setMinWidth(SEPARATOR_WIDTH);
         this.leftVertical.setMaxWidth(SEPARATOR_WIDTH);
 
-        this.rightVertical.setOrientation(Orientation.VERTICAL);
         this.rightVertical.setPrefSize(SEPARATOR_WIDTH, LAYOUT_HEIGHT);
         this.rightVertical.setMinWidth(SEPARATOR_WIDTH);
         this.rightVertical.setMaxWidth(SEPARATOR_WIDTH);
@@ -105,6 +104,7 @@ public class EnvironmentLayout {
 
         this.rightScroll.setPrefSize(SIDE_COLUMN_WIDTH, LAYOUT_HEIGHT - TITLE_HEIGHT - SEPARATOR_WIDTH);
         this.rightScroll.setContent(scrollVBox);
+        this.rightScroll.setFitToWidth(true);
         this.scrollVBox.setFillWidth(true);
 
         VBox.setVgrow(this.leftPane, Priority.ALWAYS);
