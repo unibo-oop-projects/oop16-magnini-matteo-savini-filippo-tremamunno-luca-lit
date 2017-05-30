@@ -42,7 +42,7 @@ public class PermissionManager implements Serializable {
      *      a PermissionEditActionBuilder for the provided player.
      */
     protected PermissionEditActionBuilder getPermissionEditActionBuilder(final PlayerModel player) {
-        final PermissionEditActionBuilder builder = new PermissionEditActionBuilder(player);
+        final PermissionEditActionBuilder builder = new PermissionEditActionBuilderImpl(player);
         this.addedPermission.forEach(builder::addPermissionHolder);
         return builder;
     }

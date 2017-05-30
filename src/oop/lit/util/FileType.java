@@ -23,7 +23,6 @@ public enum FileType {
      * Any type of file.
      */
     ANY("All files", "*");
-    //TODO save e jar?
     private final String typeName;
     private final List<String> nameExtensions;
     FileType(final String typeName, final String... nameExtensions) {
