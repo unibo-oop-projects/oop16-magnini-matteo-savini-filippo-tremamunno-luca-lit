@@ -9,9 +9,10 @@ import oop.lit.model.GameModel;
 import oop.lit.util.Observer;
 
 /**
- * A class used to show what actions can be performed by the current game.
+ * A class used to show which actions can be performed by the current game.
  */
 public class GameActionsView implements Observer {
+
     private final GameModel game;
     private final Controller controller;
     private final VBox showBox;
@@ -31,23 +32,28 @@ public class GameActionsView implements Observer {
         this.game.attach(this);
         this.updateActions();
     }
+
     @Override
     public void notifyChange() {
         this.updateActions();
     }
+
     /**
-     * A method to be called when this is to be removed.
+     * A method to be called when this it's time to remove the observer.
      */
     public void removed() {
         this.game.detach(this);
     }
+
     private void updateActions() {
         this.showBox.getChildren().clear();
         this.showBox.getChildren().addAll(game.getActions().stream().map(action -> {
             final Button b = new Button(action.getLabel());
+            b.setMaxWidth(Double.POSITIVE_INFINITY);
             b.setDisable(!action.canBePerformed());
             b.setOnMouseClicked(e -> this.controller.getSelectionAndAction().performAction(action));
             return b;
         }).collect(Collectors.toList()));
     }
+
 }
