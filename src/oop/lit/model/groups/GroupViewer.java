@@ -24,7 +24,6 @@ public class GroupViewer extends ObservableImpl implements GroupViewerModel, Ser
     private transient Set<SelectableElementGroupModel> selectableGroups = new HashSet<>();
     private transient Set<GroupObserver> observers = new HashSet<>(); 
 
-    //TODO migliorare con metodo privato per showGroup e showSelectable brevi;
     /**
      * Shows a group as a non selectable group (if it is not already showing).
      * If the group was being shown as a SelectableElementGroup it will be now shown as a non selectable element group.

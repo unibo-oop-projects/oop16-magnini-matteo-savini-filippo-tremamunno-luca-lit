@@ -14,7 +14,7 @@ import java.util.function.Function;
  */
 public class ImageConverter<T> {
     private final T defaultRes;
-    private final Function<BufferedImage, T> converterFunction;
+    private final Function<? super BufferedImage, T> converterFunction;
     private final Map<BufferedImage, T> conversionRes = new HashMap<>();
 
     /**
@@ -23,7 +23,7 @@ public class ImageConverter<T> {
      * @param defaultRes
      *      the result of the convert method if the provided optional is empty
      */
-    protected ImageConverter(final Function<BufferedImage, T> converterFunction, final T defaultRes) {
+    protected ImageConverter(final Function<? super BufferedImage, T> converterFunction, final T defaultRes) {
         this.converterFunction = converterFunction;
         this.defaultRes = defaultRes;
     }
