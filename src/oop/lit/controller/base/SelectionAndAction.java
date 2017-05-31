@@ -14,8 +14,9 @@ public interface SelectionAndAction {
 
     /**
      * Clear the actual selection.
+     * 
      * @param segm
-     *      the SelectableElementGroupModel of the element.
+     *            the SelectableElementGroupModel of the element.
      */
     void clearSelection(SelectableElementGroupModel segm);
 
@@ -26,36 +27,38 @@ public interface SelectionAndAction {
 
     /**
      * Edit the actual selection.
+     * 
      * @param gem
-     *      the GameElementModel to be added or removed.
+     *            the GameElementModel to be added or removed.
      * @param segm
-     *      the SelectableElementGroupModel of the element.
+     *            the SelectableElementGroupModel of the element.
      * @param keepOldSelection
-     *      a status for multi-selection.
+     *            a status for multi-selection.
      */
     void editSelection(GameElementModel gem, SelectableElementGroupModel segm, boolean keepOldSelection);
 
     /**
      * @param gem
-     *      the GameElementModel.
+     *            the GameElementModel.
      * @param segm
-     *      the possible SelectableElementGroupModel of the element.
-     * @return
-     *      the actions list related to the element group.
+     *            the possible SelectableElementGroupModel of the element.
+     * @return the actions list related to the element group.
      */
     List<Action> editSelectionAndGetAction(Optional<GameElementModel> gem, SelectableElementGroupModel segm);
 
     /**
      * If possible perform the main action.
+     * 
      * @param gem
-     *      the GameElementModel.
+     *            the GameElementModel.
      */
     void performMainAction(GameElementModel gem);
 
     /**
      * If possible perform the given action.
+     * 
      * @param action
-     *      to be performed.
+     *            to be performed.
      */
     void performAction(Action action);
 }

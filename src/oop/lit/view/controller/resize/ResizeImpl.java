@@ -74,7 +74,7 @@ public class ResizeImpl extends AbstractResize {
 
                 if (!mousePosition.isVeryNearby(bevCopy.getScenePosition())) {
                     if (bevCopy.isResize()) {
-                        // Top-Right Resize
+                        /* Top-Right Resize */
                         if (state == S.NE) {
                             if (vertex.getPointB(bevCopy).isPositiveAngle(bevCopy.getScenePosition(), mousePosition)) {
                                 newH = 2 * mousePosition.getPointRectDistance(bevCopy.getScenePosition(), -getAlfa());
@@ -86,7 +86,7 @@ public class ResizeImpl extends AbstractResize {
                             }
                         }
 
-                        // Down-Right Resize
+                        /* Down-Right Resize */
                         if (state == S.SE) {
                             if (!vertex.getPointC(bevCopy).isPositiveAngle(bevCopy.getScenePosition(), mousePosition)) {
                                 newH = 2 * mousePosition.getPointRectDistance(bevCopy.getScenePosition(), -getAlfa());
@@ -98,7 +98,7 @@ public class ResizeImpl extends AbstractResize {
                             }
                         }
 
-                        // Down-Left Resize
+                        /* Down-Left Resize */
                         if (state == S.SW) {
                             if (!vertex.getPointD(bevCopy).isPositiveAngle(bevCopy.getScenePosition(), mousePosition)) {
                                 newW = 2 * mousePosition.getPointRectDistance(bevCopy.getScenePosition(), Math.PI / 2
@@ -110,7 +110,7 @@ public class ResizeImpl extends AbstractResize {
                             }
                         }
 
-                        // Down-Left Resize
+                        /* Down-Left Resize */
                         if (state == S.NW) {
                             if (vertex.getPointA(bevCopy).isPositiveAngle(bevCopy.getScenePosition(), mousePosition)) {
                                 newW = 2 * mousePosition.getPointRectDistance(bevCopy.getScenePosition(), Math.PI / 2

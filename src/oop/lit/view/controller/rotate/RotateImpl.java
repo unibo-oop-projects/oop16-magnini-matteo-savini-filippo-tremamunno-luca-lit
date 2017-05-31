@@ -71,6 +71,12 @@ public class RotateImpl extends AbstractRotate {
             public void handle(final MouseEvent e) {
 
                 destination = new Vector2DImpl(e.getX(), e.getY());
+                /*
+                 * All these conditions are necessary to avoid a serious bug. If
+                 * a user try to rotate an element putting the cursor extremely
+                 * close to its center and making very short movements the image
+                 * disappears.
+                 */
                 if (!destination.isVeryNearby(bev.getPosition())
                         && (bev.getPosition().getAngle(origin, destination)) < ROUND_ANGLE
                         && (bev.getPosition().getAngle(origin, destination)) > -ROUND_ANGLE) {

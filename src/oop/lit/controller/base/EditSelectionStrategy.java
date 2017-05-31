@@ -13,11 +13,11 @@ public interface EditSelectionStrategy {
      * Defines a specific strategy.
      * 
      * @param gem
-     *            a GameElementView
+     *            a GameElementView.
      * @param segm
-     *            a SelectableElementGroupModel
+     *            a SelectableElementGroupModel.
      * @param keepOldSelection
-     *            a boolean
+     *            a boolean.
      */
     void editSelection(GameElementModel gem, SelectableElementGroupModel segm, boolean keepOldSelection);
 }

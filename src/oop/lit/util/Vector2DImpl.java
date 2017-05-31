@@ -24,10 +24,11 @@ public class Vector2DImpl implements Vector2D {
 
     /**
      * Constructor.
+     * 
      * @param x
-     *      coordinates.
+     *            coordinates.
      * @param y
-     *      coordinates.
+     *            coordinates.
      */
     public Vector2DImpl(final double x, final double y) {
         super();
@@ -77,12 +78,11 @@ public class Vector2DImpl implements Vector2D {
     public double getAngle(final Vector2D origin, final Vector2D destination) {
         /*
          * The formula below is : angle = arcos( (a^2 + b^2 - c^2) / 2ab ).
-         * Where angle is the angle in front of c and a, b, c are the sides of the triangle.
+         * Where angle is the angle in front of c and a, b, c are the sides of
+         * the triangle.
          */
-        final double angle = Math.acos((Math.pow(getDistance(origin), 2)
-                + Math.pow(getDistance(destination), 2)
-                - Math.pow(origin.getDistance(destination), 2))
-                / (2 * getDistance(origin) * getDistance(destination)));
+        final double angle = Math.acos((Math.pow(getDistance(origin), 2) + Math.pow(getDistance(destination), 2) - Math
+                .pow(origin.getDistance(destination), 2)) / (2 * getDistance(origin) * getDistance(destination)));
 
         if (isPositiveAngle(origin, destination)) {
             return Math.toDegrees(angle);
@@ -98,6 +98,12 @@ public class Vector2DImpl implements Vector2D {
 
     @Override
     public Boolean isPositiveAngle(final Vector2D origin, final Vector2D destination) {
+        /*
+         * "this" is the center of the system, origin is the starting point,
+         * destination the ending point. Considering the orientated rect "this"
+         * -> origin, if destination is on its right then the angle is positive,
+         * otherwise the angle is negative.
+         */
         final Vector2D realOrigin = origin.sub(this);
         final Vector2D realDestination = destination.sub(this);
         final double a = (-realOrigin.getY()) / realOrigin.getX();
@@ -117,8 +123,7 @@ public class Vector2DImpl implements Vector2D {
     public double getPointRectDistance(final Vector2D r, final double theta) {
         Vector2D p = this.sub(r);
         p = new Vector2DImpl(p.getX(), -p.getY());
-        return Math.abs(Math.tan(theta) * p.getX() - p.getY())
-                / Math.sqrt(Math.pow(Math.tan(theta), 2) + 1);
+        return Math.abs(Math.tan(theta) * p.getX() - p.getY()) / Math.sqrt(Math.pow(Math.tan(theta), 2) + 1);
     }
 
     @Override
@@ -155,7 +160,8 @@ public class Vector2DImpl implements Vector2D {
             return false;
         }
         final Vector2DImpl other = (Vector2DImpl) obj;
-        return (Double.doubleToLongBits(x) == Double.doubleToLongBits(other.x)) && (Double.doubleToLongBits(y) == Double.doubleToLongBits(other.y));
+        return (Double.doubleToLongBits(x) == Double.doubleToLongBits(other.x))
+                && (Double.doubleToLongBits(y) == Double.doubleToLongBits(other.y));
     }
 
     @Override
