@@ -58,7 +58,7 @@ public class MainApp extends Application {
         this.primaryStage = primaryStage;
         this.primaryStage.setTitle("LIT - Ludoteca In Tasca");
         // Set the application icon.
-        this.primaryStage.getIcons().add(new Image("file:res/lit_icon.png"));
+        this.primaryStage.getIcons().add(new Image("/images/lit_icon.png"));
         this.loadInitialScreen();
     }
 

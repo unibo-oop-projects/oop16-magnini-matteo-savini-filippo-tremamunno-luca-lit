@@ -21,6 +21,6 @@ public final class FXImageConverter extends ImageConverter<Image> {
     }
 
     private FXImageConverter() {
-        super(image -> SwingFXUtils.toFXImage(image, null), new Image("file:res/defaultImage.png"));
+        super(image -> SwingFXUtils.toFXImage(image, null), new Image("/images/defaultImage.png"));
     }
 }

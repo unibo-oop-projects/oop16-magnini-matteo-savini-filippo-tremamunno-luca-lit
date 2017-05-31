@@ -183,7 +183,7 @@ public class BasicSBEActionFactoryImpl extends SBEActionFactoryImpl implements B
                     .of(irFactory.getChoiceInputRequest("group",
                             CollectionsUtils.mapWithDifferentStrings(
                                     this.getPossibleGroups(),
-                                    group -> group.getName().orElse("(no name")),
+                                    group -> group.getName().orElse("(no name)")),
                             Optional.empty()));
             return Arrays.asList(this.groupChoice.get());
         }
