@@ -66,6 +66,7 @@ public final class Games {
             final Object readObject = stream.readObject();
 
             if (readObject instanceof Game<?, ?>) {
+                ((Game<?, ?>) readObject).setView(view);
                 return new GameModel((Game<?, ?>) readObject);
             } else {
                 throw new IllegalArgumentException(FILE_ERR_WRONG_MSG);

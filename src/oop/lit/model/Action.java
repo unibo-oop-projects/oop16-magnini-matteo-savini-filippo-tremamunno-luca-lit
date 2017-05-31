@@ -24,11 +24,11 @@ public interface Action {
      * Get the input needed by this action to be performed.
      * Different calls of this method may provide different InputRequests. Only the latest InputRequests should be used.
      * @param irFactory
-     *      the inputRequestFactory of the used view.
+     *      the InputRequestsFactory of the used view.
      * @return the list of input needed.
      *
      * @throws IllegalStateException
-     *      if the action can't be performed now.
+     *      if the action can't be performed now and because of this input requests can't be provided.
      */
     List<InputRequest<?>> getRequests(InputRequestsFactory irFactory);
 

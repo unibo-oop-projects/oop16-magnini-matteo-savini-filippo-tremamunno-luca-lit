@@ -24,7 +24,6 @@ public class ElementGroupModel implements Observable {
 
     /**
      * Adds an observer.
-     * Holds a weak reference of the observed object.
      *
      * @param o
      *      an object that will be notified when this changes.

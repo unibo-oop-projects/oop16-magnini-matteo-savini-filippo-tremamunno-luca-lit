@@ -1,6 +1,6 @@
 package oop.lit.model;
 
-import java.util.Collections;
+import java.util.ArrayList;
 import java.util.List;
 
 import oop.lit.model.groups.SelectableElementGroup;
@@ -60,13 +60,12 @@ public class SelectableElementGroupModel extends ElementGroupModel {
         group.clearSelection();
     }
 
-    //Note sul perché list anziché set: in alcuni casi mi potrebbe interessare l'ordine in cui sono stati selezionati 
     /**
-     * @return a unmodifiable list containing all selected board elements
+     * @return a list containing all selected board elements
      * @see oop.lit.model.groups.SelectableElementGroup#getSelected()
      */
     public List<GameElementModel> getSelected() {
-        return Collections.unmodifiableList(group.getSelected());
+        return new ArrayList<>(group.getSelected());
     }
 
     /**
@@ -79,6 +78,6 @@ public class SelectableElementGroupModel extends ElementGroupModel {
      * @see oop.lit.model.groups.SelectableElementGroup#getSelectedActions()
      */
     public List<Action> getSelectedActions(final PlayerModel playingPlayer, final List<PlayerModel> turnPlayers) {
-        return group.getSelectedActions(playingPlayer, turnPlayers);
+        return new ArrayList<>(group.getSelectedActions(playingPlayer, turnPlayers));
     }
 }

@@ -21,7 +21,7 @@ public class GameModel implements Observable {
     public static final GameFactory DEFAULT_GAME_FACTORY = new GameFactory() {
         @Override
         public String getName() {
-            return "Simple game.";
+            return "Simple game";
         }
         @Override
         public GameModel getGame(final ViewRequests view) {
@@ -79,16 +79,7 @@ public class GameModel implements Observable {
      * @return the list of actions that can be performed on this game
      */
     public List<Action> getActions() {
-        return this.game.getActions();
-    }
-
-    /**
-     * Sets the game View.
-     * @param view
-     *      the used view.
-     */
-    public void setView(final ViewRequests view) {
-        this.game.setView(view);
+        return new ArrayList<>(this.game.getActions());
     }
 
     @Override
