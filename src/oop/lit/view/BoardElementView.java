@@ -78,10 +78,8 @@ public class BoardElementView extends GameElementView {
         this.refresh();
     }
 
-    // Esegue il "refresh", l'aggiornamento delle caratteristiche del
-    // BoardElementModel alla situazione
-    // corrente, poi fa lo stesso per i campi oldPosition e oldRotation che
-    // serviranno alla prossima
+    // Esegue il "refresh", l'aggiornamento delle caratteristiche del BoardElementModel alla situazione
+    // corrente, poi fa lo stesso per i campi oldPosition e oldRotation che serviranno alla prossima
     // trasformazione (di rotazione o traslazione).
     private void refresh() {
         this.refreshTranslate();
@@ -109,8 +107,8 @@ public class BoardElementView extends GameElementView {
         this.circle.setVisible(state);
     }
 
-    // The rectangular selection border, after having been initialized in the superclass, is made translatable,
-    // rotatable and resizable.
+    // Il rettangolo di selezione, dopo essere stato inizializzato nella superclasse, è reso traslabile,
+    // ruotabile e scalabile.
     private void setSelectionBorder() {
         this.rectangle.setTranslateX((this.getImageView().translateXProperty().getValue() - RECTANGLE_STROKE_WIDTH / 2)
                 - (((this.bem.getScale() - 1) / 2) * this.getImageView().getImage().getWidth()));
@@ -129,7 +127,6 @@ public class BoardElementView extends GameElementView {
     public BoardElementModel getBoardElement() {
         return this.bem;
     }
-
 
     private void setCircle() {
         this.circle.setCenterX(getPosition().getX()
