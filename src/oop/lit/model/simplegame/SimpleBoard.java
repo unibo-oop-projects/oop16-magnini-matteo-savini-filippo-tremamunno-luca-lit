@@ -1,6 +1,7 @@
 package oop.lit.model.simplegame;
 
 import java.util.List;
+import java.util.Objects;
 import java.util.Set;
 import java.util.stream.Collectors;
 
@@ -26,6 +27,7 @@ public class SimpleBoard extends AbstractBoard<SimpleBoardElement> {
      *      the group action factory for the board
      */
     public SimpleBoard(final GroupActionFactory actionFactory) {
+        Objects.requireNonNull(actionFactory);
         this.actionFactory = actionFactory;
     }
 
@@ -40,9 +42,6 @@ public class SimpleBoard extends AbstractBoard<SimpleBoardElement> {
 
     @Override
     public List<Action> getSelectedActions(final PlayerModel playingPlayer, final List<? extends PlayerModel> turnPlayers) {
-        if (actionFactory == null) {
-            throw new IllegalStateException("Action factory was not set");
-        }
         return actionFactory.getGroupActions(this, playingPlayer, turnPlayers);
     }
 
