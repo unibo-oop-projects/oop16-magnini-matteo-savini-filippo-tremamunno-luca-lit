@@ -10,9 +10,7 @@ import oop.lit.view.GameElementView;
 import oop.lit.view.controller.Keyboard;
 
 /**
- * Partial implementation of the logic behind selection and actions. Definition
- * of abstract methods to generate EventHandler to allow selection and perform
- * actions.
+ * Partial implementation of the logic behind selection and actions.
  */
 public abstract class AbstractSelectionAndActions {
 
@@ -29,7 +27,7 @@ public abstract class AbstractSelectionAndActions {
     /**
      * @param gev
      *            the GameElementView that you want to be selectable and perform
-     *            actions..
+     *            actions.
      * @param segm
      *            SelectableElementGroupModel.
      */
@@ -88,7 +86,7 @@ public abstract class AbstractSelectionAndActions {
     protected abstract EventHandler<MouseEvent> getOnMouseReleasedBoard();
 
     /**
-     * @return the keyboard
+     * @return the keyboard.
      */
     protected Keyboard getKeyboard() {
         return this.keyboard;

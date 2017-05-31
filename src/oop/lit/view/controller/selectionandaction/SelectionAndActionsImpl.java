@@ -23,7 +23,9 @@ public class SelectionAndActionsImpl extends DefaultClicks {
 
     /**
      * @param controller
-     *            Controller. * @param status Status.
+     *            Controller.
+     * @param status
+     *            Status.
      */
     public SelectionAndActionsImpl(final Controller controller, final Status status) {
         super(controller, status);
@@ -34,7 +36,8 @@ public class SelectionAndActionsImpl extends DefaultClicks {
             final SelectableElementGroupModel segm) {
         this.contextMenu.hide();
         this.contextMenu = new ContextMenu();
-        getController().getSelectionAndAction().editSelection(gev.getGameElementModel(), segm, getKeyboard().isKeepOldSelection());
+        getController().getSelectionAndAction().editSelection(gev.getGameElementModel(), segm,
+                getKeyboard().isKeepOldSelection());
     }
 
     @Override
@@ -48,7 +51,6 @@ public class SelectionAndActionsImpl extends DefaultClicks {
         final List<Action> actions = getController().getSelectionAndAction().editSelectionAndGetAction(
                 Optional.of(gev.getGameElementModel()), segm);
         this.contextMenu.hide();
-        this.contextMenu = new ContextMenu();
         if (!actions.isEmpty()) {
             for (final Action action : actions) {
                 final MenuItem item = new MenuItem(action.getLabel());

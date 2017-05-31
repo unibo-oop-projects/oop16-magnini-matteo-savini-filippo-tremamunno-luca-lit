@@ -7,7 +7,7 @@ import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 
 /**
- * Class used to configure keys.
+ * This class configures keys.
  */
 public class Keyboard {
 
@@ -15,6 +15,7 @@ public class Keyboard {
     private boolean keepOldSelection;
 
     /**
+     * Set the keys that players can use during a game.
      * 
      * @param s
      *            the scene of the game.
@@ -50,16 +51,16 @@ public class Keyboard {
                     keepOldSelection = true;
                 }
                 if (e.getCode().equals(KeyCode.W)) {
-                    camera.moveVertical(CAMERA_TICK);
-                }
-                if (e.getCode().equals(KeyCode.A)) {
-                    camera.moveHorizontal(CAMERA_TICK);
-                }
-                if (e.getCode().equals(KeyCode.S)) {
                     camera.moveVertical(-CAMERA_TICK);
                 }
-                if (e.getCode().equals(KeyCode.D)) {
+                if (e.getCode().equals(KeyCode.A)) {
                     camera.moveHorizontal(-CAMERA_TICK);
+                }
+                if (e.getCode().equals(KeyCode.S)) {
+                    camera.moveVertical(CAMERA_TICK);
+                }
+                if (e.getCode().equals(KeyCode.D)) {
+                    camera.moveHorizontal(CAMERA_TICK);
                 }
                 if (e.getCode().equals(KeyCode.C)) {
                     camera.resetCamera();

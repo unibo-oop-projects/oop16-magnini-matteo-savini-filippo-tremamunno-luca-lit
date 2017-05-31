@@ -12,24 +12,28 @@ public interface ViewControllerManager {
 
     /**
      * Getter for AbstractSelectionAndActions.
+     * 
      * @return a AbstractSelectionAndActions.
      */
     AbstractSelectionAndActions getSelectionAndAction();
 
     /**
      * Getter for AbstractDragAndDrop.
+     * 
      * @return a AbstractDragAndDrop.
      */
     AbstractDragAndDrop getDragAndDrop();
 
     /**
      * Getter for AbstractRotate.
+     * 
      * @return a AbstractRotate.
      */
     AbstractRotate getRotate();
 
     /**
      * Getter for AbstractResize.
+     * 
      * @return a AbstractResize.
      */
     AbstractResize getResize();

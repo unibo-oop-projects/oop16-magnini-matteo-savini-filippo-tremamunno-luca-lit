@@ -22,6 +22,7 @@ public abstract class AbstractResize {
 
     /**
      * Start.
+     * 
      * @return the specific EventHandler for the method setOnMousePressed.
      */
     protected abstract EventHandler<MouseEvent> getOnMousePressed();

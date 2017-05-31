@@ -1,8 +1,3 @@
-/* 
- * This is the class Controller. 
- * Using this class the View can call all the other methods that it needs. They're implemented
- * in the rest of the classes inside this package.
- */
 package oop.lit.controller;
 
 import oop.lit.controller.base.SelectionAndAction;
@@ -13,8 +8,7 @@ import oop.lit.model.GameModel;
 import oop.lit.view.ViewRequests;
 
 /**
- * The Controller receives from the View the user commands and it changes the
- * Model.
+ * Controller receives user commands from View and it changes Model.
  */
 public class ControllerImpl implements Controller {
 
@@ -22,12 +16,11 @@ public class ControllerImpl implements Controller {
     private final Transforms transforms;
 
     /**
-     * Constructor for Controller.
-     * 
+     * Constructor.
      * @param gm
      *            needed to initialize the relative field.
      * @param view
-     *            the view.
+     *            a view.
      */
     public ControllerImpl(final GameModel gm, final ViewRequests view) {
         this.selectionAndAction = new SelectionAndActionImpl(gm, view, (gem, segm, keepOldSelection) -> {

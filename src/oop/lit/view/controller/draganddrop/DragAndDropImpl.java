@@ -78,8 +78,7 @@ public class DragAndDropImpl extends AbstractDragAndDrop {
                 /* Allow for both copying and moving, whatever user chooses */
                 if (e.getDragboard().hasImage() || e.getDragboard().hasString()) {
                     e.acceptTransferModes(TransferMode.COPY_OR_MOVE);
-                    controller.getTransforms().moveSelected(new
-                    Vector2DImpl(e.getSceneX(), e.getSceneY()).sub(origin));
+                    controller.getTransforms().moveSelected(new Vector2DImpl(e.getSceneX(), e.getSceneY()).sub(origin));
                     origin = new Vector2DImpl(e.getSceneX(), e.getSceneY());
                 }
                 e.consume();
@@ -94,10 +93,6 @@ public class DragAndDropImpl extends AbstractDragAndDrop {
             @Override
             public void handle(final DragEvent e) {
 
-                /*
-                 * Keep trace of the vector distance between origin and
-                 * destination
-                 */
                 controller.getTransforms().moveSelected(new Vector2DImpl(e.getSceneX(), e.getSceneY()).sub(origin));
 
                 /*
