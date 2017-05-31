@@ -52,6 +52,7 @@ public class SelectionAndActionsImpl extends DefaultClicks {
                 Optional.of(gev.getGameElementModel()), segm);
         this.contextMenu.hide();
         if (!actions.isEmpty()) {
+            this.contextMenu = new ContextMenu();
             for (final Action action : actions) {
                 final MenuItem item = new MenuItem(action.getLabel());
                 item.setOnAction(new EventHandler<ActionEvent>() {
