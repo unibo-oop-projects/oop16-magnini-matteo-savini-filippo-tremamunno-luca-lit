@@ -170,15 +170,15 @@ public class TestGroups {
             super(Optional.empty());
         }
         @Override
-        public Action getMoveToHeadAction() {
+        public Action getMoveToHeadAction() { //NOPMD
             return super.getMoveToHeadAction();
         }
         @Override
-        public Action getMoveToTailAction() {
+        public Action getMoveToTailAction() { //NOPMD
             return super.getMoveToTailAction();
         }
         @Override
-        public List<Action> getSelectedActions(PlayerModel playingPlayer, List<? extends PlayerModel> turnPlayers) {
+        public List<Action> getSelectedActions(final PlayerModel playingPlayer, final List<? extends PlayerModel> turnPlayers) {
             return null;
         }
     }

@@ -69,8 +69,7 @@ public class EnvironmentLayout {
     public EnvironmentLayout(final Scene scene, final GameModel gameModel, 
                                        final Controller controller) {
         final ViewControllerManagerImpl vcm = new ViewControllerManagerImpl(controller);
-        final GroupViewerView gvv = new GroupViewerView(this.leftPane, gameModel.getGroupViewer(), 
-                vcm.getSelectionAndAction());
+        new GroupViewerView(this.leftPane, gameModel.getGroupViewer(), vcm.getSelectionAndAction());
 
         final Camera camera = new Camera();
         this.boardView = new BoardView(gameModel.getBoard(), vcm, camera);
