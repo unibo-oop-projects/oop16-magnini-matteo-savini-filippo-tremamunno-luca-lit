@@ -15,7 +15,8 @@ import java.util.stream.Collectors;
 
 import javax.imageio.ImageIO;
 
-import oop.lit.util.Pair;
+import org.apache.commons.lang3.tuple.ImmutablePair;
+import org.apache.commons.lang3.tuple.Pair;
 
 /**
  * A class used to load BufferedImages from a file, and store them for future use.
@@ -41,7 +42,7 @@ public final class ImageLoader implements Serializable {
      */
     public Map<String, Pair<BufferedImage, WrappedImage>> getImagesMap() {
         return this.loadedImages.entrySet().stream().collect(
-                Collectors.toMap(Entry::getKey, entry -> new Pair<>(entry.getValue().get(), entry.getValue())));
+                Collectors.toMap(Entry::getKey, entry -> ImmutablePair.of(entry.getValue().get(), entry.getValue())));
     }
 
     /**

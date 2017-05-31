@@ -10,10 +10,12 @@ import java.util.Map;
 import java.util.Map.Entry;
 import java.util.stream.Collectors;
 
+import org.apache.commons.lang3.tuple.ImmutablePair;
+import org.apache.commons.lang3.tuple.Pair;
+
 import oop.lit.model.Action;
 import oop.lit.model.PlayerModel;
 import oop.lit.model.util.permission.PermissionHolder.Permission;
-import oop.lit.util.Pair;
 
 /**
  * A permission manager supporting also actions permission information.
@@ -52,7 +54,7 @@ public class ActionsManager extends PermissionManager {
         if (this.permissionMap.containsKey(action)) {
             return false;
         }
-        this.permissionMap.put(action, new Pair<>(holder, this.curr++));
+        this.permissionMap.put(action, ImmutablePair.of(holder, this.curr++));
         return true;
     }
 
@@ -73,7 +75,7 @@ public class ActionsManager extends PermissionManager {
         if (value == null) {
             throw new IllegalArgumentException(NO_ACTION_ERR);
         }
-        value.getFirst().setPlayerPermission(player, permission);
+        value.getLeft().setPlayerPermission(player, permission);
     }
 
     /**
@@ -82,7 +84,7 @@ public class ActionsManager extends PermissionManager {
      */
     public List<Action> getAllActions() {
         final List<Action> res = new ArrayList<>(this.permissionMap.keySet());
-        res.sort(Comparator.comparing(action -> this.permissionMap.get(action).getSecond()));
+        res.sort(Comparator.comparing(action -> this.permissionMap.get(action).getRight()));
         return res;
     }
 
@@ -96,10 +98,10 @@ public class ActionsManager extends PermissionManager {
      */
     public List<Action> getActions(final PlayerModel player, final boolean isPlayerTurn) {
         final List<Action> res = this.permissionMap.entrySet().stream()
-                .filter(entry -> entry.getValue().getFirst().canPlayerDo(player, isPlayerTurn))
+                .filter(entry -> entry.getValue().getLeft().canPlayerDo(player, isPlayerTurn))
                 .map(Entry::getKey)
                 .collect(Collectors.toList());
-        res.sort(Comparator.comparing(action -> this.permissionMap.get(action).getSecond()));
+        res.sort(Comparator.comparing(action -> this.permissionMap.get(action).getRight()));
         return res;
     }
 
@@ -116,7 +118,7 @@ public class ActionsManager extends PermissionManager {
     public boolean canPlayerPerform(final Action action, final PlayerModel player, final boolean isPlayerTurn) {
         final Pair<PermissionHolder, Integer> pair = permissionMap.get(action);
         if (pair != null) {
-            return pair.getFirst().canPlayerDo(player, isPlayerTurn);
+            return pair.getLeft().canPlayerDo(player, isPlayerTurn);
         }
         return false;
     }
@@ -136,13 +138,13 @@ public class ActionsManager extends PermissionManager {
         if (value == null) {
             throw new IllegalArgumentException(NO_ACTION_ERR);
         }
-        return value.getFirst();
+        return value.getLeft();
     }
 
     @Override
     protected PermissionEditActionBuilder getPermissionEditActionBuilder(final PlayerModel player) {
         final PermissionEditActionBuilder res = super.getPermissionEditActionBuilder(player);
-        permissionMap.values().forEach(pair -> res.addPermissionHolder(pair.getFirst()));
+        permissionMap.values().forEach(pair -> res.addPermissionHolder(pair.getLeft()));
         return res;
     }
 

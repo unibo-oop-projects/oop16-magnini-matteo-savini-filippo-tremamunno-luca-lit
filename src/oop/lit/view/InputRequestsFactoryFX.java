@@ -8,6 +8,8 @@ import java.util.Map.Entry;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
+import org.apache.commons.lang3.tuple.Pair;
+
 import javafx.scene.control.Button;
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.ComboBox;
@@ -22,8 +24,6 @@ import oop.lit.util.FileType;
 import oop.lit.util.IllegalInputException;
 import oop.lit.util.InputRequest;
 import oop.lit.util.InputRequestsFactory;
-import oop.lit.util.Pair;
-
 /**
  * An implementation of an inputRequestFactory providing inputRequestFX.
  */
@@ -118,7 +118,7 @@ public class InputRequestsFactoryFX implements InputRequestsFactory {
     @Override
     public <T> InputRequest<T> getImageChoiceInputRequest(final String label, final Map<String, Pair<BufferedImage, T>> choices, final Optional<String> initialKey) {
         return new ComboBoxRequest<T>(label,
-                choices.entrySet().stream().collect(Collectors.toMap(Entry::getKey, entry -> entry.getValue().getSecond())),
+                choices.entrySet().stream().collect(Collectors.toMap(Entry::getKey, entry -> entry.getValue().getRight())),
                 initialKey,
                 listView -> {
                     return new ListCell<String>() {
@@ -141,7 +141,7 @@ public class InputRequestsFactoryFX implements InputRequestsFactory {
                             ImageView res = this.graphicMap.get(item);
                             if (res == null) {
                                 res = new ImageView(
-                                        FXImageConverter.get().convert(Optional.of(choices.get(item).getFirst())));
+                                        FXImageConverter.get().convert(Optional.ofNullable(choices.get(item).getLeft())));
                                 res.setPreserveRatio(true);
                                 res.setFitHeight(COMBO_BOX_ICON_SIZE);
                                 res.setFitWidth(COMBO_BOX_ICON_SIZE);
