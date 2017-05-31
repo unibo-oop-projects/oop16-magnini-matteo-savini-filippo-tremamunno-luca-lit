@@ -118,6 +118,7 @@ public abstract class OrderedSelectableGroup<H extends GameElement> extends Abst
                         final int index = selectedIndex.get(i);
                         Collections.swap(getElementList(), index, index - 1);
                     }
+                    notifyObservers();
                 }
             };
         }
@@ -143,6 +144,7 @@ public abstract class OrderedSelectableGroup<H extends GameElement> extends Abst
                         final int index = selectedIndex.get(i);
                         Collections.swap(getElementList(), index, index + 1);
                     }
+                    notifyObservers();
                 }
             };
         }

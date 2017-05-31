@@ -19,7 +19,9 @@ import oop.lit.model.elements.GameElement;
 import oop.lit.model.groups.AbstractSelectableElementGroup;
 import oop.lit.model.groups.ElementGroup;
 import oop.lit.model.groups.ElementGroupImpl;
+import oop.lit.model.groups.OrderedSelectableGroup;
 import oop.lit.model.groups.SelectableElementGroup;
+import oop.lit.util.IllegalInputException;
 
 /**
  * A class for testing ElementGroups.
@@ -100,6 +102,51 @@ public class TestGroups {
         assertEquals(9, counter.getCount());
         assertEquals(Arrays.asList(e1), group.getSelected());
     }
+
+    @Test
+    public void testOrdered() throws IllegalInputException {
+        final OSG<GameElement> group = new OSG<>();
+        final NotifyCounter counter = new NotifyCounter();
+        final GameElement e1 = new TestElements.GE(Optional.of("e1"));
+        final GameElement e2 = new TestElements.GE(Optional.of("e2"));
+        final GameElement e3 = new TestElements.GE(Optional.of("e3"));
+        final GameElement e4 = new TestElements.GE(Optional.of("e3"));
+        final GameElement e5 = new TestElements.GE(Optional.of("e3"));
+
+        group.addElement(e1);
+        group.addElement(e2);
+        group.addElement(e3);
+        group.addElement(e4);
+        group.addElement(e5);
+
+        assertFalse(group.getMoveToHeadAction().canBePerformed());
+        assertFalse(group.getMoveToTailAction().canBePerformed());
+        group.select(e1);
+        group.select(e2);
+        group.select(e4);
+        assertFalse(group.getMoveToHeadAction().canBePerformed());
+        assertTrue(group.getMoveToTailAction().canBePerformed());
+        group.select(e5);
+        group.deselect(e1);
+        assertTrue(group.getMoveToHeadAction().canBePerformed());
+        assertFalse(group.getMoveToTailAction().canBePerformed());
+        group.deselect(e5);
+        assertTrue(group.getMoveToHeadAction().canBePerformed());
+        assertTrue(group.getMoveToTailAction().canBePerformed());
+        group.select(e3);
+        group.attach(counter);
+        group.getMoveToHeadAction().perform();
+        assertEquals(1, counter.getCount());
+        assertEquals(Arrays.asList(e2, e3, e4, e1, e5), group.getElements());
+        assertFalse(group.getMoveToHeadAction().canBePerformed());
+        group.detach(counter);
+        group.deselect(e4);
+        group.select(e1);
+        group.attach(counter);
+        group.getMoveToTailAction().perform();
+        assertEquals(2, counter.getCount());
+        assertEquals(Arrays.asList(e4, e2, e3, e5, e1), group.getElements());
+    }
     public static class SG<H extends GameElement> extends AbstractSelectableElementGroup<H> {
         /**
          * 
@@ -110,6 +157,28 @@ public class TestGroups {
         }
         @Override
         public List<Action> getSelectedActions(final PlayerModel playingPlayer, final List<? extends PlayerModel> turnPlayers) {
+            return null;
+        }
+    }
+    public static class OSG<H extends GameElement> extends OrderedSelectableGroup<H> {
+        /**
+         * 
+         */
+        private static final long serialVersionUID = 1L;
+
+        public OSG() {
+            super(Optional.empty());
+        }
+        @Override
+        public Action getMoveToHeadAction() {
+            return super.getMoveToHeadAction();
+        }
+        @Override
+        public Action getMoveToTailAction() {
+            return super.getMoveToTailAction();
+        }
+        @Override
+        public List<Action> getSelectedActions(PlayerModel playingPlayer, List<? extends PlayerModel> turnPlayers) {
             return null;
         }
     }
