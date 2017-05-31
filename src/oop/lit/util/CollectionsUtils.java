@@ -30,7 +30,7 @@ public final class CollectionsUtils {
      * @param <T>
      *      the elements type.
      */
-    public static <T> Map<String, T> mapWithDifferentStrings(final Iterable<T> elements, final Function<T, String> stringMapper) {
+    public static <T> Map<String, T> mapWithDifferentStrings(final Iterable<T> elements, final Function<? super T, String> stringMapper) {
         final Map<String, T> res = new HashMap<>();
         for (final T element : elements) {
             String name = stringMapper.apply(element);
