@@ -1,0 +1,205 @@
+Found a 18 line (170 tokens) duplication in the following files: 
+Starting at line 241 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-magnini-matteo-savini-filippo-tremamunno-luca-lit/src/oop/lit/model/simplegame/actions/SimpleGameActionFactoryImpl.java
+Starting at line 273 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-magnini-matteo-savini-filippo-tremamunno-luca-lit/src/oop/lit/model/simplegame/actions/SimpleGameActionFactoryImpl.java
+
+        return new AbstractAction("Add element") {
+            private Optional<InputRequest<String>> nameIR = Optional.empty();
+            private Optional<InputRequest<WrappedImage>> imageIR = Optional.empty();
+
+            @Override
+            public List<InputRequest<?>> getRequests(final InputRequestsFactory irFactory) {
+                this.checkPerformable();
+                this.nameIR = Optional.of(irFactory.getStringInputRequest("Name", Optional.empty()));
+                this.imageIR = Optional.of(
+                        irFactory.getImageChoiceInputRequest("Image", imageLoader.getImagesMap(), Optional.empty()));
+                return Arrays.asList(this.nameIR.get(), this.imageIR.get());
+            }
+            @Override
+            public void perform() throws IllegalInputException {
+                this.checkPerformable();
+                final Optional<String> name = Actions.checkAndGet(this.nameIR);
+                final Optional<WrappedImage> image = Actions.checkAndGet(this.imageIR);
+                final BasicSBEBuilder builder = new BasicSBEBuilderImpl(board, flippableActionFactory);
+=====================================================================
+Found a 12 line (84 tokens) duplication in the following files: 
+Starting at line 79 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-magnini-matteo-savini-filippo-tremamunno-luca-lit/src/oop/lit/view/controller/resize/ResizeImpl.java
+Starting at line 91 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-magnini-matteo-savini-filippo-tremamunno-luca-lit/src/oop/lit/view/controller/resize/ResizeImpl.java
+
+                            if (vertex.getPointB(bevCopy).isPositiveAngle(bevCopy.getScenePosition(), mousePosition)) {
+                                newH = 2 * mousePosition.getPointRectDistance(bevCopy.getScenePosition(), -getAlfa());
+                                newW = newH * getRatio();
+                            } else {
+                                newW = 2 * mousePosition.getPointRectDistance(bevCopy.getScenePosition(), Math.PI / 2
+                                        - getAlfa());
+                                newH = newW / getRatio();
+                            }
+                        }
+
+                        /* Down-Right Resize */
+                        if (state == S.SE) {
+=====================================================================
+Found a 19 line (83 tokens) duplication in the following files: 
+Starting at line 68 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-magnini-matteo-savini-filippo-tremamunno-luca-lit/src/oop/lit/model/ElementGroupModel.java
+Starting at line 164 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-magnini-matteo-savini-filippo-tremamunno-luca-lit/src/oop/lit/model/groups/GroupViewer.java
+
+    }
+
+    @Override
+    public int hashCode() {
+        final int prime = 31;
+        int result = 1;
+        result = prime * result + ((this.group == null) ? 0 : this.group.hashCode());
+        return result;
+    }
+
+    @Override
+    public boolean equals(final Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null) {
+            return false;
+        }
+        if (!(obj instanceof ElementGroupModel)) {
+=====================================================================
+Found a 14 line (80 tokens) duplication in the following files: 
+Starting at line 103 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-magnini-matteo-savini-filippo-tremamunno-luca-lit/src/oop/lit/test/model/TestElements.java
+Starting at line 142 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-magnini-matteo-savini-filippo-tremamunno-luca-lit/src/oop/lit/test/model/TestElements.java
+
+        }
+        @Override
+        public List<Action> getActions(final PlayerModel playingPlayer, final List<? extends PlayerModel> turnPlayers) {
+            return Collections.emptyList();
+        }
+        @Override
+        public Optional<Action> getMainAction(final PlayerModel playingPlayer, final List<? extends PlayerModel> turnPlayers) {
+            return Optional.empty();
+        }
+        @Override
+        public Optional<BufferedImage> getImage() {
+            return Optional.empty();
+        }
+    }
+=====================================================================
+Found a 9 line (78 tokens) duplication in the following files: 
+Starting at line 103 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-magnini-matteo-savini-filippo-tremamunno-luca-lit/src/oop/lit/view/controller/resize/ResizeImpl.java
+Starting at line 115 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-magnini-matteo-savini-filippo-tremamunno-luca-lit/src/oop/lit/view/controller/resize/ResizeImpl.java
+
+                            if (!vertex.getPointD(bevCopy).isPositiveAngle(bevCopy.getScenePosition(), mousePosition)) {
+                                newW = 2 * mousePosition.getPointRectDistance(bevCopy.getScenePosition(), Math.PI / 2
+                                        - getAlfa());
+                                newH = newW / getRatio();
+                            } else {
+                                newH = 2 * mousePosition.getPointRectDistance(bevCopy.getScenePosition(), -getAlfa());
+                                newW = newH * getRatio();
+                            }
+                        }
+=====================================================================
+Found a 15 line (76 tokens) duplication in the following files: 
+Starting at line 258 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-magnini-matteo-savini-filippo-tremamunno-luca-lit/src/oop/lit/model/simplegame/actions/SimpleGameActionFactoryImpl.java
+Starting at line 290 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-magnini-matteo-savini-filippo-tremamunno-luca-lit/src/oop/lit/model/simplegame/actions/SimpleGameActionFactoryImpl.java
+
+                final BasicSBEBuilder builder = new BasicSBEBuilderImpl(board, flippableActionFactory);
+                if (name.isPresent()) {
+                    builder.setName(name.get());
+                }
+                if (image.isPresent()) {
+                    builder.setImage(image.get());
+                }
+                board.addElement(builder.build());
+                this.nameIR = Optional.empty();
+                this.imageIR = Optional.empty();
+            }
+        };
+    }
+    @Override
+    public Action getAddGroupElementAction() {
+=====================================================================
+Found a 7 line (72 tokens) duplication in the following files: 
+Starting at line 31 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-magnini-matteo-savini-filippo-tremamunno-luca-lit/src/oop/lit/test/model/TestGroups.java
+Starting at line 70 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-magnini-matteo-savini-filippo-tremamunno-luca-lit/src/oop/lit/test/model/TestGroups.java
+
+        final ElementGroup<GameElement> group = new ElementGroupImpl<>(Optional.empty());
+        final NotifyCounter counter = new NotifyCounter();
+        group.attach(counter);
+        final GameElement e1 = new TestElements.GE(Optional.of("e1"));
+        final GameElement e2 = new TestElements.GE(Optional.of("e2"));
+        final GameElement e3 = new TestElements.GE(Optional.of("e3"));
+        assertTrue(group.addElement(e1));
+=====================================================================
+Found a 7 line (61 tokens) duplication in the following files: 
+Starting at line 67 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-magnini-matteo-savini-filippo-tremamunno-luca-lit/src/oop/lit/model/elements/PermissionsBoardElement.java
+Starting at line 38 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-magnini-matteo-savini-filippo-tremamunno-luca-lit/src/oop/lit/model/elements/PermissionsGameElement.java
+
+    }
+
+    @Override
+    public List<Action> getActions(final PlayerModel playingPlayer, final List<? extends PlayerModel> turnPlayers) {
+        return this.am.getActions(playingPlayer, turnPlayers.contains(playingPlayer)).stream()
+                .filter(Action::canBePerformed).collect(Collectors.toList());
+    }
+=====================================================================
+Found a 8 line (61 tokens) duplication in the following files: 
+Starting at line 243 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-magnini-matteo-savini-filippo-tremamunno-luca-lit/src/oop/lit/model/simplegame/actions/SimpleGameActionFactoryImpl.java
+Starting at line 275 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-magnini-matteo-savini-filippo-tremamunno-luca-lit/src/oop/lit/model/simplegame/actions/SimpleGameActionFactoryImpl.java
+Starting at line 308 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-magnini-matteo-savini-filippo-tremamunno-luca-lit/src/oop/lit/model/simplegame/actions/SimpleGameActionFactoryImpl.java
+
+            private Optional<InputRequest<WrappedImage>> imageIR = Optional.empty();
+
+            @Override
+            public List<InputRequest<?>> getRequests(final InputRequestsFactory irFactory) {
+                this.checkPerformable();
+                this.nameIR = Optional.of(irFactory.getStringInputRequest("Name", Optional.empty()));
+                this.imageIR = Optional.of(
+                        irFactory.getImageChoiceInputRequest("Image", imageLoader.getImagesMap(), Optional.empty()));
+=====================================================================
+Found a 9 line (59 tokens) duplication in the following files: 
+Starting at line 125 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-magnini-matteo-savini-filippo-tremamunno-luca-lit/src/oop/lit/model/simplegame/actions/SimpleGameActionFactoryImpl.java
+Starting at line 216 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-magnini-matteo-savini-filippo-tremamunno-luca-lit/src/oop/lit/model/simplegame/actions/SimpleGameActionFactoryImpl.java
+
+        return new AbstractAction("Remove player") {
+            private Optional<InputRequest<SimplePlayer>> playerIR = Optional.empty();
+            @Override
+            public boolean canBePerformed() {
+                return !pManager.getPlayers().isEmpty();
+            }
+            @Override
+            public List<InputRequest<?>> getRequests(final InputRequestsFactory irFactory) {
+                this.checkPerformable();
+=====================================================================
+Found a 9 line (56 tokens) duplication in the following files: 
+Starting at line 125 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-magnini-matteo-savini-filippo-tremamunno-luca-lit/src/oop/lit/model/simplegame/actions/SimpleGameActionFactoryImpl.java
+Starting at line 216 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-magnini-matteo-savini-filippo-tremamunno-luca-lit/src/oop/lit/model/simplegame/actions/SimpleGameActionFactoryImpl.java
+Starting at line 345 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-magnini-matteo-savini-filippo-tremamunno-luca-lit/src/oop/lit/model/simplegame/actions/SimpleGameActionFactoryImpl.java
+
+        return new AbstractAction("Remove player") {
+            private Optional<InputRequest<SimplePlayer>> playerIR = Optional.empty();
+            @Override
+            public boolean canBePerformed() {
+                return !pManager.getPlayers().isEmpty();
+            }
+            @Override
+            public List<InputRequest<?>> getRequests(final InputRequestsFactory irFactory) {
+                this.checkPerformable();
+=====================================================================
+Found a 8 line (56 tokens) duplication in the following files: 
+Starting at line 134 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-magnini-matteo-savini-filippo-tremamunno-luca-lit/src/oop/lit/model/simplegame/actions/SimpleGameActionFactoryImpl.java
+Starting at line 353 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-magnini-matteo-savini-filippo-tremamunno-luca-lit/src/oop/lit/model/simplegame/actions/SimpleGameActionFactoryImpl.java
+
+                playerIR = Optional.of(irFactory.getChoiceInputRequest(
+                        "Player",
+                        CollectionsUtils.mapWithDifferentStrings(pManager.getPlayers(), PlayerModel::getName),
+                        Optional.empty()));
+                return Arrays.asList(playerIR.get());
+            }
+            @Override
+            public void perform() throws IllegalInputException {
+=====================================================================
+Found a 4 line (52 tokens) duplication in the following files: 
+Starting at line 183 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-magnini-matteo-savini-filippo-tremamunno-luca-lit/src/oop/lit/model/simplegame/actions/SimpleGameActionFactoryImpl.java
+Starting at line 104 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-magnini-matteo-savini-filippo-tremamunno-luca-lit/src/oop/lit/model/simplegame/elements/actions/BasicSBEActionFactoryImpl.java
+
+                return pManager.getPlayingPlayer().isPresent()
+                       && (pManager.getPlayerHand(pManager.getPlayingPlayer().get()).isPresent()
+                          || (pManager.getPlayingPlayer().get().isGM()
+                             && !pManager.getAllPlayersHand().values().isEmpty()));
