@@ -17,7 +17,6 @@ import oop.lit.model.game.PlayerManagerImpl;
 import oop.lit.test.model.TestElements.GE;
 import oop.lit.test.model.TestGroups.SG;
 
-//CHECKSTYLE:OFF
 /**
  * A class for testing a PlayerManager.
  */

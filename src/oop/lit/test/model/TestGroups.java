@@ -1,5 +1,4 @@
 package oop.lit.test.model;
-//CHECKSTYLE:OFF
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertSame;
@@ -170,11 +169,11 @@ public class TestGroups {
             super(Optional.empty());
         }
         @Override
-        public Action getMoveToHeadAction() { //NOPMD
+        public Action getMoveToHeadAction() {
             return super.getMoveToHeadAction();
         }
         @Override
-        public Action getMoveToTailAction() { //NOPMD
+        public Action getMoveToTailAction() {
             return super.getMoveToTailAction();
         }
         @Override

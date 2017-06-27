@@ -1,6 +1,4 @@
 package oop.lit.test.model;
-//CHECKSTYLE:OFF
-
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
